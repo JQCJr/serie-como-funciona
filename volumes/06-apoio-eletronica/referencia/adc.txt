@@ -1,0 +1,6 @@
+3 bits, 8 códigos, faixa de 0 a 1 V, degrau de 125 mV
+ 0,000 V -> código    0  (faixa de 0,0000 a 0,1250 V)
+ 0,300 V -> código    2  (faixa de 0,2500 a 0,3750 V)
+ 0,620 V -> código    4  (faixa de 0,5000 a 0,6250 V)
+ 0,990 V -> código    7  (faixa de 0,8750 a 1,0000 V)
+ 1,200 V -> código    7  (faixa de 0,8750 a 1,0000 V)

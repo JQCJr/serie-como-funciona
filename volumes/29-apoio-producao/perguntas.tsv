@@ -1,0 +1,37 @@
+id	tipo	pergunta	relevantes
+L01	mesmas palavras	Qual é o prazo de retirada dos livros reservados?	REG-3
+L02	mesmas palavras	Quantos exemplares posso reservar por título?	REG-2
+L03	mesmas palavras	A feira abre aos domingos?	REG-1
+L04	mesmas palavras	Há devolução de livros retirados?	REG-6
+L05	mesmas palavras	Estudantes têm desconto?	REG-8
+L06	mesmas palavras	O pagamento pode ser feito por Pix?	REG-5,AV-5
+L07	mesmas palavras	A feira faz entrega em domicílio?	REG-11
+L08	mesmas palavras	Onde fica a praça de alimentação?	FAQ-3
+L09	mesmas palavras	O estacionamento é pago?	FAQ-1
+L10	mesmas palavras	Quando acontecem as sessões de autógrafos?	REG-9,AV-2
+L11	mesmas palavras	Como pedir a segunda via da nota fiscal?	FAQ-7
+L12	mesmas palavras	O embrulho para presente é gratuito?	FAQ-8
+P01	outras palavras	Até quando posso buscar o que encomendei?	REG-3
+P02	outras palavras	Comprei e me arrependi, consigo o reembolso?	REG-6
+P03	outras palavras	Tem abatimento para aluno?	REG-8
+P04	outras palavras	Meu livro veio com folhas rasgadas, o que faço?	REG-7
+P05	outras palavras	Posso levar meu cachorro?	REG-12
+P06	outras palavras	Vocês mandam o livro para a minha casa?	REG-11
+P07	outras palavras	Onde posso comer um lanche?	FAQ-3
+P08	outras palavras	Vou de carro, tem onde parar?	FAQ-1
+P09	outras palavras	Tem lugar para trocar o bebê?	FAQ-10
+P10	outras palavras	Como me conectar ao wifi?	FAQ-9
+P11	outras palavras	Meu filho de oito anos pode ir sozinho?	REG-10
+P12	outras palavras	Que dia o autor vai assinar os livros?	REG-9,AV-2
+P13	outras palavras	Esqueci meu casaco no pavilhão, onde procuro?	FAQ-6
+P14	outras palavras	O livro que eu queria acabou, e agora?	REG-14
+C01	nome ou código	título 014	CAT-014,AV-1
+C02	nome ou código	Cálculo sem pressa está disponível?	AV-1,CAT-014
+C03	nome ou código	linha 422	FAQ-5
+C04	nome ou código	O gato que contava	CAT-006
+C05	nome ou código	Quantas páginas tem Redes sem mistério?	CAT-009
+C06	nome ou código	FeiraLivros	FAQ-9
+C07	nome ou código	título 007	CAT-007
+C08	nome ou código	Tem livro de sonetos?	CAT-008
+C09	nome ou código	Tem livro de receitas?	CAT-012
+C10	nome ou código	O que muda no dia 11 de junho?	AV-3,AV-6

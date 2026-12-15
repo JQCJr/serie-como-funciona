@@ -1,0 +1,3 @@
+treino: 54 mensagens | desconto 9 devolucao 9 horario 9 pagamento 9 reserva 9 retirada 9
+teste: 30 mensagens | desconto 5 devolucao 5 horario 5 pagamento 5 reserva 5 retirada 5
+exemplo: ('A feira fica aberta até tarde?', 'horario')

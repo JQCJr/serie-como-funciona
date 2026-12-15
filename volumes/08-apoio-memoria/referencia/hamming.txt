@@ -1,0 +1,6 @@
+Dados 1011 nas posições 3, 5, 6 e 7.
+Palavra gravada (posições 1 a 7): 0110011
+Palavra lida, com inversão em [6]: 0110001
+Verificações que falham: [2, 4]. Soma das posições: 6.
+Depois da correção: 0110011
+Igual à gravada.

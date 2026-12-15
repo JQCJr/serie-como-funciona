@@ -1,0 +1,2 @@
+$ python3 lab_silicio.py thermal
+ΔT = 500 W × 0,08 °C/W = 40,0 °C entre junction e fluido

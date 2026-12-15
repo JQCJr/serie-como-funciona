@@ -1,0 +1,5 @@
+Valor 258 = 0x0102 em 16 bits.
+Little-endian, do endereço mais baixo ao mais alto: 02 01
+Big-endian,    do endereço mais baixo ao mais alto: 01 02
+Lido com a convenção trocada: 513
+Esta máquina é little-endian.

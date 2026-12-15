@@ -1,0 +1,8 @@
+atendimento médio 12.5 ms: capacidade de 80 pedidos por segundo | 200000 pedidos por linha
+ocupação | chegadas/s | resposta média, ms | teoria, ms | p95, ms | pedidos no sistema
+50% | 40 | 24.9 | 25.0 | 74.6 | 1.0
+70% | 56 | 41.5 | 41.7 | 124.8 | 2.3
+80% | 64 | 62.0 | 62.5 | 186.2 | 4.0
+90% | 72 | 129.2 | 125.0 | 390.5 | 9.3
+95% | 76 | 258.5 | 250.0 | 750.2 | 19.6
+99% | 79 | 1004.2 | 1250.0 | 2983.5 | 79.4

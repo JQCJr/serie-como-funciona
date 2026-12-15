@@ -1,0 +1,7 @@
+== kmeans
+k-means nos cinco perfis, centros iniciais (0, 0) e (4, 0)
+rodada 0: centros ((0, 0), (4, 0)), grupos (0, 0, 1, 1, 1), objetivo 13.0000
+rodada 1: centros ((0.0, 1.0), (3.6667, 1.3333)), grupos (0, 0, 1, 1, 1), objetivo 5.3333
+Objetivo final para cada par de pontos usado como partida
+objetivo 5.3333 em 8 partidas: [((0, 0), (4, 0)), ((0, 0), (4, 2)), ((0, 0), (3, 2)), ((0, 2), (4, 0)), ((0, 2), (4, 2)), ((0, 2), (3, 2)), ((4, 0), (3, 2)), ((4, 2), (3, 2))]
+objetivo 16.6667 em 2 partidas: [((0, 0), (0, 2)), ((4, 0), (4, 2))]

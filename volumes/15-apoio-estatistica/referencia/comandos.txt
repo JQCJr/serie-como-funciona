@@ -1,0 +1,15 @@
+01	lab_estatistica.py sample
+02	lab_estatistica.py sample --n 100
+03	lab_estatistica.py sample --n 40
+04	lab_estatistica.py sample --seed 18
+05	lab_estatistica.py regression
+06	lab_estatistica.py alarms
+07	lab_estatistica.py alarms --slots 8
+08	lab_estatistica.py alarms --fn-cost 2
+09	lab_estatistica.py alarms --seed 30
+10	lab_estatistica.py bootstrap
+11	lab_estatistica.py permutation
+12	lab_estatistica.py degrees
+13	lab_estatistica.py logistic
+14	lab_estatistica.py uncertainty
+15	lab_estatistica.py stability

@@ -1,0 +1,5 @@
+partição | linhas | clientes | atrasos (≥ 7 dias)
+treino | 355 | 36 | 62
+validacao | 125 | 12 | 25
+teste | 120 | 12 | 20
+clientes em mais de uma partição | 0

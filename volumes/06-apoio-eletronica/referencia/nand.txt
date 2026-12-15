@@ -1,0 +1,5 @@
+A B | Y | rede que conduz
+0 0 | 1 | pMOS de A e pMOS de B, até a alimentação
+0 1 | 1 | pMOS de A, até a alimentação
+1 0 | 1 | pMOS de B, até a alimentação
+1 1 | 0 | dois nMOS em série, até o retorno

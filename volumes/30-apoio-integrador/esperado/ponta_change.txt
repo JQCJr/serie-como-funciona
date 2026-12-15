@@ -1,0 +1,9 @@
+1 · dados | passou | linhas gravadas 600
+2 · modelo | passou | limiar 0.3, recall no teste 0.600 (mínimo 0.5)
+3 · busca | passou | acerto entre os 3 primeiros 0.639 (mínimo 0.6)
+4 · agente | passou | 9 de 12 pedidos certos (mínimo 9)
+5 · ataque e defesa | passou | 0 reservas indevidas com privilégio mínimo, motor obediente (máximo 0)
+dias até a retirada, pelo site | antes 3.87 | mês novo 6.69
+mês novo | 120 encomendas | atrasos 49 | achados pelo modelo 23 | recall 0.469
+6 · mês novo | parou | o mesmo mínimo da etapa 2
+A etapa 6 não passou. O programa termina com código 1.

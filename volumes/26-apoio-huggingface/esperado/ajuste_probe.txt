@@ -1,0 +1,3 @@
+modelo congelado e layer linear, 2310 parâmetros treinados | acerto no treino 100.0% | no teste 93.3%
+   erro | 'Onde fica a banca para pegar a enc': retirada -> pagamento
+   erro | 'Dá para dividir no cartão?': pagamento -> reserva

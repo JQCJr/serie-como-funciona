@@ -1,0 +1,5 @@
+$ python3 lab_silicio.py yield
+Modelo de Poisson, D = 0,10 defeito/cm²
+  área 4,0 cm²: Y = exp(−0,40) = 67,0%
+  área 2,0 cm²: Y = exp(−0,20) = 81,9%
+  2 dies de 2,0 cm² bons ao acaso: 67,0%; com dies testados antes da montagem, cada um tem 81,9%

@@ -1,0 +1,15 @@
+01	lab_matrizes.py
+02	lab_matrizes.py --beta 0
+03	lab_matrizes.py --trials
+04	lab_matrizes.py --error 0
+05	lab_matrizes.py --error -0.04
+06	lab_planejamento.py
+07	lab_planejamento.py --sigma 0
+08	lab_planejamento.py --repeats 10000 --seed 19
+09	lab_dinamica.py
+10	lab_dinamica.py --noise 0.02
+11	lab_dinamica.py --noise 0.05
+12	lab_geometria.py
+13	lab_geometria.py eigenvalues
+14	lab_geometria.py graph
+15	lab_geometria.py kmeans

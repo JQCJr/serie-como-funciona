@@ -1,0 +1,8 @@
+$ python3 lab_silicio.py lot --target 36 --pass-rate 0.92 --starts 39 40 41 42
+Meta: pelo menos 36 aprovações, com 92% de chance por montagem
+Pelo valor esperado: 36/0,92 = 39,1 montagens
+  39 montagens: chance de 61,94%
+  40 montagens: chance de 78,68%
+  41 montagens: chance de 89,40%
+  42 montagens: chance de 95,25%
+Menor número de montagens com chance de pelo menos 95%: 42

@@ -1,0 +1,4 @@
+pedido | Posso retirar meu livro no domingo?
+1 · plano | buscar | pergunta = Posso retirar meu livro no domingo?
+2 · resultado | REG-6 7.189, REG-3 6.316, CAT-012 4.133
+3 · resposta | Segundo REG-6: Não há devolução de livros retirados.

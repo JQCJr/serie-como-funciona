@@ -1,0 +1,2 @@
+modelo-feira gravado | versão 1 | acerto no teste 93.3%
+arquivos: cabeca.safetensors, ficha.json

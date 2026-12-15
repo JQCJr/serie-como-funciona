@@ -1,0 +1,25 @@
+regra	pergunta	resposta
+REG-2	Posso reservar três exemplares do mesmo livro?	Não. Cada pessoa pode reservar até dois exemplares por título.
+REG-2	Dá para reservar pelo site?	Sim. A reserva pode ser feita na banca ou pelo site.
+REG-4	O que acontece se eu não retirar a reserva no prazo?	O exemplar volta ao estoque, a reserva é cancelada e o valor pago é restituído em até dez dias.
+REG-5	Vocês aceitam Pix?	Sim. O pagamento pode ser feito em dinheiro, cartão ou Pix.
+REG-5	Reserva feita pelo site é paga quando?	No ato da reserva.
+REG-6	Posso devolver um livro que já retirei?	Não. Não há devolução de livros retirados.
+REG-7	O livro veio com defeito de impressão. Vocês trocam?	Sim. O exemplar com defeito é substituído sem custo, enquanto houver estoque.
+REG-8	Estudante tem desconto?	Sim. Estudantes e professores têm desconto de dez por cento, com comprovante.
+REG-8	O desconto de professor vale junto com uma promoção?	Não. O desconto não se soma a promoções.
+REG-9	As sessões de autógrafos são no domingo?	Não. As sessões de autógrafos acontecem aos sábados, às 16h.
+REG-9	Preciso pagar para entrar na sessão de autógrafos?	Não. A entrada é gratuita, por ordem de chegada, até oitenta lugares.
+REG-10	Uma criança de dez anos pode entrar sozinha?	Não. Menores de doze anos devem estar acompanhados por um responsável.
+REG-11	Vocês entregam o livro em casa?	Não. A feira não faz entrega em domicílio.
+REG-12	Posso levar meu cachorro?	Não. A entrada de animais não é permitida, com exceção de cães-guia.
+REG-13	Para que serve o meu telefone no cadastro?	Só para avisar da chegada da reserva.
+REG-14	O livro que eu quero esgotou. O que posso fazer?	Entrar na lista de espera e receber um aviso por e-mail quando houver reposição.
+FAQ-1	O estacionamento é gratuito?	Não. O estacionamento é pago. O bicicletário é gratuito.
+FAQ-2	O pavilhão tem elevador?	Sim. O pavilhão tem rampas e elevador.
+FAQ-3	Posso comer perto das estantes?	Não. Não é permitido consumir alimentos junto às estantes.
+FAQ-4	Preciso comprar ingresso?	Não. A entrada na feira é gratuita e não exige ingresso.
+FAQ-5	Que ônibus param em frente?	As linhas 410 e 422.
+FAQ-6	Por quanto tempo vocês guardam um objeto perdido?	Por trinta dias, na recepção.
+FAQ-7	Como peço a segunda via da nota fiscal?	Na banca, com o CPF.
+FAQ-9	A rede sem fio pede senha?	Não. A rede FeiraLivros é aberta e não pede senha.

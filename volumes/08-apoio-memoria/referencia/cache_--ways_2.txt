@@ -1,0 +1,9 @@
+Bloco 0, conjunto 0, falta. Estado: ((0,), ())
+Bloco 4, conjunto 0, falta. Estado: ((0, 4), ())
+Bloco 0, conjunto 0, acerto. Estado: ((4, 0), ())
+Bloco 4, conjunto 0, acerto. Estado: ((0, 4), ())
+Bloco 1, conjunto 1, falta. Estado: ((0, 4), (1,))
+Bloco 5, conjunto 1, falta. Estado: ((0, 4), (1, 5))
+Bloco 1, conjunto 1, acerto. Estado: ((0, 4), (5, 1))
+Bloco 5, conjunto 1, acerto. Estado: ((0, 4), (1, 5))
+Acertos: 4. Faltas: 4.

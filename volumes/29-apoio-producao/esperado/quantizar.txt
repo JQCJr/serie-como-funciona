@@ -1,0 +1,4 @@
+weights | MB do MiniLM | acerto nos temas | busca: acerto entre 3 | busca: MRR | desvio máximo
+float32 | 470.6 | 93.3% | 0.7500 | 0.7035 | 0.0000
+int8 | 118.4 | 93.3% | 0.7500 | 0.7168 | 0.0039
+int4 | 59.6 | 93.3% | 0.7222 | 0.6945 | 0.0941

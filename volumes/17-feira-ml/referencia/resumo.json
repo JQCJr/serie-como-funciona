@@ -1,0 +1,15 @@
+{
+  "linhas_catalogo": 4,
+  "livros": 3,
+  "linhas_vendas": 84,
+  "eventos_unicos": 83,
+  "exemplares_observados": 150,
+  "linhas_painel": 87,
+  "linhas_por_saida": {
+    "treino": 33,
+    "validacao": 18,
+    "teste": 18,
+    "prever": 3
+  },
+  "zeros_observados": 17
+}

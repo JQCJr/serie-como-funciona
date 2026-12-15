@@ -1,0 +1,3 @@
+# Modelo do arquivo de ambiente. Copie para .env e preencha fora do repositório.
+SENHA_DO_BANCO=
+CHAVE_DE_API=

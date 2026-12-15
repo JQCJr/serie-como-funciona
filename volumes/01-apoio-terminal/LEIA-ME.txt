@@ -1,0 +1,46 @@
+TERMINAL NO MAC — APOIO DA OFICINA
+Série Como funciona, volume 1
+
+O que é
+Quatro programas pequenos e alguns exemplos que acompanham o guia.
+Nenhum deles apaga arquivos. Todos são texto: leia-os com less antes
+de executar.
+
+Como usar
+1. Salve apoio-terminal.zip em Downloads e extraia com dois cliques.
+2. Abra o Terminal e entre na sua oficina:  cd ~/oficina-terminal
+3. Execute o programa com zsh na frente do caminho, por exemplo:
+   zsh ~/Downloads/apoio-terminal/reiniciar.zsh
+
+Os programas
+reiniciar.zsh
+  Recria dados/, rascunhos/ e relatorios/ e a agenda de quatro linhas na
+  pasta atual. Recusa-se a agir se o nome da pasta atual não começar por
+  oficina-terminal. Arquivos de desafios anteriores (e uma agenda que
+  esteja diferente do modelo) são movidos para guardados/DATA-HORA/.
+
+conferir.zsh
+  Compara cada entrega dos dois desafios, linha por linha, com o
+  conteúdo esperado e mostra as linhas que diferem. Não altera nada.
+
+verificar-guia.zsh
+  Cria uma pasta temporária, repete nela os comandos do guia cujas
+  saídas foram conferidas durante a montagem do PDF (em bash, no Linux)
+  e compara cada saída com a impressa. Imprime "igual" ou "diferente"
+  para cada quadro. Não toca na sua oficina nem na sua pasta pessoal.
+  Use:  zsh ~/Downloads/apoio-terminal/verificar-guia.zsh
+  Uma diferença apontada no seu Mac indica um ponto em que o macOS se
+  comporta de outro modo. Não é um erro seu.
+
+exemplos/
+  boletim.zsh        o script da página "O primeiro script"
+  contar.zsh         o laço da página "Repita para cada arquivo"
+  todos.zsh          o script da página "Um script que chama outro"
+  sessao.zsh         a solução do exercício 6
+  zshrc-exemplo.txt  as quatro linhas a acrescentar a ~/.zshrc
+
+A agenda de treino
+10h Norte Poesia
+10h Sul Troca
+14h Norte Autores
+14h Sul Capas

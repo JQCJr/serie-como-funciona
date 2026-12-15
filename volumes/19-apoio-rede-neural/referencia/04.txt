@@ -1,0 +1,12 @@
+EXPERIMENTO 8 · tamanho médio do gradiente dos weights em cada layer, antes de treinar
+rede de 2 entradas, seis layers ocultas de 8 unidades e 1 saída; 64 pares; média de 20 partidas
+layer | sigmoide | ReLU | ReLU com atalhos
+oculta 1 | 0.000003 | 0.003479 | 0.107801
+oculta 2 | 0.000015 | 0.001611 | 0.026118
+oculta 3 | 0.000065 | 0.001716 | 0.026427
+oculta 4 | 0.000276 | 0.001368 | 0.040484
+oculta 5 | 0.001238 | 0.001179 | 0.053442
+oculta 6 | 0.005146 | 0.001195 | 0.060606
+saída | 0.058062 | 0.002948 | 0.419409
+razão entre a última e a primeira layer | 17752.9 | 0.8 | 3.9
+[código de saída 0]

@@ -1,0 +1,4 @@
+# Linhas do guia Terminal no Mac
+alias oficina='cd ~/oficina-terminal'
+alias ll='ls -lh'
+export EDITOR=nano

@@ -1,0 +1,7 @@
+Endereço virtual 139716164221628 = 0x7f1234567abc
+Nível 4: entrada 254 de 512
+Nível 3: entrada  72 de 512
+Nível 2: entrada 418 de 512
+Nível 1: entrada 359 de 512
+Deslocamento na página de 4 KiB: 2748
+Página virtual 34110391655. Com página de 2 MiB, deslocamento 1473212.

@@ -1,0 +1,7 @@
+dtype | bytes | 1 + 0.0001 | 2049 | maior número | menor passo depois de 1
+float64 | 8 | 1.0001 | 2049 | 1.798e+308 | 2.22e-16
+float32 | 4 | 1.000100017 | 2049 | 3.403e+38 | 1.19e-07
+float16 | 2 | 1 | 2048 | 6.55e+04 | 0.000977
+bfloat16 | 2 | 1 | 2048 | 3.39e+38 | 0.00781
+um milhão de números ocupa, em MB: float64 8 | float32 4 | float16 2 | bfloat16 2
+torch.tensor(3) tem dtype torch.int64 | torch.tensor(3) / 2 = 1.5 | torch.tensor(3) // 2 = 1

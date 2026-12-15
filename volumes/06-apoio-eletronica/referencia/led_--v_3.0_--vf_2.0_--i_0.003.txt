@@ -1,0 +1,2 @@
+Resistor calculado: 333 Ω. Valor comercial igual ou acima (série E12): 390 Ω.
+Com 390 Ω: corrente 2,56 mA, potência no resistor 2,56 mW, potência no LED 5,13 mW.

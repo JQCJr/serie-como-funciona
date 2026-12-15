@@ -1,0 +1,12 @@
+1. O sinal do erro estruturado
+erro      lambda   wA        wB        RMSE amplo sem penalidade   com ridge (Wh)
++0.04q   0.0010    2.10526   0.89215     2.053385                 0.154723
+-0.04q   0.1000    1.37670   1.38514     2.053385                 0.752251
+2. De onde vem a validação (treino com erro +0.04q)
+ampla, alvos limpos              lambda 0.0010   weights  2.10526  0.89215   RMSE amplo 0.154723
+estreita, alvos limpos           lambda 0.0010   weights  2.10526  0.89215   RMSE amplo 0.154723
+estreita, mesmo erro do treino   lambda 0.0000   weights  3.41421 -0.41421   RMSE amplo 2.053385
+3. Ruído gaussiano independente de desvio 0.04 Wh, 200 sorteios
+Mudança dos weights em relação a (2, 1): mediana 0.1158, percentil 90 0.2593 Wh/min
+Lambda escolhido e número de sorteios: [(0.0, 175), (0.0004, 25)]
+RMSE amplo médio: sem penalidade 0.1359, com ridge 0.1193 Wh

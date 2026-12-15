@@ -1,0 +1,7 @@
+Endereço virtual 12308 = 0x000000003014
+Nível 4: entrada   0 de 512
+Nível 3: entrada   0 de 512
+Nível 2: entrada   0 de 512
+Nível 1: entrada   3 de 512
+Deslocamento na página de 4 KiB: 20
+Página virtual 3. Com página de 2 MiB, deslocamento 12308.

@@ -1,0 +1,8 @@
+texto: "A feira de livros abre de segunda a" | 10 tokens | logits com shape (1, 10, 151936)
+os 5 tokens mais prováveis depois do texto:
+   ' sext'      0.7359
+   ' sábado'    0.1447
+   ' domingo'   0.0756
+   ' qu'        0.0291
+   ' ter'       0.0043
+soma das 151 mil probabilidades: 1.0000

@@ -1,0 +1,4 @@
+torch.autograd.gradcheck, em float64, para f(x) = soma de sigmoide(x)·x²: True
+autograd  : -0.130682 +1.213054 +1.544864 -0.319628
+numérica  : -0.130682 +1.213054 +1.544864 -0.319628
+a mesma conta em float32 difere em até 1.2e-07

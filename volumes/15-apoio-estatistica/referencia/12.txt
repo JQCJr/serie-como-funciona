@@ -1,0 +1,11 @@
+Grau | RMSE de treino | RMSE por cross-validation | RMSE de teste
+0 | 5.304 | 5.553 | 4.807
+1 | 1.036 | 1.252 | 1.187
+2 | 0.788 | 1.115 | 1.034
+3 | 0.702 | 0.930 | 1.059
+4 | 0.702 | 1.271 | 1.060
+5 | 0.432 | 1.085 | 1.098
+6 | 0.425 | 1.586 | 1.098
+Em 200 coletas, grau escolhido pela cross-validation: [(1, 22), (2, 113), (3, 30), (4, 20), (5, 9), (6, 6)]
+RMSE médio de teste por grau: 4.779 1.219 1.078 1.099 1.122 1.149 1.182
+RMSE médio de teste do grau escolhido em cada coleta: 1.118

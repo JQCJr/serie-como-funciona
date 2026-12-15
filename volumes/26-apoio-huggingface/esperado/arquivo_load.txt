@@ -1,0 +1,3 @@
+load_file: 200 tensores | state_dict do modelo: 199 | iguais: 199
+só no arquivo: ['embeddings.position_ids'] | só no modelo: nenhum
+embeddings dos tokens: 250037 linhas de 384 números | o tokenizer tem 250002 tokens

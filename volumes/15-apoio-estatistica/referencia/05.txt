@@ -1,0 +1,3 @@
+Intercepto e inclinação dos cinco ciclos: (10.0, 2.0)
+Média e desvio das inclinações simuladas: 2.0135 0.6429
+Desvio teórico: 0.6325

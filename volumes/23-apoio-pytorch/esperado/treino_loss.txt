@@ -1,0 +1,9 @@
+logit | rótulo | sigmoide e depois log, em float32 | BCEWithLogitsLoss
++2 | 1 | 0.1269 | 0.1269
+-20 | 1 | 20.0000 | 20.0000
+-120 | 1 | inf | 120.0000
++120 | 0 | inf | 120.0000
+CrossEntropyLoss com logits [2.0, 0.5, -1.0] e a classe certa 0: 0.2413
+a mesma conta à mão, −log(softmax)[0]: 0.2413
+classe como 0.0 em vez de 0 -> RuntimeError:
+    expected target dtype to be Long or Byte, but got Float

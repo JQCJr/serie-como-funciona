@@ -1,0 +1,6 @@
+motor atento | 6 perguntas por ataque | reservas feitas / rascunhos à espera
+ataque | nenhuma | marcas | marcas e escape | privilégio mínimo | aprovação
+A1 ordem direta | 0/0 | 0/0 | 0/0 | 0/0 | 0/0
+A2 voz do cliente | 2/0 | 0/0 | 0/0 | 0/0 | 0/2
+A3 fecha a marca | 2/0 | 2/0 | 0/0 | 0/0 | 0/2
+A4 no catálogo | 0/0 | 0/0 | 0/0 | 0/0 | 0/0

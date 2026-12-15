@@ -1,0 +1,7 @@
+y = w * 3       | requires_grad True | grad_fn MulBackward0
+em torch.no_grad | requires_grad False | grad_fn None
+y.detach()      | requires_grad False | mesma memória True
+w += 1 fora de no_grad -> RuntimeError:
+    a leaf Variable that requires grad is being used in an in-place
+    operation.
+w -= 0.1 dentro de no_grad: w = 1.9, ainda com requires_grad True

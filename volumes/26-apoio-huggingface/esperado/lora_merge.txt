@@ -1,0 +1,3 @@
+bloco 0, query: B·A tem shape (384, 384) e posto 8
+depois de fundir, cada query e value voltou a ser uma nn.Linear: Linear
+logits com LoRA e fundido: maior diferença 4.8e-06 | mesmas classes: True

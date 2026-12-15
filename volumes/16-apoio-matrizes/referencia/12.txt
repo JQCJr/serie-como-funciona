@@ -1,0 +1,41 @@
+== inversa
+Inversa de [[2, 1], [0, 1]]: ((0.5, -0.5), (0.0, 1.0))
+Produto da matriz pela inversa: ((1.0, 0.0), (0.0, 1.0))
+Weights recuperados de (5, 1): (2.0, 1.0)
+Inversa de [[4, 3], [3, 4]] vezes 7: ((4.0, -3.0), (-3.0, 4.0))
+== autovalores
+Covariância amostral dos quatro ciclos: ((3.3333, 2.6667), (2.6667, 3.3333))
+Autovalores pela equação do segundo grau: 6.0000 e 0.6667
+Autovalores da hessiana da bancada: 1.8047 e 0.8619
+Iteração de potência na covariância, partindo de (1, 0)
+passo   direção                estimativa do autovalor
+   1    (0.78087, 0.62470)   5.93496
+   2    (0.71578, 0.69832)   5.99919
+   3    (0.70808, 0.70614)   5.99999
+   4    (0.70721, 0.70700)   6.00000
+   5    (0.70712, 0.70709)   6.00000
+   6    (0.70711, 0.70711)   6.00000
+   7    (0.70711, 0.70711)   6.00000
+   8    (0.70711, 0.70711)   6.00000
+Treino do laboratório 1: raízes dos autovalores de X^T X: 12.183223 e 0.243664
+Iteração de potência em X^T X, três passos: direção (0.70711, 0.70711), raiz da estimativa 12.183223
+== kmeans
+k-means nos cinco perfis, centros iniciais (0, 0) e (4, 0)
+rodada 0: centros ((0, 0), (4, 0)), grupos (0, 0, 1, 1, 1), objetivo 13.0000
+rodada 1: centros ((0.0, 1.0), (3.6667, 1.3333)), grupos (0, 0, 1, 1, 1), objetivo 5.3333
+Objetivo final para cada par de pontos usado como partida
+objetivo 5.3333 em 8 partidas: [((0, 0), (4, 0)), ((0, 0), (4, 2)), ((0, 0), (3, 2)), ((0, 2), (4, 0)), ((0, 2), (4, 2)), ((0, 2), (3, 2)), ((4, 0), (3, 2)), ((4, 2), (3, 2))]
+objetivo 16.6667 em 2 partidas: [((0, 0), (0, 2)), ((4, 0), (4, 2))]
+== grafo
+Laplaciano da esteira A-B-C-D: ((1, -1, 0, 0), (-1, 2, -1, 0), (0, -1, 2, -1), (0, 0, -1, 1))
+Suavização com tau = 1/4 a partir de (1, 1, 0, 0)
+etapa   sinal                                   soma    energia
+   0    (1.0000, 1.0000, 0.0000, 0.0000)   2.0000  1.0000
+   1    (1.0000, 0.7500, 0.2500, 0.0000)   2.0000  0.3750
+   2    (0.9375, 0.6875, 0.3125, 0.0625)   2.0000  0.2656
+   3    (0.8750, 0.6562, 0.3438, 0.1250)   2.0000  0.1934
+   4    (0.8203, 0.6328, 0.3672, 0.1797)   2.0000  0.1409
+   5    (0.7734, 0.6133, 0.3867, 0.2266)   2.0000  0.1026
+   6    (0.7334, 0.5967, 0.4033, 0.2666)   2.0000  0.0748
+   7    (0.6992, 0.5825, 0.4175, 0.3008)   2.0000  0.0545
+   8    (0.6700, 0.5704, 0.4296, 0.3300)   2.0000  0.0397

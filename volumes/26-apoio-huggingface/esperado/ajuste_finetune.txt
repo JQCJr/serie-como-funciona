@@ -1,0 +1,11 @@
+BertForSequenceClassification | 117656070 parâmetros treináveis | dispositivo cpu
+epoch 1 | loss no treino 1.7673 | acerto no teste 60.0%
+epoch 2 | loss no treino 1.5999 | acerto no teste 76.7%
+epoch 4 | loss no treino 1.1736 | acerto no teste 83.3%
+epoch 8 | loss no treino 0.6017 | acerto no teste 96.7%
+tempo do ajuste: 42.1 s
+   erro | 'Quero guardar um livro para compra': reserva -> devolucao
+gravado em modelo-ajustado:
+   config.json, model.safetensors, tokenizer.json, tokenizer_config.json
+as mesmas previsões depois de carregar de novo: True
+a primeira mensagem do teste vira: horario

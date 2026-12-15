@@ -1,0 +1,11 @@
+Sampling 8000 Hz, limite de Nyquist 4000 Hz, tom de 5000 Hz
+Frequência aparente: 3000 Hz
+n   tom original   tom aparente
+0   +1,0000        +1,0000
+1   -0,7071        -0,7071
+2   +0,0000        +0,0000
+3   +0,7071        +0,7071
+4   -1,0000        -1,0000
+5   +0,7071        +0,7071
+6   +0,0000        +0,0000
+7   -0,7071        -0,7071

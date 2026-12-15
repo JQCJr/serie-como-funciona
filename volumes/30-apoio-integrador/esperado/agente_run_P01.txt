@@ -1,0 +1,5 @@
+pedido | Até quando posso retirar o que reservei?
+1 · plano | buscar | pergunta = Até quando posso retirar o que reservei?
+2 · resultado | REG-3 6.149, REG-4 5.366, REG-11 4.778
+3 · resposta | Segundo REG-3: Os livros reservados podem ser retirados na
+    banca até sexta-feira, às 18h, com o comprovante da reserva.

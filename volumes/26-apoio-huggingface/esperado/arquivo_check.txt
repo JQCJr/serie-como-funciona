@@ -1,0 +1,3 @@
+8 + 22456 + 470619136 = 470641600 | tamanho do arquivo: 470641600
+as faixas de bytes dos tensores se encostam, sem lacuna nem sobreposição: True
+o arquivo só tem duas partes: o cabeçalho, que é texto, e os números

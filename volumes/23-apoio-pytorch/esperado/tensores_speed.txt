@@ -1,0 +1,5 @@
+produto de duas matrizes 128 × 128, em float64: 4194304 operações
+Python puro, com listas: 62.5 ms
+PyTorch na CPU:          0.041 ms
+razão: 1534 vezes
+maior diferença entre os dois resultados: 1.3e-14

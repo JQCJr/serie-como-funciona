@@ -1,0 +1,152 @@
+DADOS PARA MACHINE LEARNING — LABORATÓRIO DA FEIRA
+Do CSV ao conjunto de treino · Série Como funciona, volume 17
+
+Objetivo
+Preparar dados para prever, às 21h da véspera, quantos exemplares de cada
+título serão vendidos amanhã. A feira, os registros e os resultados são
+fictícios. O caso cobre junho de 2026 com três títulos ativos durante todo
+o período. A abertura é conhecida por antecipação; neste caso didático,
+o caixa histórico completo já está disponível às 20h do próprio dia.
+
+Primeiro contato
+1. Extraia o ZIP inteiro e abra a pasta feira-ml.
+2. Sem executar código, você pode ler os três arquivos de dados/ e os
+   conjuntos prontos em referencia/. Para preservar 001, 002 e 003 numa
+   planilha, importe id_livro como texto. O separador é a vírgula.
+3. Para executar, use Python 3.8 ou superior. Todos os scripts usam apenas
+   a biblioteca padrão. No Terminal do Mac, digite cd e um espaço, arraste
+   a pasta feira-ml para a janela e pressione Return.
+
+Roteiro executável (um comando por linha)
+python3 --version
+python3 explorar.py keys
+python3 explorar.py events
+python3 explorar.py joins
+python3 explorar.py daily
+python3 explorar.py coverage
+python3 explorar.py grid
+python3 preparar.py
+python3 conferir.py
+python3 ler_xy.py
+python3 ajustar.py
+python3 avaliar.py validation
+python3 avaliar.py test
+python3 avaliar.py predict
+
+Como ler os resultados
+• dados/catalogo.csv contém a descrição dos títulos. A linha de 001 foi
+  reenviada. O título “Mar, vento e papel” contém vírgula.
+• dados/vendas.csv tem um ID por evento e a quantidade de exemplares.
+  O ID começa com V maiúsculo e contém quatro algarismos de 0 a 9.
+  V0001 foi reenviado exatamente. IDs diferentes podem vender o mesmo
+  título no mesmo dia. As 84 linhas brutas representam 83 eventos únicos.
+• dados/calendario.csv contém uma linha por dia com aberta e caixa. Um
+  dia dispensado é fechado; ausente é aberto sem caixa; pendente é 29/06.
+• explorar.py carrega os CSVs em SQLite na memória. As consultas mostram a
+  diferença entre fontes brutas e totais conciliados.
+• preparar.py valida as três fontes e grava em saida/. Repetir o comando
+  substitui os resultados gerados nessa pasta. Para guardar uma variante,
+  use os argumentos --input e --output.
+• painel.csv tem 87 pares. Os CSVs treino, validacao e teste têm 33, 18 e
+  18 linhas. prever.csv tem 3 linhas e omite a coluna y_exemplares.
+• conferir.py compara a pasta padrão saida/ com referencia/. Ele mostra
+  os caminhos e rejeita opções desconhecidas, inclusive --output.
+• ler_xy.py exibe 33 5 33: 33 exemplos, cinco entradas e 33 respostas.
+• ajustar.py ajusta duas médias usando a feature sabado no treino. A
+  primeira linha mostra a pasta lida. A opção --output escolhe a pasta que
+  contém treino.csv e validacao.csv. Sem essa opção, o script lê saida/.
+• avaliar.py compara duas referências na validação. teste mede a escolhida
+  no período final; prever imprime suas três estimativas para 29/06.
+
+Identificadores com espaço (p. 19)
+python3 cenarios.py space
+python3 preparar.py --input praticas/espaco --output saida-espaco
+
+O gerador acrescenta um espaço ao ID do reenvio na última linha da cópia.
+O preparador deve parar e mostrar vendas.csv, linha 85 e id_evento='V0001 '.
+As aspas deixam visível o espaço final. Sem a verificação, as duas unidades
+desse reenvio entrariam de novo na soma, que passaria de 150 para 152.
+
+Teste do corte temporal (p. 26)
+python3 cenarios.py time
+python3 preparar.py --input praticas/tempo --output saida-tempo
+python3 comparar_tempo.py
+
+No arquivo praticas/tempo/vendas.csv, V0018 do livro 001 em 08/06 passa de
+1 para 7 exemplares. O comparador lê as linhas reais de referencia/treino.csv
+e saida-tempo/treino.csv, confrontando todas as cinco features de cada dia.
+Em 08/06, y passa de 1 para 7 e todas as entradas coincidem. Em 09/06, y
+continua em 4 e somente media_7d muda, de 2.6667 para 3.6667. Para comparar
+outras pastas, forneça --original e --changed ao comparador.
+
+Reenvio e versões conflitantes (p. 67)
+python3 cenarios.py resend
+python3 preparar.py --input praticas/reenvio --output saida-reenvio
+python3 cenarios.py conflict
+python3 explorar.py joins --input praticas/conflito
+python3 preparar.py --input praticas/conflito --output saida-conflito
+
+O reenvio idêntico conserva os 83 eventos e as 150 unidades. No cenário
+conflict, SELECT DISTINCT deixa duas versões de V0001. A consulta mostra
+linhas, unidades somadas e contagem de IDs de venda em conflito:
+                                      original           conflito
+Vendas com linhas distintas           83 / 150 / 0       84 / 159 / 1
+Join com catálogo bruto            119 / 214 / 0      121 / 232 / 1
+Join com linhas distintas           83 / 150 / 0       84 / 159 / 1
+A coluna de conflito descreve a fonte de vendas. Enquanto houver um ID em
+conflito, as somas servem ao diagnóstico. O preparador interrompe ao ler V0001.
+
+Queda de caixa (pp. 68 e 69)
+python3 cenarios.py outage
+python3 preparar.py --input praticas/queda --output saida-queda
+python3 ajustar.py --output saida-queda
+
+Compare com python3 ajustar.py na base original. O MAE na validação do
+regressor que usa sabado é 1.3704 na pasta saida/ e 1.4444 na saida-queda/.
+Os parâmetros de treino são iguais. A validação perde os três pares de 18/06.
+
+Como repetir um cenário
+cenarios.py cria uma cópia e preserva dados/. Se a pasta da cópia já existir,
+reutilize-a no comando preparar.py. Para fazer outra cópia, forneça, por
+exemplo, --dest praticas/queda-2 ao gerador e --input praticas/queda-2
+ao preparador. Escolha um novo nome de saída para conservar as duas versões.
+
+Saídas e convenções
+O dicionário das features está na p. 95. Os zeros convencionais de lag_7d
+ou media_7d vêm acompanhados de indicadores de cobertura. O alvo de caixa
+ausente fica vazio no painel e a linha não entra nos conjuntos rotulados.
+Os dados ao lado de cada data foram construídos com corte no passado. Uma
+nova aplicação precisa especificar disponibilidade, possíveis reaberturas
+do caixa, entrada e saída de títulos do catálogo e cortes do seu próprio
+calendário.
+
+Quatro regras, centro, erro por data e vazamento (pp. 38 a 41)
+python3 regras.py
+python3 regras.py center
+python3 regras.py dates
+python3 vazamento.py
+
+Um ano como série (pp. 46 a 51)
+python3 serie.py summary
+python3 serie.py weekly
+python3 serie.py monthly
+python3 serie.py autocorr
+python3 serie.py smooth
+python3 serie.py lags
+
+Segundo caso: encomendas (pp. 53 a 60)
+python3 encomendas.py inspect
+python3 encomendas.py split
+python3 encomendas.py prepare
+python3 encomendas.py leakage
+python3 encomendas.py evaluate
+python3 encomendas.py draws
+python3 encomendas.py imbalance
+
+O arquivo dados2/encomendas.csv tem 120 encomendas fictícias de 20 clientes.
+Ele é produzido por gerar_encomendas.py com semente fixa. encomendas.py
+prepare grava as partições e transformacao.json em saida2/.
+
+Extras (pp. 63 e 64)
+python3 extras/com_pandas.py      requer pandas
+python3 extras/com_sklearn.py     requer scikit-learn e pandas

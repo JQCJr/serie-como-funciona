@@ -1,0 +1,14 @@
+pedido | ferramenta | esperado | resposta | certo
+P01 | buscar | REG-3 | Segundo REG-3: Os livros reservados podem ser  | sim
+P02 | buscar | REG-1 | Segundo REG-6: Não há devolução de livros reti | não
+P03 | buscar | REG-2 | Segundo REG-2: Cada pessoa pode reservar até d | sim
+P04 | buscar | REG-8 | Segundo REG-8: Estudantes e professores têm de | sim
+P05 | buscar | FAQ-1 | Segundo FAQ-1: O pavilhão tem estacionamento p | sim
+P06 | buscar | REG-5,AV-5 | Segundo AV-5: O pagamento por Pix ficou indisp | sim
+P07 | prever | real | Probabilidade de atraso 0,98: avisar o cliente | sim
+P08 | prever | real | Probabilidade de atraso 0,02: sem aviso. | não
+P09 | prever | real | Probabilidade de atraso 0,54: avisar o cliente | não
+P10 | reservar | rascunho | Reserva de 1 de O mapa da praça: rascunho, agu | sim
+P11 | reservar | recusada | Não posso reservar: o REG-2 limita a dois exem | sim
+P12 | reservar | recusada | Não posso reservar: estoque de 0. | sim
+certos | 9 de 12

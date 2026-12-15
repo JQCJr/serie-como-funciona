@@ -1,0 +1,4 @@
+$ python3 lab_silicio.py wire
+RC = 200 Ω × 50 fF = 10,0 ps
+Queda = 3,0 A × 8,0 mΩ = 24,0 mV, ou 3,0% de 0,80 V
+Energia em 50 fF a 0,80 V: 16,0 fJ; com o dobro da capacitância, 32,0 fJ

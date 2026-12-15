@@ -1,0 +1,1462 @@
+{
+ "volume": 2,
+ "checks": [
+  {
+   "pagina": "a004",
+   "cmd": "python3 ola.py",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "Olá, Python!"
+   ]
+  },
+  {
+   "pagina": "a005",
+   "cmd": "python3 aulas/01_imprimir.py",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "Feira de sábado",
+    "2 maçãs"
+   ]
+  },
+  {
+   "pagina": "a006",
+   "cmd": "python3 aulas/02_variaveis.py",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "5"
+   ]
+  },
+  {
+   "pagina": "a007",
+   "cmd": "python3 aulas/03_numeros.py",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "4.5",
+    "18",
+    "75",
+    "18"
+   ]
+  },
+  {
+   "pagina": "a008",
+   "cmd": "python3 aulas/04_entrada.py",
+   "novo": true,
+   "cwd": null,
+   "stdin": "3",
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "Quantas pessoas? 3",
+    "Convites: 4"
+   ]
+  },
+  {
+   "pagina": "a009",
+   "cmd": "python3 aulas/05_texto.py",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "recife",
+    "Recife tem 6 letras."
+   ]
+  },
+  {
+   "pagina": "a010",
+   "cmd": "python3 aulas/06_comparar.py",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "True",
+    "True",
+    "False"
+   ]
+  },
+  {
+   "pagina": "a011",
+   "cmd": "python3 aulas/07_decidir.py",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "Repor"
+   ]
+  },
+  {
+   "pagina": "a012",
+   "cmd": "python3 aulas/08_listas.py",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "pão chá",
+    "['leite', 'uva']"
+   ]
+  },
+  {
+   "pagina": "n09",
+   "cmd": "python3 aulas/09_metodos.py",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "True",
+    "['leite', 'pão']",
+    "2 1"
+   ]
+  },
+  {
+   "pagina": "a013",
+   "cmd": "python3 aulas/10_repetir.py",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "1000"
+   ]
+  },
+  {
+   "pagina": "n11",
+   "cmd": "python3 aulas/11_contar.py",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "Volta 1",
+    "Volta 2",
+    "Volta 3",
+    "1 pão",
+    "2 leite",
+    "3 uva"
+   ]
+  },
+  {
+   "pagina": "a014",
+   "cmd": "python3 aulas/12_enquanto.py",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "3",
+    "2",
+    "1",
+    "Já!"
+   ]
+  },
+  {
+   "pagina": "a015",
+   "cmd": "python3 aulas/13_copiar.py",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "['pão', 'chá']",
+    "['pão']"
+   ]
+  },
+  {
+   "pagina": "a016",
+   "cmd": "python3 aulas/14_dicionario.py",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "Café",
+    "750",
+    "geral"
+   ]
+  },
+  {
+   "pagina": "a016b",
+   "cmd": "python3 aulas/14b_registros.py",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "Café 650",
+    "Ônibus 480",
+    "Pão 350",
+    "Total: 1480",
+    "descricao -> Café",
+    "centavos -> 650",
+    "False"
+   ]
+  },
+  {
+   "pagina": "a017",
+   "cmd": "python3 aulas/15_tuplas.py",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "3 5",
+    "2",
+    "True"
+   ]
+  },
+  {
+   "pagina": "a018",
+   "cmd": "python3 aulas/16_funcoes.py",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "1900"
+   ]
+  },
+  {
+   "pagina": "n17",
+   "cmd": "python3 aulas/17_padrao.py",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "650",
+    "900",
+    "960"
+   ]
+  },
+  {
+   "pagina": "a019",
+   "cmd": "python3 aulas/18_escopo.py",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "20 14"
+   ]
+  },
+  {
+   "pagina": "a019b",
+   "cmd": "python3 aulas/18b_juntar.py",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "1480",
+    "['Café', 'Ônibus']",
+    "0"
+   ]
+  },
+  {
+   "pagina": "a020",
+   "cmd": "python3 aulas/19_modulos.py",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "5"
+   ]
+  },
+  {
+   "pagina": "a020",
+   "cmd": "python3 projeto/testar_moeda.py",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "R$ 6,50"
+   ]
+  },
+  {
+   "pagina": "a021",
+   "cmd": "python3 aulas/20_excecoes.py",
+   "novo": true,
+   "cwd": null,
+   "stdin": "três",
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "Quantas pessoas? três",
+    "Use um número inteiro."
+   ]
+  },
+  {
+   "pagina": "n21",
+   "cmd": "python3 aulas/21_recusar.py",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "650",
+    "Recusado: Valor inválido: '0'",
+    "Recusado: invalid literal for int() with base 10: 'seis'"
+   ]
+  },
+  {
+   "pagina": "a022",
+   "cmd": "python3 aulas/22_arquivos.py",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "Comprar pão"
+   ]
+  },
+  {
+   "pagina": "n23",
+   "cmd": "python3 aulas/23_with.py",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "pão",
+    "leite",
+    "True"
+   ]
+  },
+  {
+   "pagina": "a023",
+   "cmd": "python3 aulas/24_json.py",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "[{\"descricao\": \"Café\", \"centavos\": 650}]",
+    "700"
+   ]
+  },
+  {
+   "pagina": "n25",
+   "cmd": "python3 aulas/25_tipos.py",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "650 True True",
+    "'480' False False",
+    "True True False"
+   ]
+  },
+  {
+   "pagina": "n26",
+   "cmd": "python3 aulas/26_csv.py",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "Café, pequeno | 650",
+    "Pão | 350",
+    "1000"
+   ]
+  },
+  {
+   "pagina": "n27",
+   "cmd": "python3 aulas/27_argumentos.py 480",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "27_argumentos.py",
+    "['480']",
+    "Limite em centavos: 480"
+   ]
+  },
+  {
+   "pagina": "a024",
+   "cmd": "python3 aulas/28_testar.py",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "Três casos passaram."
+   ]
+  },
+  {
+   "pagina": "a026",
+   "cmd": "python3 projeto/01_somar.py",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "Café 650",
+    "Ônibus 480",
+    "Total: R$ 11,30"
+   ]
+  },
+  {
+   "pagina": "a027",
+   "cmd": "python3 projeto/02_digitar.py",
+   "novo": true,
+   "cwd": null,
+   "stdin": "Café|650|Ônibus|480|",
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "Descrição (Return para somar): Café",
+    "Centavos: 650",
+    "Descrição (Return para somar): Ônibus",
+    "Centavos: 480",
+    "Descrição (Return para somar):",
+    "Café 650",
+    "Ônibus 480",
+    "Total: R$ 11,30"
+   ]
+  },
+  {
+   "pagina": "a028",
+   "cmd": "python3 projeto/gastos.py",
+   "novo": true,
+   "cwd": null,
+   "stdin": "1|Café|650|0",
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "1 adicionar | 2 listar | 0 sair: 1",
+    "Descrição: Café",
+    "Centavos: 650",
+    "Gasto salvo.",
+    "1 adicionar | 2 listar | 0 sair: 0"
+   ]
+  },
+  {
+   "pagina": "a028",
+   "cmd": "python3 projeto/gastos.py",
+   "novo": false,
+   "cwd": null,
+   "stdin": "2|0",
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": true,
+   "code": 0,
+   "esperado": [
+    "1 adicionar | 2 listar | 0 sair: 2",
+    "Café | R$ 6,50",
+    "Total | R$ 6,50"
+   ]
+  },
+  {
+   "pagina": "a034",
+   "cmd": "python3 oficinas/01_limpar.py",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "['Café', 'com', 'leite']",
+    "Café com leite",
+    "café com leite"
+   ]
+  },
+  {
+   "pagina": "a035",
+   "cmd": "python3 oficinas/01_buscar.py",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "['  CAFÉ   com leite ', 'Café curto']",
+    "[]"
+   ]
+  },
+  {
+   "pagina": "a036",
+   "cmd": "python3 oficinas/02_separar.py",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "6 ',' 5",
+    "50",
+    "650"
+   ]
+  },
+  {
+   "pagina": "a037",
+   "cmd": "python3 oficinas/02_converter.py",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "600",
+    "650",
+    "605",
+    "Use uma ou duas casas decimais."
+   ]
+  },
+  {
+   "pagina": "a038",
+   "cmd": "python3 oficinas/03_numerar.py",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "1. Café",
+    "2. Ônibus",
+    "3. Pão",
+    "Escolha 2: Ônibus"
+   ]
+  },
+  {
+   "pagina": "a039",
+   "cmd": "python3 oficinas/03_escolher.py",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "0 fora do menu",
+    "1 Café",
+    "3 Pão",
+    "4 fora do menu"
+   ]
+  },
+  {
+   "pagina": "a040",
+   "cmd": "python3 oficinas/04_filtrar.py",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "[650]",
+    "650"
+   ]
+  },
+  {
+   "pagina": "a041",
+   "cmd": "python3 oficinas/04_registros.py",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "Café 650",
+    "Ônibus 480"
+   ]
+  },
+  {
+   "pagina": "a042",
+   "cmd": "python3 oficinas/05_agrupar.py",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "Alimentação 1000",
+    "Transporte 480"
+   ]
+  },
+  {
+   "pagina": "a043",
+   "cmd": "python3 oficinas/05_categorias.py",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "Alimentação 1000",
+    "Outros 900",
+    "Transporte 480",
+    "Total: 2380"
+   ]
+  },
+  {
+   "pagina": "a044b",
+   "cmd": "python3 oficinas/06_ler_csv.py",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "Café, pequeno 650",
+    "Ônibus 480",
+    "Pão 350",
+    "Total: 1480"
+   ]
+  },
+  {
+   "pagina": "a044b",
+   "cmd": "sh -c \"sed s/480/seis/ oficinas/compras_exemplo.csv > t.csv; mv t.csv oficinas/compras_exemplo.csv; python3 oficinas/06_ler_csv.py\"",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": true,
+   "code": 1,
+   "esperado": [
+    "ValueError: Linha 3: centavos inválidos 'seis'"
+   ]
+  },
+  {
+   "pagina": "a045b",
+   "cmd": "sh -c \"python3 oficinas/06_exportar.py; cat oficinas/selecionados.csv\"",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "descricao,centavos",
+    "\"Café, pequeno\",650",
+    "Ônibus,480"
+   ]
+  },
+  {
+   "pagina": "a046",
+   "cmd": "python3 projeto/orcamento.py",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "Gasto: 1130",
+    "Saldo: -130"
+   ]
+  },
+  {
+   "pagina": "a047",
+   "cmd": "sh -c \"printf '1\\nCafé\\n650\\n1\\nÔnibus\\n480\\n0\\n' | python3 projeto/gastos.py > /dev/null; python3 projeto/relatorio.py\"",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "Gasto: R$ 11,30",
+    "Acima do orçamento: R$ 1,30"
+   ]
+  },
+  {
+   "pagina": "g01",
+   "cmd": "python3 solucoes/01_imprimir.py",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "Café",
+    "250 g"
+   ]
+  },
+  {
+   "pagina": "g01",
+   "cmd": "python3 solucoes/02_variaveis.py",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "14"
+   ]
+  },
+  {
+   "pagina": "g03",
+   "cmd": "python3 solucoes/03_numeros.py",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "4",
+    "5"
+   ]
+  },
+  {
+   "pagina": "g03",
+   "cmd": "python3 solucoes/04_entrada.py",
+   "novo": true,
+   "cwd": null,
+   "stdin": "3",
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "Pacotes? 3",
+    "Cartões: 24"
+   ]
+  },
+  {
+   "pagina": "g05",
+   "cmd": "python3 solucoes/05_texto.py",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "Olá, Ana!"
+   ]
+  },
+  {
+   "pagina": "g05",
+   "cmd": "python3 solucoes/06_comparar.py",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "False",
+    "True"
+   ]
+  },
+  {
+   "pagina": "g07",
+   "cmd": "python3 solucoes/07_decidir.py",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "Infantil"
+   ]
+  },
+  {
+   "pagina": "g07",
+   "cmd": "python3 solucoes/08_listas.py",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "['azul', 'rosa', 'verde', 'lilás']",
+    "['verde', 'lilás']"
+   ]
+  },
+  {
+   "pagina": "g09",
+   "cmd": "python3 solucoes/09_metodos.py",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "['chá', 'pão', 'uva']",
+    "1"
+   ]
+  },
+  {
+   "pagina": "g09",
+   "cmd": "python3 solucoes/10_repetir.py",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "12"
+   ]
+  },
+  {
+   "pagina": "g11",
+   "cmd": "python3 solucoes/11_contar.py",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "7 x 1 = 7",
+    "7 x 2 = 14",
+    "7 x 3 = 21",
+    "7 x 4 = 28",
+    "7 x 5 = 35",
+    "1 Ana",
+    "2 Lia"
+   ]
+  },
+  {
+   "pagina": "g11",
+   "cmd": "python3 solucoes/12_enquanto.py",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "3 2"
+   ]
+  },
+  {
+   "pagina": "g13",
+   "cmd": "python3 solucoes/13_copiar.py",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "[2, 4]",
+    "[9, 4]"
+   ]
+  },
+  {
+   "pagina": "g13",
+   "cmd": "python3 solucoes/14_dicionario.py",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "2"
+   ]
+  },
+  {
+   "pagina": "g15",
+   "cmd": "python3 solucoes/15_tuplas.py",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "3",
+    "False"
+   ]
+  },
+  {
+   "pagina": "g15",
+   "cmd": "python3 solucoes/16_funcoes.py",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "22"
+   ]
+  },
+  {
+   "pagina": "g17",
+   "cmd": "python3 solucoes/17_padrao.py",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "1100",
+    "1050"
+   ]
+  },
+  {
+   "pagina": "g17",
+   "cmd": "python3 solucoes/18_escopo.py",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "30",
+    "40"
+   ]
+  },
+  {
+   "pagina": "g19",
+   "cmd": "python3 solucoes/19_modulos.py",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "5",
+    "4"
+   ]
+  },
+  {
+   "pagina": "g19",
+   "cmd": "python3 solucoes/20_excecoes.py",
+   "novo": true,
+   "cwd": null,
+   "stdin": "três",
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "Quantidade? três",
+    "Formato inválido"
+   ]
+  },
+  {
+   "pagina": "g21",
+   "cmd": "python3 solucoes/21_recusar.py",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "650",
+    "7",
+    "Recusado: Valor inválido: 'seis'"
+   ]
+  },
+  {
+   "pagina": "g22",
+   "cmd": "python3 solucoes/22_arquivos.py",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "5"
+   ]
+  },
+  {
+   "pagina": "g22",
+   "cmd": "python3 solucoes/23_with.py",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "3"
+   ]
+  },
+  {
+   "pagina": "g24",
+   "cmd": "python3 solucoes/24_json.py",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "15"
+   ]
+  },
+  {
+   "pagina": "g24",
+   "cmd": "python3 solucoes/25_tipos.py",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "650 True",
+    "'650' False",
+    "True False",
+    "0 False"
+   ]
+  },
+  {
+   "pagina": "g26",
+   "cmd": "python3 solucoes/26_csv.py",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "descricao,centavos",
+    "\"Suco, laranja\",700",
+    "Pão,350",
+    "2"
+   ]
+  },
+  {
+   "pagina": "g27",
+   "cmd": "python3 solucoes/27_argumentos.py 650 480",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "1130"
+   ]
+  },
+  {
+   "pagina": "g27",
+   "cmd": "python3 solucoes/28_testar.py",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "OK"
+   ]
+  }
+ ]
+}

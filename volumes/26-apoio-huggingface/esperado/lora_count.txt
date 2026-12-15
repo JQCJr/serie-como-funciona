@@ -1,0 +1,8 @@
+uma layer query do MiniLM: weight 384 × 384 = 147456 números
+posto r | A (r × 384) + B (384 × r) | fração da layer
+1 | 768 | 0.5%
+4 | 3072 | 2.1%
+8 | 6144 | 4.2%
+16 | 12288 | 8.3%
+64 | 49152 | 33.3%
+no modelo todo, com r = 8 em query e value dos 12 blocos: 149766 treináveis de 117656070 (0.13%)

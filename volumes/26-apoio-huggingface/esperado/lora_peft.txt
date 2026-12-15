@@ -1,0 +1,3 @@
+LoRA no MiniLM, r = 8, query e value: peft 147456 parâmetros treináveis | à mão 147456
+a query do bloco 0 no peft: Linear | A (8, 384) | B (384, 8) | B todo zero: True
+escala alpha / r: peft 2.0 | à mão 2.0

@@ -1,0 +1,5 @@
+pedido | Reserve um exemplar de O mapa da praça.
+1 · plano | reservar | codigo = 002, quantidade = 1
+2 · resultado | decisao = rascunho, aguarda aprovação | titulo = O mapa da
+    praça | quantidade = 1
+3 · resposta | Reserva de 1 de O mapa da praça: rascunho, aguarda aprovação.

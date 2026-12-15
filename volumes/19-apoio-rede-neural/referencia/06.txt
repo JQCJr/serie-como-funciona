@@ -1,0 +1,8 @@
+EXPERIMENTO 10 · rede 2–8–1, 64 pares do plano, 300 passos, dez partidas por regra
+regra | taxa | loss de validação, mediana | pior | acertos em 200 | partidas abaixo de 0,25
+descida simples | 0.1 | 0.3114 | 0.4562 | 180 | 0 de 10
+descida simples | 0.5 | 0.1595 | 0.4044 | 184 | 9 de 10
+momento 0,9 | 0.1 | 0.1531 | 0.4094 | 186 | 9 de 10
+Adam | 0.01 | 0.1856 | 0.4085 | 183.5 | 8 de 10
+Adam | 0.05 | 0.2259 | 0.3460 | 186 | 6 de 10
+[código de saída 0]

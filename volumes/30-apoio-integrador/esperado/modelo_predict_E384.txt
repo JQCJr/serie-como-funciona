@@ -1,0 +1,1 @@
+{"pedido": "E384", "probabilidade": 0.98, "aviso": true, "limiar": 0.3}

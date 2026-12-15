@@ -1,0 +1,5 @@
+Nível +0,5 em uma escala de -1 a 1
+Fluxo PDM: 0111011101110111011101110111011101110111011101110111011101110111
+Uns: 48 de 64 (75,0%)
+Amostras PCM, blocos de 16 bits: +0,500 +0,500 +0,500 +0,500
+Seno de amplitude 0,8, um ciclo em 256 bits, blocos de 32: +0,25 +0,75 +0,69 +0,31 -0,31 -0,69 -0,75 -0,25

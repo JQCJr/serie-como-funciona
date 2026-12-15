@@ -1,0 +1,4 @@
+Déficit de 0,2 A durante 1 µs
+C =   10 µF: queda de 20 mV
+C =    1 µF: queda de 200 mV
+C =  100 µF: queda de 2 mV

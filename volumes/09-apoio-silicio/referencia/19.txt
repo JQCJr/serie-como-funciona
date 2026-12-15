@@ -1,0 +1,4 @@
+$ python3 lab_silicio.py supplies --modules 6 --each 33 --loads 150 170
+6 módulos de 33 kW; com um indisponível, restam 165 kW
+  carga de 150 kW: cabe
+  carga de 170 kW: excede a capacidade restante

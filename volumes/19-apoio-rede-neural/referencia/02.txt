@@ -1,0 +1,13 @@
+EXPERIMENTO 6 · rede 2–16–1, 24 pares de treino com 4 rótulos trocados, 200 de validação
+passo | loss no treino | loss na validação | acertos na validação
+0 | 0.7148 | 0.7148 | 101/200
+25 | 0.4665 | 0.5188 | 132/200
+50 | 0.4060 | 0.4309 | 157/200
+100 | 0.3348 | 0.3097 | 168/200
+200 | 0.2749 | 0.2382 | 179/200
+400 | 0.2365 | 0.2479 | 179/200
+800 | 0.2161 | 0.2804 | 180/200
+1500 | 0.2051 | 0.3029 | 178/200
+3000 | 0.1928 | 0.4296 | 173/200
+menor loss de validação | 0.2308 | no passo 250
+[código de saída 0]

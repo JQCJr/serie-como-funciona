@@ -1,0 +1,7 @@
+Weights: 14000000000 bytes (13.04 GiB)
+Cache KV: 2147483648 bytes (2.00 GiB)
+Weights + KV: 15.04 GiB
+Com reserva de 1.5 GiB: 16.54 GiB
+Saldo sobre 16 GiB com reserva: -578227200 bytes
+Limite com a reserva: 5986 tokens por sequência.
+Espaço ainda livre no limite: 62464 bytes.

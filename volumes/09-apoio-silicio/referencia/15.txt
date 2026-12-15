@@ -1,0 +1,5 @@
+$ python3 lab_silicio.py wafer --width 26 --height 33
+Wafer de 300 mm, die de 26,0 × 33,0 mm (858 mm²)
+Teto por área: 82,4 dies
+Retângulos inteiros, com rua de 0,10 mm e exclusão de borda de 3 mm: 64
+Perda em relação ao teto: 22%

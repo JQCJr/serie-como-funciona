@@ -1,0 +1,7 @@
+R = 10 kΩ, C = 1 µF, constante de tempo = 10 ms
+t = 0 τ =      0 s   Vc = 0,000 V   (  0,0% do final)   corrente = 300 µA
+t = 1 τ =    10 ms   Vc = 1,896 V   ( 63,2% do final)   corrente = 110 µA
+t = 2 τ =    20 ms   Vc = 2,594 V   ( 86,5% do final)   corrente = 40,6 µA
+t = 3 τ =    30 ms   Vc = 2,851 V   ( 95,0% do final)   corrente = 14,9 µA
+t = 5 τ =    50 ms   Vc = 2,980 V   ( 99,3% do final)   corrente = 2,02 µA
+Descarga a partir de 3 V: após 1 τ restam 1,104 V.

@@ -1,0 +1,13 @@
+Página A: falta   residentes: A
+Página B: falta   residentes: A B
+Página C: falta   residentes: A B C
+Página D: falta   residentes: B C D
+Página A: falta   residentes: C D A
+Página B: falta   residentes: D A B
+Página E: falta   residentes: A B E
+Página A: acerto  residentes: A B E
+Página B: acerto  residentes: A B E
+Página C: falta   residentes: B E C
+Página D: falta   residentes: E C D
+Página E: acerto  residentes: E C D
+Faltas: 9 em 12 referências, 3 quadros, FIFO.

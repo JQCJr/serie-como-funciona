@@ -1,0 +1,4 @@
+depois do backward número 1: w.grad = 4.0
+depois do backward número 2: w.grad = 8.0
+depois do backward número 3: w.grad = 12.0
+depois de zerar e fazer outro backward: w.grad = 4.0

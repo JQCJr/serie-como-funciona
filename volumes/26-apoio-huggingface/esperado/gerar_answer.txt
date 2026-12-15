@@ -1,0 +1,11 @@
+pergunta: A feira abre no domingo?
+resposta: Sim, a feira abrange o domingo também.
+pergunta: Até que dia posso retirar um livro reservado?
+resposta: Aqui está a resposta:
+
+Dois dias após o dia da feira.
+
+Explicação:
+- As feiras abrem de segunda a sábado, das 10h às 18h.
+- As feiras não abrem aos domingos (domingo).
+- Os livros reservados podem ser retirados na banca até sexta-feira, às 18h

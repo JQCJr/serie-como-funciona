@@ -1,0 +1,5 @@
+Vin 5 V, Vout 1,2 V, L 10 µH, 1 MHz, carga 0,5 A
+Fração ligada D = 0,240. Chave superior ligada por 240 ns de cada 1 µs.
+Subida: 380 kA/s. Descida: 120 kA/s.
+Ondulação de corrente, pico a pico: 91,2 mA
+Simulação de 4 ciclos: mínimo 0,4544 A, máximo 0,5456 A, média 0,5000 A

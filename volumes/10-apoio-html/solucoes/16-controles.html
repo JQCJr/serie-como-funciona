@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Restrinja uma data e deixe um campo opcional</title>
+</head>
+<body>
+<main>
+  <h1>Restrinja uma data e deixe um campo opcional</h1>
+  <form action="../apoio/simulacao.html" method="get">
+    <p><label for="email">E-mail para o lembrete</label>
+      <input id="email" name="email" type="email" autocomplete="email" required></p>
+    <p><label for="dia">Dia da visita</label>
+      <input id="dia" name="dia" type="date"
+             min="2026-03-07" max="2026-03-08" required></p>
+    <p><label for="fone">Telefone (opcional)</label>
+      <input id="fone" name="fone" type="tel" autocomplete="tel"></p>
+    <button type="submit">Simular inscrição</button>
+  </form>
+</main>
+</body>
+</html>

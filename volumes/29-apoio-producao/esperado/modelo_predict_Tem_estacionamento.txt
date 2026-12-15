@@ -1,0 +1,1 @@
+Tem estacionamento? -> horario (confiança 0.31)

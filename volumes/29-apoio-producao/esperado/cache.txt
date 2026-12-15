@@ -1,0 +1,7 @@
+5000 pedidos | 84 perguntas distintas | 544 textos distintos, contando as variações
+vagas no cache | acertos, texto exato | acertos, texto normalizado
+4 | 5.8% | 22.6%
+16 | 19.0% | 54.7%
+64 | 45.8% | 92.0%
+normalização: 'Preciso de carteirinha para ter desconto'
+           -> 'preciso de carteirinha para ter desconto'

@@ -1,0 +1,4 @@
+$ python3 lab_silicio.py busbar
+200 A em 0,50 mΩ: queda de 0,10 V, dissipação de 20 W
+400 A em 0,50 mΩ: queda de 0,20 V, dissipação de 80 W
+Mesma potência em outra tensão: 1.000 W ÷ 0,80 V = 1.250 A; ÷ 54 V = 18,5 A

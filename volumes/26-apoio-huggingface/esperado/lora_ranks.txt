@@ -1,0 +1,7 @@
+posto r | parâmetros treináveis | acerto no teste depois de 8 epochs
+0 | 2310 | 90.0%
+1 | 20742 | 90.0%
+2 | 39174 | 96.7%
+4 | 76038 | 93.3%
+8 | 149766 | 96.7%
+16 | 297222 | 96.7%

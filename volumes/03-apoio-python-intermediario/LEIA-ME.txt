@@ -1,0 +1,10 @@
+Laboratório do guia "Python intermediário" (Série Como funciona, volume 3).
+
+Cada arquivo tem o mesmo caminho impresso acima do código no PDF.
+Abra um terminal nesta pasta e execute, por exemplo:
+
+    python3 aulas/01_selecionar.py
+    python3 -m extrato dados/compras.json
+    python3 -m unittest discover -s tests -v
+
+Parta de ~/Downloads/apoio-python-intermediario. Requer Python 3.10 ou superior.

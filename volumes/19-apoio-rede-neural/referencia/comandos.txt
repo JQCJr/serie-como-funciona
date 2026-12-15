@@ -1,0 +1,7 @@
+01		lab_rede.py
+02		lab_rede2.py overfitting
+03		lab_rede2.py regularizers
+04		lab_rede2.py depth
+05		lab_rede2.py three_classes
+06		lab_rede2.py optimizers
+07	torch	extras/com_pytorch.py

@@ -1,0 +1,9 @@
+Rodada | gradiente | média m = 0,8 m + 0,2 g
+1 | 4 | 0.800
+2 | -2 | 0.240
+3 | 4 | 0.992
+Vale estreito, taxa 0,1, depois de 40 passos
+média | a | b | Q
+sem | 0.014781 | 0.000000 | 0.00010924
+beta 0,8 | -0.016389 | 0.004673 | 0.00030898
+Trocas de sinal de b em 10 passos: sem média 10, com média 2

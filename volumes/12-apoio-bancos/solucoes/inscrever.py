@@ -1,0 +1,36 @@
+"""Desafio 2: inscreve uma pessoa em uma atividade, se houver vaga."""
+
+import sqlite3
+import sys
+
+
+def inscrever(con, email, titulo):
+    pessoa = con.execute("SELECT id FROM pessoas WHERE email = ?", (email,)).fetchone()
+    atividade = con.execute(
+        "SELECT id, vagas FROM atividades WHERE titulo = ?", (titulo,)
+    ).fetchone()
+    if pessoa is None or atividade is None:
+        return "pessoa ou atividade não encontrada"
+    try:
+        with con:
+            con.execute(
+                "INSERT INTO inscricoes VALUES (?, ?)", (pessoa[0], atividade[0])
+            )
+            feitas = con.execute(
+                "SELECT count(*) FROM inscricoes WHERE atividade_id = ?",
+                (atividade[0],),
+            ).fetchone()[0]
+            if atividade[1] is not None and feitas > atividade[1]:
+                raise ValueError("atividade lotada")
+    except sqlite3.IntegrityError:
+        return "já estava inscrita"
+    except ValueError as erro:
+        return str(erro)
+    return f"inscrição feita, {feitas} no total"
+
+
+if __name__ == "__main__":
+    con = sqlite3.connect("feira.db")
+    con.execute("PRAGMA foreign_keys = ON")
+    print(inscrever(con, sys.argv[1], sys.argv[2]))
+    con.close()

@@ -1,0 +1,9 @@
+treino: 400 leituras | teste: 400 | batch 16 | 25 passos por epoch | Adam, lr 0.05
+epoch | loss no treino | acerto no treino
+1 | 0.5200 | 80.8%
+5 | 0.0615 | 99.8%
+10 | 0.0398 | 99.0%
+20 | 0.0214 | 99.8%
+40 | 0.0056 | 100.0%
+teste | loss 0.0040 | acerto 100.0%
+tempo de treino: 281 ms

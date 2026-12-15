@@ -1,0 +1,9 @@
+coluna (3, 1) + linha (1, 4):
+     1  2  3  4
+    11 12 13 14
+    21 22 23 24
+x (3, 2) menos a média das colunas [3.0, 4.0] (2,) -> [[-2.0, -2.0], [0.0, 0.0], [2.0, 2.0]]
+média por linha com keepdim, shape (3, 1) | sem keepdim, shape (3,)
+(3,) + (4,) -> RuntimeError:
+    The size of tensor a (3) must match the size of tensor b (4) at
+    non-singleton dimension 0

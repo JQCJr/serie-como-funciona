@@ -1,0 +1,2 @@
+$ python3 lab_silicio.py converter
+Saída de 90 kW com eficiência de 95%: entrada de 94,74 kW, perda de 4,74 kW

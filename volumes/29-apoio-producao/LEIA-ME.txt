@@ -1,0 +1,53 @@
+MODELOS EM PRODUÇÃO — LABORATÓRIO
+Série Como funciona, volume 29
+
+O que é
+O classificador de mensagens da feira do volume 26, posto
+como serviço HTTP, medido sob carga, encolhido, versionado e observado.
+Usa os dois modelos do volume 26, que precisam estar no
+cache. Nada aqui usa a internet.
+
+Antes de começar
+   source ~/ml-guia/bin/activate
+   python3 -m pip install --upgrade torch transformers
+Se os modelos não estiverem no cache, rode antes, na pasta do
+laboratório do volume 26: python3 hub.py download
+
+Para começar
+1. Extraia o ZIP e abra o Terminal na pasta apoio-producao.
+2. Rode primeiro python3 modelo.py train: os outros programas usam a
+   pasta modelo-feira que ele cria.
+3. Execute, um comando por vez. O número à direita é a página do volume.
+
+O modelo e o serviço
+   python3 modelo.py train                          8
+   python3 modelo.py card                           9
+   python3 modelo.py predict "Tem estacionamento?"  9
+   python3 servir.py demo                           11
+   python3 servir.py run                            12
+   (em outro Terminal: curl http://127.0.0.1:8030/saude)
+
+Carga e fila
+   python3 fila.py                                  15
+   python3 carga.py compare                         17
+   python3 lote.py                                  18
+   python3 lote.py --device mps                     18
+
+Encolher e guardar respostas
+   python3 quantizar.py                             22
+   python3 cache.py                                 23
+
+Modelo de linguagem
+   python3 llm.py ttft                              25
+   python3 llm.py cache                             26
+
+Versões e observação
+   python3 observar.py                              28
+   python3 versao.py train                          30
+   python3 versao.py compare                        31
+
+Conferência
+   python3 conferir.py                              33
+Compara 11 saídas com a pasta esperado e depois mostra as medidas de
+tempo, que não são comparadas. Num Mac com chip da Apple, roda também
+as medidas da GPU.

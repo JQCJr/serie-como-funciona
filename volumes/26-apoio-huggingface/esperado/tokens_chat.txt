@@ -1,0 +1,7 @@
+<|im_start|>system
+Você atende o público da feira de livros.<|im_end|>
+<|im_start|>user
+A feira abre no domingo?<|im_end|>
+<|im_start|>assistant
+--- fim do texto montado | 32 tokens
+tokens especiais usados: <|im_end|> <|im_start|>

@@ -1,0 +1,6 @@
+Custo esperado por peça com os riscos do gerador: todas 0.888 media e alta 0.360 so alta 0.330 nenhuma 0.560
+Em 240 peças: todas 213.1 media e alta 86.4 so alta 79.2 nenhuma 134.4
+400 fábricas simuladas. Regra escolhida na validação: {'so alta': 270, 'media e alta': 130}
+Custo no teste, média e desvio: média e alta 86.7 (10.8) | só alta 79.1 (18.0)
+Média e alta custa menos em 130; empata em 9
+Efeito de oito vagas no custo (com limite menos sem): média -1.81; piora em 151; melhora em 234

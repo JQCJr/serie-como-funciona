@@ -1,0 +1,10 @@
+EXPERIMENTO 7 · a mesma rede e os mesmos dados, 3000 passos, com três freios
+treino | soma dos quadrados dos weights | loss no treino | loss na validação | acertos na validação
+sem freio | 203.12 | 0.1928 | 0.4296 | 173/200
+decaimento 0,001 | 89.87 | 0.2177 | 0.2497 | 181/200
+decaimento 0,01 | 25.10 | 0.3311 | 0.2994 | 171/200
+decaimento 0,1 | 1.01 | 0.6311 | 0.6808 | 115/200
+dropout, q = 0,75 | 233.56 | 0.1762 | 0.2583 | 174/200
+parada antecipada, sem freio | passo 250 | loss na validação 0.2308
+160 pares de treino, 27 trocados, sem freio | loss na validação 0.2771 | 189/200
+[código de saída 0]

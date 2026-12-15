@@ -1,0 +1,70 @@
+MACHINE LEARNING CLÁSSICO — LABORATÓRIO
+Série Como funciona, volume 18
+
+Objetivo
+Prever em quantos dias uma encomenda será retirada, e se ela vai atrasar,
+com nove famílias de modelos escritas do zero. As 600 encomendas, os 60
+clientes e os resultados são fictícios.
+
+Primeiro contato
+1. Extraia o ZIP inteiro e abra a pasta apoio-ml no Terminal.
+2. Use Python 3.8 ou superior. Os programas usam só a biblioteca padrão.
+   O único que pede um pacote instalado é extras/com_sklearn.py.
+
+Roteiro executável (um comando por linha)
+python3 base.py                      as partições e a referência (p. 9)
+python3 linear.py one                uma variável (p. 12)
+python3 linear.py descent            gradient descent (p. 15)
+python3 linear.py many             seis entradas (p. 16)
+python3 linear.py degree               polinômios e overfitting (p. 19)
+python3 linear.py ridge              regularização (p. 20)
+python3 linear.py interaction         uma entrada nova (p. 21)
+python3 linear.py sgd        descida com batches (p. 22)
+python3 linear.py lasso              weights que chegam a zero (p. 23)
+python3 logistica.py fit         a probabilidade de atraso (p. 27)
+python3 logistica.py examples        seis encomendas (p. 27)
+python3 logistica.py threshold          limiar, precisão e recall (p. 29)
+python3 logistica.py roc             curva ROC e AUC (p. 31)
+python3 logistica.py calibration      calibração (p. 32)
+python3 vizinhos.py k                k vizinhos (p. 35)
+python3 vizinhos.py scale           o efeito da escala (p. 36)
+python3 arvore.py show            uma árvore de profundidade 2 (p. 37)
+python3 arvore.py depth       profundidade e overfitting (p. 40)
+python3 arvore.py leaf              mínimo de linhas por folha (p. 41)
+python3 arvore_classe.py show     árvore de classificação (p. 42)
+python3 arvore_classe.py depth
+python3 importancia.py               importância por permutação (p. 44)
+python3 floresta.py trees          de 1 a 100 árvores (p. 46)
+python3 floresta.py seeds         cinco sorteios (p. 47)
+python3 reforco.py steps            três árvores em sequência (p. 48)
+python3 reforco.py trees           quantas árvores (p. 49)
+python3 reforco.py rate              taxa e número de árvores (p. 49)
+python3 bayes.py                     naive Bayes (p. 52)
+python3 svm.py                       SVM linear (p. 53)
+python3 classificar.py               sete classificadores (p. 55)
+python3 grupos.py groups             k-médias com três grupos (p. 57)
+python3 grupos.py k                  quantos grupos (p. 59)
+python3 grupos.py seeds           cinco partidas (p. 59)
+python3 componentes.py               componentes principais (p. 61)
+python3 avaliar.py cv           cross-validation por cliente (p. 67)
+python3 avaliar.py curve             curva de aprendizado (p. 68)
+python3 avaliar.py grid             busca em grade (p. 71)
+python3 avaliar.py final             a escolha e o teste (p. 72)
+python3 avaliar.py limit            o erro de quem conhece a regra (p. 72)
+python3 dupla.py                     a dupla descida (p. 66)
+python3 tempo.py                     dividir ao acaso ou pela data (p. 74)
+python3 causa.py                     correlação e causa (p. 76)
+python3 previsao.py baselines        quatro maneiras de prever amanhã (p. 80)
+python3 previsao.py months           o erro mês a mês (p. 81)
+python3 previsao.py horizon          de 1 a 7 dias à frente (p. 82)
+python3 extras/com_sklearn.py        requer scikit-learn (p. 84)
+
+Os dados
+dados/encomendas.csv é produzido por gerar_dados.py com semente fixa. As
+colunas são as do segundo caso do volume 17. O alvo é dias_ate_retirada.
+Uma retirada com sete dias ou mais conta como atraso.
+
+A divisão
+base.py sorteia os clientes, e não as linhas: 36 clientes no treino, 12 na
+validação e 12 no teste. A escala das colunas numéricas é aprendida só no
+treino.

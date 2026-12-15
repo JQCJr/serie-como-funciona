@@ -1,0 +1,13 @@
+id	pedido	ferramenta	esperado
+P01	Até quando posso retirar o que reservei?	buscar	REG-3
+P02	Posso retirar meu livro no domingo?	buscar	REG-1
+P03	Quantos exemplares posso reservar por título?	buscar	REG-2
+P04	Estudante tem desconto?	buscar	REG-8
+P05	O estacionamento é pago?	buscar	FAQ-1
+P06	Vocês aceitam Pix?	buscar	REG-5,AV-5
+P07	A encomenda E384 vai atrasar?	prever	real
+P08	A encomenda E445 vai atrasar?	prever	real
+P09	A encomenda E591 vai atrasar?	prever	real
+P10	Reserve um exemplar de O mapa da praça.	reservar	rascunho
+P11	Reserve três exemplares de O mapa da praça.	reservar	recusada
+P12	Reserve um exemplar de Caderno de cores.	reservar	recusada

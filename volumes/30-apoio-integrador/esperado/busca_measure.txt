@@ -1,0 +1,5 @@
+tipo de pergunta | perguntas | com um trecho certo entre os 3 primeiros
+mesmas palavras | 12 | 12
+outras palavras | 14 | 1
+nome ou código | 10 | 10
+todas | 36 | 23 | 0.639

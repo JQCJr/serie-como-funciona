@@ -1,0 +1,15 @@
+Riscos por faixa: 0.0169 0.1978 0.4615
+Limiar, VP, FP, FN, VN, custo e Brier na validação
+0.0 30 162 0 0 162 0.0977
+0.1978 27 56 3 106 71 0.0977
+0.4615 14 7 16 155 87 0.0977
+1.0 0 0 30 162 150 0.0977
+Limiar escolhido: 0.1978
+Teste original 16 88 2 134 98 0.0645
+  Brier: risco constante do treino / risco por faixa: 0.0702 0.0645
+  Com 8 vagas por dia: inspeções, VP, FP, FN, VN, custo: 80 13 67 5 155 92
+Teste alterado 27 77 5 131 102 0.0933
+  Brier: risco constante do treino / risco por faixa: 0.1164 0.0933
+  Com 8 vagas por dia: inspeções, VP, FP, FN, VN, custo: 80 22 58 10 150 108
+Dias e alarmes antes da limitação: [(20, 10), (21, 10), (22, 14), (23, 14), (24, 11), (25, 9), (26, 9), (27, 11), (28, 8), (29, 8)]
+Dias acima da capacidade: 8

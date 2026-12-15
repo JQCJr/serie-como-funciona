@@ -1,0 +1,2 @@
+LoRA na layer query do bloco 0: A (8, 384), B (384, 8), B todo zero: True
+logits antes e depois de pôr o LoRA: maior diferença 0.0e+00

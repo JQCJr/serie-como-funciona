@@ -1,0 +1,24 @@
+Ruído de até 0.01 Wh, curva suave, 20 sorteios
+  MAE médio no teste (Wh): reta 0.6094 | parabola 0.0032 | rede_parada 0.1612 | rede_final 0.1875
+  escolhas da validação: {'reta': 0, 'parabola': 20, 'rede_parada': 0}; coincidiram com o melhor no teste em 20
+  passo de parada: {'menor': 73, 'mediana': 76, 'maior': 80}; rede parada melhor que a final em 20
+Ruído de até 0.01 Wh, curva quina, 20 sorteios
+  MAE médio no teste (Wh): reta 0.7217 | parabola 0.2419 | rede_parada 0.0037 | rede_final 0.0039
+  escolhas da validação: {'reta': 0, 'parabola': 0, 'rede_parada': 20}; coincidiram com o melhor no teste em 20
+  passo de parada: {'menor': 355, 'mediana': 2000, 'maior': 2000}; rede parada melhor que a final em 9
+Ruído de até 0.05 Wh, curva suave, 20 sorteios
+  MAE médio no teste (Wh): reta 0.6094 | parabola 0.0162 | rede_parada 0.1636 | rede_final 0.1874
+  escolhas da validação: {'reta': 0, 'parabola': 20, 'rede_parada': 0}; coincidiram com o melhor no teste em 20
+  passo de parada: {'menor': 63, 'mediana': 75, 'maior': 101}; rede parada melhor que a final em 20
+Ruído de até 0.05 Wh, curva quina, 20 sorteios
+  MAE médio no teste (Wh): reta 0.7211 | parabola 0.2414 | rede_parada 0.0186 | rede_final 0.0196
+  escolhas da validação: {'reta': 0, 'parabola': 0, 'rede_parada': 20}; coincidiram com o melhor no teste em 20
+  passo de parada: {'menor': 242, 'mediana': 2000, 'maior': 2000}; rede parada melhor que a final em 10
+Ruído de até 0.2 Wh, curva suave, 20 sorteios
+  MAE médio no teste (Wh): reta 0.6094 | parabola 0.0648 | rede_parada 0.1954 | rede_final 0.1969
+  escolhas da validação: {'reta': 0, 'parabola': 16, 'rede_parada': 4}; coincidiram com o melhor no teste em 16
+  passo de parada: {'menor': 2, 'mediana': 61, 'maior': 2000}; rede parada melhor que a final em 14
+Ruído de até 0.2 Wh, curva quina, 20 sorteios
+  MAE médio no teste (Wh): reta 0.7191 | parabola 0.2488 | rede_parada 0.0746 | rede_final 0.0784
+  escolhas da validação: {'reta': 0, 'parabola': 0, 'rede_parada': 20}; coincidiram com o melhor no teste em 20
+  passo de parada: {'menor': 142, 'mediana': 2000, 'maior': 2000}; rede parada melhor que a final em 10

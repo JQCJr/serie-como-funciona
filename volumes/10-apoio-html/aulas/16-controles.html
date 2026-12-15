@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Escolha o controle pelo tipo de resposta</title>
+</head>
+<body>
+<main>
+  <h1>Escolha o controle pelo tipo de resposta</h1>
+  <form action="../apoio/simulacao.html" method="get">
+    <p><label for="email">E-mail para o lembrete</label>
+      <input id="email" name="email" type="email" autocomplete="email" required></p>
+    <p><label for="pavilhao">Pavilhão preferido</label>
+      <select id="pavilhao" name="pavilhao">
+        <option value="">Tanto faz</option>
+        <option value="norte">Norte</option>
+        <option value="sul">Sul</option>
+      </select></p>
+    <p><label for="obs">Observações</label>
+      <textarea id="obs" name="obs" rows="3"></textarea></p>
+    <button type="submit">Simular inscrição</button>
+  </form>
+</main>
+</body>
+</html>

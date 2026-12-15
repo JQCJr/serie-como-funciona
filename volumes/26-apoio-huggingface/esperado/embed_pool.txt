@@ -1,0 +1,5 @@
+tokens por frase: [13, 17, 12] | o lote foi completado até 17
+last_hidden_state: (3, 17, 384) | um vetor por token
+depois da média e da normalização: (3, 384) | comprimento [1.0, 1.0, 1.0]
+cosseno, pergunta e retirada: 0.2620 | pergunta e entrega: -0.0284
+a pergunta sozinha e dentro do lote: diferença máxima 8.2e-08

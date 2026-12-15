@@ -1,0 +1,5 @@
+Erro padrão da média por bootstrap: 1.465 | fórmula s/raiz(n): 1.5698
+Erro padrão da mediana por bootstrap: 1.2929
+Intervalo percentil de 95% da média: 19.625 25.25
+Intervalo percentil de 95% da mediana: 19.0 24.0
+Medianas reamostradas e frequências: [(18.0, 6), (18.5, 27), (19.0, 130), (19.5, 353), (20.0, 1402), (20.5, 909), (21.0, 835), (21.5, 492), (22.0, 386), (22.5, 102), (23.0, 191), (24.0, 96), (26.0, 9), (26.5, 18), (27.0, 25), (28.0, 14), (32.0, 5)]

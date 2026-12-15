@@ -1,0 +1,29 @@
+# REG | Regulamento da feira, edição de junho de 2026 | vigente
+## REG-1 | Funcionamento
+A feira abre de segunda a sábado, das 10h às 18h. Aos domingos a feira não abre.
+## REG-2 | Reservas
+Cada pessoa pode reservar até dois exemplares por título. A reserva pode ser feita na banca ou pelo site.
+## REG-3 | Retirada
+Os livros reservados podem ser retirados na banca até sexta-feira, às 18h, com o comprovante da reserva.
+## REG-4 | Reserva não retirada
+Vencido o prazo de retirada, o exemplar retorna ao estoque e a reserva é cancelada. O valor pago é restituído em até dez dias.
+## REG-5 | Pagamento
+O pagamento pode ser feito em dinheiro, cartão ou Pix. Reservas pelo site são pagas no ato. Reservas na banca podem ser pagas na retirada.
+## REG-6 | Devolução
+Não há devolução de livros retirados.
+## REG-7 | Defeito
+O exemplar com defeito de impressão ou de encadernação é substituído sem custo, enquanto houver estoque. Sem estoque, o valor pago é restituído.
+## REG-8 | Descontos
+Estudantes e professores têm desconto de dez por cento, com comprovante. O desconto não se soma a promoções.
+## REG-9 | Autógrafos
+As sessões de autógrafos acontecem aos sábados, às 16h, no auditório. A entrada é gratuita, por ordem de chegada, até o limite de oitenta lugares.
+## REG-10 | Crianças
+Menores de doze anos devem estar acompanhados por um responsável. O espaço infantil funciona das 10h às 17h.
+## REG-11 | Entrega
+A feira não faz entrega em domicílio. Toda reserva é retirada na banca.
+## REG-12 | Animais
+Não é permitida a entrada de animais, com exceção de cães-guia.
+## REG-13 | Cadastro
+O cadastro guarda nome, telefone e e-mail, usados apenas para avisar da chegada da reserva. A exclusão do cadastro pode ser pedida na banca.
+## REG-14 | Lista de espera
+Quando um título está esgotado, a pessoa pode entrar na lista de espera e é avisada por e-mail quando houver reposição.

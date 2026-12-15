@@ -1,0 +1,10 @@
+128 leituras de treino, batch completo, SGD com taxa 0.2, 200 passos
+passo | Python puro | PyTorch float64 | PyTorch float32
+0 | 0.6395324384 | 0.6395324384 | 0.6395324469
+1 | 0.6345009440 | 0.6345009440 | 0.6345009208
+10 | 0.5832185687 | 0.5832185687 | 0.5832185745
+50 | 0.3249840553 | 0.3249840553 | 0.3249841034
+100 | 0.1519369698 | 0.1519369698 | 0.1519369781
+200 | 0.0600135748 | 0.0600135748 | 0.0600136071
+maior diferença em relação ao Python puro, float64: 4.4e-16
+maior diferença em relação ao Python puro, float32: 1.0e-07

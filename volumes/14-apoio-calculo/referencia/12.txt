@@ -1,0 +1,21 @@
+Projeto ampliado · rede treinada com mais passos
+taxa | MAE de validação no passo 80 | menor MAE de validação (passo) | MAE de validação no fim | loss de treino no fim
+0.05 | 0.238422 | 0.140898 (306) | 0.228917 | 0.016667
+0.2 | 0.145072 | 0.140936 (76) | 0.229167 | 0.016667
+0.4 | 0.200912 | 0.142449 (37) | 0.229167 | 0.016667
+0.5 | 0.211839 | 0.144184 (28) | 0.417403 | 0.105196
+Weights no fim, taxa 0,2: (-0.166667, 4.0, 2.5, 0.333333)
+parada_antecipada | modelo | MAE validação | MAE teste | potência, teste simétrico (W) | potência, teste novo (W)
+  reta | 0.500000 | 0.609375 | 60.000 | 64.500
+  rede | 0.140936 | 0.161212 | 30.000 | 28.500
+  parabola | 0.000000 | 0.000000 | 0.000 | 0.000
+convergida | modelo | MAE validação | MAE teste | potência, teste simétrico (W) | potência, teste novo (W)
+  reta | 0.500000 | 0.609375 | 60.000 | 64.500
+  rede | 0.229167 | 0.187500 | 33.750 | 30.750
+  parabola | 0.000000 | 0.000000 | 0.000 | 0.000
+Potência de duas redes diferentes: {'passo 80': {'simetrico': 30.0, 'novo': 28.5}, 'convergida': {'simetrico': 33.7499999999912, 'novo': 30.749999999991196}}
+Segundo ensaio · curva com mudança de regime aos 2,5 min
+  weights da rede: (-2.0, 3.0, 3.0, 0.5) | loss de treino 4.74e-26 | passos até loss < 1e-6: 440
+  reta | 0.750000 | 0.721875 | 83.250 | 83.250
+  rede | 0.000000 | 0.000000 | 0.000 | 0.000
+  parabola | 0.345536 | 0.242076 | 39.696 | 35.679

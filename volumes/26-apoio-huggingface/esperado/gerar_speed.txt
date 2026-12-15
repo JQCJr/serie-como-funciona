@@ -1,0 +1,2 @@
+dispositivo cpu | float32 | weights ocupam 1.98 GB | 64 tokens em 6.59 s | 9.7 tokens por segundo
+início do texto gerado: ' sexta-feira, das 10'

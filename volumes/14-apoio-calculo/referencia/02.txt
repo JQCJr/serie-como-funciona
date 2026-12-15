@@ -1,0 +1,7 @@
+Quatro pontos do guia: média das alturas = 0.275
+Valor exato da integral: 0.333333
+n | uma estimativa | erro típico | 0,298/raiz(n)
+100 | 0.343338 | 0.032384 | 0.029814
+400 | 0.334187 | 0.015535 | 0.014907
+1600 | 0.343112 | 0.006807 | 0.007454
+6400 | 0.333585 | 0.003669 | 0.003727

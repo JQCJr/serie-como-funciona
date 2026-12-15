@@ -1,0 +1,5 @@
+Início: acumulador = 0
++ (2) × (3) = +6  ->  acumulador = 6
++ (-1) × (4) = -4  ->  acumulador = 2
+Valor real representado, escala 0,125: 0,25
+Com bias -3: -1. Depois de ReLU: 0

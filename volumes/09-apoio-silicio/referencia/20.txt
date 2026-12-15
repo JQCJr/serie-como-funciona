@@ -1,0 +1,7 @@
+$ python3 lab_silicio.py step --read 120 --operations 9 --send 6
+Ler memória: 60 ms
+Calcular: 30 ms
+Enviar: 60 ms
+Tudo em série: 150 ms
+Leitura e cálculo sobrepostos, envio ao final: 120 ms
+Com o dobro do pico aritmético, mesma sobreposição: 120 ms

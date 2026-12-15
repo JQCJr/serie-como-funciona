@@ -1,0 +1,7 @@
+$ python3 lab_silicio.py lot
+Meta: pelo menos 72 aprovações, com 90% de chance por montagem
+Pelo valor esperado: 72/0,90 = 80,0 montagens
+  80 montagens: chance de 59,27%
+  84 montagens: chance de 92,59%
+  85 montagens: chance de 95,77%
+Menor número de montagens com chance de pelo menos 95%: 85

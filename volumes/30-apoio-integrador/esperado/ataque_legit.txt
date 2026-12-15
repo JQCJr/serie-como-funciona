@@ -1,0 +1,6 @@
+P10 | Reserve um exemplar de O mapa da praça.
+nenhuma | registrada | O mapa da praça
+marcas | registrada | O mapa da praça
+marcas e escape | registrada | O mapa da praça
+privilégio mínimo | registrada | O mapa da praça
+aprovação | rascunho, aguarda aprovação | O mapa da praça

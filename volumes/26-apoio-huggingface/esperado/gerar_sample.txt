@@ -1,0 +1,5 @@
+do_sample=True, temperature=0.8, top_p=0.9, 10 tokens
+semente 1: ' sexta-feira, das 10h às'
+semente 2: ' sábado, com um horário de 12'
+semente 3: ' sábado no Museu do Livro, em Lis'
+semente 1: ' sexta-feira, das 10h às'

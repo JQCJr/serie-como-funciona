@@ -1,0 +1,384 @@
+{
+ "e1": {
+  "letras": {
+   "A": {
+    "codigo": 65,
+    "bytes": 1,
+    "bits": "01000001"
+   },
+   "a": {
+    "codigo": 97,
+    "bytes": 1,
+    "bits": "01100001"
+   },
+   "é": {
+    "codigo": 233,
+    "bytes": 2,
+    "bits": "11000011 10101001"
+   },
+   "ç": {
+    "codigo": 231,
+    "bytes": 2,
+    "bits": "11000011 10100111"
+   },
+   "€": {
+    "codigo": 8364,
+    "bytes": 3,
+    "bits": "11100010 10000010 10101100"
+   },
+   "😀": {
+    "codigo": 128512,
+    "bytes": 4,
+    "bits": "11110000 10011111 10011000 10000000"
+   }
+  },
+  "frase": "Olá, mundo",
+  "caracteres": 10,
+  "bytes_utf8": 11,
+  "bytes_utf16": 20,
+  "bits_frase": "01001111 01101100 11000011 10100001 00101100 00100000 01101101 01110101 01101110 01100100 01101111"
+ },
+ "e2": {
+  "portas": {
+   "NÃO": 1,
+   "E": 2,
+   "OU": 3,
+   "OU-EXCLUSIVO": 4,
+   "somador completo": 9,
+   "somador de 8 bits": 72
+  },
+  "soma_65_1": 66,
+  "letra": "B",
+  "transistores_por_nao_e": 4,
+  "transistores_somador_8": 288,
+  "soma_255_1": 0,
+  "vai_um_255_1": 1
+ },
+ "e3": {
+  "passos": [
+   {
+    "comando": "repouso",
+    "guardado": 0
+   },
+   {
+    "comando": "ligar",
+    "guardado": 1
+   },
+   {
+    "comando": "repouso",
+    "guardado": 1
+   },
+   {
+    "comando": "repouso",
+    "guardado": 1
+   },
+   {
+    "comando": "desligar",
+    "guardado": 0
+   },
+   {
+    "comando": "repouso",
+    "guardado": 0
+   }
+  ],
+  "portas": 2,
+  "transistores": 8,
+  "bits_em_8_GB": 64000000000,
+  "transistores_se_fosse_trinco": 512000000000
+ },
+ "e4": {
+  "linhas": [
+   "01110",
+   "10001",
+   "10001",
+   "11111",
+   "10001",
+   "10001",
+   "10001"
+  ],
+  "pontos": 35,
+  "acesos": 18,
+  "pixels_tela": 2073600,
+  "bytes_por_quadro": 6220800,
+  "megabytes_por_quadro": 6.22,
+  "megabytes_por_segundo": 373.2,
+  "milissegundos_por_quadro": 16.67,
+  "cores_possiveis": 16777216,
+  "letras_5x7_na_tela": 43200
+ },
+ "e5": {
+  "tarefas": {
+   "editor": 30,
+   "música": 60,
+   "cópia de arquivo": 90
+  },
+  "fatia": 10,
+  "com_revezamento": {
+   "linha": [
+    [
+     "editor",
+     0,
+     10
+    ],
+    [
+     "música",
+     10,
+     20
+    ],
+    [
+     "cópia de arquivo",
+     20,
+     30
+    ],
+    [
+     "editor",
+     30,
+     40
+    ],
+    [
+     "música",
+     40,
+     50
+    ],
+    [
+     "cópia de arquivo",
+     50,
+     60
+    ],
+    [
+     "editor",
+     60,
+     70
+    ],
+    [
+     "música",
+     70,
+     80
+    ],
+    [
+     "cópia de arquivo",
+     80,
+     90
+    ],
+    [
+     "música",
+     90,
+     100
+    ],
+    [
+     "cópia de arquivo",
+     100,
+     110
+    ],
+    [
+     "música",
+     110,
+     120
+    ],
+    [
+     "cópia de arquivo",
+     120,
+     130
+    ],
+    [
+     "música",
+     130,
+     140
+    ],
+    [
+     "cópia de arquivo",
+     140,
+     150
+    ],
+    [
+     "cópia de arquivo",
+     150,
+     160
+    ],
+    [
+     "cópia de arquivo",
+     160,
+     170
+    ],
+    [
+     "cópia de arquivo",
+     170,
+     180
+    ]
+   ],
+   "fim": {
+    "editor": 70,
+    "música": 140,
+    "cópia de arquivo": 180
+   },
+   "trocas": 14,
+   "total": 180,
+   "tecla_atendida": 47
+  },
+  "em_sequencia": {
+   "linha": [
+    [
+     "editor",
+     0,
+     30
+    ],
+    [
+     "música",
+     30,
+     90
+    ],
+    [
+     "cópia de arquivo",
+     90,
+     180
+    ]
+   ],
+   "fim": {
+    "editor": 30,
+    "música": 90,
+    "cópia de arquivo": 180
+   },
+   "trocas": 2,
+   "total": 180,
+   "tecla_atendida": null
+  },
+  "comeco": {
+   "editor": 0,
+   "música": 10,
+   "cópia de arquivo": 20
+  },
+  "comeco_em_sequencia": {
+   "editor": 0,
+   "música": 30,
+   "cópia de arquivo": 90
+  },
+  "espera_ate_o_fim_da_fatia": 3,
+  "espera_ate_o_fim_do_programa": 43
+ },
+ "e6": {
+  "passos": [
+   {
+    "acao": "gravar carta.txt, 10 bytes",
+    "mapa": [
+     "carta.txt",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "acao": "gravar foto.jpg, 14.000 bytes",
+    "mapa": [
+     "carta.txt",
+     "foto.jpg",
+     "foto.jpg",
+     "foto.jpg",
+     "foto.jpg",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "acao": "gravar notas.txt, 5.000 bytes",
+    "mapa": [
+     "carta.txt",
+     "foto.jpg",
+     "foto.jpg",
+     "foto.jpg",
+     "foto.jpg",
+     "notas.txt",
+     "notas.txt",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "acao": "apagar foto.jpg",
+    "mapa": [
+     "carta.txt",
+     "",
+     "",
+     "",
+     "",
+     "notas.txt",
+     "notas.txt",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "acao": "gravar video.mp4, 30.000 bytes",
+    "mapa": [
+     "carta.txt",
+     "video.mp4",
+     "video.mp4",
+     "video.mp4",
+     "video.mp4",
+     "notas.txt",
+     "notas.txt",
+     "video.mp4",
+     "video.mp4",
+     "video.mp4",
+     "video.mp4",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   }
+  ],
+  "blocos_carta": 1,
+  "desperdicio_carta": 4086,
+  "blocos_video": [
+   1,
+   2,
+   3,
+   4,
+   7,
+   8,
+   9,
+   10
+  ],
+  "pedacos_video": 2,
+  "bytes_uteis": 35010,
+  "bytes_ocupados": 45056,
+  "livres": 5,
+  "coube_grande": false
+ }
+}

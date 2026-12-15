@@ -1,0 +1,25 @@
+{
+  "nome": "temas-da-feira",
+  "versao": "1",
+  "base": {
+    "modelo": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "commit": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42"
+  },
+  "cabeca": {
+    "arquivo": "cabeca.safetensors",
+    "sha256": "a94383e909bbb3a6c99407046f538838c3c42a9b8bba70578346d191a648b6c3"
+  },
+  "temas": [
+    "desconto",
+    "devolucao",
+    "horario",
+    "pagamento",
+    "reserva",
+    "retirada"
+  ],
+  "treino": 54,
+  "teste": 30,
+  "acerto_no_teste": 0.9333,
+  "semente": 7,
+  "passos": 300
+}

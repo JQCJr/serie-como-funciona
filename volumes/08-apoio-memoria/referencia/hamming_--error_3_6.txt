@@ -1,0 +1,6 @@
+Dados 1011 nas posições 3, 5, 6 e 7.
+Palavra gravada (posições 1 a 7): 0110011
+Palavra lida, com inversão em [3, 6]: 0100001
+Verificações que falham: [1, 4]. Soma das posições: 5.
+Depois da correção: 0100101
+DIFERENTE da gravada: o código de sete bits só corrige uma inversão.

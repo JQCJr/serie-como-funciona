@@ -1,0 +1,15 @@
+linhas lidas | 611
+linhas repetidas | 6
+canal vazio ou desconhecido | 2
+gênero fora da lista | 2
+preço não é inteiro | 2
+páginas fora de 20 a 2000 | 3
+  E041 | Poesia | site | 370 | 35,80
+  E078 | poesia | site | 380 | 4170
+  E159 | poesia | balcao | 460 | 3840
+  E302 | Romance | balcao | 340 | 51,60
+  E601 | Poesia | site | 0 | 2600
+  E602 | Técnico | balcao | -240 | 6440
+  E603 | Romance | (vazio) | 180 | 4020
+  E604 | Infantil | (vazio) | 90 | 2260
+  E605 | Romance | site | 5400 | 9900

@@ -1,0 +1,5 @@
+200 janelas sintéticas para treino e 200 para teste, metade anormais. Códigos de 0 a 4.
+Regra                      weights     limiar   acertos   alarmes falsos   falhas perdidas
+Escolhida à mão            (2, -1)        2   102/200                0                98
+Aprendida no treino        (9, -2)        4   184/200               13                 3
+Pares de códigos (a, b) que aparecem nas duas classes: [(1, 1), (1, 2), (1, 3)]

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simulação local</title>
+  <link rel="stylesheet" href="feira.css">
+</head>
+<body><main>
+  <h1>Simulação local</h1>
+  <p>Nenhum dado foi registrado. Esta página apenas mostra a consulta que chegou no endereço.</p>
+  <p>Consulta recebida: <code id="consulta"></code></p>
+  <p>Use Voltar no navegador para editar o formulário.</p>
+  <script>
+    document.querySelector("#consulta").textContent = location.search || "(vazia)";
+  </script>
+</main></body>
+</html>

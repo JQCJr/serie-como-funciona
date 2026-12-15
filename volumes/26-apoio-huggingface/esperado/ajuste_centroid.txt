@@ -1,0 +1,6 @@
+centróides, sem treino | acerto no teste 83.3%
+   erro | 'Dá para reservar dois do mesmo liv': reserva -> devolucao
+   erro | 'Quando tenho que ir buscar o livro': retirada -> devolucao
+   erro | 'Vocês mandam o livro pelo correio?': retirada -> devolucao
+   erro | 'Onde fica a banca para pegar a enc': retirada -> pagamento
+   erro | 'Quando eu pago a reserva feita no ': pagamento -> retirada

@@ -1,0 +1,20 @@
+Treino: 128 | validação: 64 | cada teste: 128
+Valores singulares: 12.183223 e 0.243664
+Lambda   RMSE de validação (Wh)
+ 0.0000   1.967200
+ 0.0004   1.378350
+ 0.0010   1.098470
+ 0.0100   0.752094
+ 0.1000   0.720677
+Lambda escolhido: 0.1000
+Modelo              wA         wB      RMSE estreito   RMSE amplo (Wh)
+OLS limpo          2.00000    1.00000      0.000000     0.000000
+OLS perturbado     0.58579    2.41421      0.041486     2.053385
+Ridge escolhido    1.37670    1.38514      0.175291     0.752251
+Beta     condição de X    norma da mudança dos weights*
+ 1.00          1.000         0.040000
+ 0.20          5.000         0.200000
+ 0.05         20.000         0.800000
+ 0.02         50.000         2.000000
+ 0.00            inf         0.000000
+* Norma da diferença entre o vetor ajustado com erro e o ajustado sem erro.

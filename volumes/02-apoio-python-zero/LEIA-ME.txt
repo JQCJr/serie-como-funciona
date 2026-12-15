@@ -1,0 +1,9 @@
+Laboratório do guia "Python do zero" (Série Como funciona, volume 2).
+
+Cada arquivo tem o mesmo caminho impresso acima do código no PDF.
+Abra um terminal nesta pasta e execute, por exemplo:
+
+    cd ~/Downloads/apoio-python-zero
+    python3 aulas/01_imprimir.py
+
+Pastas: aulas, solucoes, projeto, oficinas. Testado com Python 3.13 e 3.15.

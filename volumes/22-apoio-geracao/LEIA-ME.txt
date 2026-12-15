@@ -1,0 +1,66 @@
+
+COMO FUNCIONA A GERAÇÃO DE IMAGENS? — LABORATÓRIO
+Série Como funciona, volume 22
+
+O que é
+Quatro geradores de pontos em um plano: uma gaussiana, um VAE, uma rede
+adversária e um modelo de difusão. Tudo em Python puro, sem instalar
+nada e sem rede. Cada ponto faz o papel de uma imagem.
+
+Para começar
+1. Extraia o ZIP e abra o Terminal na pasta apoio-geracao.
+2. Execute, um comando por vez. O número à direita é a página do volume.
+
+Gerar é sortear
+   python3 amostrar.py data                         8
+   python3 amostrar.py gaussian                     9
+
+Autoencoder variacional
+   python3 vae.py train                            13
+   python3 vae.py draw                             14
+   python3 vae.py beta                             15
+
+Redes adversárias
+   python3 gan.py train                            19
+   python3 gan.py draw                           20
+   python3 gan.py seeds                           21
+
+Difusão
+   python3 difusao.py noise                          25
+   python3 difusao.py train                        28
+   python3 difusao.py levels                         28
+   python3 difusao.py generate                          29
+   python3 difusao.py steps                         30
+   python3 difusao.py seeds                       32
+   python3 difusao.py seeds --hidden 7           33
+   python3 gan.py seeds --hidden 64              33
+
+O pedido como condição
+   python3 difusao.py guide                          38
+
+Prática
+   python3 conferir.py                               46
+   python3 gan.py draw --seed 4               47
+   python3 difusao.py generate --iterations 10000        47
+   python3 gan.py seeds --groups 2                48
+   python3 difusao.py exaggerate                       48
+
+Quanto tempo leva
+Os comandos de difusao.py treinam a rede a cada execução: cerca de
+6 segundos. O modo seeds treina oito redes: cerca de 50 segundos.
+gan.py seeds leva cerca de 9 segundos, ou 30 com 64 unidades.
+
+Convenções
+Um ponto é um par (x, y). Nos mapas de caracteres, o ponto final marca
+1 ou 2 pontos na mesma casa, a letra o marca de 3 a 7, e # marca 8 ou mais.
+Os sorteios usam o módulo random com semente fixa.
+
+As contas
+O arquivo conta.py refaz exp, log e o sorteio normal só com as quatro
+operações e a raiz quadrada. Com isso, a mesma semente dá a mesma
+saída em qualquer computador e em qualquer versão do Python 3.
+
+Limites do laboratório
+Os dados têm 2 números por exemplo; uma imagem tem milhões. As redes
+têm uma layer oculta. O pedido é o número de um grupo, e não um texto.
+Nada aqui gera imagens.

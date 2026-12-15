@@ -1,0 +1,6 @@
+generation_config do repositório: do_sample True | temperature 0.7
+   top_p 0.8 | top_k 20 | repetition_penalty 1.1
+à mão, com argmax          : ' sexta-feira, das 10h às 1'
+generate, do_sample=False  : ' sexta-feira, das 10h às 2'
+e repetition_penalty=1.0   : ' sexta-feira, das 10h às 1'
+mão = generate: False | mão = generate sem penalidade: True

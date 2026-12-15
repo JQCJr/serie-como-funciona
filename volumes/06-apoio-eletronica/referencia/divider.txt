@@ -1,0 +1,5 @@
+Vin = 3 V, R1 = 10 kΩ, R2 = 10 kΩ
+Sem carga:        ramo inferior       10 kΩ  Vout = 1,500 V  corrente em R1 = 150 µA
+RL =     10 kΩ:   ramo inferior        5 kΩ  Vout = 1,000 V  corrente em R1 = 200 µA  queda de 33,3%
+RL =      1 kΩ:   ramo inferior       909 Ω  Vout = 0,250 V  corrente em R1 = 275 µA  queda de 83,3%
+RL =      1 MΩ:   ramo inferior      9,9 kΩ  Vout = 1,493 V  corrente em R1 = 151 µA  queda de 0,5%

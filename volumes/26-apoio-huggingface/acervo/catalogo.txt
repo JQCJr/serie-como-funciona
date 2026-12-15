@@ -1,0 +1,33 @@
+# CAT | Catálogo da feira, junho de 2026 | vigente
+## CAT-001 | Mar, vento e papel
+Título 001, Mar, vento e papel. Poesia, 96 páginas. Poemas curtos sobre o litoral e o ofício de escrever.
+## CAT-002 | O mapa da praça
+Título 002, O mapa da praça. Ficção, 210 páginas. Romance sobre uma cidade pequena vista a partir de sua praça.
+## CAT-003 | Caderno de cores
+Título 003, Caderno de cores. Arte, 128 páginas. Exercícios de desenho e pintura para iniciantes.
+## CAT-004 | A ponte e o rio
+Título 004, A ponte e o rio. Ficção, 340 páginas. Três gerações de uma família de barqueiros.
+## CAT-005 | Contos da varanda
+Título 005, Contos da varanda. Ficção, 180 páginas. Doze contos passados em um mesmo prédio.
+## CAT-006 | O gato que contava
+Título 006, O gato que contava. Infantil, 48 páginas. Um gato ensina os números de um a dez.
+## CAT-007 | Bichos do quintal
+Título 007, Bichos do quintal. Infantil, 40 páginas. Insetos e pássaros de um jardim, com ilustrações.
+## CAT-008 | Versos de bolso
+Título 008, Versos de bolso. Poesia, 72 páginas. Antologia de sonetos brasileiros.
+## CAT-009 | Redes sem mistério
+Título 009, Redes sem mistério. Técnico, 420 páginas. Protocolos da internet explicados com exemplos.
+## CAT-010 | Python na prática
+Título 010, Python na prática. Técnico, 380 páginas. Programação para quem nunca programou.
+## CAT-011 | Estatística para curiosos
+Título 011, Estatística para curiosos. Técnico, 300 páginas. Média, variação e incerteza sem fórmulas longas.
+## CAT-012 | Cozinha de domingo
+Título 012, Cozinha de domingo. Culinária, 220 páginas. Receitas de almoço para a família.
+## CAT-013 | História da cidade
+Título 013, História da cidade. História, 460 páginas. Dois séculos de uma capital em mapas e fotografias.
+## CAT-014 | Cálculo sem pressa
+Título 014, Cálculo sem pressa. Técnico, 520 páginas. Derivadas e integrais com exemplos resolvidos.
+## CAT-015 | Viagem ao sertão
+Título 015, Viagem ao sertão. Viagem, 260 páginas. Relato de uma travessia a pé pelo interior.
+## CAT-016 | O jardim em vasos
+Título 016, O jardim em vasos. Jardinagem, 150 páginas. Como cultivar ervas e flores em apartamento.

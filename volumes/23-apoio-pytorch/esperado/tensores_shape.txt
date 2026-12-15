@@ -1,0 +1,9 @@
+t = torch.tensor([[1, 2, 3], [4, 5, 6]])
+shape (2, 3) | ndim 2 | numel 6 | dtype torch.int64 | device cpu
+com ponto decimal nos números (1.0, 2.0, ...): dtype torch.float32
+t[1]        -> [4, 5, 6]
+t[:, 0]     -> [1, 4]
+t.sum()     -> 21
+t.sum(dim=0) -> [5, 7, 9] | soma descendo as linhas, uma por coluna
+t.sum(dim=1) -> [6, 15] | soma ao longo da linha, uma por linha
+t @ t.T     -> [[14, 32], [32, 77]]

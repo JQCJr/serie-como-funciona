@@ -1,0 +1,14 @@
+repositório no cache:
+   models--sentence-transformers--paraphrase-multilingual-MiniLM-L12-v2
+refs/main -> e8f8c211226b | a pasta do commit em snapshots/
+arquivo | aponta para o blob | como o nome do blob foi calculado
+1_Pooling/config.json             | d1514c3162bb… (40 letras) | SHA-1 do git
+config.json                       | c06d5b49495f… (40 letras) | SHA-1 do git
+config_sentence_transformers.json | b974b349cb2d… (40 letras) | SHA-1 do git
+model.safetensors                 | eaa086f0ffee… (64 letras) | SHA-256 do conteúdo
+modules.json                      | f7640f94e81b… (40 letras) | SHA-1 do git
+sentence_bert_config.json         | 5fd104293895… (40 letras) | SHA-1 do git
+special_tokens_map.json           | 2ea7ad0e45a9… (40 letras) | SHA-1 do git
+tokenizer.json                    | 2c3387be7655… (64 letras) | SHA-256 do conteúdo
+tokenizer_config.json             | 3c1b565ae10a… (40 letras) | SHA-1 do git
+unigram.json                      | 71b44701d7ef… (64 letras) | SHA-256 do conteúdo

@@ -1,0 +1,5 @@
+Cópia 4 ms, cálculo 6 ms, 1 buffer(s).
+Imagem 1: cópia   0 a   4 ms, cálculo   4 a  10 ms
+Imagem 2: cópia  10 a  14 ms, cálculo  14 a  20 ms
+Imagem 3: cópia  20 a  24 ms, cálculo  24 a  30 ms
+Último resultado em 30 ms. Em série: 30 ms.

@@ -1,0 +1,4 @@
+$ python3 lab_silicio.py energy
+Trabalho A: 100 kW por 12 min = 20,0 kWh
+Trabalho B: 120 kW por 9 min = 18,0 kWh
+Por exemplo processado: 60 kW × 30 s = 1,8 MJ; ÷ 900 = 2,0 kJ

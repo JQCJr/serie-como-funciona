@@ -1,0 +1,8 @@
+Ruído de leitura com desvio 0.05 °C, 300 sorteios, regime original
+MAE mediano em A (°C)       1 ciclo   3 ciclos
+persistência                1.0745    0.6120
+estado aprendido            0.0534    0.0505
+janela de 2 atrasos         0.0647    0.0579
+janela de 1 atraso          0.0768    0.0834
+Atrasos escolhidos na validação: 1 atraso em 99, 2 atrasos em 201
+Desvio dos quatro weights da janela de 2 atrasos entre sorteios: 0.163 0.094 0.035 0.174

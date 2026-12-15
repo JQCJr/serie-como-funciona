@@ -1,0 +1,19 @@
+BANCOS DE DADOS E SQL — APOIO DO LABORATÓRIO
+Série Como funciona, volume 12
+
+Extraia em Downloads e trabalhe dentro da pasta:
+
+    cd ~/Downloads/apoio-bancos
+    python3 sql.py -f sql/agenda.sql
+    python3 sql.py "SELECT * FROM atividades;"
+
+sql.py                 roda SQL no arquivo feira.db e mostra o resultado em colunas
+sql/                   os arquivos de SQL das páginas
+agenda_bd.py           a agenda em três funções de Python
+exemplos/              os programas curtos da parte V
+solucoes/              a solução do desafio 2
+pessoas_novas.csv      três pessoas para importar
+verificar-guia.zsh     repete as conferências do guia em uma pasta temporária
+
+Nada precisa ser instalado: o módulo sqlite3 faz parte do Python.
+Para recomeçar, apague o arquivo feira.db e rode de novo os arquivos de sql/.

@@ -1,0 +1,11 @@
+Sensores(
+  (oculta): Linear(in_features=2, out_features=4, bias=True)
+  (saida): Linear(in_features=4, out_features=1, bias=True)
+)
+oculta.weight | shape (4, 2) | 8 números
+oculta.bias | shape (4,) | 4 números
+saida.weight | shape (1, 4) | 4 números
+saida.bias | shape (1,) | 1 número
+total de parâmetros: 17
+rede(x) para duas leituras -> [0.0208, 0.069] | shape (2, 1)
+weights iniciais da layer oculta entre -0.426 e 0.225 | limite do sorteio 1/raiz(2) = 0.707

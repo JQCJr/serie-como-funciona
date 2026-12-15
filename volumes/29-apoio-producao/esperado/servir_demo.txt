@@ -1,0 +1,19 @@
+GET /saude
+   200 {"ok": true, "versao": "1"}
+POST /classificar {"texto": "Vocês abrem no domingo?"}
+   200 {"tema": "horario", "confianca": 0.9928, "versao": "1"}
+POST /classificar {"texto": "Aceitam cartão?"}
+   200 {"tema": "pagamento", "confianca": 0.7747, "versao": "1"}
+POST /classificar {texto: sem aspas}
+   400 {"erro": "o corpo não é JSON"}
+POST /classificar {"mensagem": "campo errado"}
+   400 {"erro": "falta o campo texto"}
+POST /classificar {"texto": "xxxxxxxxxxxxx…xxxxxxxxxx"}
+   400 {"erro": "texto com mais de 500 caracteres"}
+registro, uma linha JSON por pedido, sem os tempos:
+   {"rota": "/saude", "status": 200}
+   {"rota": "/classificar", "status": 200, "tema": "horario", "confianca": 0.9928}
+   {"rota": "/classificar", "status": 200, "tema": "pagamento", "confianca": 0.7747}
+   {"rota": "/classificar", "status": 400}
+   {"rota": "/classificar", "status": 400}
+   {"rota": "/classificar", "status": 400}

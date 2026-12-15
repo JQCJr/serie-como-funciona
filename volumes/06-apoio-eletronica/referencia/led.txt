@@ -1,0 +1,2 @@
+Resistor calculado: 260 Ω. Valor comercial igual ou acima (série E12): 270 Ω.
+Com 270 Ω: corrente 4,81 mA, potência no resistor 6,26 mW, potência no LED 9,63 mW.

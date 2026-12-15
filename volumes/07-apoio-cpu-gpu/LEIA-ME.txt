@@ -1,0 +1,10 @@
+CPU E GPU — APOIO DO LABORATÓRIO
+Série Como funciona, volume 7
+
+Extraia em Downloads e, no Terminal:
+
+    cd ~/Downloads/apoio-cpu-gpu
+    python3 lab_chips.py
+
+O programa usa só a biblioteca padrão do Python 3.
+A pasta referencia traz as saídas obtidas na montagem do PDF, para comparação.

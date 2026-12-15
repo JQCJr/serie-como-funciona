@@ -1,0 +1,5 @@
+Repetições: 10000 | semente: 19 | sigma: 0.2 Wh
+Plano               DP teórico (Wh)   DP simulado (Wh)   Média prevista (Wh)
+Base                      0.282843           0.279692             0.998704
+Mais um conjunto          0.282843           0.279692             0.998704
+Mais um contraste         0.163299           0.162586             0.997578

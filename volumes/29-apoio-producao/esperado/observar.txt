@@ -1,0 +1,13 @@
+pedidos | confiança média | incertos (abaixo de 0.5) | temas mais atribuídos
+semana 1: 30 | 0.86 | 0.0% | reserva 6, horario 5, pagamento 5
+semana 2: 44 | 0.78 | 11.4% | horario 10, reserva 9, retirada 9
+   alerta: incertos subiram de 0.0% para 11.4%
+as perguntas novas, e o que o modelo respondeu:
+   Tem bicicletário?                      -> horario 0.30
+   Posso levar meu lanche?                -> retirada 0.91
+   Emprestam cadeira de rodas?            -> reserva 0.56
+   O estacionamento é pago?               -> pagamento 0.65
+   Qual linha de ônibus para em frente?   -> horario 0.69
+   Preciso de ingresso?                   -> retirada 0.84
+   Onde pego a segunda via da nota?       -> retirada 0.33
+   Tem sinal de wi-fi no segundo piso?    -> horario 0.51

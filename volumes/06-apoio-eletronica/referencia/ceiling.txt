@@ -1,0 +1,5 @@
+Memória: 2 GB/s. Aritmética: até 12 bilhões de operações/s. Transição em 6 operações/byte.
+1 operações/byte: memória permite 2, teto = 2 bilhões de operações/s (memória limita)
+4 operações/byte: memória permite 8, teto = 8 bilhões de operações/s (memória limita)
+6 operações/byte: memória permite 12, teto = 12 bilhões de operações/s (aritmética limita)
+10 operações/byte: memória permite 20, teto = 12 bilhões de operações/s (aritmética limita)

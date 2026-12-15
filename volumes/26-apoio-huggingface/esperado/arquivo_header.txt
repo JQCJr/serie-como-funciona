@@ -1,0 +1,14 @@
+paraphrase-multilingual-MiniLM-L12-v2
+   arquivo 470641600 bytes | cabeçalho 22456 bytes | 200 tensores
+   tipos {'I64': 1, 'F32': 199}
+   parâmetros: 117653760 | metadados: {'format': 'pt'}
+   embeddings.LayerNorm.bias | F32 | shape [384] | bytes 4096 a 5632
+   embeddings.LayerNorm.weight | F32 | shape [384] | bytes 5632 a 7168
+   embeddings.position_embeddings.weight | F32 | shape [512, 384] | bytes 7168 a 793600
+Qwen2.5-0.5B-Instruct
+   arquivo 988097824 bytes | cabeçalho 32280 bytes | 290 tensores
+   tipos {'BF16': 290}
+   parâmetros: 494032768 | metadados: {'format': 'pt'}
+   model.embed_tokens.weight | BF16 | shape [151936, 896] | bytes 0 a 272269312
+   model.layers.0.input_layernorm.weight | BF16 | shape [896] | bytes 272269312 a 272271104
+   model.layers.0.mlp.down_proj.weight | BF16 | shape [896, 4864] | bytes 272271104 a 280987392

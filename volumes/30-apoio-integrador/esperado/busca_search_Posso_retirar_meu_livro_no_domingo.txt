@@ -1,0 +1,4 @@
+pergunta | Posso retirar meu livro no domingo?
+  1 | REG-6 | 7.189 | Não há devolução de livros retirados.
+  2 | REG-3 | 6.316 | Os livros reservados podem ser retirados na banca até sexta-feir
+  3 | CAT-012 | 4.133 | Título 012, Cozinha de domingo. Culinária, 220 páginas. Receitas

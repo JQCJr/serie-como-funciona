@@ -1,0 +1,14 @@
+01	lab_calculo.py curve
+02	lab_calculo.py montecarlo
+03	lab_calculo.py taylor
+04	lab_calculo.py valley
+05	lab_calculo.py momentum
+06	lab_calculo.py newton
+07	lab_calculo.py gradient
+08	lab_calculo.py softmax
+09	lab_calculo.py descent
+10	lab_calculo.py descent --rate 0.75 --steps 6
+11	lab_calculo.py descent --rate 2 --steps 6
+12	lab_calculo.py project
+13	lab_calculo.py noise
+14	lab_calculo.py network

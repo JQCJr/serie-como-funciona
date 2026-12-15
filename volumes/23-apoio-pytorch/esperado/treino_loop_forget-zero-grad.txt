@@ -1,0 +1,10 @@
+sem zero_grad(): os gradientes de todos os passos se somam
+treino: 400 leituras | teste: 400 | batch 16 | 25 passos por epoch | Adam, lr 0.05
+epoch | loss no treino | acerto no treino
+1 | 0.5372 | 77.0%
+5 | 1.2773 | 83.7%
+10 | 0.9275 | 73.5%
+20 | 0.9126 | 78.8%
+40 | 1.4690 | 82.0%
+teste | loss 1.2522 | acerto 84.2%
+tempo de treino: 270 ms

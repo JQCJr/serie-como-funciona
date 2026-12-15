@@ -1,0 +1,16 @@
+EXPERIMENTO 9 · três classes, rede 2–8–3 com softmax, 160 pares de treino e 300 de validação
+passo | loss no treino | loss na validação | acertos na validação
+0 | 1.1785 | 1.1549 | 60/300
+50 | 0.2366 | 0.2749 | 276/300
+100 | 0.1369 | 0.1796 | 283/300
+200 | 0.0799 | 0.1222 | 289/300
+400 | 0.0497 | 0.0913 | 292/300
+800 | 0.0328 | 0.0732 | 295/300
+par [0.8, -0.7] | logits -6.0558 -6.7546 14.3906 | probabilidades 0.0000 0.0000 1.0000
+par [0.1, 0.05] | logits 1.3117 -3.0694 0.4212 | probabilidades 0.7028 0.0088 0.2884
+par [0.05, -0.02] | logits -0.2600 -1.3912 0.6601 | probabilidades 0.2609 0.0842 0.6549
+confusion matrix na validação, linhas = classe real
+   83   0   5
+    0  76   0
+    0   0 136
+[código de saída 0]

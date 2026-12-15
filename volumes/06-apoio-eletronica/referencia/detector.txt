@@ -1,0 +1,2 @@
+Janela A: média 0,750, pico 1,000, códigos (3, 4), acumulador 0 -> 6 -> 2, saída alta
+Janela B: média 0,250, pico 0,750, códigos (1, 3), acumulador 0 -> 2 -> -1, saída baixa

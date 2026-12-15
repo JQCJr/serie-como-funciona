@@ -1,0 +1,15 @@
+Derivadas iniciais em b, w, v e c
+b: analítica=-0.50000000, central=-0.50000000, diferença=1.89e-11
+w: analítica=-1.15000000, central=-1.15000000, diferença=4.46e-11
+v: analítica=-0.90000000, central=-0.90000000, diferença=6.29e-11
+c: analítica=0.60000000, central=0.60000000, diferença=2.16e-11
+Taxa 0.02, MAE na validação 0.248304 Wh
+Taxa 0.08, MAE na validação 0.213574 Wh
+Taxa 0.20, MAE na validação 0.145072 Wh
+Taxa escolhida: 0.2 Weights: (-0.071795, 4.090782, 2.064661, 0.193433)
+Parábola ajustada, coeficientes (a, b, c): (2.0, 3.0, 0.5)
+Validação nos quatro tempos | MAE de energia (Wh)
+reta | 0.500000
+rede | 0.145072
+parabola | 0.000000
+Anote o modelo com menor MAE e o valor. Para abrir o teste, repita o comando acrescentando --test e o nome anotado.

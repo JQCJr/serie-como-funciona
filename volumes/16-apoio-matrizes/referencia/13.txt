@@ -1,0 +1,16 @@
+== autovalores
+Covariância amostral dos quatro ciclos: ((3.3333, 2.6667), (2.6667, 3.3333))
+Autovalores pela equação do segundo grau: 6.0000 e 0.6667
+Autovalores da hessiana da bancada: 1.8047 e 0.8619
+Iteração de potência na covariância, partindo de (1, 0)
+passo   direção                estimativa do autovalor
+   1    (0.78087, 0.62470)   5.93496
+   2    (0.71578, 0.69832)   5.99919
+   3    (0.70808, 0.70614)   5.99999
+   4    (0.70721, 0.70700)   6.00000
+   5    (0.70712, 0.70709)   6.00000
+   6    (0.70711, 0.70711)   6.00000
+   7    (0.70711, 0.70711)   6.00000
+   8    (0.70711, 0.70711)   6.00000
+Treino do laboratório 1: raízes dos autovalores de X^T X: 12.183223 e 0.243664
+Iteração de potência em X^T X, três passos: direção (0.70711, 0.70711), raiz da estimativa 12.183223

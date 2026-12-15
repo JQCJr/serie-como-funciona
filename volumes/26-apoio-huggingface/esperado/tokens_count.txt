@@ -1,0 +1,4 @@
+o acervo da feira: 46 trechos, 754 palavras, 4364 caracteres
+tokenizer | tokens | tokens por palavra | caracteres por token
+Qwen2.5 | 1446 | 1.92 | 3.02
+MiniLM | 1151 | 1.53 | 3.79

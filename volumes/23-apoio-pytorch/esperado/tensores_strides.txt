@@ -1,0 +1,14 @@
+x = torch.arange(12).reshape(3, 4)
+     0  1  2  3
+     4  5  6  7
+     8  9 10 11
+x   | shape (3, 4) | stride (4, 1) | contíguo True
+x.T | shape (4, 3) | stride (1, 4) | contíguo False
+x.T usa a mesma memória que x: True
+x.view(2, 6) | stride (6, 1) | mesma memória True
+x.T.view(12) -> RuntimeError:
+    view size is not compatible with input tensor's size and stride (at
+    least one dimension spans across two contiguous subspaces). Use
+    .reshape(...) instead.
+x.T.reshape(12) -> [0, 4, 8, 1, 5, 9, 2, 6, 10, 3, 7, 11] | mesma memória False
+depois de v[0, 0] = 100, x[0, 0] vale 100

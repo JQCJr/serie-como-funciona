@@ -1,0 +1,10 @@
+ESTATÍSTICA — APOIO DO LABORATÓRIO
+Série Como funciona, volume 15
+
+Extraia em Downloads e, no Terminal:
+
+    cd ~/Downloads/apoio-estatistica
+    python3 lab_estatistica.py --help
+
+Os programas usam só a biblioteca padrão do Python 3.
+A pasta referencia traz as saídas obtidas na montagem do PDF. O arquivo comandos.txt diz que comando gerou cada uma.

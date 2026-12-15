@@ -1,0 +1,4 @@
+HF_HUB_OFFLINE=1, modelo que está no cache:
+   tokenizer carregado: 250002 tokens
+HF_HUB_OFFLINE=1, modelo que nunca foi baixado:
+   sentence-transformers/all-MiniLM-L6-v2: fora do cache. Rode antes: python3 hub.py download

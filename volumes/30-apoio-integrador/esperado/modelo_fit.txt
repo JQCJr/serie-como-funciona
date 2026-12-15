@@ -1,0 +1,4 @@
+loss no treino | 0.2464 | na validação | 0.2934
+weights | bias -1.889 | paginas +1.816 | preco +1.469 | site -2.615
+weights | Infantil +0.748 | Poesia -0.825 | Técnico +0.245
+gravado | modelo.json, ainda sem limiar

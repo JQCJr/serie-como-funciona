@@ -1,0 +1,3 @@
+$ python3 lab_silicio.py film
+Deposição por layer atômica: 50 ciclos × 0,10 nm = 5,0 nm
+Abertura numérica de 0,33 para 0,55: dimensão mínima × 0,60

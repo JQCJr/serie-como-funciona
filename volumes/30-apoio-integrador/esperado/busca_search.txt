@@ -1,0 +1,4 @@
+pergunta | Até quando posso retirar o que reservei?
+  1 | REG-3 | 6.149 | Os livros reservados podem ser retirados na banca até sexta-feir
+  2 | REG-4 | 5.366 | Vencido o prazo de retirada, o exemplar retorna ao estoque e a r
+  3 | REG-11 | 4.778 | A feira não faz entrega em domicílio. Toda reserva é retirada na

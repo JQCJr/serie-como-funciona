@@ -1,0 +1,7 @@
+Página A: falta   residentes: A
+Página B: falta   residentes: A B
+Página C: falta   residentes: B C
+Página A: falta   residentes: C A
+Página B: falta   residentes: A B
+Página C: falta   residentes: B C
+Faltas: 6 em 6 referências, 2 quadros, LRU.

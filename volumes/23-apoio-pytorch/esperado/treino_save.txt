@@ -1,0 +1,6 @@
+state_dict: oculta.weight (8, 2), oculta.bias (8,), saida.weight (1, 8), saida.bias (1,)
+torch.save gravou 2461 bytes
+mesmas saídas depois de carregar: True
+arquivo com um objeto Python a mais, weights_only=True -> UnpicklingError:
+    Unsupported global: GLOBAL fractions.Fraction was not an allowed
+    global by default

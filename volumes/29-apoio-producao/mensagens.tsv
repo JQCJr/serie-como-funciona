@@ -1,0 +1,85 @@
+conjunto	tema	mensagem
+treino	horario	Que horas a feira abre amanhã?
+treino	horario	Vocês funcionam no domingo?
+treino	horario	Até que horas posso chegar hoje?
+treino	horario	A feira fecha para o almoço?
+treino	horario	Qual é o horário de funcionamento no sábado?
+treino	horario	Abre cedo durante a semana?
+treino	horario	Posso ir às 19h ou já vai estar fechado?
+treino	horario	Em que dias da semana a feira funciona?
+treino	horario	Segunda-feira tem feira?
+teste	horario	A feira fica aberta até tarde?
+teste	horario	Domingo dá para visitar?
+teste	horario	Vocês abrem às dez?
+teste	horario	Qual o último horário de entrada?
+teste	horario	Na sexta vocês fecham mais cedo?
+treino	reserva	Quero reservar um livro, como faço?
+treino	reserva	Dá para reservar pelo site?
+treino	reserva	Posso separar três exemplares do mesmo título?
+treino	reserva	Como garanto um exemplar antes de acabar?
+treino	reserva	A reserva pode ser feita por telefone?
+treino	reserva	Quantos livros iguais eu consigo reservar?
+treino	reserva	Gostaria de deixar um título separado para mim.
+treino	reserva	Preciso de cadastro para fazer uma reserva?
+treino	reserva	Consigo reservar na banca mesmo?
+teste	reserva	Quero guardar um livro para comprar depois.
+teste	reserva	Tem limite de reserva por pessoa?
+teste	reserva	Como separo um exemplar pela internet?
+teste	reserva	Dá para reservar dois do mesmo livro?
+teste	reserva	Posso pedir para segurarem um título para mim?
+treino	retirada	Até quando posso buscar meu livro reservado?
+treino	retirada	Onde eu pego a minha reserva?
+treino	retirada	Esqueci de retirar o livro, e agora?
+treino	retirada	Preciso levar o comprovante para retirar?
+treino	retirada	Outra pessoa pode buscar a reserva por mim?
+treino	retirada	Qual o prazo para retirar o que reservei?
+treino	retirada	Vocês entregam em casa?
+treino	retirada	Perdi o prazo de retirada, a reserva cancela?
+treino	retirada	Posso retirar a encomenda no sábado?
+teste	retirada	Quando tenho que ir buscar o livro separado?
+teste	retirada	O que acontece se eu não buscar a reserva?
+teste	retirada	Vocês mandam o livro pelo correio?
+teste	retirada	Onde fica a banca para pegar a encomenda?
+teste	retirada	Meu irmão pode retirar no meu lugar?
+treino	pagamento	Aceitam cartão de crédito?
+treino	pagamento	Posso pagar com Pix?
+treino	pagamento	A reserva pelo site é paga na hora?
+treino	pagamento	Dá para pagar só quando for buscar?
+treino	pagamento	Vocês aceitam dinheiro?
+treino	pagamento	Posso parcelar a compra?
+treino	pagamento	Qual a forma de pagamento na banca?
+treino	pagamento	Aceitam cartão de débito?
+treino	pagamento	O pagamento é feito antes ou depois?
+teste	pagamento	Tem Pix na banca?
+teste	pagamento	Posso pagar em espécie?
+teste	pagamento	Quando eu pago a reserva feita no site?
+teste	pagamento	Vocês passam cartão?
+teste	pagamento	Dá para dividir no cartão?
+treino	devolucao	Posso devolver um livro que já comprei?
+treino	devolucao	O livro veio com páginas soltas, vocês trocam?
+treino	devolucao	Comprei errado, dá para trocar?
+treino	devolucao	O exemplar veio com defeito de impressão.
+treino	devolucao	Quero meu dinheiro de volta.
+treino	devolucao	A capa chegou rasgada, o que faço?
+treino	devolucao	Vocês aceitam troca de livro?
+treino	devolucao	Me arrependi da compra, posso desfazer?
+treino	devolucao	O livro tem páginas em branco, tem substituição?
+teste	devolucao	Dá para devolver o livro retirado ontem?
+teste	devolucao	A encadernação descolou, vocês substituem?
+teste	devolucao	Não gostei do livro, posso trocar?
+teste	devolucao	Recebo o valor de volta se o livro vier com problema?
+teste	devolucao	Faltam páginas no meu exemplar.
+treino	desconto	Estudante tem desconto?
+treino	desconto	Professor paga menos?
+treino	desconto	Qual o desconto para estudantes?
+treino	desconto	O desconto vale junto com a promoção?
+treino	desconto	Preciso de carteirinha para ter desconto?
+treino	desconto	Tem algum abatimento para professores?
+treino	desconto	Quanto é o desconto de estudante?
+treino	desconto	Vocês dão desconto para quem é da escola?
+treino	desconto	O desconto soma com outras ofertas?
+teste	desconto	Sou professora, tenho algum desconto?
+teste	desconto	Universitário paga meia?
+teste	desconto	Que comprovante preciso para o desconto?
+teste	desconto	O desconto de estudante acumula com a promoção do dia?
+teste	desconto	Existe preço especial para alunos?

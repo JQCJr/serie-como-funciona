@@ -1,0 +1,7 @@
+Qwen2.5 | vocabulário de 151665 tokens
+   pt | 20 tokens | A|·fe|ira|·abre|·de|·segunda|·a|·sábado|,|·das|·|1|0|h|·às|·|1|8|h|.
+   en | 17 tokens | The|·fair|·opens|·Monday|·to|·Saturday|,|·from|·|1|0|am|·to|·|6|pm|.
+MiniLM | vocabulário de 250002 tokens
+   pt | 15 tokens | ▁A|▁feira|▁abre|▁de|▁segunda|▁a|▁sábado|,|▁das|▁10|h|▁às|▁18|h|.
+   en | 15 tokens | ▁The|▁fair|▁open|s|▁Monday|▁to|▁Saturday|,|▁from|▁10|am|▁to|▁6|pm|.
+Qwen2.5, os tokens como estão no vocabulário: ['Ãł', 's', 'ĠsÃ¡bado']

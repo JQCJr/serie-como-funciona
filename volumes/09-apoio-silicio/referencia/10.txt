@@ -1,0 +1,5 @@
+$ python3 lab_silicio.py network
+8 portas de 400 Gb/s para os nós: 3,2 Tb/s
+4 subidas de 400 Gb/s: 1,6 Tb/s
+Razão de sobreassinatura: 2:1
+Uma porta de 400 Gb/s transporta até 50 GB/s

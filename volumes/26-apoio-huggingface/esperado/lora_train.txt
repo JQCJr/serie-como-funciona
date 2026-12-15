@@ -1,0 +1,8 @@
+LoRA com r = 8 | 149766 parâmetros treináveis | dispositivo cpu
+epoch 1 | loss no treino 1.6757 | acerto no teste 70.0%
+epoch 2 | loss no treino 0.7443 | acerto no teste 86.7%
+epoch 4 | loss no treino 0.1038 | acerto no teste 93.3%
+epoch 8 | loss no treino 0.0053 | acerto no teste 96.7%
+tempo do ajuste: 5.1 s
+   erro | 'Faltam páginas no meu exemplar.': devolucao -> retirada
+adaptador gravado: 50 tensores, 0.62 MB | o modelo inteiro ocupa 470.6 MB

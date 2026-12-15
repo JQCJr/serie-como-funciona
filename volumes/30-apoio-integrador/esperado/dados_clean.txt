@@ -1,0 +1,6 @@
+gênero consertado | 2
+preço consertado | 2
+repetida, removida | 6
+sem conserto, removida | 5
+linhas gravadas | 600
+resumo SHA-256 | 575dccc8fad1545e | igual ao do volume 18: True

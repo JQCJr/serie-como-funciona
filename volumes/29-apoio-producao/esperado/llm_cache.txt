@@ -1,0 +1,4 @@
+48 tokens gerados, sem sorteio | dispositivo cpu
+KV cache ligado | 3952 ms
+KV cache desligado | 14203 ms
+os mesmos tokens nos dois casos: True

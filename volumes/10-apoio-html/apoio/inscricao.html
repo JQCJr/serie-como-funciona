@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inscrição na oficina</title>
+  <link rel="stylesheet" href="feira.css">
+</head>
+<body><main>
+  <h1>Inscrição na oficina</h1>
+  <form action="/inscricao" method="post">
+    <label class="campo" for="nome">Nome</label>
+    <input id="nome" name="nome" autocomplete="name" required>
+    <label class="campo" for="oficina">Oficina</label>
+    <select id="oficina" name="oficina">
+      <option value="capas">Oficina de capas</option>
+      <option value="contos">Leitura de contos</option>
+    </select>
+    <p><button type="submit">Enviar inscrição</button></p>
+  </form>
+</main></body>
+</html>

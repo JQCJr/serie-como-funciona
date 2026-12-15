@@ -1,0 +1,2 @@
+12 bits, 4096 códigos, faixa de 0 a 3,3 V, degrau de 806 µV
+ 1,000 V -> código 1241  (faixa de 0,9998 a 1,0006 V)

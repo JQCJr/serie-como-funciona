@@ -1,0 +1,6 @@
+64 blocos de 32 páginas, regravação aleatória, coleta do bloco com menos páginas válidas.
+Ocupação  escritas do host  programações na NAND  amplificação  apagamentos
+    0.50             20480                 25558          1.25          769
+    0.70             28660                 54888          1.92         1698
+    0.80             32760                 93403          2.85         2908
+    0.90             36860                222926          6.05         6962

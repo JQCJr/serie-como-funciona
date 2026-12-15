@@ -1,0 +1,4 @@
+46 trechos | 36 perguntas | o mesmo modelo da busca da feira, sem sentence-transformers
+método | mesmas palavras | outras palavras | nome ou código | todas | acerto no 1º | MRR
+modelo real | 1.0000 | 0.5714 | 0.7000 | 0.7500 | 0.6111 | 0.7035
+sem acerto entre os 3 | P02 P04 P06 P12 P13 P14 C03 C06 C07
