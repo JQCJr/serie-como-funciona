@@ -1,0 +1,5 @@
+{
+ "volume": 11,
+ "checks": [],
+ "script": "verificar-guia.zsh"
+}

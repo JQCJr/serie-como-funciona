@@ -1,0 +1,415 @@
+{
+ "volume": 9,
+ "checks": [
+  {
+   "pagina": "",
+   "cmd": "python3 lab_silicio.py wafer",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "Wafer de 300 mm, die de 30,0 × 20,0 mm (600 mm²)",
+    "Teto por área: 117,8 dies",
+    "Retângulos inteiros, com rua de 0,10 mm e exclusão de borda de 3 mm: 90",
+    "Perda em relação ao teto: 24%"
+   ]
+  },
+  {
+   "pagina": "",
+   "cmd": "python3 lab_silicio.py yield",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "Modelo de Poisson, D = 0,10 defeito/cm²",
+    "  área 4,0 cm²: Y = exp(−0,40) = 67,0%",
+    "  área 2,0 cm²: Y = exp(−0,20) = 81,9%",
+    "  2 dies de 2,0 cm² bons ao acaso: 67,0%; com dies testados antes da montagem, cada um tem 81,9%"
+   ]
+  },
+  {
+   "pagina": "",
+   "cmd": "python3 lab_silicio.py wire",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "RC = 200 Ω × 50 fF = 10,0 ps",
+    "Queda = 3,0 A × 8,0 mΩ = 24,0 mV, ou 3,0% de 0,80 V",
+    "Energia em 50 fF a 0,80 V: 16,0 fJ; com o dobro da capacitância, 32,0 fJ"
+   ]
+  },
+  {
+   "pagina": "",
+   "cmd": "python3 lab_silicio.py film",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "Deposição por layer atômica: 50 ciclos × 0,10 nm = 5,0 nm",
+    "Abertura numérica de 0,33 para 0,55: dimensão mínima × 0,60"
+   ]
+  },
+  {
+   "pagina": "",
+   "cmd": "python3 lab_silicio.py thermal",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "ΔT = 500 W × 0,08 °C/W = 40,0 °C entre junction e fluido"
+   ]
+  },
+  {
+   "pagina": "",
+   "cmd": "python3 lab_silicio.py busbar",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "200 A em 0,50 mΩ: queda de 0,10 V, dissipação de 20 W",
+    "400 A em 0,50 mΩ: queda de 0,20 V, dissipação de 80 W",
+    "Mesma potência em outra tensão: 1.000 W ÷ 0,80 V = 1.250 A; ÷ 54 V = 18,5 A"
+   ]
+  },
+  {
+   "pagina": "",
+   "cmd": "python3 lab_silicio.py converter",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "Saída de 90 kW com eficiência de 95%: entrada de 94,74 kW, perda de 4,74 kW"
+   ]
+  },
+  {
+   "pagina": "",
+   "cmd": "python3 lab_silicio.py flow",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "Água retirando 100 kW com aquecimento de 10 °C: 2,39 kg/s, cerca de 144 L/min",
+    "Com metade do aquecimento (5 °C): 4,78 kg/s, cerca de 287 L/min"
+   ]
+  },
+  {
+   "pagina": "",
+   "cmd": "python3 lab_silicio.py supplies",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "5 módulos de 20 kW; com um indisponível, restam 80 kW",
+    "  carga de 75 kW: cabe",
+    "  carga de 85 kW: excede a capacidade restante"
+   ]
+  },
+  {
+   "pagina": "",
+   "cmd": "python3 lab_silicio.py network",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "8 portas de 400 Gb/s para os nós: 3,2 Tb/s",
+    "4 subidas de 400 Gb/s: 1,6 Tb/s",
+    "Razão de sobreassinatura: 2:1",
+    "Uma porta de 400 Gb/s transporta até 50 GB/s"
+   ]
+  },
+  {
+   "pagina": "",
+   "cmd": "python3 lab_silicio.py inventory",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "18 bandejas × 4 GPUs = 72 GPUs; 18 × 2 CPUs = 36 CPUs",
+    "Memória das GPUs: 72 × 288 GB = 20.736 GB = 20,736 TB"
+   ]
+  },
+  {
+   "pagina": "",
+   "cmd": "python3 lab_silicio.py lot",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "Meta: pelo menos 72 aprovações, com 90% de chance por montagem",
+    "Pelo valor esperado: 72/0,90 = 80,0 montagens",
+    "  80 montagens: chance de 59,27%",
+    "  84 montagens: chance de 92,59%",
+    "  85 montagens: chance de 95,77%",
+    "Menor número de montagens com chance de pelo menos 95%: 85"
+   ]
+  },
+  {
+   "pagina": "",
+   "cmd": "python3 lab_silicio.py energy",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "Trabalho A: 100 kW por 12 min = 20,0 kWh",
+    "Trabalho B: 120 kW por 9 min = 18,0 kWh",
+    "Por exemplo processado: 60 kW × 30 s = 1,8 MJ; ÷ 900 = 2,0 kJ"
+   ]
+  },
+  {
+   "pagina": "",
+   "cmd": "python3 lab_silicio.py step",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "Ler memória: 40 ms",
+    "Calcular: 40 ms",
+    "Enviar: 40 ms",
+    "Tudo em série: 120 ms",
+    "Leitura e cálculo sobrepostos, envio ao final: 80 ms",
+    "Com o dobro do pico aritmético, mesma sobreposição: 80 ms"
+   ]
+  },
+  {
+   "pagina": "",
+   "cmd": "python3 lab_silicio.py wafer --width 26 --height 33",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "Wafer de 300 mm, die de 26,0 × 33,0 mm (858 mm²)",
+    "Teto por área: 82,4 dies",
+    "Retângulos inteiros, com rua de 0,10 mm e exclusão de borda de 3 mm: 64",
+    "Perda em relação ao teto: 22%"
+   ]
+  },
+  {
+   "pagina": "",
+   "cmd": "python3 lab_silicio.py yield --defects 0.2 --areas 6 1.5",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "Modelo de Poisson, D = 0,20 defeito/cm²",
+    "  área 6,0 cm²: Y = exp(−1,20) = 30,1%",
+    "  área 1,5 cm²: Y = exp(−0,30) = 74,1%",
+    "  4 dies de 1,5 cm² bons ao acaso: 30,1%; com dies testados antes da montagem, cada um tem 74,1%"
+   ]
+  },
+  {
+   "pagina": "",
+   "cmd": "python3 lab_silicio.py lot --target 36 --pass-rate 0.92 --starts 39 40 41 42",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "Meta: pelo menos 36 aprovações, com 92% de chance por montagem",
+    "Pelo valor esperado: 36/0,92 = 39,1 montagens",
+    "  39 montagens: chance de 61,94%",
+    "  40 montagens: chance de 78,68%",
+    "  41 montagens: chance de 89,40%",
+    "  42 montagens: chance de 95,25%",
+    "Menor número de montagens com chance de pelo menos 95%: 42"
+   ]
+  },
+  {
+   "pagina": "",
+   "cmd": "python3 lab_silicio.py flow --heat 130 --delta 12",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "Água retirando 130 kW com aquecimento de 12 °C: 2,59 kg/s, cerca de 156 L/min",
+    "Com metade do aquecimento (6 °C): 5,18 kg/s, cerca de 311 L/min"
+   ]
+  },
+  {
+   "pagina": "",
+   "cmd": "python3 lab_silicio.py supplies --modules 6 --each 33 --loads 150 170",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "6 módulos de 33 kW; com um indisponível, restam 165 kW",
+    "  carga de 150 kW: cabe",
+    "  carga de 170 kW: excede a capacidade restante"
+   ]
+  },
+  {
+   "pagina": "",
+   "cmd": "python3 lab_silicio.py step --read 120 --operations 9 --send 6",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "Ler memória: 60 ms",
+    "Calcular: 30 ms",
+    "Enviar: 60 ms",
+    "Tudo em série: 150 ms",
+    "Leitura e cálculo sobrepostos, envio ao final: 120 ms",
+    "Com o dobro do pico aritmético, mesma sobreposição: 120 ms"
+   ]
+  },
+  {
+   "pagina": "",
+   "cmd": "python3 lab_silicio.py wafer --width 24.5 --height 24.5",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "Wafer de 300 mm, die de 24,5 × 24,5 mm (600 mm²)",
+    "Teto por área: 117,8 dies",
+    "Retângulos inteiros, com rua de 0,10 mm e exclusão de borda de 3 mm: 89",
+    "Perda em relação ao teto: 24%"
+   ]
+  }
+ ]
+}

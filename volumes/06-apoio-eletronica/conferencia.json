@@ -1,0 +1,356 @@
+{
+ "volume": 6,
+ "checks": [
+  {
+   "pagina": "",
+   "cmd": "python3 lab_eletronica.py adc",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "3 bits, 8 códigos, faixa de 0 a 1 V, degrau de 125 mV",
+    " 0,000 V -> código    0  (faixa de 0,0000 a 0,1250 V)",
+    " 0,300 V -> código    2  (faixa de 0,2500 a 0,3750 V)",
+    " 0,620 V -> código    4  (faixa de 0,5000 a 0,6250 V)",
+    " 0,990 V -> código    7  (faixa de 0,8750 a 1,0000 V)",
+    " 1,200 V -> código    7  (faixa de 0,8750 a 1,0000 V)"
+   ]
+  },
+  {
+   "pagina": "",
+   "cmd": "python3 lab_eletronica.py adc --bits 12 --vref 3.3 --v 1.0",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "12 bits, 4096 códigos, faixa de 0 a 3,3 V, degrau de 806 µV",
+    " 1,000 V -> código 1241  (faixa de 0,9998 a 1,0006 V)"
+   ]
+  },
+  {
+   "pagina": "",
+   "cmd": "python3 lab_eletronica.py alias",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "Sampling 8000 Hz, limite de Nyquist 4000 Hz, tom de 5000 Hz",
+    "Frequência aparente: 3000 Hz",
+    "n   tom original   tom aparente",
+    "0   +1,0000        +1,0000",
+    "1   -0,7071        -0,7071",
+    "2   +0,0000        +0,0000",
+    "3   +0,7071        +0,7071",
+    "4   -1,0000        -1,0000",
+    "5   +0,7071        +0,7071",
+    "6   +0,0000        +0,0000",
+    "7   -0,7071        -0,7071"
+   ]
+  },
+  {
+   "pagina": "",
+   "cmd": "python3 lab_eletronica.py buck",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "Vin 5 V, Vout 1,2 V, L 10 µH, 1 MHz, carga 0,5 A",
+    "Fração ligada D = 0,240. Chave superior ligada por 240 ns de cada 1 µs.",
+    "Subida: 380 kA/s. Descida: 120 kA/s.",
+    "Ondulação de corrente, pico a pico: 91,2 mA",
+    "Simulação de 4 ciclos: mínimo 0,4544 A, máximo 0,5456 A, média 0,5000 A"
+   ]
+  },
+  {
+   "pagina": "",
+   "cmd": "python3 lab_eletronica.py ceiling",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "Memória: 2 GB/s. Aritmética: até 12 bilhões de operações/s. Transição em 6 operações/byte.",
+    "1 operações/byte: memória permite 2, teto = 2 bilhões de operações/s (memória limita)",
+    "4 operações/byte: memória permite 8, teto = 8 bilhões de operações/s (memória limita)",
+    "6 operações/byte: memória permite 12, teto = 12 bilhões de operações/s (aritmética limita)",
+    "10 operações/byte: memória permite 20, teto = 12 bilhões de operações/s (aritmética limita)"
+   ]
+  },
+  {
+   "pagina": "",
+   "cmd": "python3 lab_eletronica.py decoupling",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "Déficit de 0,2 A durante 1 µs",
+    "C =   10 µF: queda de 20 mV",
+    "C =    1 µF: queda de 200 mV",
+    "C =  100 µF: queda de 2 mV"
+   ]
+  },
+  {
+   "pagina": "",
+   "cmd": "python3 lab_eletronica.py detector",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "Janela A: média 0,750, pico 1,000, códigos (3, 4), acumulador 0 -> 6 -> 2, saída alta",
+    "Janela B: média 0,250, pico 0,750, códigos (1, 3), acumulador 0 -> 2 -> -1, saída baixa"
+   ]
+  },
+  {
+   "pagina": "",
+   "cmd": "python3 lab_eletronica.py divider",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "Vin = 3 V, R1 = 10 kΩ, R2 = 10 kΩ",
+    "Sem carga:        ramo inferior       10 kΩ  Vout = 1,500 V  corrente em R1 = 150 µA",
+    "RL =     10 kΩ:   ramo inferior        5 kΩ  Vout = 1,000 V  corrente em R1 = 200 µA  queda de 33,3%",
+    "RL =      1 kΩ:   ramo inferior       909 Ω  Vout = 0,250 V  corrente em R1 = 275 µA  queda de 83,3%",
+    "RL =      1 MΩ:   ramo inferior      9,9 kΩ  Vout = 1,493 V  corrente em R1 = 151 µA  queda de 0,5%"
+   ]
+  },
+  {
+   "pagina": "",
+   "cmd": "python3 lab_eletronica.py led",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "Resistor calculado: 260 Ω. Valor comercial igual ou acima (série E12): 270 Ω.",
+    "Com 270 Ω: corrente 4,81 mA, potência no resistor 6,26 mW, potência no LED 9,63 mW."
+   ]
+  },
+  {
+   "pagina": "",
+   "cmd": "python3 lab_eletronica.py led --v 3.0 --vf 2.0 --i 0.003",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "Resistor calculado: 333 Ω. Valor comercial igual ou acima (série E12): 390 Ω.",
+    "Com 390 Ω: corrente 2,56 mA, potência no resistor 2,56 mW, potência no LED 5,13 mW."
+   ]
+  },
+  {
+   "pagina": "",
+   "cmd": "python3 lab_eletronica.py mac",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "Início: acumulador = 0",
+    "+ (2) × (3) = +6  ->  acumulador = 6",
+    "+ (-1) × (4) = -4  ->  acumulador = 2",
+    "Valor real representado, escala 0,125: 0,25",
+    "Com bias -3: -1. Depois de ReLU: 0"
+   ]
+  },
+  {
+   "pagina": "",
+   "cmd": "python3 lab_eletronica.py nand",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "A B | Y | rede que conduz",
+    "0 0 | 1 | pMOS de A e pMOS de B, até a alimentação",
+    "0 1 | 1 | pMOS de A, até a alimentação",
+    "1 0 | 1 | pMOS de B, até a alimentação",
+    "1 1 | 0 | dois nMOS em série, até o retorno"
+   ]
+  },
+  {
+   "pagina": "",
+   "cmd": "python3 lab_eletronica.py pdm",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "Nível +0,5 em uma escala de -1 a 1",
+    "Fluxo PDM: 0111011101110111011101110111011101110111011101110111011101110111",
+    "Uns: 48 de 64 (75,0%)",
+    "Amostras PCM, blocos de 16 bits: +0,500 +0,500 +0,500 +0,500",
+    "Seno de amplitude 0,8, um ciclo em 256 bits, blocos de 32: +0,25 +0,75 +0,69 +0,31 -0,31 -0,69 -0,75 -0,25"
+   ]
+  },
+  {
+   "pagina": "",
+   "cmd": "python3 lab_eletronica.py power",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "C comutável 1 µF, frequência 2 GHz, atividade 0,1",
+    "V = 0,80 V: energia por transição completa 640 nJ, potência dinâmica 128,0 W (1,00 × a primeira)",
+    "V = 1,00 V: energia por transição completa 1 µJ, potência dinâmica 200,0 W (1,56 × a primeira)"
+   ]
+  },
+  {
+   "pagina": "",
+   "cmd": "python3 lab_eletronica.py rc",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "R = 10 kΩ, C = 1 µF, constante de tempo = 10 ms",
+    "t = 0 τ =      0 s   Vc = 0,000 V   (  0,0% do final)   corrente = 300 µA",
+    "t = 1 τ =    10 ms   Vc = 1,896 V   ( 63,2% do final)   corrente = 110 µA",
+    "t = 2 τ =    20 ms   Vc = 2,594 V   ( 86,5% do final)   corrente = 40,6 µA",
+    "t = 3 τ =    30 ms   Vc = 2,851 V   ( 95,0% do final)   corrente = 14,9 µA",
+    "t = 5 τ =    50 ms   Vc = 2,980 V   ( 99,3% do final)   corrente = 2,02 µA",
+    "Descarga a partir de 3 V: após 1 τ restam 1,104 V."
+   ]
+  },
+  {
+   "pagina": "",
+   "cmd": "python3 lab_eletronica.py train",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "200 janelas sintéticas para treino e 200 para teste, metade anormais. Códigos de 0 a 4.",
+    "Regra                      weights     limiar   acertos   alarmes falsos   falhas perdidas",
+    "Escolhida à mão            (2, -1)        2   101/200                0                99",
+    "Aprendida no treino        (11, -3)       5   185/200               12                 3",
+    "Pares de códigos (a, b) que aparecem nas duas classes: [(1, 1), (1, 2), (1, 3)]"
+   ]
+  },
+  {
+   "pagina": "",
+   "cmd": "python3 lab_eletronica.py train --seed 5",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "200 janelas sintéticas para treino e 200 para teste, metade anormais. Códigos de 0 a 4.",
+    "Regra                      weights     limiar   acertos   alarmes falsos   falhas perdidas",
+    "Escolhida à mão            (2, -1)        2   102/200                0                98",
+    "Aprendida no treino        (9, -2)        4   184/200               13                 3",
+    "Pares de códigos (a, b) que aparecem nas duas classes: [(1, 1), (1, 2), (1, 3)]"
+   ]
+  }
+ ]
+}

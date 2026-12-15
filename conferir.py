@@ -1,16 +1,25 @@
-"""Confere as saídas impressas em um volume da Série Como funciona.
+"""Confere um volume da Série Como funciona contra o que foi impresso no PDF.
 
 Uso, na pasta do repositório:
     python3 conferir.py 18          um volume
     python3 conferir.py 18 -v       mostra as diferenças
-    python3 conferir.py lista       os volumes que têm conferencia.json
+    python3 conferir.py todos       os 31 volumes, um depois do outro
+    python3 conferir.py lista       os volumes e o modo de conferência de cada um
 
-Cada volume com conferência traz o arquivo conferencia.json: os comandos
-das páginas e o que eles escreveram na montagem do PDF. O programa copia
-a pasta do volume para uma pasta temporária, roda cada comando e compara.
+Cada pasta de volume traz um conferencia.json. Há três modos:
+- comandos: o programa copia a pasta do volume para uma pasta temporária,
+  roda os comandos das páginas e compara o que eles escrevem com o que
+  escreveram na montagem do PDF;
+- script: volumes de Terminal, Git, redes e banco de dados trazem o
+  verificar-guia.zsh, que faz a mesma comparação com os comandos do shell;
+  o programa roda esse script e lê o resultado;
+- integridade: no volume de HTML, as telas dependem do navegador; o programa
+  confere que cada arquivo é o impresso no PDF e que os links entre eles
+  levam a arquivos que existem.
 Só usa a biblioteca padrão do Python.
 """
-import json, os, shlex, shutil, subprocess, sys, tempfile
+import hashlib, importlib.util, json, os, re, shlex, shutil, subprocess, sys, tempfile
+from html.parser import HTMLParser
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent
@@ -25,6 +34,10 @@ def volumes():
     return v
 
 
+def modo(dados):
+    return "script" if "script" in dados else "integridade" if "integridade" in dados else "comandos"
+
+
 def ambiente(atalho):
     env = dict(os.environ)
     env.update({"PATH": str(atalho) + os.pathsep + env.get("PATH", ""), "PYTHONDONTWRITEBYTECODE": "1",
@@ -33,14 +46,18 @@ def ambiente(atalho):
     return env
 
 
-def conferir(n, pasta, verboso):
-    dados = json.loads((pasta / "conferencia.json").read_text(encoding="utf-8"))
+def por_comandos(pasta, dados, verboso):
     atalho = Path(tempfile.mkdtemp())
     (atalho / "python3").symlink_to(sys.executable)
     env = ambiente(atalho)
-    iguais = difs = 0
+    iguais = difs = pulados = 0
     tmp = None
     for c in dados["checks"]:
+        falta = [m for m in c.get("requer", []) if importlib.util.find_spec(m) is None]
+        if falta:
+            pulados += 1
+            print(f"pulado     {c['cmd']}  (pede {', '.join(falta)})")
+            continue
         if c["novo"] or tmp is None:
             tmp = Path(tempfile.mkdtemp()) / pasta.name
             shutil.copytree(pasta, tmp, ignore=shutil.ignore_patterns("conferencia.json", "__pycache__"))
@@ -58,7 +75,9 @@ def conferir(n, pasta, verboso):
             codigo = r.returncode
         except subprocess.TimeoutExpired:
             saida, codigo = "tempo esgotado", -1
-        got = [l.rstrip() for l in saida.replace(str(tmp), "…").split("\n")]
+        for caminho in (str(tmp.resolve()), "/private" + str(tmp), str(tmp)):
+            saida = saida.replace(caminho, "…")
+        got = [l.rstrip() for l in saida.split("\n")]
         while got and not got[-1]:
             got.pop()
         if c["tail"]:
@@ -69,7 +88,14 @@ def conferir(n, pasta, verboso):
             a, b = c["lines"].split("-")
             got = got[int(a) - 1:int(b)]
         exp = c["esperado"]
-        if c["has"]:
+        if "arquivo_json" in c:
+            try:
+                got = json.loads((cwd / c["arquivo_json"]).read_text(encoding="utf-8"))
+            except (OSError, ValueError) as erro:
+                got = str(erro)
+            exp = c["esperado_json"]
+            ok = got == exp
+        elif c["has"]:
             ok = all(any(e.strip() == g.strip() or e.strip() in g for g in got) for e in exp if e.strip())
         else:
             ok = got == exp
@@ -78,22 +104,84 @@ def conferir(n, pasta, verboso):
             iguais += 1
         else:
             difs += 1
-            print(f"DIFERENTE  página {c['pagina']}  {c['cmd']}")
+            print(f"DIFERENTE  {c['cmd']}" + (f"  (página {c['pagina']})" if c["pagina"] else ""))
             if verboso:
-                print("   esperado:", exp[:8])
-                print("   obtido:  ", got[:8])
-    print(f"volume {n}: comandos {iguais + difs} | iguais {iguais} | diferentes {difs}")
-    return difs
+                print("   esperado:", str(exp)[:400])
+                print("   obtido:  ", str(got)[:400])
+    texto = f"comandos {iguais + difs} | iguais {iguais} | diferentes {difs}"
+    return (texto + (f" | pulados {pulados}" if pulados else "")), difs
+
+
+def por_script(pasta, dados, verboso):
+    shell = shutil.which("zsh") or shutil.which("bash")
+    if not shell:
+        return "sem zsh nem bash nesta máquina", 1
+    tmp = Path(tempfile.mkdtemp()) / pasta.name
+    shutil.copytree(pasta, tmp, ignore=shutil.ignore_patterns("conferencia.json"))
+    r = subprocess.run([shell, dados["script"]], cwd=tmp, capture_output=True, text=True, timeout=1500)
+    saida = r.stdout + r.stderr
+    m = re.search(r"Quadros iguais: (\d+)\. Diferentes: (\d+)\.", saida)
+    if verboso or not m or int(m.group(2)):
+        print("\n".join(l for l in saida.splitlines() if l.strip())[-3000:])
+    if not m:
+        return "o script não chegou ao fim", 1
+    i, d = int(m.group(1)), int(m.group(2))
+    return f"quadros {i + d} | iguais {i} | diferentes {d}", d
+
+
+class _Refs(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.refs = []
+
+    def handle_starttag(self, tag, attrs):
+        self.refs += [v for k, v in attrs if k in ("href", "src") and v]
+
+
+def por_integridade(pasta, dados, verboso):
+    difs = 0
+    for nome, resumo in dados["integridade"].items():
+        f = pasta / nome
+        if not f.exists() or hashlib.sha256(f.read_bytes()).hexdigest() != resumo:
+            difs += 1
+            print("DIFERENTE ", nome, "(falta)" if not f.exists() else "(conteúdo mudou)")
+    links = quebrados = 0
+    for f in sorted(pasta.rglob("*.html")):
+        p = _Refs()
+        p.feed(f.read_text(encoding="utf-8"))
+        for ref in p.refs:
+            alvo = ref.split("#")[0].split("?")[0]
+            if not alvo or alvo.startswith("/") or re.match(r"^[a-z]+:", alvo):
+                continue
+            links += 1
+            if not (f.parent / alvo).exists():
+                quebrados += 1
+                print("LINK QUEBRADO", f.relative_to(pasta), ref)
+    return (f"arquivos {len(dados['integridade'])} | iguais {len(dados['integridade']) - difs} | diferentes {difs}"
+            f" | links internos {links}, quebrados {quebrados}"), difs + quebrados
+
+
+def conferir(n, pasta, verboso):
+    dados = json.loads((pasta / "conferencia.json").read_text(encoding="utf-8"))
+    f = {"comandos": por_comandos, "script": por_script, "integridade": por_integridade}[modo(dados)]
+    texto, ruins = f(pasta, dados, verboso)
+    print(f"volume {n}: {texto}")
+    return ruins
 
 
 def main():
     v = volumes()
     if len(sys.argv) < 2 or sys.argv[1] == "lista":
-        print("Volumes com conferência:", " ".join(str(n) for n in v))
+        for n, p in v.items():
+            print(f"{n:2d}  {modo(json.loads((p / 'conferencia.json').read_text(encoding='utf-8'))):12s} {p.name}")
         return
+    if sys.argv[1] == "todos":
+        ruins = [n for n, p in v.items() if conferir(n, p, "-v" in sys.argv)]
+        print("volumes com diferença:", " ".join(map(str, ruins)) if ruins else "nenhum")
+        sys.exit(1 if ruins else 0)
     n = int(sys.argv[1])
     if n not in v:
-        sys.exit(f"O volume {n} não tem conferencia.json. Veja o LEIA-ME da pasta dele.")
+        sys.exit(f"O volume {n} não tem conferencia.json.")
     sys.exit(1 if conferir(n, v[n], "-v" in sys.argv) else 0)
 
 
