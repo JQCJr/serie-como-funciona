@@ -1,0 +1,4 @@
+datas falsas | 67 segundas-feiras, de 03/03/2025 a 08/06/2026
+efeito falso | menor -7.4% | mediana -1.2% | maior +7.5%
+90% das datas falsas | de -5.1% a +5.4%
+data verdadeira | 03/08/2026 | +20.6%

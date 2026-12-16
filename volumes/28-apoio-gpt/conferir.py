@@ -41,6 +41,10 @@ preferencia.py train
 preferencia.py train --pure
 preferencia.py ask "Quantas páginas tem o título 777?"
 preferencia.py ask "Quantas páginas tem o título 507?"
+escala.py flops
+escala.py chinchilla
+escala.py memory
+escala.py parallel
 """.strip().split('\n')]
 NUM = re.compile(r'[-+]?\d+(?:\.\d+)?(?:e[-+]?\d+)?%?')
 

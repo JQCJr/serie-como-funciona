@@ -546,6 +546,165 @@
    ]
   },
   {
+   "pagina": "k01",
+   "cmd": "python3 causal.py yoy",
+   "novo": false,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "03/08 a 29/11 de 2026 | 25081 livros | 210.8 por dia",
+    "03/08 a 29/11 de 2025 | 18474 livros | 155.2 por dia",
+    "diferença | +35.8%"
+   ]
+  },
+  {
+   "pagina": "k01",
+   "cmd": "python3 causal.py before",
+   "novo": false,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "antes, 15/06 a 02/08 | 164.7 por dia",
+    "depois, 03/08 a 20/09 | 203.0 por dia",
+    "diferença | +23.2%"
+   ]
+  },
+  {
+   "pagina": "k02",
+   "cmd": "python3 causal.py model",
+   "novo": false,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "semana      | real | previsto sem o canal | real / previsto",
+    "03/08/2026  | 1325 |                 1181 | 1.122",
+    "10/08/2026  | 1482 |                 1184 | 1.252",
+    "17/08/2026  | 1475 |                 1187 | 1.243",
+    "24/08/2026  | 1460 |                 1189 | 1.228",
+    "31/08/2026  | 1446 |                 1190 | 1.215",
+    "07/09/2026  | 1417 |                 1126 | 1.258",
+    "14/09/2026  | 1340 |                 1195 | 1.121",
+    "21/09/2026  | 1456 |                 1198 | 1.215",
+    "oito semanas | 11401 | 9450 | efeito +20.6%"
+   ]
+  },
+  {
+   "pagina": "k03",
+   "cmd": "python3 causal.py placebo",
+   "novo": false,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "datas falsas | 67 segundas-feiras, de 03/03/2025 a 08/06/2026",
+    "efeito falso | menor -7.4% | mediana -1.2% | maior +7.5%",
+    "90% das datas falsas | de -5.1% a +5.4%",
+    "data verdadeira | 03/08/2026 | +20.6%"
+   ]
+  },
+  {
+   "pagina": "k04",
+   "cmd": "python3 causal.py control",
+   "novo": false,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "semana      | livraria | outra loja | razão",
+    "04/05/2026  |     1108 |        723 | 1.533",
+    "11/05/2026  |     1120 |        781 | 1.434",
+    "18/05/2026  |     1195 |        781 | 1.530",
+    "25/05/2026  |     1022 |        697 | 1.466",
+    "01/06/2026  |     1073 |        720 | 1.490",
+    "08/06/2026  |     2629 |        811 | 3.242 <- feira",
+    "15/06/2026  |     1195 |        750 | 1.593",
+    "22/06/2026  |     1033 |        765 | 1.350",
+    "29/06/2026  |     1153 |        756 | 1.525",
+    "06/07/2026  |     1141 |        732 | 1.559",
+    "13/07/2026  |     1240 |        781 | 1.588",
+    "20/07/2026  |     1150 |        827 | 1.391",
+    "27/07/2026  |     1159 |        821 | 1.412",
+    "03/08/2026  |     1325 |        791 | 1.675 <- canal novo",
+    "10/08/2026  |     1482 |        810 | 1.830",
+    "17/08/2026  |     1475 |        736 | 2.004",
+    "24/08/2026  |     1460 |        771 | 1.894",
+    "31/08/2026  |     1446 |        824 | 1.755",
+    "07/09/2026  |     1417 |        771 | 1.838",
+    "14/09/2026  |     1340 |        845 | 1.586"
+   ]
+  },
+  {
+   "pagina": "k05",
+   "cmd": "python3 causal.py did",
+   "novo": false,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "              | antes | depois | depois / antes",
+    "livraria      | 164.7 |  203.0 | 1.232",
+    "outra loja    | 110.9 |  113.2 | 1.021",
+    "diferenças em diferenças | +20.6%"
+   ]
+  },
+  {
+   "pagina": "k06",
+   "cmd": "python3 causal.py truth",
+   "novo": false,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "livraria: vendas x 1.20 a partir de 03/08/2026, efeito +20.0%",
+    "outra loja: sem o canal; mesma tendência, mesma semana, mesmo calendário"
+   ]
+  },
+  {
    "pagina": "l01",
    "cmd": "python3 conferir.py",
    "novo": false,
@@ -581,7 +740,15 @@
     "igual      python3 feira.py june",
     "igual      python3 feira.py stock",
     "igual      python3 feira.py channel",
-    "comandos: 21 | iguais 21 | diferentes 0"
+    "igual      python3 causal.py yoy",
+    "igual      python3 causal.py before",
+    "igual      python3 causal.py model",
+    "igual      python3 causal.py placebo",
+    "igual      python3 causal.py control",
+    "igual      python3 causal.py did",
+    "igual      python3 causal.py truth",
+    "igual      python3 causal.py seeds",
+    "comandos: 29 | iguais 29 | diferentes 0"
    ],
    "maquina": true
   }

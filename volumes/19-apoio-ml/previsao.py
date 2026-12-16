@@ -1,7 +1,7 @@
 """Prever uma série: no dia seguinte e até sete dias à frente, com validação que anda no tempo.
 
 Uso: python3 previsao.py baselines | months | horizon
-A série é a do volume {v:dados}, fabricada por serie.py. O teste são as últimas 26 semanas,
+A série é a do volume 18, fabricada por serie.py. O teste são as últimas 26 semanas,
 de 1 de dezembro de 2025 a 31 de maio de 2026. Cada previsão usa só o que se sabia até a véspera.
 """
 

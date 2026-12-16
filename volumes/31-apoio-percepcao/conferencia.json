@@ -573,5 +573,9 @@
    "maquina": true,
    "tolerancia": true
   }
+ ],
+ "pacotes": [
+  "torch",
+  "transformers"
  ]
 }

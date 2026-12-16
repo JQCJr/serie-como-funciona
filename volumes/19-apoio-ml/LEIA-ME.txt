@@ -57,7 +57,12 @@ python3 causa.py                     correlação e causa (p. 76)
 python3 previsao.py baselines        quatro maneiras de prever amanhã (p. 80)
 python3 previsao.py months           o erro mês a mês (p. 81)
 python3 previsao.py horizon          de 1 a 7 dias à frente (p. 82)
-python3 extras/com_sklearn.py        requer scikit-learn (p. 84)
+python3 explicar.py linear           parcela por parcela (p. 84)
+python3 explicar.py shapley          valores de Shapley (p. 85)
+python3 explicar.py background       a referência da explicação (p. 87)
+python3 explicar.py pdp              dependência parcial (p. 88)
+python3 explicar.py flip             a menor mudança (p. 89)
+python3 extras/com_sklearn.py        requer scikit-learn (p. 92)
 
 Os dados
 dados/encomendas.csv é produzido por gerar_dados.py com semente fixa. As

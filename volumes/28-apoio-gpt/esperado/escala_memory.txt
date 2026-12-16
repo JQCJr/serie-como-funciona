@@ -1,0 +1,7 @@
+weights | memória do treino, 16 bytes por weight | GPUs de 80 GB só para isso
+        188992 |          0.0 GB | 1
+   1.5 bilhões |         24.0 GB | 1
+   7.0 bilhões |        112.0 GB | 2
+  70.0 bilhões |       1120.0 GB | 14
+16 bytes: weights e gradientes em 16 bits (2 + 2), e o Adam guarda uma cópia
+em 32 bits e dois momentos (4 + 4 + 4); as ativações vêm por cima

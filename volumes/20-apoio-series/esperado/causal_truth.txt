@@ -1,0 +1,2 @@
+livraria: vendas x 1.20 a partir de 03/08/2026, efeito +20.0%
+outra loja: sem o canal; mesma tendência, mesma semana, mesmo calendário

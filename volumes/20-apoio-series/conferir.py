@@ -35,6 +35,14 @@ validar.py interval
 feira.py june
 feira.py stock
 feira.py channel
+causal.py yoy
+causal.py before
+causal.py model
+causal.py placebo
+causal.py control
+causal.py did
+causal.py truth
+causal.py seeds
 """.strip().split('\n')]
 NAO_COMPARADOS = []
 

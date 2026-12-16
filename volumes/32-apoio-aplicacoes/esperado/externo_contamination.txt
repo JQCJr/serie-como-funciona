@@ -1,0 +1,5 @@
+conjunto | modelo       | regra    | catálogo | inexist. | fora   | total
+dev      | sim-pequeno  | 19 de 24 | 12 de 12 |  6 de  6 |  5 de  6 | 42 de 48
+dev      | sim-decorado | 24 de 24 | 12 de 12 |  6 de  6 |  6 de  6 | 48 de 48
+teste    | sim-pequeno  | 18 de 24 | 11 de 12 |  6 de  6 |  5 de  6 | 40 de 48
+teste    | sim-decorado | 18 de 24 | 11 de 12 |  6 de  6 |  5 de  6 | 40 de 48

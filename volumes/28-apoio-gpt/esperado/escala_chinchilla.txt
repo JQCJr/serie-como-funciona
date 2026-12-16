@@ -1,0 +1,8 @@
+weights | tokens (20 por weight) | operações | GPU-dias | energia, MWh
+ 125.0 milhões |     2.5 bilhões | 1.9e+18 |        0.1 |       0.00
+   1.3 bilhões |    26.0 bilhões | 2.0e+20 |        5.9 |       0.12
+   7.0 bilhões |   140.0 bilhões | 5.9e+21 |      170.1 |       3.43
+  70.0 bilhões |    1.4 trilhões | 5.9e+23 |    17013.9 |     343.00
+ 400.0 bilhões |    8.0 trilhões | 1.9e+25 |   555555.6 |   11200.00
+hipóteses | 400 trilhões de operações por segundo por GPU,
+            0.7 kW por GPU, prédio x 1.2

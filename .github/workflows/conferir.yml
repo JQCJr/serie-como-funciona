@@ -1,0 +1,26 @@
+name: Conferência leve
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  conferir:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: zsh, sqlite3 e curl para os volumes de shell
+        run: sudo apt-get update && sudo apt-get install -y zsh sqlite3 curl
+      - name: git com identidade, para o volume de Git
+        run: |
+          git config --global user.name "Conferência"
+          git config --global user.email "conferencia@example.invalid"
+          git config --global init.defaultBranch main
+      - name: Conferir os volumes que usam só a biblioteca padrão
+        run: python3 conferir.py todos --leves

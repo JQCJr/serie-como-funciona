@@ -1,0 +1,5 @@
+juiz por regra | sim-pequeno contra sim-pequeno-2, prompt v4, 48 casos de desenvolvimento
+só um dos dois certo pelo critério | 16 casos | o juiz escolhe o certo em 0
+  desses, JSON inválido no sim-pequeno-2 | 14: o juiz lê o texto bruto, mais longo
+veredito muda quando a ordem é trocada | 30 de 48 | respostas idênticas: 30
+resposta certa contra a mesma com uma frase de cortesia | o juiz prefere a mais longa em 42 de 42

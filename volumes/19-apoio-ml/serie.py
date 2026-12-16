@@ -1,7 +1,7 @@
 """A série no tempo: um ano de vendas diárias da feira, com semana, tendência e dezembro.
 
 Uso: python3 serie.py summary | weekly | monthly | autocorr | smooth | lags
-Copiado do laboratório do volume {v:dados}, sem mudanças.
+Copiado do laboratório do volume 18, sem mudanças.
 A série é fabricada aqui mesmo, com semente fixa: 364 dias, de 2 de junho de 2025
 a 31 de maio de 2026. A feira abre todos os dias.
 """

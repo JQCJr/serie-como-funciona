@@ -1,12 +1,12 @@
 # Série Como funciona
 
-Laboratórios, conferência e errata da **Série Como funciona**: 37 volumes ilustrados, do Terminal do Mac à computação quântica, e um Volume 0 que guia a leitura.
+Laboratórios, conferência e histórico de versões da **Série Como funciona**: 37 volumes ilustrados, do Terminal do Mac à computação quântica, e um Volume 0 que guia a leitura.
 
-**Edição:** 1ª edição, dezembro de 2026.
+**Versões:** a série não tem edições. Cada volume tem a sua versão, datada pelo dia da última mudança, e uma correção entra no volume assim que é confirmada. O histórico está em [`HISTORICO.md`](HISTORICO.md).
 
 Cada volume é um PDF com o laboratório anexado. Este repositório guarda os mesmos laboratórios, um por pasta, para quem não consegue abrir o anexo e para registrar as correções.
 
-**Edição para ler no navegador:** https://jqcjr.github.io/serie-como-funciona/, com o texto dos 37 volumes e do Volume 0, uma busca e os PDFs para baixar. Os arquivos do site estão na pasta [`docs`](docs).
+**Para ler no navegador:** https://jqcjr.github.io/serie-como-funciona/, com o texto dos 37 volumes e do Volume 0, uma busca e os PDFs para baixar. Os arquivos do site estão na pasta [`docs`](docs).
 
 ## Como usar
 
@@ -18,7 +18,7 @@ Cada volume é um PDF com o laboratório anexado. Este repositório guarda os me
 python3 conferir.py 19
 ```
 
-A última linha diz quantas comparações deram resultado igual. Com `-v`, o programa mostra as diferenças. `python3 conferir.py todos` confere os 37 volumes, e `python3 conferir.py lista` mostra o modo de cada um.
+A última linha diz quantas comparações deram resultado igual. Com `-v`, o programa mostra as diferenças. `python3 conferir.py todos` confere os 37 volumes; `python3 conferir.py todos --leves` pula os que pedem pacotes fora da biblioteca padrão; `python3 conferir.py lista` mostra o modo de cada um. A cada envio ao repositório, o GitHub Actions roda a conferência leve no Linux.
 
 A conferência tem três modos:
 
@@ -80,7 +80,7 @@ Os laboratórios usam só a biblioteca padrão do Python, menos os dos volumes 2
 | 18 | Dados para machine learning | [`volumes/18-feira-ml`](volumes/18-feira-ml) | `python3 conferir.py 18` · comandos | Python 3. A parte VIII, pandas e scikit-learn |
 | 19 | Machine learning clássico | [`volumes/19-apoio-ml`](volumes/19-apoio-ml) | `python3 conferir.py 19` · comandos | Python 3. O programa extra, scikit-learn |
 | 20 | Séries temporais e previsão | [`volumes/20-apoio-series`](volumes/20-apoio-series) | `python3 conferir.py 20` · comandos | Python 3 |
-| 21 | Como funciona um sistema de recomendação? | [`volumes/21-apoio-recomendacao`](volumes/21-apoio-recomendacao) | `python3 conferir.py 21` · comandos | Python 3 |
+| 21 | Como funciona um sistema de recomendação? | [`volumes/21-apoio-recomendacao`](volumes/21-apoio-recomendacao) | `python3 conferir.py 21` · comandos | Python 3. O extra, NumPy e SciPy |
 | 22 | Como funciona uma rede neural? | [`volumes/22-apoio-rede-neural`](volumes/22-apoio-rede-neural) | `python3 conferir.py 22` · comandos | Python 3. O programa extra, PyTorch |
 | 23 | Redes para imagem e sequência | [`volumes/23-apoio-imagem-sequencia`](volumes/23-apoio-imagem-sequencia) | `python3 conferir.py 23` · comandos | Python 3 |
 | 24 | Como funciona o reinforcement learning? | [`volumes/24-apoio-reforco`](volumes/24-apoio-reforco) | `python3 conferir.py 24` · comandos | Python 3 |
@@ -93,7 +93,7 @@ Os laboratórios usam só a biblioteca padrão do Python, menos os dos volumes 2
 |---|---|---|---|---|
 | 27 | Como funciona um LLM? | [`volumes/27-apoio-llm`](volumes/27-apoio-llm) | `python3 conferir.py 27` · comandos | Python 3 |
 | 28 | Um modelo de linguagem do zero | [`volumes/28-apoio-gpt`](volumes/28-apoio-gpt) | `python3 conferir.py 28` · comandos | Python 3, torch e NumPy |
-| 29 | Embeddings e recuperação | [`volumes/29-apoio-busca`](volumes/29-apoio-busca) | `python3 conferir.py 29` · comandos | Python 3. Os extras, scikit-learn, sentence-transformers e Ollama |
+| 29 | Embeddings e recuperação | [`volumes/29-apoio-busca`](volumes/29-apoio-busca) | `python3 conferir.py 29` · comandos | Python 3. Os extras, scikit-learn, sentence-transformers, Ollama e pyarrow |
 | 30 | Do laboratório ao framework: Hugging Face | [`volumes/30-apoio-huggingface`](volumes/30-apoio-huggingface) | `python3 conferir.py 30` · comandos | Python 3, torch e transformers; peft em um comando. Um download de 1,5 GB, uma vez |
 | 31 | Percepção aplicada: imagem e som | [`volumes/31-apoio-percepcao`](volumes/31-apoio-percepcao) | `python3 conferir.py 31` · comandos | Python 3, torch e transformers. Um download de cerca de 700 MB, uma vez |
 | 32 | Aplicações com modelos de linguagem | [`volumes/32-apoio-aplicacoes`](volumes/32-apoio-aplicacoes) | `python3 conferir.py 32` · comandos | Python 3. A parte VII, uma chave de API da Anthropic |
@@ -116,15 +116,14 @@ O último volume de cada bloco termina com um problema aberto, sem gabarito no v
 
 A série foi escrita para o Mac. O que muda no Linux está em [`LINUX.md`](LINUX.md).
 
-## Erros e revisão
+## Erros
 
 - Um erro se relata nas [Issues](https://github.com/JQCJr/serie-como-funciona/issues/new/choose), com o modelo **Relato de erro**.
-- Os volumes 4, 20, 27 e 29 a 35 têm um roteiro de revisão técnica externa, na pasta [`revisao`](revisao), e um modelo de Issue para os achados.
 
 ## Versões e errata
 
 - [`VERSOES.md`](VERSOES.md): em que versões cada laboratório foi conferido.
-- [`ERRATA.md`](ERRATA.md): as correções publicadas depois da edição.
+- [`HISTORICO.md`](HISTORICO.md): a versão atual de cada volume e o que mudou em cada versão.
 
 ## Licença
 

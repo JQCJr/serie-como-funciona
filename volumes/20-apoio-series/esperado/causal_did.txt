@@ -1,0 +1,4 @@
+              | antes | depois | depois / antes
+livraria      | 164.7 |  203.0 | 1.232
+outra loja    | 110.9 |  113.2 | 1.021
+diferenças em diferenças | +20.6%

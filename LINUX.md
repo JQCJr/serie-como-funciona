@@ -1,6 +1,6 @@
 # A série fora do Mac
 
-Os laboratórios foram executados primeiro no Linux, em bash, com Python 3.13, e depois repetidos em um Mac. Quatro volumes falam do Mac nos comandos: 1, 5, 12 e 13. Quatro usam a GPU do Mac quando ela existe: 26, 28, 30 e 35. Nos outros 29, os comandos são os mesmos; o 31 usa o torch só na CPU e ainda não foi repetido no Mac. O Volume 0 resume este arquivo na página "Fora do Mac".
+Os laboratórios foram executados primeiro no Linux, em bash, com Python 3.13, e depois repetidos em um Mac. Quatro volumes falam do Mac nos comandos: 1, 5, 12 e 13. Quatro usam a GPU do Mac quando ela existe: 26, 28, 30 e 35. Nos outros, os comandos são os mesmos; o 31 usa o torch só na CPU e ainda não foi repetido no Mac. O Volume 0 resume este arquivo na página "Fora do Mac".
 
 ## Instalar o que os quatro volumes pedem
 

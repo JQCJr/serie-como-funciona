@@ -1,0 +1,63 @@
+# Histórico de versões
+
+A série não tem edições. Cada volume tem a sua versão, datada pelo dia em que o texto, as figuras ou o laboratório mudaram pela última vez; a data está no alto da capa. Uma correção confirmada entra no volume na hora, e aqui.
+
+Quando um volume entra no meio da série, os números dos seguintes mudam, e a versão de todos eles também. Para citar, use o título do volume e a data da versão.
+
+## Versão atual de cada volume
+
+| Nº | Volume | Versão |
+|---|---|---|
+| 0 | Guia da série | 16 de dezembro de 2026 |
+| 1 | Terminal no Mac | 16 de dezembro de 2026 |
+| 2 | Python do zero | 16 de dezembro de 2026 |
+| 3 | Python intermediário | 16 de dezembro de 2026 |
+| 4 | Algoritmos e estruturas de dados | 16 de dezembro de 2026 |
+| 5 | Git | 16 de dezembro de 2026 |
+| 6 | Como funciona um computador? | 16 de dezembro de 2026 |
+| 7 | Eletrônica básica para IA | 16 de dezembro de 2026 |
+| 8 | Como funcionam a CPU e a GPU? | 16 de dezembro de 2026 |
+| 9 | Como funciona a memória de um computador? | 16 de dezembro de 2026 |
+| 10 | Do silício ao rack | 16 de dezembro de 2026 |
+| 11 | HTML do zero | 16 de dezembro de 2026 |
+| 12 | Redes, HTTP e APIs | 16 de dezembro de 2026 |
+| 13 | Bancos de dados e SQL | 16 de dezembro de 2026 |
+| 14 | Como funciona a cibersegurança? | 16 de dezembro de 2026 |
+| 15 | Cálculo para machine learning | 16 de dezembro de 2026 |
+| 16 | Estatística para machine learning | 16 de dezembro de 2026 |
+| 17 | Matrizes e vetores para machine learning | 16 de dezembro de 2026 |
+| 18 | Dados para machine learning | 16 de dezembro de 2026 |
+| 19 | Machine learning clássico | 16 de dezembro de 2026 |
+| 20 | Séries temporais e previsão | 16 de dezembro de 2026 |
+| 21 | Como funciona um sistema de recomendação? | 16 de dezembro de 2026 |
+| 22 | Como funciona uma rede neural? | 16 de dezembro de 2026 |
+| 23 | Redes para imagem e sequência | 16 de dezembro de 2026 |
+| 24 | Como funciona o reinforcement learning? | 16 de dezembro de 2026 |
+| 25 | Como funciona a geração de imagens? | 16 de dezembro de 2026 |
+| 26 | Do laboratório ao framework: PyTorch e MPS | 16 de dezembro de 2026 |
+| 27 | Como funciona um LLM? | 16 de dezembro de 2026 |
+| 28 | Um modelo de linguagem do zero | 16 de dezembro de 2026 |
+| 29 | Embeddings e recuperação | 16 de dezembro de 2026 |
+| 30 | Do laboratório ao framework: Hugging Face | 16 de dezembro de 2026 |
+| 31 | Percepção aplicada: imagem e som | 16 de dezembro de 2026 |
+| 32 | Aplicações com modelos de linguagem | 16 de dezembro de 2026 |
+| 33 | Agentes de IA na prática | 16 de dezembro de 2026 |
+| 34 | Segurança de sistemas de IA | 16 de dezembro de 2026 |
+| 35 | Modelos em produção | 16 de dezembro de 2026 |
+| 36 | Projeto integrador: a feira de ponta a ponta | 16 de dezembro de 2026 |
+| 37 | Como funciona um computador quântico? | 16 de dezembro de 2026 |
+
+## O que mudou
+
+### 16 de dezembro de 2026
+
+- A série deixa de ter edições: cada volume passa a ter a sua versão datada, no alto da capa, e este histórico substitui a errata.
+- As referências de um volume a outro passam a ser marcadores trocados pelo número na montagem; uma checagem barra número de volume escrito à mão, e uma conferência automática roda a cada envio ao repositório.
+- Volume 20, Séries temporais e previsão: parte VIII nova, Causa e efeito (contrafactual, datas falsas e diferenças em diferenças), e uma página com os modelos de base nas 4.227 séries diárias da M4.
+- Volume 19, Machine learning clássico: parte X nova, Explicar uma previsão (contribuições, valores de Shapley, dependência parcial e explicação contrafactual).
+- Volume 32, Aplicações com modelos de linguagem: parte VIII nova, Números que vêm de fora (margem, contaminação e modelo como juiz).
+- Volume 28, Um modelo de linguagem do zero: parte IX nova, O custo do treino (operações, memória, paralelismo e energia).
+- Volume 29, Embeddings e recuperação: parte VIII, Grafos, e uma página com o BM25 do volume no SciFact, um acervo real.
+- Volume 21, Como funciona um sistema de recomendação: uma página com os vizinhos do volume no goodbooks-10k, 6 milhões de notas reais.
+- Série renumerada para 37 volumes, com dois volumes novos: Séries temporais e previsão, no bloco E, e Percepção aplicada: imagem e som, no bloco F.
+- Séries temporais e previsão e Embeddings e recuperação: nota sobre o feriado municipal de 11 de junho de 2026 nos avisos da feira.

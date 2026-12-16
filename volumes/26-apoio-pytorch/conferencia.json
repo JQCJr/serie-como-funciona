@@ -685,5 +685,8 @@
    ],
    "tolerancia": true
   }
+ ],
+ "pacotes": [
+  "torch"
  ]
 }

@@ -1,0 +1,13 @@
+o gradiente de 16 exemplos | -491.3750 -92.5875
+GPU 1, 4 exemplos | -366.0000 -95.9000
+GPU 2, 4 exemplos | -439.4000 -48.1000
+GPU 3, 4 exemplos | -527.3000 -57.1500
+GPU 4, 4 exemplos | -632.8000 -169.2000
+média das 4 GPUs | -491.3750 -92.5875
+o que cada GPU envia por passo, no all-reduce em anel, com gradientes de 2 bytes:
+          188992,     8 GPUs |     0.001 GB
+          188992,  1024 GPUs |     0.001 GB
+     7.0 bilhões,     8 GPUs |    24.500 GB
+     7.0 bilhões,  1024 GPUs |    27.973 GB
+    70.0 bilhões,     8 GPUs |   245.000 GB
+    70.0 bilhões,  1024 GPUs |   279.727 GB

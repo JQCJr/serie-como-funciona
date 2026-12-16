@@ -1,0 +1,4 @@
+weights sem os embeddings | 150080
+tokens vistos no treino | 1500 passos x 16 x 96 = 2304000
+operações | 6 x weights x tokens = 2.07e+12, 2.1 trilhões
+na GPU da hipótese | 5.2 ms

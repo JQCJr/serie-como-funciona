@@ -8,9 +8,14 @@ Os comandos, na ordem do volume
   python3 calendario.py 2026                       página 11
   python3 vendas.py show, week, month e events      páginas 7 a 11
   python3 medir.py example e baselines              páginas 13 a 16
-  python3 decompor.py ma, weekday e month           páginas 18 a 20
-  python3 suavizar.py steps, grid e eval            páginas 22 a 25
-  python3 regressao.py fit, eval e worst            páginas 27 a 29
-  python3 validar.py backtest e interval            páginas 32 e 33
-  python3 feira.py june, stock e channel            páginas 36 a 38
-  python3 conferir.py                               página 41
+  python3 decompor.py ma, weekday e month           páginas 19 a 21
+  python3 suavizar.py steps, grid e eval            páginas 23 a 26
+  python3 regressao.py fit, eval e worst            páginas 28 a 30
+  python3 validar.py backtest e interval            páginas 33 e 34
+  python3 feira.py june, stock e channel            páginas 37 a 39
+  python3 causal.py yoy, before, model e placebo    páginas 42 a 44
+  python3 causal.py control, did, truth e seeds     páginas 45 a 47
+  python3 conferir.py                               página 49
+
+Fora da conferência, com internet
+  python3 extras/m4.py m4 --baixar                  página 17

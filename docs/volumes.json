@@ -195,8 +195,8 @@
   "arquivo": "v19.html",
   "pdf": "19-mlclassico.pdf",
   "bloco": "E",
-  "paginas": 100,
-  "mb": 1.8,
+  "paginas": 110,
+  "mb": 1.9,
   "lab": "19-apoio-ml"
  },
  {
@@ -205,8 +205,8 @@
   "arquivo": "v20.html",
   "pdf": "20-series.pdf",
   "bloco": "E",
-  "paginas": 51,
-  "mb": 0.7,
+  "paginas": 60,
+  "mb": 0.8,
   "lab": "20-apoio-series"
  },
  {
@@ -215,7 +215,7 @@
   "arquivo": "v21.html",
   "pdf": "21-recomendacao.pdf",
   "bloco": "E",
-  "paginas": 48,
+  "paginas": 49,
   "mb": 0.8,
   "lab": "21-apoio-recomendacao"
  },
@@ -285,7 +285,7 @@
   "arquivo": "v28.html",
   "pdf": "28-llmzero.pdf",
   "bloco": "F",
-  "paginas": 61,
+  "paginas": 68,
   "mb": 0.9,
   "lab": "28-apoio-gpt"
  },
@@ -295,7 +295,7 @@
   "arquivo": "v29.html",
   "pdf": "29-rag.pdf",
   "bloco": "F",
-  "paginas": 88,
+  "paginas": 89,
   "mb": 1.4,
   "lab": "29-apoio-busca"
  },
@@ -325,8 +325,8 @@
   "arquivo": "v32.html",
   "pdf": "32-aplicacoes.pdf",
   "bloco": "F",
-  "paginas": 50,
-  "mb": 0.7,
+  "paginas": 55,
+  "mb": 0.8,
   "lab": "32-apoio-aplicacoes"
  },
  {

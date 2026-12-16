@@ -42,6 +42,9 @@ custo.py context
 custo.py truncate
 avaliar.py --set teste --prompt v4 --tolerant
 avaliar.py --set teste --prompt v4 --model sim-grande --tolerant
+externo.py margin
+externo.py contamination
+externo.py judge
 """.strip().split('\n')]
 
 

@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Obrigado por relatar. Um erro confirmado entra no ERRATA.md e, na edição seguinte, no volume.
+        Obrigado por relatar. Um erro confirmado é corrigido no volume, que ganha uma versão nova, e entra no HISTORICO.md.
   - type: dropdown
     id: volume
     attributes:
@@ -63,11 +63,11 @@ body:
     validations:
       required: true
   - type: input
-    id: edicao
+    id: versao
     attributes:
-      label: Edição
-      description: Está na capa e na página 4 de cada volume.
-      value: "1ª edição, dezembro de 2026"
+      label: Versão
+      description: Está no alto da capa de cada volume.
+      placeholder: "Versão de 16 de dezembro de 2026"
     validations:
       required: true
   - type: dropdown

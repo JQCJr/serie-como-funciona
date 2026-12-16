@@ -1,7 +1,7 @@
 """Mensagens fictícias, rotuladas como lixo ou normal, e um classificador linear treinado nelas.
 
 O conjunto é sorteado com semente fixa. O classificador é uma regressão logística sobre a
-presença de cada palavra, treinada por descida do gradiente, como nos volumes 19 e 20.
+presença de cada palavra, treinada por descida do gradiente, como nos volumes 19 e 22.
 """
 
 import math

@@ -1,0 +1,6 @@
+casos | acerto observado | intervalo de 95%
+   48 |            87.5% | de 75.3% a 94.1%
+   96 |            87.5% | de 79.4% a 92.7%
+  400 |            87.5% | de 83.9% a 90.4%
+ 2000 |            87.5% | de 86.0% a 88.9%
+87,5% é o acerto do sim-pequeno com o prompt v4: 42 de 48 casos de desenvolvimento
