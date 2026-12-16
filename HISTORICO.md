@@ -44,8 +44,9 @@ Quando um volume entra no meio da série, os números dos seguintes mudam, e a v
 | 33 | Agentes de IA na prática | 16 de dezembro de 2026 |
 | 34 | Segurança de sistemas de IA | 16 de dezembro de 2026 |
 | 35 | Modelos em produção | 16 de dezembro de 2026 |
-| 36 | Projeto integrador: a feira de ponta a ponta | 16 de dezembro de 2026 |
-| 37 | Como funciona um computador quântico? | 16 de dezembro de 2026 |
+| 36 | Governança de sistemas de IA em operação | 16 de dezembro de 2026 |
+| 37 | Projeto integrador: a feira de ponta a ponta | 16 de dezembro de 2026 |
+| 38 | Como funciona um computador quântico? | 16 de dezembro de 2026 |
 
 ## O que mudou
 
@@ -68,3 +69,9 @@ Quando um volume entra no meio da série, os números dos seguintes mudam, e a v
 - Volume 9: o glossário levava Falso compartilhamento para a página errada. Volume 16: Confundimento, uma página adiante da definição.
 - Todos os volumes: a abertura citava a errata, que deixou de existir; passa a citar o histórico. No site, cada quadro de código tem um botão Copiar, e cada volume, o laboratório para baixar.
 - Todos os volumes: revisão página a página. Foram aplicadas 125 das 126 correções pedidas e cerca de 850 esclarecimentos e ligações entre volumes, em ledes, quadros, tabelas e glossários; cerca de 110 notas ficaram de fora, quase todas por falta de espaço na página.
+- Série renumerada para 38 volumes, com um volume novo no bloco F, Governança de sistemas de IA em operação: papéis e ficha do sistema, registro encadeado das decisões, revisão humana e viés de automação, critérios de suspensão, grupo de controle, contestação e o que pedem o NIST AI RMF, a ISO/IEC 42001, o regulamento europeu e a LGPD.
+- Volume 19: modelos de acerto igual que avisam encomendas diferentes e dependem de colunas diferentes, o teste lido muitas vezes e os erros do mesmo modelo em dois grupos.
+- Volume 18: histograma, dispersão e resíduos por grupo, gravados em SVG com a biblioteca padrão, para achar problemas nos dados e no modelo.
+- Volumes 21, 35 e 37: o efeito de uma lista separado do acerto, o canário como experimento e o aviso que muda o que prevê.
+- Volume 28: a troca contra o cálculo e as três maneiras de dividir um modelo entre GPUs.
+- Volume 33: um seletor que planeja, com ações descritas por pré-condições e efeitos e busca A*.

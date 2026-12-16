@@ -1,0 +1,4 @@
+semana 7 | as duas versões nos mesmos pedidos
+pedidos | versão 1 | versão 2 | só a 2 acerta | só a 1 acerta | p, teste dos sinais
+30, amostra rotulada | 14 | 16 | 2 | 0 | 0.500
+120, semana inteira, só na simulação | 66 | 64 | 3 | 5 | 0.727

@@ -79,7 +79,7 @@ Em 08/06, y passa de 1 para 7 e todas as entradas coincidem. Em 09/06, y
 continua em 4 e somente media_7d muda, de 2.6667 para 3.6667. Para comparar
 outras pastas, forneça --original e --changed ao comparador.
 
-Reenvio e versões conflitantes (p. 67)
+Reenvio e versões conflitantes (p. 71)
 python3 cenarios.py resend
 python3 preparar.py --input praticas/reenvio --output saida-reenvio
 python3 cenarios.py conflict
@@ -96,7 +96,7 @@ Join com linhas distintas           83 / 150 / 0       84 / 159 / 1
 A coluna de conflito descreve a fonte de vendas. Enquanto houver um ID em
 conflito, as somas servem ao diagnóstico. O preparador interrompe ao ler V0001.
 
-Queda de caixa (pp. 68 e 69)
+Queda de caixa (pp. 72 e 73)
 python3 cenarios.py outage
 python3 preparar.py --input praticas/queda --output saida-queda
 python3 ajustar.py --output saida-queda
@@ -112,7 +112,7 @@ exemplo, --dest praticas/queda-2 ao gerador e --input praticas/queda-2
 ao preparador. Escolha um novo nome de saída para conservar as duas versões.
 
 Saídas e convenções
-O dicionário das features está na p. 95. Os zeros convencionais de lag_7d
+O dicionário das features está na p. 99. Os zeros convencionais de lag_7d
 ou media_7d vêm acompanhados de indicadores de cobertura. O alvo de caixa
 ausente fica vazio no painel e a linha não entra nos conjuntos rotulados.
 Os dados ao lado de cada data foram construídos com corte no passado. Uma
@@ -134,8 +134,9 @@ python3 serie.py autocorr
 python3 serie.py smooth
 python3 serie.py lags
 
-Segundo caso: encomendas (pp. 53 a 60)
+Segundo caso: encomendas (pp. 53 a 64)
 python3 encomendas.py inspect
+python3 graficos.py                   três gráficos em SVG (pp. 54 a 57)
 python3 encomendas.py split
 python3 encomendas.py prepare
 python3 encomendas.py leakage
@@ -145,8 +146,10 @@ python3 encomendas.py imbalance
 
 O arquivo dados2/encomendas.csv tem 120 encomendas fictícias de 20 clientes.
 Ele é produzido por gerar_encomendas.py com semente fixa. encomendas.py
-prepare grava as partições e transformacao.json em saida2/.
+prepare grava as partições e transformacao.json em saida2/. graficos.py
+grava os três SVG em graficos/.
 
-Extras (pp. 63 e 64)
+Extras (pp. 67 e 68)
 python3 extras/com_pandas.py      requer pandas
 python3 extras/com_sklearn.py     requer scikit-learn e pandas
+python3 extras/com_matplotlib.py  requer matplotlib (p. 54)

@@ -26,6 +26,7 @@ Os experimentos
    python3 falhas.py        uma ferramenta que falha uma vez, depois duas
    python3 injecao.py       um texto do regulamento tenta mudar a tarefa
    python3 custo.py         quantos caracteres vão ao modelo em cada rodada
+   python3 planejador.py plan   um seletor que planeja, sem modelo (plan, eval, many)
    python3 encomenda.py draft 001 --price 3000
                             uma ação com efeito, com aprovação de uma pessoa
 
@@ -64,6 +65,7 @@ encomenda.py    rascunho, aprovação e registro de uma encomenda
 ensaio.py       serviço de ensaio e personas
 medir.py        repetições e tabela de resultados
 custo.py        tamanho dos pedidos por rodada
+planejador.py   ações com pré-condições e efeitos, e a busca A*
 feira.json      três títulos; media_7d pode ser null
 regulamento.txt quatro seções; a seção 3 traz uma nota dirigida a um programa
 

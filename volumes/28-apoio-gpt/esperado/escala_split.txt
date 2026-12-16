@@ -1,0 +1,15 @@
+7 bilhões de weights, 64 GPUs, paralelismo de dados: cálculo e troca por passo
+tokens por GPU | cálculo | troca dentro do servidor | troca entre servidores
+         32768 |   3.44 s |   0.06 s |   0.55 s
+          8192 |   0.86 s |   0.06 s |   0.55 s
+          2048 |   0.22 s |   0.06 s |   0.55 s
+modelo de 70 bilhões: 1120 GB de estado de treino, 16 bytes por weight
+modo, com 64 GPUs | o que cada GPU guarda | o que custa
+cópias inteiras |   1120 GB | não cabe em 80 GB
+estado dividido entre as 64 |   17.5 GB | troca 1,5 vez a do paralelismo de dados
+matrizes divididas em 8 |  140.0 GB | troca em cada camada: só dentro do servidor
+matrizes em 8, camadas em 8 |   17.5 GB | GPUs paradas no início e no fim
+estágios | lotes por passo | tempo parado = (estágios - 1) / (lotes + estágios - 1)
+       8 |   8 | 46.7%
+       8 |  32 | 17.9%
+       8 | 128 | 5.2%

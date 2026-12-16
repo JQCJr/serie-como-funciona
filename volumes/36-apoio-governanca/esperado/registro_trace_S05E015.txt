@@ -1,0 +1,9 @@
+id        | S05E015
+semana    | 5
+versao    | atraso-v3
+limiar    | 0.5
+entradas  | {'paginas': 550, 'site': 0, 'tecnico': 1}
+pontuacao | 0.773
+decisao   | sinal
+motivo    | modelo
+pontuação refeita com atraso-v3 | 0.773 | igual à registrada

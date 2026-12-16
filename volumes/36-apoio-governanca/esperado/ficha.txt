@@ -1,0 +1,11 @@
+sistema   | regra do sinal, modelo atraso-v3, limiar 0.5
+decisão   | cobrar sinal de 20% do preço ao registrar a encomenda
+afetados  | quem encomenda; o sinal é descontado do preço na retirada
+entradas  | páginas, canal e gênero; nada do cliente
+weights   | -3.20, +0.55, -1.10, +1.40 (constante, páginas por 100, site, Técnico)
+controle  | 1 encomenda em 10, sorteada, nunca paga sinal
+referência: 400 encomendas das semanas -3 a 0, antes de ligar a regra
+canal | encomendas | atrasos | sinais | recall | alarme falso
+balcão | 206 | 71 | 37 | 0.437 | 0.044
+site | 194 | 36 | 5 | 0.139 | 0.000
+todos | 400 | 107 | 42 | 0.336 | 0.020

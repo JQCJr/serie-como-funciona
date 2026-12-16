@@ -1,0 +1,6 @@
+faixa 0.3 a 0.7 | a: chance de aceitar a sugestão sem olhar
+a | revisões | concorda com o modelo | alarmes falsos | atrasos sem sinal
+0.0 | 151 | 62% | 14 | 75
+0.5 | 151 | 77% | 15 | 89
+0.9 | 151 | 94% | 15 | 97
+1.0 | 151 | 100% | 19 | 100

@@ -1,0 +1,6 @@
+o site muda de depósito na semana 8
+grupos | confiança | janela | alertas | alertas antes | suspende
+todas | 95% | 2 | 2 | 0 | semana 10
+por canal | 95% | 1 | 2 | 0 | semana 9
+oito grupos | 90% | 1 | 1 | 1 | semana 3
+oito grupos | 95% | 1 | 2 | 0 | semana 10

@@ -548,6 +548,73 @@
    ]
   },
   {
+   "pagina": "plan1",
+   "cmd": "python3 planejador.py plan",
+   "novo": false,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "tarefa | plano | estados expandidos: sem estimativa | com",
+    "estoque | consultar_estoque → concluir | 2 | 2",
+    "cobertura | consultar_estoque → consultar_media → prever_vendas → concluir | 9 | 4",
+    "retirada | consultar_estoque → consultar_regulamento → concluir | 6 | 3"
+   ]
+  },
+  {
+   "pagina": "plan2",
+   "cmd": "python3 planejador.py eval",
+   "novo": false,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "OK | demanda maior | falta | 4 rodadas",
+    "OK | no limiar | sobra | 4 rodadas",
+    "OK | histórico ausente | sem_historico | 3 rodadas",
+    "OK | ID ausente | sem_cadastro | 2 rodadas",
+    "OK | estoque zero | estoque | 2 rodadas",
+    "OK | quantidade exata | equilibrio | 4 rodadas",
+    "OK | zero observado | falta | 4 rodadas",
+    "Casos de negócio: 7/7 | total de rodadas: 23"
+   ]
+  },
+  {
+   "pagina": "plan2",
+   "cmd": "python3 planejador.py many",
+   "novo": false,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "estados expandidos, por estimativa: 0 nenhuma; 1 fatos que faltam;",
+    "2 fatos e pré-condições que faltam",
+    "livros | ações no plano | estimativa 0 | 1 | 2",
+    "1 | 4 | 12 | 6 | 5",
+    "2 | 8 | 144 | 82 | 9",
+    "3 | 12 | 1728 | 1218 | 13",
+    "4 | 16 | 20736 | 16642 | 17"
+   ]
+  },
+  {
    "pagina": "a046",
    "cmd": "python3 agente.py 003 --task estoque",
    "novo": false,

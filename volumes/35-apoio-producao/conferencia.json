@@ -489,6 +489,27 @@
    "tolerancia": true
   },
   {
+   "pagina": "i05b",
+   "cmd": "python3 implantar.py pairs",
+   "novo": false,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "semana 7 | as duas versões nos mesmos pedidos",
+    "pedidos | versão 1 | versão 2 | só a 2 acerta | só a 1 acerta | p, teste dos sinais",
+    "30, amostra rotulada | 14 | 16 | 2 | 0 | 0.500",
+    "120, semana inteira, só na simulação | 66 | 64 | 3 | 5 | 0.727"
+   ],
+   "tolerancia": true
+  },
+  {
    "pagina": "l01",
    "cmd": "python3 conferir.py",
    "novo": false,
@@ -523,7 +544,7 @@
     "igual      python3 monitor.py weeks --strip",
     "igual      python3 monitor.py sample 7",
     "igual      python3 implantar.py demo",
-    "comandos: 20 | iguais 20 | iguais dentro da tolerância 0 | diferentes 0"
+    "igual      python3 implantar.py pairs"
    ],
    "maquina": true,
    "tolerancia": true

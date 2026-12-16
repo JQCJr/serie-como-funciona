@@ -1,12 +1,12 @@
 # Série Como funciona
 
-Laboratórios, conferência e histórico de versões da **Série Como funciona**: 37 volumes ilustrados, do Terminal do Mac à computação quântica, e um Volume 0 que guia a leitura.
+Laboratórios, conferência e histórico de versões da **Série Como funciona**: 38 volumes ilustrados, do Terminal do Mac à computação quântica, e um Volume 0 que guia a leitura.
 
 **Versões:** a série não tem edições. Cada volume tem a sua versão, datada pelo dia da última mudança, e uma correção entra no volume assim que é confirmada. O histórico está em [`HISTORICO.md`](HISTORICO.md).
 
 Cada volume é um PDF com o laboratório anexado. Este repositório guarda os mesmos laboratórios, um por pasta, para quem não consegue abrir o anexo e para registrar as correções.
 
-**Para ler no navegador:** https://jqcjr.github.io/serie-como-funciona/, com o texto dos 37 volumes e do Volume 0, uma busca, um botão para copiar cada quadro de código e os PDFs e os laboratórios para baixar. Os arquivos do site estão na pasta [`docs`](docs).
+**Para ler no navegador:** https://jqcjr.github.io/serie-como-funciona/, com o texto dos 38 volumes e do Volume 0, uma busca, um botão para copiar cada quadro de código e os PDFs e os laboratórios para baixar. Os arquivos do site estão na pasta [`docs`](docs).
 
 ## Como usar
 
@@ -18,7 +18,7 @@ Cada volume é um PDF com o laboratório anexado. Este repositório guarda os me
 python3 conferir.py 19
 ```
 
-A última linha diz quantas comparações deram resultado igual. Com `-v`, o programa mostra as diferenças. `python3 conferir.py todos` confere os 37 volumes; `python3 conferir.py todos --leves` pula os que pedem pacotes fora da biblioteca padrão; `python3 conferir.py lista` mostra o modo de cada um. A cada envio ao repositório, o GitHub Actions roda a conferência leve no Linux.
+A última linha diz quantas comparações deram resultado igual. Com `-v`, o programa mostra as diferenças. `python3 conferir.py todos` confere os 38 volumes; `python3 conferir.py todos --leves` pula os que pedem pacotes fora da biblioteca padrão; `python3 conferir.py lista` mostra o modo de cada um. A cada envio ao repositório, o GitHub Actions roda a conferência leve no Linux.
 
 A conferência tem três modos:
 
@@ -77,7 +77,7 @@ Os laboratórios usam só a biblioteca padrão do Python, menos os dos volumes 2
 
 | Nº | Volume | Pasta | Conferência | O que o laboratório pede |
 |---|---|---|---|---|
-| 18 | Dados para machine learning | [`volumes/18-feira-ml`](volumes/18-feira-ml) | `python3 conferir.py 18` · comandos | Python 3. A parte VIII, pandas e scikit-learn |
+| 18 | Dados para machine learning | [`volumes/18-feira-ml`](volumes/18-feira-ml) | `python3 conferir.py 18` · comandos | Python 3. Os extras, pandas, scikit-learn e matplotlib |
 | 19 | Machine learning clássico | [`volumes/19-apoio-ml`](volumes/19-apoio-ml) | `python3 conferir.py 19` · comandos | Python 3. O programa extra, scikit-learn |
 | 20 | Séries temporais e previsão | [`volumes/20-apoio-series`](volumes/20-apoio-series) | `python3 conferir.py 20` · comandos | Python 3 |
 | 21 | Como funciona um sistema de recomendação? | [`volumes/21-apoio-recomendacao`](volumes/21-apoio-recomendacao) | `python3 conferir.py 21` · comandos | Python 3. O extra, NumPy e SciPy |
@@ -100,13 +100,14 @@ Os laboratórios usam só a biblioteca padrão do Python, menos os dos volumes 2
 | 33 | Agentes de IA na prática | [`volumes/33-laboratorio-agentes`](volumes/33-laboratorio-agentes) | `python3 conferir.py 33` · comandos | Python 3. O modo com modelo, Ollama e qwen2.5:3b |
 | 34 | Segurança de sistemas de IA | [`volumes/34-apoio-seguranca-ia`](volumes/34-apoio-seguranca-ia) | `python3 conferir.py 34` · comandos | Python 3. As respostas do modelo vêm gravadas |
 | 35 | Modelos em produção | [`volumes/35-apoio-producao`](volumes/35-apoio-producao) | `python3 conferir.py 35` · comandos | Python 3, torch e transformers. Os modelos do volume 30 no cache |
-| 36 | Projeto integrador: a feira de ponta a ponta | [`volumes/36-apoio-integrador`](volumes/36-apoio-integrador) | `python3 conferir.py 36` · comandos | Python 3.8 ou superior |
+| 36 | Governança de sistemas de IA em operação | [`volumes/36-apoio-governanca`](volumes/36-apoio-governanca) | `python3 conferir.py 36` · comandos | Python 3.8 ou superior |
+| 37 | Projeto integrador: a feira de ponta a ponta | [`volumes/37-apoio-integrador`](volumes/37-apoio-integrador) | `python3 conferir.py 37` · comandos | Python 3.8 ou superior |
 
 ### Bloco G · Outra forma de computar
 
 | Nº | Volume | Pasta | Conferência | O que o laboratório pede |
 |---|---|---|---|---|
-| 37 | Como funciona um computador quântico? | [`volumes/37-apoio-quantica`](volumes/37-apoio-quantica) | `python3 conferir.py 37` · comandos | Python 3 |
+| 38 | Como funciona um computador quântico? | [`volumes/38-apoio-quantica`](volumes/38-apoio-quantica) | `python3 conferir.py 38` · comandos | Python 3 |
 
 ## Problemas abertos
 

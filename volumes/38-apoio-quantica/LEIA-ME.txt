@@ -1,6 +1,6 @@
 
 COMO FUNCIONA UM COMPUTADOR QUÂNTICO? — LABORATÓRIO
-Série Como funciona, volume 37
+Série Como funciona, volume 38
 
 O que é
 Um simulador de poucos qubits e os experimentos do volume. Tudo roda

@@ -345,6 +345,56 @@
    ]
   },
   {
+   "pagina": "c07b",
+   "cmd": "python3 justica.py groups",
+   "novo": false,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "limiar 0.5 | previsões fora da dobra das 480 encomendas de treino e validação",
+    "grupo | encomendas | atrasos | taxa de atraso | avisos | recall | alarme falso | precisão",
+    "balcão | 245 | 64 | 0.261 | 53 | 0.547 | 0.099 | 0.660",
+    "site | 235 | 23 | 0.098 | 18 | 0.522 | 0.028 | 0.667",
+    "calibração | faixa de probabilidade | encomendas | probabilidade média | proporção que atrasou",
+    "balcão | 0.0 a 0.2 | 142 | 0.048 | 0.049",
+    "balcão | 0.2 a 0.5 | 50 | 0.352 | 0.440",
+    "balcão | 0.5 a 0.8 | 31 | 0.636 | 0.484",
+    "balcão | 0.8 a 1.0 | 22 | 0.924 | 0.909",
+    "site | 0.0 a 0.2 | 199 | 0.030 | 0.030",
+    "site | 0.2 a 0.5 | 18 | 0.290 | 0.278",
+    "site | 0.5 a 0.8 | 17 | 0.635 | 0.647",
+    "site | 0.8 a 1.0 | 1 | 0.804 | 1.000"
+   ]
+  },
+  {
+   "pagina": "c07c",
+   "cmd": "python3 justica.py equalize",
+   "novo": false,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "grupo | limiar | avisos | atrasos avisados | alarmes falsos | recall | alarme falso | precisão",
+    "balcão | 0.5 | 53 | 35 | 18 | 0.547 | 0.099 | 0.660",
+    "balcão | 0.6 | 40 | 29 | 11 | 0.453 | 0.061 | 0.725",
+    "balcão | 0.7 | 32 | 27 | 5 | 0.422 | 0.028 | 0.844",
+    "site | 0.5 | 18 | 12 | 6 | 0.522 | 0.028 | 0.667"
+   ]
+  },
+  {
    "pagina": "v01",
    "cmd": "python3 vizinhos.py k",
    "novo": false,
@@ -966,6 +1016,27 @@
    ]
   },
   {
+   "pagina": "s06c",
+   "cmd": "python3 avaliar.py reuse",
+   "novo": false,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "50 mundos | 16 árvores | médias do MAE; dados novos: 600 encomendas por mundo",
+    "escolhida por | teste | dados novos | diferença | teste abaixo",
+    "nenhuma escolha, profundidade 4 | 1.0685 | 1.0736 | -0.0051 | 25 de 50 mundos",
+    "validação | 1.0504 | 1.0606 | -0.0101 | 27 de 50 mundos",
+    "teste | 1.0153 | 1.0606 | -0.0453 | 32 de 50 mundos"
+   ]
+  },
+  {
    "pagina": "s06b",
    "cmd": "python3 avaliar.py limit",
    "novo": false,
@@ -1236,6 +1307,63 @@
     "gênero: Infantil               | 0.905",
     "gênero: Poesia                 | 0.665",
     "páginas: de 380 para 240       | 0.479"
+   ]
+  },
+  {
+   "pagina": "x05b",
+   "cmd": "python3 rashomon.py agree",
+   "novo": false,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "validação | 125 encomendas | 25 atrasos | cada modelo avisa as 25 de maior pontuação",
+    "modelo | AUC | atrasos entre os avisos",
+    "regressão logística | 0.9040 | 15 de 25",
+    "naive Bayes | 0.9076 | 16 de 25",
+    "SVM linear | 0.9072 | 15 de 25",
+    "floresta de 50 | 0.8906 | 17 de 25",
+    "10 vizinhos | 0.8680 | 16 de 25",
+    "árvore, profundidade 6 | 0.8634 | 14 de 25",
+    "avisos em comum | 1 | 2 | 3 | 4 | 5 | 6",
+    "1 regressão logística | 25 | 19 | 25 | 15 | 18 | 14",
+    "2 naive Bayes | 19 | 25 | 19 | 13 | 14 | 12",
+    "3 SVM linear | 25 | 19 | 25 | 15 | 18 | 14",
+    "4 floresta de 50 | 15 | 13 | 15 | 25 | 20 | 20",
+    "5 10 vizinhos | 18 | 14 | 18 | 20 | 25 | 18",
+    "6 árvore, profundidade 6 | 14 | 12 | 14 | 20 | 18 | 25",
+    "avisadas pelos seis | 9 | atrasos entre elas | 7",
+    "avisadas por algum  | 41 | atrasos entre elas | 23"
+   ]
+  },
+  {
+   "pagina": "x05c",
+   "cmd": "python3 rashomon.py why",
+   "novo": false,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "queda da AUC com o grupo embaralhado; média de 10 sorteios",
+    "modelo | AUC | páginas | preço | canal | gênero",
+    "regressão logística | 0.9040 | 0.149 | 0.081 | 0.068 | -0.005",
+    "naive Bayes | 0.9076 | 0.200 | 0.009 | 0.021 | 0.027",
+    "SVM linear | 0.9072 | 0.157 | 0.080 | 0.057 | -0.001",
+    "floresta de 50 | 0.8906 | 0.168 | 0.094 | 0.043 | -0.006",
+    "10 vizinhos | 0.8680 | 0.216 | 0.091 | 0.072 | -0.011",
+    "árvore, profundidade 6 | 0.8634 | 0.190 | 0.153 | 0.057 | -0.003"
    ]
   },
   {

@@ -515,6 +515,28 @@
    ]
   },
   {
+   "pagina": "olh1",
+   "cmd": "python3 graficos.py",
+   "novo": false,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "gravados | graficos/precos.svg | graficos/paginas_dias.svg | graficos/clientes.svg",
+    "preço | média 82.37 | mediana 42.50 | acima de 1000 reais: 1, 4000.00",
+    "preço sem esse pedido | média 49.45",
+    "Técnico | 26 encomendas | dias, média 4.85 | páginas, média 207",
+    "outros gêneros | 88 encomendas | dias, média 2.73 | páginas, média 229",
+    "resíduo por cliente | medianas de -1.59 a 3.41 | clientes com mediana de 1,5 dia ou mais: 2"
+   ]
+  },
+  {
    "pagina": "e4",
    "cmd": "python3 encomendas.py prepare",
    "novo": false,

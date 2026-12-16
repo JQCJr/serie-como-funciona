@@ -1,0 +1,8 @@
+12 semanas | atraso, com intervalo de 95%
+comparação ingênua | com sinal 56/119 = 0.471 (0.38 a 0.56)
+                   | sem sinal 256/1081 = 0.237 (0.21 a 0.26)
+mesma faixa de risco | com sinal 56/119 = 0.471 (0.38 a 0.56)
+                     | controle  10/13 = 0.769 (0.50 a 0.92)
+multiplicador estimado | 0.61 | o da simulação: 0.6
+controle na faixa de risco, balcão | 11 encomendas
+controle na faixa de risco, site | 2 encomendas

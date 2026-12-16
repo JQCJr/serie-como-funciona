@@ -1,0 +1,10 @@
+300 clientes | uma compra cada | probabilidades calculadas com o escondido.json
+lista | compra da lista, com a lista | sem a lista | efeito da lista | afinidade do que vem da lista
+mais vendidos | 0.855 | 0.277 | +0.578 | 0.239
+vizinhos | 0.902 | 0.508 | +0.393 | 0.552
+sorteio | 0.819 | 0.094 | +0.725 | 0.353
+experimento: metade dos clientes, sorteada, não vê a lista; uma compra simulada por cliente
+lista | compraram da lista, com | compraram da lista, sem | efeito estimado | efeito calculado
+mais vendidos | 0.846 de 149 | 0.212 de 151 | +0.634 | +0.578
+vizinhos | 0.866 de 149 | 0.503 de 151 | +0.362 | +0.393
+sorteio | 0.826 de 149 | 0.132 de 151 | +0.693 | +0.725

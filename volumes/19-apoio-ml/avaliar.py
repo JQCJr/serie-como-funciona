@@ -116,6 +116,33 @@ def limite(partes):
         print(f'{nome} | {sem:.4f} | {com:.4f}')
 
 
+def reuso(partes, mundos=50):
+    """O teste lido muitas vezes: escolher entre 16 árvores pelo teste, em vez de pela validação.
+    Cada mundo é um conjunto novo de 600 encomendas, do mesmo gerador; dados novos medem o erro real."""
+    grade16 = [(p, m) for p in (3, 4, 6, 10) for m in (1, 5, 10, 20)]
+    soma = {'nenhuma escolha, profundidade 4': [], 'validação': [], 'teste': []}
+    for k in range(mundos):
+        p = dividir(gerar_dados.gerar(101 + k))
+        (Xt, yt), (Xv, yv), (Xs, ys) = montar(p['treino'], [p['validacao'], p['teste']], escalar=False)
+        novos = gerar_dados.gerar(201 + k)
+        (_, _), (Xn, yn) = montar(p['treino'], [novos], escalar=False)
+        medidas = []
+        for prof, minimo in grade16:
+            no = arvore.crescer(Xt, yt, prof, minimo)
+            e = [mae([arvore.prever(no, x) for x in X], y) for X, y in ((Xv, yv), (Xs, ys), (Xn, yn))]
+            medidas.append(e)
+        soma['nenhuma escolha, profundidade 4'].append(tuple(medidas[grade16.index((4, 1))][1:]))
+        for nome, col in (('validação', 0), ('teste', 1)):
+            v, t, n = min(medidas, key=lambda e: e[col])
+            soma[nome].append((t, n))
+    print(f'{mundos} mundos | 16 árvores | médias do MAE; dados novos: 600 encomendas por mundo')
+    print('escolhida por | teste | dados novos | diferença | teste abaixo')
+    for nome, pares in soma.items():
+        t = mean(a for a, _ in pares); n = mean(b for _, b in pares)
+        abaixo = sum(a < b for a, b in pares)
+        print(f'{nome} | {t:.4f} | {n:.4f} | {t - n:+.4f} | {abaixo} de {mundos} mundos')
+
+
 def main():
     modos = {
         'cv': cruzada,
@@ -123,6 +150,7 @@ def main():
         'grid': grade,
         'final': final,
         'limit': limite,
+        'reuse': reuso,
     }
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('modo', choices=modos)

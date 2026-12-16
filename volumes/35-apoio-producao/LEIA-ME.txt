@@ -69,9 +69,10 @@ Implantar
    python3 implantar.py demo                        62
    python3 implantar.py deploy modelo-feira         63
    python3 implantar.py history                     63
+   python3 implantar.py pairs                       64
 
 Conferência
-   python3 conferir.py                              67
-Compara 20 saídas com a pasta esperado e depois mostra, sem comparar,
+   python3 conferir.py                              68
+Compara 21 saídas com a pasta esperado e depois mostra, sem comparar,
 a conferência do ambiente e as medidas de tempo. Num Mac com chip da
 Apple, roda também as medidas da GPU.

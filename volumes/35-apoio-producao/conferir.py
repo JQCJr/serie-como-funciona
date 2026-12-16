@@ -19,7 +19,7 @@ COMANDOS = [
     'fila.py', 'cache.py', 'quantizar.py', 'observar.py', 'versao.py train', 'versao.py compare', 'llm.py cache',
     'ambiente.py diff manifestos/montagem.json manifestos/exemplo-colega.json', 'empacotar.py check',
     'testar.py', 'ci.py', 'ci.py --change corte', 'monitor.py weeks', 'monitor.py weeks --strip',
-    'monitor.py sample 7', 'implantar.py demo',
+    'monitor.py sample 7', 'implantar.py demo', 'implantar.py pairs',
 ]
 MEDIDAS = ['ambiente.py check', 'carga.py compare', 'lote.py', 'llm.py ttft']
 GPU = ['lote.py --device mps', 'llm.py ttft --device mps', 'llm.py cache --device mps']

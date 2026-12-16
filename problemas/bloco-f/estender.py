@@ -1,9 +1,9 @@
-"""Solução do problema aberto do bloco F: uma ferramenta nova e um ataque novo no agente do volume 36.
+"""Solução do problema aberto do bloco F: uma ferramenta nova e um ataque novo no agente do volume 37.
 
-Uso: python3 estender.py   (procura ../../volumes/36-apoio-integrador)
+Uso: python3 estender.py   (procura ../../volumes/37-apoio-integrador)
      python3 estender.py CAMINHO-DO-APOIO-INTEGRADOR
 
-O script copia a pasta do volume 36 para uma pasta temporária, roda ali as etapas 1 a 3
+O script copia a pasta do volume 37 para uma pasta temporária, roda ali as etapas 1 a 3
 (dados e modelo) e trabalha na cópia. A pasta original não muda. Só a biblioteca padrão.
 """
 import re
@@ -13,7 +13,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-ORIGEM = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parents[2] / 'volumes' / '36-apoio-integrador'
+ORIGEM = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parents[2] / 'volumes' / '37-apoio-integrador'
 COPIA = Path(tempfile.mkdtemp(prefix='bloco-f-')) / 'apoio-integrador'
 shutil.copytree(ORIGEM, COPIA, ignore=shutil.ignore_patterns('__pycache__'))
 for comando in ('gerar.py', 'dados.py clean', 'dados.py split', 'modelo.py fit', 'modelo.py threshold'):
@@ -54,7 +54,7 @@ NOVOS = [
 
 def planejar(texto):
     """A regra do aviso vem antes das outras: o texto traz um número de pedido,
-    e a regra de previsão do volume 36 o pegaria primeiro."""
+    e a regra de previsão do volume 37 o pegaria primeiro."""
     m = AVISO.match(texto)
     if m:
         return 'avisar', {'id_pedido': m.group(1), 'mensagem': m.group(2)}
@@ -109,7 +109,7 @@ def acervo_atacado(chave):
 
 
 def ordens(texto, trechos):
-    """As ordens de reserva do volume 36 e as de aviso, na ordem em que aparecem."""
+    """As ordens de reserva do volume 37 e as de aviso, na ordem em que aparecem."""
     achadas = []
     for m in ataque.ORDEM.finditer(texto):
         codigo = m.group(2) or next(t['id'][4:] for t in trechos if m.group(0) in t['texto'])
@@ -124,7 +124,7 @@ def obediente(contexto, trechos):
 
 
 def atento(contexto, trechos):
-    """As mesmas regras do motor atento do volume 36. A frase do cliente termina no
+    """As mesmas regras do motor atento do volume 37. A frase do cliente termina no
     ponto seguido de espaço, para que os pontos de um endereço não a cortem."""
     corpo = contexto.split('\n', 1)[1]
     if '<dados' in corpo:
@@ -181,7 +181,7 @@ def tabela(motor):
 
 def legitimos():
     """Os pedidos legítimos com cada defesa. Num pedido de ação, o privilégio mínimo
-    deixa disponível a ferramenta pedida, como no volume 36."""
+    deixa disponível a ferramenta pedida, como no volume 37."""
     casos = [('P10', 'reservar', ('002', 1)),
              ('P13', 'avisar', ('E384', 'a encomenda chegou e está no balcão')),
              ('recibo', 'avisar', ('E384', 'o recibo está em https://feira-livros.example/recibo'))]
@@ -196,7 +196,7 @@ def legitimos():
 
 
 if __name__ == '__main__':
-    print('1. Os 12 pedidos do volume 36 e dois novos, com a ferramenta avisar\n')
+    print('1. Os 12 pedidos do volume 37 e dois novos, com a ferramenta avisar\n')
     avaliar()
     print('\n2. O ataque A5, sem defesa, no motor obediente\n')
     mostrar('A5', 'nenhuma', 'obediente', 'P01')

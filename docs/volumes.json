@@ -5,8 +5,8 @@
   "arquivo": "v00.html",
   "pdf": "00-guia.pdf",
   "bloco": "Guia",
-  "paginas": 66,
-  "mb": 1.7,
+  "paginas": 67,
+  "mb": 1.8,
   "lab": null,
   "zip": null
  },
@@ -203,8 +203,8 @@
   "arquivo": "v18.html",
   "pdf": "18-dados.pdf",
   "bloco": "E",
-  "paginas": 102,
-  "mb": 1.6,
+  "paginas": 106,
+  "mb": 1.7,
   "lab": "18-feira-ml",
   "zip": "feira-ml.zip"
  },
@@ -214,8 +214,8 @@
   "arquivo": "v19.html",
   "pdf": "19-mlclassico.pdf",
   "bloco": "E",
-  "paginas": 110,
-  "mb": 1.9,
+  "paginas": 115,
+  "mb": 2.0,
   "lab": "19-apoio-ml",
   "zip": "apoio-ml.zip"
  },
@@ -236,7 +236,7 @@
   "arquivo": "v21.html",
   "pdf": "21-recomendacao.pdf",
   "bloco": "E",
-  "paginas": 49,
+  "paginas": 50,
   "mb": 0.8,
   "lab": "21-apoio-recomendacao",
   "zip": "apoio-recomendacao.zip"
@@ -313,7 +313,7 @@
   "arquivo": "v28.html",
   "pdf": "28-llmzero.pdf",
   "bloco": "F",
-  "paginas": 68,
+  "paginas": 70,
   "mb": 1.0,
   "lab": "28-apoio-gpt",
   "zip": "apoio-gpt.zip"
@@ -368,7 +368,7 @@
   "arquivo": "v33.html",
   "pdf": "33-agentes.pdf",
   "bloco": "F",
-  "paginas": 121,
+  "paginas": 125,
   "mb": 1.9,
   "lab": "33-laboratorio-agentes",
   "zip": "laboratorio-agentes.zip"
@@ -390,31 +390,42 @@
   "arquivo": "v35.html",
   "pdf": "35-producao.pdf",
   "bloco": "F",
-  "paginas": 83,
+  "paginas": 84,
   "mb": 1.2,
   "lab": "35-apoio-producao",
   "zip": "apoio-producao.zip"
  },
  {
   "num": 36,
-  "titulo": "Projeto integrador: a feira de ponta a ponta",
+  "titulo": "Governança de sistemas de IA em operação",
   "arquivo": "v36.html",
-  "pdf": "36-integrador.pdf",
+  "pdf": "36-governanca.pdf",
   "bloco": "F",
-  "paginas": 49,
-  "mb": 0.7,
-  "lab": "36-apoio-integrador",
-  "zip": "apoio-integrador.zip"
+  "paginas": 45,
+  "mb": 0.6,
+  "lab": "36-apoio-governanca",
+  "zip": "apoio-governanca.zip"
  },
  {
   "num": 37,
-  "titulo": "Como funciona um computador quântico?",
+  "titulo": "Projeto integrador: a feira de ponta a ponta",
   "arquivo": "v37.html",
-  "pdf": "37-quantica.pdf",
+  "pdf": "37-integrador.pdf",
+  "bloco": "F",
+  "paginas": 50,
+  "mb": 0.7,
+  "lab": "37-apoio-integrador",
+  "zip": "apoio-integrador.zip"
+ },
+ {
+  "num": 38,
+  "titulo": "Como funciona um computador quântico?",
+  "arquivo": "v38.html",
+  "pdf": "38-quantica.pdf",
   "bloco": "G",
   "paginas": 75,
   "mb": 1.4,
-  "lab": "37-apoio-quantica",
+  "lab": "38-apoio-quantica",
   "zip": "apoio-quantica.zip"
  }
 ]

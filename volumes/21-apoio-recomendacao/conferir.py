@@ -29,6 +29,7 @@ bpr.py neighbors T064
 frio.py clients
 frio.py titles
 ciclo.py
+efeito.py
 """.strip().split('\n')]
 
 

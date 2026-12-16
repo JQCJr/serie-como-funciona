@@ -1,0 +1,14 @@
+encomendas sem sinal | janela de 2 semanas | 2 alertas seguidos
+sem | encomendas | atraso | IC 95% | previsto | estado
+ 1 | 93 | 0.183 | 0.117 a 0.273 | 0.174 | ligada
+ 2 | 186 | 0.183 | 0.134 a 0.245 | 0.166 | ligada
+ 3 | 184 | 0.190 | 0.140 a 0.253 | 0.171 | ligada
+ 4 | 184 | 0.201 | 0.150 a 0.265 | 0.198 | ligada
+ 5 | 181 | 0.182 | 0.133 a 0.245 | 0.203 | ligada
+ 6 | 177 | 0.181 | 0.131 a 0.244 | 0.188 | ligada
+ 7 | 176 | 0.199 | 0.147 a 0.264 | 0.191 | ligada
+ 8 | 176 | 0.227 | 0.172 a 0.295 | 0.189 | ligada
+ 9 | 181 | 0.265 | 0.206 a 0.334 | 0.181 | alerta
+10 | 180 | 0.317 | 0.253 a 0.388 | 0.186 | suspensa
+11 | 173 | 0.329 | 0.264 a 0.403 | 0.180 | suspensa
+12 | 178 | 0.315 | 0.251 a 0.386 | 0.172 | suspensa

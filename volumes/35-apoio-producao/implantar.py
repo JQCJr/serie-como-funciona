@@ -4,11 +4,13 @@ Uso: python3 implantar.py demo                    (as quatro implantações do v
      python3 implantar.py deploy modelo-feira-v2  (implanta de verdade, nesta pasta)
      python3 implantar.py history                 (o registro das implantações)
      python3 implantar.py rollback                (volta à versão anterior)
+     python3 implantar.py pairs                   (as duas versões nos mesmos pedidos da semana 7)
 Tudo fica na pasta implantacoes: os pacotes, o registro e qual versão está no ar.
 """
 import argparse
 import datetime
 import json
+import math
 import shutil
 import tempfile
 import threading
@@ -182,13 +184,38 @@ def demo():
     historico(imp)
 
 
+def pares():
+    """A pergunta do canário: se a versão 2 atendesse todos os pedidos, acertaria mais?
+    As duas versões classificam os mesmos pedidos; o tema certo vem da simulação."""
+    if not (AQUI / 'modelo-feira-v2').exists():
+        raise SystemExit('Falta modelo-feira-v2. Rode antes: python3 versao.py train')
+    pedidos = monitor.semana(SEMANA)
+    textos = [monitor.limpar(t) for t, _ in pedidos]
+    acertos = {}
+    for v, pasta in ((1, 'modelo-feira'), (2, 'modelo-feira-v2')):
+        previsto = Modelo(AQUI / pasta).classificar(textos)
+        acertos[v] = [certo(p, tema) for (p, _), (_, tema) in zip(previsto, pedidos)]
+    print(f'semana {SEMANA} | as duas versões nos mesmos pedidos')
+    print('pedidos | versão 1 | versão 2 | só a 2 acerta | só a 1 acerta | p, teste dos sinais')
+    for n, nome in ((monitor.AMOSTRA, 'amostra rotulada'), (len(pedidos), 'semana inteira, só na simulação')):
+        a1, a2 = acertos[1][:n], acertos[2][:n]
+        so2 = sum(y and not x for x, y in zip(a1, a2))
+        so1 = sum(x and not y for x, y in zip(a1, a2))
+        m = so1 + so2
+        # dois lados: a chance de uma divisão tão desigual se as duas versões acertassem igual
+        p = min(1.0, 2 * sum(math.comb(m, i) for i in range(min(so1, so2) + 1)) / 2 ** m) if m else 1.0
+        print(f'{n}, {nome} | {sum(a1)} | {sum(a2)} | {so2} | {so1} | {p:.3f}')
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__.split('\n')[0], allow_abbrev=False)
-    cli.add_argument('modo', choices=('demo', 'deploy', 'history', 'rollback'))
+    cli.add_argument('modo', choices=('demo', 'deploy', 'history', 'rollback', 'pairs'))
     cli.add_argument('pasta', nargs='?')
     opt = cli.parse_args()
     if opt.modo == 'demo':
         return demo()
+    if opt.modo == 'pairs':
+        return pares()
     imp = Implantacoes(AQUI / 'implantacoes')
     if opt.modo == 'deploy':
         implantar(imp, AQUI / opt.pasta)

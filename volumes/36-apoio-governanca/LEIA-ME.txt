@@ -1,0 +1,35 @@
+GOVERNANÇA DE SISTEMAS DE IA EM OPERAÇÃO — LABORATÓRIO
+Série Como funciona, volume 36
+
+Objetivo
+Governar uma regra automática da feira: a cobrança de sinal das encomendas que
+um modelo considera arriscadas. As encomendas, o modelo e o efeito do sinal são
+fictícios e simulados.
+
+Primeiro contato
+1. Extraia o ZIP inteiro e abra a pasta apoio-governanca no Terminal.
+2. Use Python 3.8 ou superior. Só a biblioteca padrão; nada usa a internet.
+
+Os comandos, na ordem do volume
+python3 ficha.py                       a ficha do sistema (p. 9)
+python3 registro.py write              grava registro.jsonl (p. 14)
+python3 registro.py verify             confere a cadeia (p. 14)
+python3 registro.py tamper             altera uma linha numa cópia (p. 14)
+python3 registro.py trace S05E015      reconstitui uma decisão (p. 15)
+python3 revisao.py band                a faixa de revisão (p. 17)
+python3 revisao.py bias                o revisor que só concorda (p. 18)
+python3 disjuntor.py weeks             doze semanas e o estado da regra (p. 24)
+python3 disjuntor.py backtest          quatro critérios no passado (p. 25)
+python3 efeitos.py effect              o efeito do sinal (p. 28)
+python3 efeitos.py appeal              as contestações (p. 30)
+python3 conferir.py                    os 11 comandos contra a pasta esperado
+
+Os arquivos
+comum.py        as semanas, o modelo, a regra do sinal e o intervalo de Wilson
+ficha.py        a ficha e a referência antes de ligar
+registro.py     o registro encadeado pelo resumo SHA-256
+revisao.py      a faixa de revisão e o viés de automação
+disjuntor.py    os critérios de suspensão
+efeitos.py      o grupo de controle e as contestações
+conferir.py     a conferência
+esperado/       as saídas da montagem

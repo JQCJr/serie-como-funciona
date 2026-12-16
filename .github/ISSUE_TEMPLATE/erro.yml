@@ -48,8 +48,9 @@ body:
         - "33 · Agentes de IA na prática"
         - "34 · Segurança de sistemas de IA"
         - "35 · Modelos em produção"
-        - "36 · Projeto integrador: a feira de ponta a ponta"
-        - "37 · Como funciona um computador quântico?"
+        - "36 · Governança de sistemas de IA em operação"
+        - "37 · Projeto integrador: a feira de ponta a ponta"
+        - "38 · Como funciona um computador quântico?"
         - "Problemas abertos"
         - "Repositório (conferir.py, README, outro arquivo)"
     validations:

@@ -45,6 +45,7 @@ escala.py flops
 escala.py chinchilla
 escala.py memory
 escala.py parallel
+escala.py split
 """.strip().split('\n')]
 NUM = re.compile(r'[-+]?\d+(?:\.\d+)?(?:e[-+]?\d+)?%?')
 
