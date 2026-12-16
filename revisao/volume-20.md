@@ -15,7 +15,7 @@ As afirmações foram extraídas do texto-fonte por um programa: são as frases 
 
 - [ ] Tabela: O quê · Por que é preciso dizer
     - Os dados · As vendas da livraria são geradas por vendas.py: tendência, dia da semana, época do ano, feriados, a semana da feira, a Black Friday, um canal novo e ruído. Nenhum número vem de uma loja real.
-    - Os feriados · Os nacionais de data fixa [7, 8] e quatro datas móveis que o gerador trata como feriado: as duas de carnaval, a Sexta-feira Santa e Corpus Christi. Feriados estaduais e municipais ficam de fora.
+    - Os feriados · Os nacionais de data fixa [7, 8] e quatro datas móveis que o gerador trata como feriado: as duas de carnaval, a Sexta-feira Santa e Corpus Christi. Feriados estaduais e municipais ficam de fora, como o de 11 de junho de 2026 nos avisos da feira do volume 29.
     - Os modelos · Escritos à mão, com a biblioteca padrão, para que cada conta possa ser lida. Bibliotecas de previsão fazem o mesmo com mais opções [1].
 - [ ] Tabela: Condição · Valor
     - Montagem · Python 3.13, no Linux.
