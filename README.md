@@ -24,6 +24,12 @@ A conferência tem três modos:
 - **script do shell:** nos volumes de Terminal, Git, redes e banco de dados, o programa roda o `verificar-guia.zsh` da pasta, que faz a mesma comparação com os comandos do shell. Usa o zsh do Mac.
 - **arquivos e links:** no volume de HTML, as telas dependem do navegador. O programa confere que cada arquivo é o impresso no PDF e que os links entre as páginas levam a arquivos que existem.
 
+O que varia de uma máquina para outra é tratado como nos próprios volumes:
+
+- os comandos que só descrevem a máquina, como as versões do Python e do torch, não são comparados, e a linha final diz quantos foram deixados de lado;
+- nos volumes 23, 26 e 29, um número que difere só no arredondamento conta como igual dentro da tolerância, com a mesma regra dos programas de conferência desses volumes;
+- no volume 18, a página do scikit-learn explica um empate entre vizinhos, e os três valores que ele pode dar são aceitos.
+
 Os laboratórios usam só a biblioteca padrão do Python, menos os dos volumes 23, 26 e 29, que pedem o `torch` e, no 26 e no 29, também o `transformers`. A conferência desses três leva mais tempo e depende do que cada volume pede para instalar e baixar. O comando do volume 19 que usa o PyTorch é pulado se o `torch` não estiver instalado.
 
 ## Os volumes

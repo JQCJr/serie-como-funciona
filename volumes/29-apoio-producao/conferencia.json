@@ -17,7 +17,8 @@
    "esperado": [
     "modelo-feira gravado | versão 1 | acerto no teste 93.3%",
     "arquivos: cabeca.safetensors, ficha.json"
-   ]
+   ],
+   "tolerancia": true
   },
   {
    "pagina": "a03",
@@ -39,7 +40,8 @@
     "\"commit\": \"e8f8c211226b894fcb81acc59f3b34ba3efd5f42\"",
     "\"arquivo\": \"cabeca.safetensors\",",
     "\"acerto_no_teste\": 0.9333,"
-   ]
+   ],
+   "tolerancia": true
   },
   {
    "pagina": "a03",
@@ -56,7 +58,8 @@
    "code": 0,
    "esperado": [
     "Tem estacionamento? -> horario (confiança 0.31)"
-   ]
+   ],
+   "tolerancia": true
   },
   {
    "pagina": "b01",
@@ -91,7 +94,8 @@
     "   {\"rota\": \"/classificar\", \"status\": 400}",
     "   {\"rota\": \"/classificar\", \"status\": 400}",
     "   {\"rota\": \"/classificar\", \"status\": 400}"
-   ]
+   ],
+   "tolerancia": true
   },
   {
    "pagina": "c01",
@@ -115,7 +119,8 @@
     "90% | 72 | 129.2 | 125.0 | 390.5 | 9.3",
     "95% | 76 | 258.5 | 250.0 | 750.2 | 19.6",
     "99% | 79 | 1004.2 | 1250.0 | 2983.5 | 79.4"
-   ]
+   ],
+   "tolerancia": true
   },
   {
    "pagina": "d02",
@@ -135,7 +140,8 @@
     "float32 | 470.6 | 93.3% | 0.7500 | 0.7035 | 0.0000",
     "int8 | 118.4 | 93.3% | 0.7500 | 0.7168 | 0.0039",
     "int4 | 59.6 | 93.3% | 0.7222 | 0.6945 | 0.0941"
-   ]
+   ],
+   "tolerancia": true
   },
   {
    "pagina": "d03",
@@ -158,7 +164,8 @@
     "64 | 45.8% | 92.0%",
     "normalização: 'Preciso de carteirinha para ter desconto'",
     "           -> 'preciso de carteirinha para ter desconto'"
-   ]
+   ],
+   "tolerancia": true
   },
   {
    "pagina": "e02",
@@ -176,7 +183,8 @@
    "esperado": [
     "48 tokens gerados, sem sorteio | dispositivo cpu",
     "os mesmos tokens nos dois casos: True"
-   ]
+   ],
+   "tolerancia": true
   },
   {
    "pagina": "f01",
@@ -205,7 +213,8 @@
     "   Preciso de ingresso?                   -> retirada 0.84",
     "   Onde pego a segunda via da nota?       -> retirada 0.33",
     "   Tem sinal de wi-fi no segundo piso?    -> horario 0.51"
-   ]
+   ],
+   "tolerancia": true
   },
   {
    "pagina": "f03",
@@ -223,7 +232,8 @@
    "esperado": [
     "modelo-feira-v2 gravado | versão 2",
     "temas: desconto, devolucao, horario, outros, pagamento, reserva, retirada"
-   ]
+   ],
+   "tolerancia": true
   },
   {
    "pagina": "f04",
@@ -255,7 +265,8 @@
     "   Qual linha de ônibus para em frente? | v1 horario | v2 outros",
     "   Onde pego a segunda via da nota?     | v1 retirada | v2 outros",
     "   Tem sinal de wi-fi no segundo piso?  | v1 horario | v2 outros"
-   ]
+   ],
+   "tolerancia": true
   },
   {
    "pagina": "l01",
@@ -284,7 +295,9 @@
     "igual      python3 versao.py compare",
     "igual      python3 llm.py cache",
     "comandos: 11 | iguais 11 | iguais dentro da tolerância 0 | diferentes 0"
-   ]
+   ],
+   "maquina": true,
+   "tolerancia": true
   },
   {
    "pagina": "ex3",
@@ -308,7 +321,8 @@
     "90% | 36 | 258.4 | 250.0 | 780.9 | 9.3",
     "95% | 38 | 517.1 | 500.0 | 1500.5 | 19.6",
     "99% | 40 | 2008.5 | 2500.0 | 5967.0 | 79.4"
-   ]
+   ],
+   "tolerancia": true
   },
   {
    "pagina": "ex3",
@@ -332,7 +346,8 @@
     "90% | 72 | 125.8 | 125.0 | 377.8 | 9.1",
     "95% | 76 | 255.0 | 250.0 | 771.7 | 19.4",
     "99% | 79 | 1271.1 | 1250.0 | 3836.7 | 100.7"
-   ]
+   ],
+   "tolerancia": true
   }
  ]
 }

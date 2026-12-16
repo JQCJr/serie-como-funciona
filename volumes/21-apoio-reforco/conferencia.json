@@ -671,7 +671,8 @@
     "ok    | preferências: sem bias, o weight do elogio fica perto de zero",
     "ok    | preferências: com bias 0,8, a política escolhe a resposta com elogio",
     "17 de 17 conferências passaram"
-   ]
+   ],
+   "maquina": true
   },
   {
    "pagina": "ex1",

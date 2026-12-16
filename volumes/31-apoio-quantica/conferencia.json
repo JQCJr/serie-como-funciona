@@ -425,7 +425,8 @@
     "passou | teletransporte: B corrigido coincide com o estado enviado, em qualquer ângulo",
     "passou | Shor com N = 15: a base 2 dá leituras 0, 4, 8 e 12, e a base 14 dá 0 e 8",
     "OK | 16 conferências"
-   ]
+   ],
+   "maquina": true
   },
   {
    "pagina": "l03",

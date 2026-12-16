@@ -20,7 +20,9 @@
     "CPU: 2 threads para as contas",
     "MPS: compilado não | disponível não",
     "dispositivo escolhido: cpu"
-   ]
+   ],
+   "maquina": true,
+   "tolerancia": true
   },
   {
    "pagina": "a04",
@@ -38,7 +40,8 @@
    "esperado": [
     "produto de duas matrizes 128 × 128, em float64: 4194304 operações",
     "maior diferença entre os dois resultados: 1.3e-14"
-   ]
+   ],
+   "tolerancia": true
   },
   {
    "pagina": "b01",
@@ -63,7 +66,8 @@
     "t.sum(dim=0) -> [5, 7, 9] | soma descendo as linhas, uma por coluna",
     "t.sum(dim=1) -> [6, 15] | soma ao longo da linha, uma por linha",
     "t @ t.T     -> [[14, 32], [32, 77]]"
-   ]
+   ],
+   "tolerancia": true
   },
   {
    "pagina": "b03",
@@ -86,7 +90,8 @@
     "x   | shape (3, 4) | stride (4, 1) | contíguo True",
     "x.T | shape (4, 3) | stride (1, 4) | contíguo False",
     "x.T usa a mesma memória que x: True"
-   ]
+   ],
+   "tolerancia": true
   },
   {
    "pagina": "b04",
@@ -109,7 +114,8 @@
     "    .reshape(...) instead.",
     "x.T.reshape(12) -> [0, 4, 8, 1, 5, 9, 2, 6, 10, 3, 7, 11] | mesma memória False",
     "depois de v[0, 0] = 100, x[0, 0] vale 100"
-   ]
+   ],
+   "tolerancia": true
   },
   {
    "pagina": "b05",
@@ -134,7 +140,8 @@
     "(3,) + (4,) -> RuntimeError:",
     "    The size of tensor a (3) must match the size of tensor b (4) at",
     "    non-singleton dimension 0"
-   ]
+   ],
+   "tolerancia": true
   },
   {
    "pagina": "b06",
@@ -157,7 +164,8 @@
     "bfloat16 | 2 | 1 | 2048 | 3.39e+38 | 0.00781",
     "um milhão de números ocupa, em MB: float64 8 | float32 4 | float16 2 | bfloat16 2",
     "torch.tensor(3) tem dtype torch.int64 | torch.tensor(3) / 2 = 1.5 | torch.tensor(3) // 2 = 1"
-   ]
+   ],
+   "tolerancia": true
   },
   {
    "pagina": "b07",
@@ -178,7 +186,8 @@
     "sem repetir a semente           -> [0.6569, 0.2328, 0.4251]",
     "torch.randperm(8, generator=g)  -> [7, 0, 3, 4, 1, 5, 2, 6]",
     "nn.Linear(2, 1) logo depois da semente 7 | weight [0.0494, -0.426] | bias 0.2252"
-   ]
+   ],
+   "tolerancia": true
   },
   {
    "pagina": "c01",
@@ -199,7 +208,8 @@
     "autograd, x.grad             = 4.7500",
     "pela regra, 3x² − 2          = 4.7500",
     "diferença central, h = 0.001 = 4.7500"
-   ]
+   ],
+   "tolerancia": true
   },
   {
    "pagina": "c02",
@@ -226,7 +236,8 @@
     "                    AccumulateGrad -> guarda em b.grad",
     "w.grad = -9.00 | b.grad = -3.00 | x.grad = None",
     "à mão: d loss/d w = 2·(h − alvo)·x = -9.00"
-   ]
+   ],
+   "tolerancia": true
   },
   {
    "pagina": "c03",
@@ -246,7 +257,8 @@
     "depois do backward número 2: w.grad = 8.0",
     "depois do backward número 3: w.grad = 12.0",
     "depois de zerar e fazer outro backward: w.grad = 4.0"
-   ]
+   ],
+   "tolerancia": true
   },
   {
    "pagina": "c04",
@@ -269,7 +281,8 @@
     "    a leaf Variable that requires grad is being used in an in-place",
     "    operation.",
     "w -= 0.1 dentro de no_grad: w = 1.9, ainda com requires_grad True"
-   ]
+   ],
+   "tolerancia": true
   },
   {
    "pagina": "c05",
@@ -289,7 +302,8 @@
     "autograd  : -0.130682 +1.213054 +1.544864 -0.319628",
     "numérica  : -0.130682 +1.213054 +1.544864 -0.319628",
     "a mesma conta em float32 difere em até 1.2e-07"
-   ]
+   ],
+   "tolerancia": true
   },
   {
    "pagina": "c06",
@@ -317,7 +331,8 @@
     "v2 | +0.0000 | +0.0000",
     "c | -0.2689 | -0.2689",
     "maior diferença: 0.0e+00"
-   ]
+   ],
+   "tolerancia": true
   },
   {
    "pagina": "d01",
@@ -344,7 +359,8 @@
     "total de parâmetros: 17",
     "rede(x) para duas leituras -> [0.0208, 0.069] | shape (2, 1)",
     "weights iniciais da layer oculta entre -0.426 e 0.225 | limite do sorteio 1/raiz(2) = 0.707"
-   ]
+   ],
+   "tolerancia": true
   },
   {
    "pagina": "d02",
@@ -365,7 +381,8 @@
     "-20 | 1 | 20.0000 | 20.0000",
     "-120 | 1 | inf | 120.0000",
     "+120 | 0 | inf | 120.0000"
-   ]
+   ],
+   "tolerancia": true
   },
   {
    "pagina": "d02",
@@ -385,7 +402,8 @@
     "a mesma conta à mão, −log(softmax)[0]: 0.2413",
     "classe como 0.0 em vez de 0 -> RuntimeError:",
     "    expected target dtype to be Long or Byte, but got Float"
-   ]
+   ],
+   "tolerancia": true
   },
   {
    "pagina": "d04",
@@ -411,7 +429,8 @@
     "200 | 0.0600135748 | 0.0600135748 | 0.0600136071",
     "maior diferença em relação ao Python puro, float64: 4.4e-16",
     "maior diferença em relação ao Python puro, float32: 1.0e-07"
-   ]
+   ],
+   "tolerancia": true
   },
   {
    "pagina": "d05",
@@ -435,7 +454,8 @@
     "20 | 0.0214 | 99.8%",
     "40 | 0.0056 | 100.0%",
     "teste | loss 0.0040 | acerto 100.0%"
-   ]
+   ],
+   "tolerancia": true
   },
   {
    "pagina": "d06",
@@ -457,7 +477,8 @@
     "SGD, lr 0.2 | 0.6872 | 0.6229 | 0.3236 | 0.1160 | 0.0577 | 100.0%",
     "SGD com momentum 0.9, lr 0.02 | 0.6908 | 0.6405 | 0.3968 | 0.1216 | 0.0583 | 100.0%",
     "Adam, lr 0.05 | 0.5200 | 0.0615 | 0.0398 | 0.0214 | 0.0056 | 100.0%"
-   ]
+   ],
+   "tolerancia": true
   },
   {
    "pagina": "d07",
@@ -476,7 +497,8 @@
     "modo train, chamada 1: [2.0, 2.0, 0.0, 0.0, 0.0, 0.0, 2.0, 0.0]",
     "modo train, chamada 2: [0.0, 0.0, 2.0, 2.0, 2.0, 2.0, 2.0, 0.0]",
     "modo eval            : [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]"
-   ]
+   ],
+   "tolerancia": true
   },
   {
    "pagina": "d08",
@@ -498,7 +520,8 @@
     "arquivo com um objeto Python a mais, weights_only=True -> UnpicklingError:",
     "    Unsupported global: GLOBAL fractions.Fraction was not an allowed",
     "    global by default"
-   ]
+   ],
+   "tolerancia": true
   },
   {
    "pagina": "f01",
@@ -524,7 +547,8 @@
     "maior diferença em relação a convolucao.py: 0.0",
     "nn.Conv2d(1, 16, 3, padding=1): weight (16, 1, 3, 3) | bias (16,)",
     "a mesma layer aplicada à imagem 8 × 8: (1, 16, 8, 8)"
-   ]
+   ],
+   "tolerancia": true
   },
   {
    "pagina": "f02",
@@ -543,7 +567,8 @@
     "treino: 300 imagens | teste: 200 | 20 epochs | um exemplo por passo, SGD com taxa 0.05",
     "rede | weights | loss na epoch 1 | loss na última | acerto no treino | acerto no teste",
     "convolucional | 55 | 0.733510 | 0.004887 | 100.0% | 100.0%"
-   ]
+   ],
+   "tolerancia": true
   },
   {
    "pagina": "f04",
@@ -560,7 +585,8 @@
    "code": 0,
    "esperado": [
     "20000 imagens 32 × 32 | 10947 parâmetros | batch 64 | dispositivo cpu"
-   ]
+   ],
+   "tolerancia": true
   },
   {
    "pagina": "l01",
@@ -603,7 +629,9 @@
     "igual      python3 conv.py scale --device cpu",
     "comandos: 24 | iguais 24 | iguais dentro da tolerância 0 | diferentes 0",
     "MPS indisponível: os comandos da GPU ficaram de fora."
-   ]
+   ],
+   "maquina": true,
+   "tolerancia": true
   },
   {
    "pagina": "ex3",
@@ -628,7 +656,8 @@
     "MaxPool2d  -> (64, 32, 8, 8)",
     "Flatten    -> (64, 2048)",
     "Linear     -> (64, 3)"
-   ]
+   ],
+   "tolerancia": true
   },
   {
    "pagina": "ex3",
@@ -653,7 +682,8 @@
     "20 | 0.9126 | 78.8%",
     "40 | 1.4690 | 82.0%",
     "teste | loss 1.2522 | acerto 84.2%"
-   ]
+   ],
+   "tolerancia": true
   }
  ]
 }

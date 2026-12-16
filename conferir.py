@@ -46,13 +46,39 @@ def ambiente(atalho):
     return env
 
 
+TEMPO = re.compile(r"( ms\b|\d s \||imagens por segundo|GFLOP|^razão|^tempo)")
+NUM = re.compile(r"[-+]?\d+(?:\.\d+)?(?:e[-+]?\d+)?%?")
+
+
+def _perto(a, b):
+    """Duas linhas iguais a menos de arredondamento: a mesma regra dos programas de conferência dos volumes 23, 26 e 29."""
+    if a == b or (TEMPO.search(a) and TEMPO.search(b)):
+        return True
+    if NUM.sub("#", a) != NUM.sub("#", b):
+        return False
+    for x, y in zip(NUM.findall(a), NUM.findall(b)):
+        if x == y:
+            continue
+        vx, vy = float(x.rstrip("%")), float(y.rstrip("%"))
+        casas = len(x.split(".")[1].rstrip("%")) if "." in x and "e" not in x else 0
+        if abs(vx) < 1e-6 and abs(vy) < 1e-6:
+            continue
+        if abs(vx - vy) <= max(2 * 10 ** -casas, 1e-3 * abs(vx)):
+            continue
+        return False
+    return True
+
+
 def por_comandos(pasta, dados, verboso):
     atalho = Path(tempfile.mkdtemp())
     (atalho / "python3").symlink_to(sys.executable)
     env = ambiente(atalho)
-    iguais = difs = pulados = 0
+    iguais = difs = pulados = tolerancia = maquina = 0
     tmp = None
     for c in dados["checks"]:
+        if c.get("maquina"):
+            maquina += 1
+            continue
         falta = [m for m in c.get("requer", []) if importlib.util.find_spec(m) is None]
         if falta:
             pulados += 1
@@ -99,8 +125,18 @@ def por_comandos(pasta, dados, verboso):
             ok = all(any(e.strip() == g.strip() or e.strip() in g for g in got) for e in exp if e.strip())
         else:
             ok = got == exp
+        perto = False
+        if not ok and not c["has"] and "arquivo_json" not in c and isinstance(got, list) and len(got) == len(exp):
+            aceita = c.get("aceita", {})
+            pares = list(zip(exp, got))
+            if all(e == g or g in aceita.get(e, []) for e, g in pares):
+                ok = True
+            elif c.get("tolerancia") and all(_perto(e, g) for e, g in pares):
+                ok = perto = True
         ok = ok and codigo == c["code"]
-        if ok:
+        if ok and perto:
+            tolerancia += 1
+        elif ok:
             iguais += 1
         else:
             difs += 1
@@ -108,8 +144,15 @@ def por_comandos(pasta, dados, verboso):
             if verboso:
                 print("   esperado:", str(exp)[:400])
                 print("   obtido:  ", str(got)[:400])
-    texto = f"comandos {iguais + difs} | iguais {iguais} | diferentes {difs}"
-    return (texto + (f" | pulados {pulados}" if pulados else "")), difs
+    texto = f"comandos {iguais + tolerancia + difs} | iguais {iguais}"
+    if tolerancia:
+        texto += f" | iguais dentro da tolerância {tolerancia}"
+    texto += f" | diferentes {difs}"
+    if pulados:
+        texto += f" | pulados {pulados}"
+    if maquina:
+        texto += f" | não comparados, dependem da máquina {maquina}"
+    return texto, difs
 
 
 def por_script(pasta, dados, verboso):

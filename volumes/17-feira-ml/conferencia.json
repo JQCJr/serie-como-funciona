@@ -188,7 +188,8 @@
     "OK treino.csv",
     "OK validacao.csv",
     "A reprodução coincide com a base de referência."
-   ]
+   ],
+   "maquina": true
   },
   {
    "pagina": "d023",

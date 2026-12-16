@@ -45,7 +45,8 @@
     "   baixa tokenizer_config.json                          526 B",
     "   baixa unigram.json                                 14.8 MB",
     "   a baixar: 494.5 MB"
-   ]
+   ],
+   "tolerancia": true
   },
   {
    "pagina": "a04",
@@ -64,7 +65,8 @@
     "Qwen/Qwen2.5-0.5B-Instruct | 999.6 MB no cache",
     "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 | 494.5 MB no cache",
     "pasta do cache: ~/.cache/huggingface/hub"
-   ]
+   ],
+   "tolerancia": true
   },
   {
    "pagina": "b01",
@@ -94,7 +96,8 @@
     "tokenizer.json                    | 2c3387be7655… (64 letras) | SHA-256 do conteúdo",
     "tokenizer_config.json             | 3c1b565ae10a… (40 letras) | SHA-1 do git",
     "unigram.json                      | 71b44701d7ef… (64 letras) | SHA-256 do conteúdo"
-   ]
+   ],
+   "tolerancia": true
   },
   {
    "pagina": "b03",
@@ -114,7 +117,8 @@
     "   tokenizer carregado: 250002 tokens",
     "HF_HUB_OFFLINE=1, modelo que nunca foi baixado:",
     "   sentence-transformers/all-MiniLM-L6-v2: fora do cache. Rode antes: python3 hub.py download"
-   ]
+   ],
+   "tolerancia": true
   },
   {
    "pagina": "b04",
@@ -144,7 +148,8 @@
     "   model.embed_tokens.weight | BF16 | shape [151936, 896] | bytes 0 a 272269312",
     "   model.layers.0.input_layernorm.weight | BF16 | shape [896] | bytes 272269312 a 272271104",
     "   model.layers.0.mlp.down_proj.weight | BF16 | shape [896, 4864] | bytes 272271104 a 280987392"
-   ]
+   ],
+   "tolerancia": true
   },
   {
    "pagina": "b05",
@@ -163,7 +168,8 @@
     "8 + 22456 + 470619136 = 470641600 | tamanho do arquivo: 470641600",
     "as faixas de bytes dos tensores se encostam, sem lacuna nem sobreposição: True",
     "o arquivo só tem duas partes: o cabeçalho, que é texto, e os números"
-   ]
+   ],
+   "tolerancia": true
   },
   {
    "pagina": "b05",
@@ -182,7 +188,8 @@
     "load_file: 200 tensores | state_dict do modelo: 199 | iguais: 199",
     "só no arquivo: ['embeddings.position_ids'] | só no modelo: nenhum",
     "embeddings dos tokens: 250037 linhas de 384 números | o tokenizer tem 250002 tokens"
-   ]
+   ],
+   "tolerancia": true
   },
   {
    "pagina": "c01",
@@ -205,7 +212,8 @@
     "   pt | 15 tokens | ▁A|▁feira|▁abre|▁de|▁segunda|▁a|▁sábado|,|▁das|▁10|h|▁às|▁18|h|.",
     "   en | 15 tokens | ▁The|▁fair|▁open|s|▁Monday|▁to|▁Saturday|,|▁from|▁10|am|▁to|▁6|pm|.",
     "Qwen2.5, os tokens como estão no vocabulário: ['Ãł', 's', 'ĠsÃ¡bado']"
-   ]
+   ],
+   "tolerancia": true
   },
   {
    "pagina": "c02",
@@ -225,7 +233,8 @@
     "tokenizer | tokens | tokens por palavra | caracteres por token",
     "Qwen2.5 | 1446 | 1.92 | 3.02",
     "MiniLM | 1151 | 1.53 | 3.79"
-   ]
+   ],
+   "tolerancia": true
   },
   {
    "pagina": "c03",
@@ -248,7 +257,8 @@
     "<|im_start|>assistant",
     "--- fim do texto montado | 32 tokens",
     "tokens especiais usados: <|im_end|> <|im_start|>"
-   ]
+   ],
+   "tolerancia": true
   },
   {
    "pagina": "d01",
@@ -272,7 +282,8 @@
     "   ' qu'        0.0291",
     "   ' ter'       0.0043",
     "soma das 151 mil probabilidades: 1.0000"
-   ]
+   ],
+   "tolerancia": true
   },
   {
    "pagina": "d02",
@@ -294,7 +305,8 @@
     "generate, do_sample=False  : ' sexta-feira, das 10h às 2'",
     "e repetition_penalty=1.0   : ' sexta-feira, das 10h às 1'",
     "mão = generate: False | mão = generate sem penalidade: True"
-   ]
+   ],
+   "tolerancia": true
   },
   {
    "pagina": "d03",
@@ -315,7 +327,8 @@
     "semente 2: ' sábado, com um horário de 12'",
     "semente 3: ' sábado no Museu do Livro, em Lis'",
     "semente 1: ' sexta-feira, das 10h às'"
-   ]
+   ],
+   "tolerancia": true
   },
   {
    "pagina": "d04",
@@ -342,7 +355,8 @@
     "- As feiras abrem de segunda a sábado, das 10h às 18h.",
     "- As feiras não abrem aos domingos (domingo).",
     "- Os livros reservados podem ser retirados na banca até sexta-feira, às 18h"
-   ]
+   ],
+   "tolerancia": true
   },
   {
    "pagina": "e01",
@@ -363,7 +377,8 @@
     "depois da média e da normalização: (3, 384) | comprimento [1.0, 1.0, 1.0]",
     "cosseno, pergunta e retirada: 0.2620 | pergunta e entrega: -0.0284",
     "a pergunta sozinha e dentro do batch: diferença máxima 8.2e-08"
-   ]
+   ],
+   "tolerancia": true
   },
   {
    "pagina": "e02",
@@ -383,7 +398,8 @@
     "método | mesmas palavras | outras palavras | nome ou código | todas | acerto no 1º | MRR",
     "modelo real | 1.0000 | 0.5714 | 0.7000 | 0.7500 | 0.6111 | 0.7035",
     "sem acerto entre os 3 | P02 P04 P06 P12 P13 P14 C03 C06 C07"
-   ]
+   ],
+   "tolerancia": true
   },
   {
    "pagina": "f01",
@@ -402,7 +418,8 @@
     "treino: 54 mensagens | desconto 9 devolucao 9 horario 9 pagamento 9 reserva 9 retirada 9",
     "teste: 30 mensagens | desconto 5 devolucao 5 horario 5 pagamento 5 reserva 5 retirada 5",
     "exemplo: ('A feira fica aberta até tarde?', 'horario')"
-   ]
+   ],
+   "tolerancia": true
   },
   {
    "pagina": "f02",
@@ -424,7 +441,8 @@
     "   erro | 'Vocês mandam o livro pelo correio?': retirada -> devolucao",
     "   erro | 'Onde fica a banca para pegar a enc': retirada -> pagamento",
     "   erro | 'Quando eu pago a reserva feita no ': pagamento -> retirada"
-   ]
+   ],
+   "tolerancia": true
   },
   {
    "pagina": "f03",
@@ -443,7 +461,8 @@
     "modelo congelado e layer linear, 2310 parâmetros treinados | acerto no treino 100.0% | no teste 93.3%",
     "   erro | 'Onde fica a banca para pegar a enc': retirada -> pagamento",
     "   erro | 'Dá para dividir no cartão?': pagamento -> reserva"
-   ]
+   ],
+   "tolerancia": true
   },
   {
    "pagina": "f04",
@@ -469,7 +488,8 @@
     "   config.json, model.safetensors, tokenizer.json, tokenizer_config.json",
     "as mesmas previsões depois de carregar de novo: True",
     "a primeira mensagem do teste vira: horario"
-   ]
+   ],
+   "tolerancia": true
   },
   {
    "pagina": "f05",
@@ -489,7 +509,8 @@
     "   config.json, model.safetensors, tokenizer.json, tokenizer_config.json",
     "as mesmas previsões depois de carregar de novo: True",
     "a primeira mensagem do teste vira: horario"
-   ]
+   ],
+   "tolerancia": true
   },
   {
    "pagina": "h01",
@@ -513,7 +534,8 @@
     "16 | 12288 | 8.3%",
     "64 | 49152 | 33.3%",
     "no modelo todo, com r = 8 em query e value dos 12 blocos: 149766 treináveis de 117656070 (0.13%)"
-   ]
+   ],
+   "tolerancia": true
   },
   {
    "pagina": "h02",
@@ -531,7 +553,8 @@
    "esperado": [
     "LoRA na layer query do bloco 0: A (8, 384), B (384, 8), B todo zero: True",
     "logits antes e depois de pôr o LoRA: maior diferença 0.0e+00"
-   ]
+   ],
+   "tolerancia": true
   },
   {
    "pagina": "h03",
@@ -554,7 +577,8 @@
     "epoch 8 | loss no treino 0.0053 | acerto no teste 96.7%",
     "   erro | 'Faltam páginas no meu exemplar.': devolucao -> retirada",
     "adaptador gravado: 50 tensores, 0.62 MB | o modelo inteiro ocupa 470.6 MB"
-   ]
+   ],
+   "tolerancia": true
   },
   {
    "pagina": "h04",
@@ -577,7 +601,8 @@
     "4 | 76038 | 93.3%",
     "8 | 149766 | 96.7%",
     "16 | 297222 | 96.7%"
-   ]
+   ],
+   "tolerancia": true
   },
   {
    "pagina": "h05",
@@ -596,7 +621,8 @@
     "bloco 0, query: B·A tem shape (384, 384) e posto 8",
     "depois de fundir, cada query e value voltou a ser uma nn.Linear: Linear",
     "logits com LoRA e fundido: maior diferença 4.8e-06 | mesmas classes: True"
-   ]
+   ],
+   "tolerancia": true
   },
   {
    "pagina": "h06",
@@ -615,7 +641,8 @@
     "LoRA no MiniLM, r = 8, query e value: peft 147456 parâmetros treináveis | à mão 147456",
     "a query do bloco 0 no peft: Linear | A (8, 384) | B (384, 8) | B todo zero: True",
     "escala alpha / r: peft 2.0 | à mão 2.0"
-   ]
+   ],
+   "tolerancia": true
   },
   {
    "pagina": "h07",
@@ -659,7 +686,8 @@
     "   Preciso do comprovante para retirar a reserva?",
     "      -> Não. Os livros reservados podem ser retirados na banca até",
     "         sexta-feira, às 18h."
-   ]
+   ],
+   "tolerancia": true
   },
   {
    "pagina": "l01",
@@ -704,7 +732,9 @@
     "igual      python3 ensinar.py",
     "comandos: 26 | iguais 26 | iguais dentro da tolerância 0 | diferentes 0",
     "MPS indisponível: os comandos da GPU ficaram de fora."
-   ]
+   ],
+   "maquina": true,
+   "tolerancia": true
   },
   {
    "pagina": "ex3",
@@ -725,7 +755,8 @@
     "semente 2: ' sexta-feira, das 10h às'",
     "semente 3: ' sexta-feira, das 10h às'",
     "semente 1: ' sexta-feira, das 10h às'"
-   ]
+   ],
+   "tolerancia": true
   },
   {
    "pagina": "ex3",
@@ -746,7 +777,8 @@
     "semente 2: ' sábado de 9 horas e vai por mais dois'",
     "semente 3: ' sábado no Museus Oliso e Museos da'",
     "semente 1: ' sexta-feira com apresentações e discussão no'"
-   ]
+   ],
+   "tolerancia": true
   },
   {
    "pagina": "ex3",
@@ -769,7 +801,8 @@
     "epoch 16 | loss no treino 0.2305 | acerto no teste 93.3%",
     "   erro | 'Dá para dividir no cartão?': pagamento -> reserva",
     "   erro | 'Faltam páginas no meu exemplar.': devolucao -> reserva"
-   ]
+   ],
+   "tolerancia": true
   }
  ]
 }

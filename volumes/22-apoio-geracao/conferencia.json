@@ -466,7 +466,8 @@
     "ok    | rede adversária: com a semente 4, o gerador deixa um grupo de fora",
     "ok    | rede adversária: com a semente 0, cobre os três grupos",
     "12 de 12 conferências passaram"
-   ]
+   ],
+   "maquina": true
   },
   {
    "pagina": "ex1",

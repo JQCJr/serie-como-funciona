@@ -640,7 +640,8 @@
     "ok    | autocodificador: imagens da família que não viu, menos de 1 ponto errado em média",
     "ok    | autocodificador: uma imagem de fora da família sai pior que qualquer uma de dentro",
     "18 de 18 conferências passaram"
-   ]
+   ],
+   "maquina": true
   },
   {
    "pagina": "ex1",

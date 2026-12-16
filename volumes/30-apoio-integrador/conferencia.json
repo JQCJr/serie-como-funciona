@@ -577,7 +577,8 @@
     "igual      python3 ponta.py --change",
     "igual      python3 ponta.py --retrain",
     "comandos: 24 | iguais 24 | diferentes 0"
-   ]
+   ],
+   "maquina": true
   }
  ]
 }
