@@ -4,6 +4,8 @@ Uso: python3 registro.py write          (grava registro.jsonl com as 12 semanas)
      python3 registro.py verify         (confere a cadeia inteira)
      python3 registro.py tamper         (altera uma linha numa cópia e confere)
      python3 registro.py trace S05E015  (reconstitui uma decisão a partir da linha)
+     python3 registro.py anchor         (guarda fora o resumo de cada semana)
+     python3 registro.py rewrite        (refaz a cadeia depois de alterar uma linha)
 Cada linha guarda o resumo da anterior. Mudar uma linha muda o seu resumo, e a
 linha seguinte deixa de conferir: a alteração aparece, mesmo sem o valor original.
 """
@@ -17,6 +19,7 @@ from comum import LIMIAR, VERSAO, pontuar, todas
 
 AQUI = Path(__file__).resolve().parent
 ARQUIVO = AQUI / 'registro.jsonl'
+ANCORAS = AQUI / 'ancoras.txt'        # na feira, um e-mail semanal para a dona
 INICIO = '0' * 64
 
 
@@ -94,6 +97,51 @@ def modo_tamper():
     copia.unlink()
 
 
+def ancoras(linhas):
+    """O resumo da última linha de cada semana."""
+    ultimo = {}
+    for texto in linhas:
+        linha = json.loads(texto)
+        ultimo[linha['semana']] = linha['resumo']
+    return ultimo
+
+
+def modo_anchor():
+    ultimo = ancoras(ARQUIVO.read_text(encoding='utf-8').splitlines())
+    ANCORAS.write_text(''.join(f'semana {n} | {r}\n' for n, r in ultimo.items()),
+                       encoding='utf-8')
+    n = max(ultimo)
+    print(f'ancoras.txt | {len(ultimo)} semanas | semana {n}: {ultimo[n][:16]}…')
+
+
+def modo_rewrite():
+    guardadas = {}
+    for texto in ANCORAS.read_text(encoding='utf-8').splitlines():
+        semana, resumo_ = texto.split(' | ')
+        guardadas[int(semana.split()[1])] = resumo_
+    linhas = [json.loads(t) for t in
+              ARQUIVO.read_text(encoding='utf-8').splitlines()]
+    alvo = 415
+    linha = linhas[alvo - 1]
+    linha['decisao'] = 'sem sinal' if linha['decisao'] == 'sinal' else 'sinal'
+    anterior = linhas[alvo - 2]['resumo']
+    for linha in linhas[alvo - 1:]:          # quem altera refaz a cadeia inteira
+        linha['anterior'] = anterior
+        linha['resumo'] = anterior = resumo(linha)
+    copia = AQUI / 'registro-refeito.jsonl'
+    textos = [json.dumps(linha, ensure_ascii=False) for linha in linhas]
+    copia.write_text('\n'.join(textos) + '\n', encoding='utf-8')
+    ok, falha = conferir(copia)
+    print(f'linha {alvo} alterada e cadeia refeita | conferidas {ok} | '
+          + ('cadeia íntegra' if falha is None else f'falha na linha {falha}'))
+    refeitas = ancoras(textos)
+    erradas = [n for n in guardadas if guardadas[n] != refeitas[n]]
+    resultado = (f'conferem as semanas 1 a {erradas[0] - 1} | a semana '
+                 f'{erradas[0]} não confere' if erradas else 'todas conferem')
+    print(f'âncoras guardadas fora | {len(guardadas)} semanas | {resultado}')
+    copia.unlink()
+
+
 def modo_trace(ident):
     for texto in ARQUIVO.read_text(encoding='utf-8').splitlines():
         linha = json.loads(texto)
@@ -112,12 +160,15 @@ def modo_trace(ident):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__.split('\n')[0])
-    cli.add_argument('modo', choices=('write', 'verify', 'tamper', 'trace'))
+    cli.add_argument('modo', choices=('write', 'verify', 'tamper', 'trace',
+                                      'anchor', 'rewrite'))
     cli.add_argument('id', nargs='?')
     opt = cli.parse_args()
     if opt.modo == 'trace':
         return modo_trace(opt.id or 'S05E015')
-    {'write': modo_write, 'verify': modo_verify, 'tamper': modo_tamper}[opt.modo]()
+    modos = {'write': modo_write, 'verify': modo_verify, 'tamper': modo_tamper,
+             'anchor': modo_anchor, 'rewrite': modo_rewrite}
+    modos[opt.modo]()
 
 
 if __name__ == '__main__':

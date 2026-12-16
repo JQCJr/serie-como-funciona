@@ -1,0 +1,5 @@
+semanas 10 a 12 | 300 encomendas | o site já mudou de depósito
+estratégia | sinais | alarmes falsos | atrasos
+regra ligada | 34 | 6 | 107
+regra suspensa | 0 | 0 | 116
+suspensa só no site | 28 | 5 | 109

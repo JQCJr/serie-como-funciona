@@ -1,0 +1,8 @@
+antes de ligar | semanas -3 a 0 | 400 encomendas
+grupo | encomendas | sinais | alarmes falsos | parte | R$ adiantados sem motivo
+balcão, Técnico | 55 | 34 | 6 | 100% | 97.40
+balcão, outros | 151 | 3 | 0 | 0% | 0.00
+site, Técnico | 48 | 5 | 0 | 0% | 0.00
+site, outros | 146 | 0 | 0 | 0% | 0.00
+todos | 400 | 42 | 6 | 100% | 97.40
+por semana | 100 | 10.5 | 1.5 | | 24.35

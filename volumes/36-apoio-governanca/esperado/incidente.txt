@@ -1,0 +1,14 @@
+incidente  | INC-01 | regra do sinal, atraso-v3
+severidade | média: regra suspensa; dano reversível a clientes
+semana  8  | o site muda de depósito; soube-se depois
+semana  9  | alerta do disjuntor; a dona é avisada
+semana 10  | suspensa; a feira volta à regra simples
+período    | semanas 8 a 9, decididas pela regra depois da mudança
+site       | 88 encomendas | 3 sinais | 85 sem sinal
+sem sinal  | atrasos 28 | previstos pelo modelo 12.8
+causa      | o site passou a sair de outro depósito, que o modelo não conhecia
+ação 1     | retreinar o modelo com as semanas 8 a 12, com o depósito como entrada
+ação 2     | testar o critério por canal, que suspende uma semana antes
+ação 3     | prever na ficha a suspensão só do site
+ação 4     | anotar na ficha a menor mudança que o critério percebe
+religar    | só depois das ações 1 e 3; regra suspensa até a semana 12

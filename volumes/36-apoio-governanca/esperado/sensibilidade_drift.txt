@@ -1,0 +1,7 @@
+soma ao z do site | atraso do site, semanas 8 a 12 | suspende, todas | suspende, por canal
+0.0 | 0.128 | nunca | nunca
+0.4 | 0.157 | nunca | nunca
+0.8 | 0.231 | nunca | semana 11
+1.2 | 0.310 | semana 11 | semana 11
+1.6 | 0.384 | semana 10 | semana 9
+2.4 | 0.579 | semana 9 | semana 9

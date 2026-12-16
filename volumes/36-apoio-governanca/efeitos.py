@@ -2,6 +2,7 @@
 
 Uso: python3 efeitos.py effect   (o efeito do sinal, medido de dois jeitos)
      python3 efeitos.py appeal   (contestações, revisão e o que elas revelam)
+     python3 efeitos.py groups   (os erros por canal e gênero do livro)
 """
 
 import argparse
@@ -41,7 +42,13 @@ def modo_effect():
         print(f'controle na faixa de risco, {nome} | {n} encomendas')
 
 
-def modo_appeal():
+def grupo(e):
+    return f'{canal(e)}, ' + ('Técnico' if e['tecnico'] else 'outros')
+
+
+def contestacoes(chave=canal):
+    """Por canal, ou pela chave dada: contestações, revogadas, revogadas e
+    indevidas."""
     linhas = {}
     for e in todas():
         if not e['sinal']:
@@ -52,25 +59,49 @@ def modo_appeal():
             continue
         acerta = r.random() < ACERTO_REVISOR
         revoga = (not e['atrasaria']) if acerta else e['atrasaria']
-        g = linhas.setdefault(canal(e), [0, 0, 0, 0])
+        g = linhas.setdefault(chave(e), [0, 0, 0])
         g[0] += 1
         g[1] += revoga
         g[2] += revoga and not e['atrasaria']
-        g[3] += 1
+    return linhas
+
+
+def modo_appeal():
+    linhas = contestacoes()
     t = todas()
     print('canal | sinais | indevidos, só na simulação | contestações | '
           'revogadas | revogadas e indevidas')
     for nome in ('balcão', 'site'):
         g = [e for e in t if e['sinal'] and canal(e) == nome]
         indevidos = sum(not e['atrasaria'] for e in g)
-        c, rv, certo, _ = linhas.get(nome, [0, 0, 0, 0])
+        c, rv, certo = linhas.get(nome, [0, 0, 0])
         print(f'{nome} | {len(g)} | {indevidos} | {c} | {rv} | {certo}')
+
+
+def modo_groups():
+    linhas = contestacoes(grupo)
+    t = todas()
+    print('12 semanas | indevido: pagou sinal e não atrasaria, só na simulação')
+    print('indevidos, em % dos sinais e em % dos pontuais, os que não atrasariam')
+    print('grupo | encomendas | sinais | indevidos | dos sinais | dos pontuais | '
+          'contestações')
+    for nome in ('balcão, Técnico', 'balcão, outros', 'site, Técnico',
+                 'site, outros'):
+        g = [e for e in t if grupo(e) == nome]
+        s = [e for e in g if e['sinal']]
+        indevidos = sum(not e['atrasaria'] for e in s)
+        parte = f'{indevidos / len(s):.0%}' if s else '-'
+        pontuais = sum(not e['atrasaria'] for e in g)
+        c = linhas.get(nome, [0, 0, 0])[0]
+        print(f'{nome} | {len(g)} | {len(s)} | {indevidos} | {parte} | '
+              f'{indevidos / pontuais:.1%} | {c}')
 
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__.split('\n')[0])
-    cli.add_argument('modo', choices=('effect', 'appeal'))
-    {'effect': modo_effect, 'appeal': modo_appeal}[cli.parse_args().modo]()
+    cli.add_argument('modo', choices=('effect', 'appeal', 'groups'))
+    modos = {'effect': modo_effect, 'appeal': modo_appeal, 'groups': modo_groups}
+    modos[cli.parse_args().modo]()
 
 
 if __name__ == '__main__':

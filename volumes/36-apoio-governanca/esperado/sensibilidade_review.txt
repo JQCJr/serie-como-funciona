@@ -1,0 +1,7 @@
+faixa 0.4 a 0.6 | sem revisão: 19 alarmes falsos, 100 atrasos sem sinal
+acerto do revisor | alarmes falsos | atrasos sem sinal
+0.50 | 25 | 99
+0.60 | 19 | 98
+0.70 | 15 | 96
+0.85 | 8 | 89  <- o do volume
+0.95 | 6 | 80

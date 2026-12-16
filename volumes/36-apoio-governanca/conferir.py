@@ -2,7 +2,8 @@
 
 Uso: python3 conferir.py
 Só a biblioteca padrão. Nenhum comando usa a internet. Os comandos rodam na ordem
-do volume: registro.py verify, tamper e trace leem o que registro.py write gravou.
+do volume: os outros modos de registro.py leem o que registro.py write gravou, e
+rewrite lê também as âncoras de anchor.
 """
 import re
 import shlex
@@ -13,16 +14,27 @@ from pathlib import Path
 AQUI = Path(__file__).resolve().parent
 COMANDOS = [line.split('#')[0].strip() for line in """
 ficha.py
+impacto.py
 registro.py write
 registro.py verify
 registro.py tamper
 registro.py trace S05E015
+registro.py anchor
+registro.py rewrite
 revisao.py band
 revisao.py bias
 disjuntor.py weeks
 disjuntor.py backtest
+disjuntor.py cost
+disjuntor.py blind
+incidente.py
 efeitos.py effect
 efeitos.py appeal
+efeitos.py groups
+sensibilidade.py review
+sensibilidade.py effect
+sensibilidade.py drift
+sensibilidade.py appeal
 """.strip().split('\n')]
 
 

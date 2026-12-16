@@ -29,6 +29,30 @@
    ]
   },
   {
+   "pagina": "imp2",
+   "cmd": "python3 impacto.py",
+   "novo": false,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "antes de ligar | semanas -3 a 0 | 400 encomendas",
+    "grupo | encomendas | sinais | alarmes falsos | parte | R$ adiantados sem motivo",
+    "balcão, Técnico | 55 | 34 | 6 | 100% | 97.40",
+    "balcão, outros | 151 | 3 | 0 | 0% | 0.00",
+    "site, Técnico | 48 | 5 | 0 | 0% | 0.00",
+    "site, outros | 146 | 0 | 0 | 0% | 0.00",
+    "todos | 400 | 42 | 6 | 100% | 97.40",
+    "por semana | 100 | 10.5 | 1.5 | | 24.35"
+   ]
+  },
+  {
    "pagina": "r03",
    "cmd": "python3 registro.py write",
    "novo": false,
@@ -104,6 +128,41 @@
     "decisao   | sinal",
     "motivo    | modelo",
     "pontuação refeita com atraso-v3 | 0.773 | igual à registrada"
+   ]
+  },
+  {
+   "pagina": "r05",
+   "cmd": "python3 registro.py anchor",
+   "novo": false,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "ancoras.txt | 12 semanas | semana 12: c69fd2ea2bef2da1…"
+   ]
+  },
+  {
+   "pagina": "r05",
+   "cmd": "python3 registro.py rewrite",
+   "novo": false,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "linha 415 alterada e cadeia refeita | conferidas 1200 | cadeia íntegra",
+    "âncoras guardadas fora | 12 semanas | conferem as semanas 1 a 4 | a semana 5 não confere"
    ]
   },
   {
@@ -203,6 +262,81 @@
    ]
   },
   {
+   "pagina": "s06",
+   "cmd": "python3 disjuntor.py cost",
+   "novo": false,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "semanas 10 a 12 | 300 encomendas | o site já mudou de depósito",
+    "estratégia | sinais | alarmes falsos | atrasos",
+    "regra ligada | 34 | 6 | 107",
+    "regra suspensa | 0 | 0 | 116",
+    "suspensa só no site | 28 | 5 | 109"
+   ]
+  },
+  {
+   "pagina": "s07",
+   "cmd": "python3 disjuntor.py blind",
+   "novo": false,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "a mudança da semana 8 atinge só as de risco, as que pagam sinal",
+    "atraso sem sinal das de risco, antes da 8, só na simulação: 0.722",
+    "atraso sem sinal das de risco, depois da 8, só na simulação: 0.925",
+    "critério | olha para | alertas antes da 8 | suspende",
+    "1, o da conferência semanal | sem sinal | 0 | nunca",
+    "2, referência 1 a 4 | com sinal | 0 | nunca",
+    "2, referência 1 a 7 | com sinal | 0 | semana 12",
+    "2, referência 1 a 4, a mudança no site | com sinal | 0 | nunca"
+   ]
+  },
+  {
+   "pagina": "inc1",
+   "cmd": "python3 incidente.py",
+   "novo": false,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "incidente  | INC-01 | regra do sinal, atraso-v3",
+    "severidade | média: regra suspensa; dano reversível a clientes",
+    "semana  8  | o site muda de depósito; soube-se depois",
+    "semana  9  | alerta do disjuntor; a dona é avisada",
+    "semana 10  | suspensa; a feira volta à regra simples",
+    "período    | semanas 8 a 9, decididas pela regra depois da mudança",
+    "site       | 88 encomendas | 3 sinais | 85 sem sinal",
+    "sem sinal  | atrasos 28 | previstos pelo modelo 12.8",
+    "causa      | o site passou a sair de outro depósito, que o modelo não conhecia",
+    "ação 1     | retreinar o modelo com as semanas 8 a 12, com o depósito como entrada",
+    "ação 2     | testar o critério por canal, que suspende uma semana antes",
+    "ação 3     | prever na ficha a suspensão só do site",
+    "ação 4     | anotar na ficha a menor mudança que o critério percebe",
+    "religar    | só depois das ações 1 e 3; regra suspensa até a semana 12"
+   ]
+  },
+  {
    "pagina": "e01",
    "cmd": "python3 efeitos.py effect",
    "novo": false,
@@ -246,6 +380,118 @@
    ]
   },
   {
+   "pagina": "e05",
+   "cmd": "python3 efeitos.py groups",
+   "novo": false,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "12 semanas | indevido: pagou sinal e não atrasaria, só na simulação",
+    "indevidos, em % dos sinais e em % dos pontuais, os que não atrasariam",
+    "grupo | encomendas | sinais | indevidos | dos sinais | dos pontuais | contestações",
+    "balcão, Técnico | 154 | 74 | 14 | 19% | 22.2% | 11",
+    "balcão, outros | 433 | 21 | 8 | 38% | 2.4% | 3",
+    "site, Técnico | 167 | 24 | 10 | 42% | 9.7% | 5",
+    "site, outros | 446 | 0 | 0 | - | 0.0% | 0"
+   ]
+  },
+  {
+   "pagina": "sen1",
+   "cmd": "python3 sensibilidade.py review",
+   "novo": false,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "faixa 0.4 a 0.6 | sem revisão: 19 alarmes falsos, 100 atrasos sem sinal",
+    "acerto do revisor | alarmes falsos | atrasos sem sinal",
+    "0.50 | 25 | 99",
+    "0.60 | 19 | 98",
+    "0.70 | 15 | 96",
+    "0.85 | 8 | 89  <- o do volume",
+    "0.95 | 6 | 80"
+   ]
+  },
+  {
+   "pagina": "sen1",
+   "cmd": "python3 sensibilidade.py effect",
+   "novo": false,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "efeito verdadeiro | com sinal | controle | medido | faixa pelo controle",
+    "1.0 | 0.731 | 10/13 | 0.95 | 0.80 a 1.47",
+    "0.8 | 0.588 | 10/13 | 0.76 | 0.64 a 1.18",
+    "0.6 | 0.471 | 10/13 | 0.61 | 0.51 a 0.95",
+    "0.4 | 0.311 | 10/13 | 0.40 | 0.34 a 0.63"
+   ]
+  },
+  {
+   "pagina": "sen2",
+   "cmd": "python3 sensibilidade.py drift",
+   "novo": false,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "soma ao z do site | atraso do site, semanas 8 a 12 | suspende, todas | suspende, por canal",
+    "0.0 | 0.128 | nunca | nunca",
+    "0.4 | 0.157 | nunca | nunca",
+    "0.8 | 0.231 | nunca | semana 11",
+    "1.2 | 0.310 | semana 11 | semana 11",
+    "1.6 | 0.384 | semana 10 | semana 9",
+    "2.4 | 0.579 | semana 9 | semana 9"
+   ]
+  },
+  {
+   "pagina": "sen2",
+   "cmd": "python3 sensibilidade.py appeal",
+   "novo": false,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "chance de contestar um sinal indevido | contestações | indevidos devolvidos, de 32",
+    "0.1 | 9 | 2",
+    "0.2 | 12 | 5",
+    "0.4 | 19 | 10",
+    "0.6 | 27 | 16",
+    "0.8 | 34 | 21"
+   ]
+  },
+  {
    "pagina": "l01",
    "cmd": "python3 conferir.py",
    "novo": false,
@@ -261,17 +507,28 @@
    "esperado": [
     "Python 3.13.18",
     "igual      python3 ficha.py",
+    "igual      python3 impacto.py",
     "igual      python3 registro.py write",
     "igual      python3 registro.py verify",
     "igual      python3 registro.py tamper",
     "igual      python3 registro.py trace S05E015",
+    "igual      python3 registro.py anchor",
+    "igual      python3 registro.py rewrite",
     "igual      python3 revisao.py band",
     "igual      python3 revisao.py bias",
     "igual      python3 disjuntor.py weeks",
     "igual      python3 disjuntor.py backtest",
+    "igual      python3 disjuntor.py cost",
+    "igual      python3 disjuntor.py blind",
+    "igual      python3 incidente.py",
     "igual      python3 efeitos.py effect",
     "igual      python3 efeitos.py appeal",
-    "comandos: 11 | iguais 11 | diferentes 0"
+    "igual      python3 efeitos.py groups",
+    "igual      python3 sensibilidade.py review",
+    "igual      python3 sensibilidade.py effect",
+    "igual      python3 sensibilidade.py drift",
+    "igual      python3 sensibilidade.py appeal",
+    "comandos: 22 | iguais 22 | diferentes 0"
    ],
    "maquina": true
   }

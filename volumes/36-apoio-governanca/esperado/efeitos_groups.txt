@@ -1,0 +1,7 @@
+12 semanas | indevido: pagou sinal e não atrasaria, só na simulação
+indevidos, em % dos sinais e em % dos pontuais, os que não atrasariam
+grupo | encomendas | sinais | indevidos | dos sinais | dos pontuais | contestações
+balcão, Técnico | 154 | 74 | 14 | 19% | 22.2% | 11
+balcão, outros | 433 | 21 | 8 | 38% | 2.4% | 3
+site, Técnico | 167 | 24 | 10 | 42% | 9.7% | 5
+site, outros | 446 | 0 | 0 | - | 0.0% | 0

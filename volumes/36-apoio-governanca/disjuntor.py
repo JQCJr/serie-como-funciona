@@ -2,6 +2,8 @@
 
 Uso: python3 disjuntor.py weeks     (a conferência de cada semana e o estado)
      python3 disjuntor.py backtest  (quatro versões do critério nas 12 semanas)
+     python3 disjuntor.py cost      (o que suspender custa, nas semanas 10 a 12)
+     python3 disjuntor.py blind     (uma mudança que a conferência não vê)
 A conferência usa as encomendas sem sinal: nelas, o sinal não mudou nada, e o
 atraso observado pode ser comparado com a média das probabilidades do modelo. Se
 a média ficar fora do intervalo do observado, a semana dá alerta. Com alertas
@@ -13,7 +15,8 @@ Religar é decisão da dona do sistema, depois de entender a causa.
 import argparse
 from statistics import mean
 
-from comum import SEMANAS, VIRADA, semana, wilson
+import comum
+from comum import SEMANAS, VIRADA, semana, trocar, wilson
 
 
 GRUPOS = {
@@ -76,10 +79,94 @@ def modo_backtest():
               f'{"semana " + str(quando) if quando else "nunca"}')
 
 
+def contar(semanas, estrategia):
+    """Sinais, alarmes falsos e atrasos, com a regra ligada, suspensa ou
+    suspensa só no site."""
+    sinais = alarmes = atrasos = 0
+    for e in (e for n in semanas for e in semana(n)):
+        if estrategia == 'ligada':
+            sinal = e['sinal']
+        elif estrategia == 'suspensa':
+            sinal = False
+        else:
+            sinal = e['sinal'] and not e['site']
+        sinais += sinal
+        alarmes += sinal and not e['atrasaria']
+        atrasos += e['atrasou'] if sinal == e['sinal'] else e['atrasaria']
+    return sinais, alarmes, atrasos
+
+
+def modo_cost():
+    semanas = range(10, SEMANAS + 1)
+    print('semanas 10 a 12 | 300 encomendas | o site já mudou de depósito')
+    print('estratégia | sinais | alarmes falsos | atrasos')
+    for nome, estrategia in (('regra ligada', 'ligada'),
+                             ('regra suspensa', 'suspensa'),
+                             ('suspensa só no site', 'site')):
+        s, al, at = contar(semanas, estrategia)
+        print(f'{nome} | {s} | {al} | {at}')
+
+
+def com_sinal(semanas, razao, z=1.96):
+    """O critério 2: atraso de quem pagou sinal, contra o previsto vezes a razão
+    entre atraso e previsto nas semanas de referência."""
+    g = [e for n in semanas for e in semana(n) if e['sinal']]
+    k = sum(e['atrasou'] for e in g)
+    previsto = razao * mean(e['pontuacao'] for e in g)
+    lo, hi = wilson(k, len(g), z)
+    return not lo <= previsto <= hi
+
+
+def criterio2(referencia, janela=2, seguidos=2):
+    """Por semana: alerta do critério 2 e estado da regra."""
+    ref = [e for n in referencia for e in semana(n) if e['sinal']]
+    razao = sum(e['atrasou'] for e in ref) / sum(e['pontuacao'] for e in ref)
+    estado, alertas, linhas = 'ligada', 0, []
+    for n in range(1, SEMANAS + 1):
+        alerta = com_sinal(range(max(1, n - janela + 1), n + 1), razao)
+        if estado != 'suspensa':
+            alertas = alertas + 1 if alerta else 0
+            estado = ('suspensa' if alertas >= seguidos
+                      else 'alerta' if alertas else 'ligada')
+        linhas.append((n, None, alerta, estado))
+    return linhas
+
+
+def balanco(linhas):
+    """Alertas antes da mudança e a semana em que a regra foi suspensa."""
+    antes = sum(alerta for n, _, alerta, _ in linhas if n < VIRADA)
+    quando = next((n for n, _, _, est in linhas if est == 'suspensa'), None)
+    return antes, f'semana {quando}' if quando else 'nunca'
+
+
+def modo_blind():
+    print('a mudança da semana 8 atinge só as de risco, as que pagam sinal')
+    with trocar(comum, DERIVA_EM='risco'):
+        risco = [e for e in comum.todas() if e['pontuacao'] >= comum.LIMIAR]
+        for nome, sel in (('antes', lambda n: n < VIRADA),
+                          ('depois', lambda n: n >= VIRADA)):
+            g = [e for e in risco if sel(e['semana'])]
+            taxa = sum(e['atrasaria'] for e in g) / len(g)
+            print(f'atraso sem sinal das de risco, {nome} da 8, '
+                  f'só na simulação: {taxa:.3f}')
+        print('critério | olha para | alertas antes da 8 | suspende')
+        criterios = (('1, o da conferência semanal', 'sem sinal', disjuntor()),
+            ('2, referência 1 a 4', 'com sinal', criterio2(range(1, 5))),
+            ('2, referência 1 a 7', 'com sinal', criterio2(range(1, 8))))
+        for nome, olha, linhas in criterios:
+            antes, quando = balanco(linhas)
+            print(f'{nome} | {olha} | {antes} | {quando}')
+    antes, quando = balanco(criterio2(range(1, 5)))
+    print('2, referência 1 a 4, a mudança no site | com sinal | '
+          f'{antes} | {quando}')
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__.split('\n')[0])
-    cli.add_argument('modo', choices=('weeks', 'backtest'))
-    {'weeks': modo_weeks, 'backtest': modo_backtest}[cli.parse_args().modo]()
+    cli.add_argument('modo', choices=('weeks', 'backtest', 'cost', 'blind'))
+    modos = {'weeks': modo_weeks, 'backtest': modo_backtest, 'cost': modo_cost,
+             'blind': modo_blind}
+    modos[cli.parse_args().modo]()
 
 
 if __name__ == '__main__':

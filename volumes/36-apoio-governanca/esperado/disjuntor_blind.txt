@@ -1,0 +1,8 @@
+a mudança da semana 8 atinge só as de risco, as que pagam sinal
+atraso sem sinal das de risco, antes da 8, só na simulação: 0.722
+atraso sem sinal das de risco, depois da 8, só na simulação: 0.925
+critério | olha para | alertas antes da 8 | suspende
+1, o da conferência semanal | sem sinal | 0 | nunca
+2, referência 1 a 4 | com sinal | 0 | nunca
+2, referência 1 a 7 | com sinal | 0 | semana 12
+2, referência 1 a 4, a mudança no site | com sinal | 0 | nunca

@@ -75,3 +75,4 @@ Quando um volume entra no meio da série, os números dos seguintes mudam, e a v
 - Volumes 21, 35 e 37: o efeito de uma lista separado do acerto, o canário como experimento e o aviso que muda o que prevê.
 - Volume 28: a troca contra o cálculo e as três maneiras de dividir um modelo entre GPUs.
 - Volume 33: um seletor que planeja, com ações descritas por pré-condições e efeitos e busca A*.
+- Volume 36, Governança de sistemas de IA em operação, revisto: avaliação de impacto antes de ligar e matriz RACI com escalada; âncoras do registro fora do sistema, retenção e acesso; custo de suspender, ponto cego do disjuntor e registro de incidentes; regra de decisão sobre diferenças entre grupos; parte VI nova, O que depende das hipóteses, com análise de sensibilidade; arts. 27 e 86 do regulamento europeu, ISO/IEC 42005 e 23894 e o PL 2338/2023; o código inteiro impresso; doze exercícios e um problema aberto. A descrição de como o controle é sorteado foi corrigida.
