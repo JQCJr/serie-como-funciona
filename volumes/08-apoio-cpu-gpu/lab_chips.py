@@ -178,8 +178,10 @@ def experimento_6():
     ocupa = {f: round(parametros * b / 1e9, 1) for f, b in formatos.items()}
     cabe = {f: {p: ocupa[f] <= g for p, g in placas.items()} for f in formatos}
     banda = {"1.792 GB/s": 1792, "3.350 GB/s": 3350}
-    teto = {b: round(v / ocupa["16 bits"], 1) for b, v in banda.items()}   # passagens completas pelos pesos por segundo
-    return {"gigabytes": ocupa, "cabe": cabe, "teto_tokens_por_segundo_16_bits": teto}
+    # passagens completas pelos weights por segundo, com o tamanho exato, antes de arredondar
+    teto = {b: round(v / (parametros * 2 / 1e9), 1) for b, v in banda.items()}
+    teto8 = {b: round(v / (parametros * 1 / 1e9), 1) for b, v in banda.items()}
+    return {"gigabytes": ocupa, "cabe": cabe, "teto_tokens_por_segundo_16_bits": teto, "teto_tokens_por_segundo_8_bits": teto8}
 
 # ------------------------------------------------------------------ medição opcional
 def _soma_produtos(args):
@@ -232,6 +234,7 @@ def main():
     e = r["e6"]
     print("Experimento 6 · memória de um modelo de 8 bilhões de parâmetros")
     print(f"  {e['gigabytes']}"); print(f"  teto de passagens pelos weights por segundo, em 16 bits: {e['teto_tokens_por_segundo_16_bits']}")
+    print(f"  em 8 bits: {e['teto_tokens_por_segundo_8_bits']}")
     json.dump(r, open("lab_chips.json", "w"), ensure_ascii=False, indent=1)
     if "--measure" in sys.argv:
         print("Medição neste computador (segundos; varia de máquina para máquina):", medir())

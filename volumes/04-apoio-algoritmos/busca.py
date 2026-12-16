@@ -89,7 +89,7 @@ def faixa(minimo, maximo):
     print(f'preço de {minimo:.2f} a {maximo:.2f} | {fim - ini} títulos')
     print(f'posições na lista ordenada | {ini + 1} a {fim}')
     print('os três primeiros:')
-    for t in livros[ini:ini + 3]:
+    for t in livros[ini:min(fim, ini + 3)]:
         print(' ', catalogo.linha(t))
 
 

@@ -347,14 +347,14 @@ FIM_DO_QUADRO
 export GIT_AUTHOR_DATE="2026-06-01T09:20:00-03:00" GIT_COMMITTER_DATE="2026-06-01T09:20:00-03:00"
 (exit $__st)
 {
-python3 sql.py "SELECT titulo, coalesce(vagas, 0) AS vagas FROM atividades
+python3 sql.py "SELECT titulo, coalesce(vagas, 'sem limite') AS vagas FROM atividades
                 WHERE hora = '11h';"
 } > "$base/obtido" 2>&1
 __st=$?
-confere 'p. 22 · Terminal · zero no lugar do ausente, só na apresentação' 0 <<'FIM_DO_QUADRO'
+confere 'p. 22 · Terminal · um texto no lugar do ausente, só na apresentação' 0 <<'FIM_DO_QUADRO'
 titulo            vagas
-----------------  -----
-Oficina de zines  0
+----------------  ----------
+Oficina de zines  sem limite
 FIM_DO_QUADRO
 
 export GIT_AUTHOR_DATE="2026-06-01T09:21:00-03:00" GIT_COMMITTER_DATE="2026-06-01T09:21:00-03:00"

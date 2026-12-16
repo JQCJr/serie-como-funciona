@@ -67,3 +67,4 @@ Quando um volume entra no meio da série, os números dos seguintes mudam, e a v
 - Volumes 8 e 9: a explicação de bits do volume 6 vira um quadro de retomada.
 - Volume 9: o glossário levava Falso compartilhamento para a página errada. Volume 16: Confundimento, uma página adiante da definição.
 - Todos os volumes: a abertura citava a errata, que deixou de existir; passa a citar o histórico. No site, cada quadro de código tem um botão Copiar, e cada volume, o laboratório para baixar.
+- Todos os volumes: revisão página a página. Foram aplicadas 125 das 126 correções pedidas e cerca de 850 esclarecimentos e ligações entre volumes, em ledes, quadros, tabelas e glossários; cerca de 110 notas ficaram de fora, quase todas por falta de espaço na página.

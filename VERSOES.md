@@ -6,9 +6,9 @@ Os laboratórios foram executados na montagem dos PDFs, no Linux, com Python 3.1
 |---|---|---|---|---|
 | 1 | Terminal no Mac | 16 de dezembro de 2026 | — | 53 |
 | 2 | Python do zero | 16 de dezembro de 2026 | 3.15 no Mac | 79 |
-| 3 | Python intermediário | 16 de dezembro de 2026 | 3.10 ou superior; 3.15 no Mac | 76; aula 33 não repetida |
-| 4 | Algoritmos e estruturas de dados | 16 de dezembro de 2026 | 3.13 na montagem | ainda não repetido |
-| 5 | Git | 16 de dezembro de 2026 | 3.15 no Mac | 70; página do stash não repetida |
+| 3 | Python intermediário | 16 de dezembro de 2026 | 3.10 ou superior; 3.15 no Mac | 78 |
+| 4 | Algoritmos e estruturas de dados | 16 de dezembro de 2026 | 3.13 na montagem | 31 |
+| 5 | Git | 16 de dezembro de 2026 | 3.15 no Mac | 73 |
 | 6 | Como funciona um computador? | 16 de dezembro de 2026 | 3.15 no Mac | laboratório inteiro |
 | 7 | Eletrônica básica para IA | 16 de dezembro de 2026 | 3.15 no Mac | 17 |
 | 8 | Como funcionam a CPU e a GPU? | 16 de dezembro de 2026 | 3.15 no Mac | laboratório inteiro |
@@ -22,8 +22,8 @@ Os laboratórios foram executados na montagem dos PDFs, no Linux, com Python 3.1
 | 16 | Estatística para machine learning | 16 de dezembro de 2026 | 3.8 ou superior; 3.15 no Mac | 15 |
 | 17 | Matrizes e vetores para machine learning | 16 de dezembro de 2026 | 3.15 no Mac | 15 |
 | 18 | Dados para machine learning | 16 de dezembro de 2026 | 3.8 a 3.12 e 3.15 | 46 |
-| 19 | Machine learning clássico | 16 de dezembro de 2026 | 3.8 a 3.12 e 3.15 | 47; parte X não repetida |
-| 20 | Séries temporais e previsão | 16 de dezembro de 2026 | 3.13 na montagem | ainda não repetido |
+| 19 | Machine learning clássico | 16 de dezembro de 2026 | 3.8 a 3.12 e 3.15 | 50 de 51; o extra, sem scikit-learn |
+| 20 | Séries temporais e previsão | 16 de dezembro de 2026 | 3.13 na montagem | 28 |
 | 21 | Como funciona um sistema de recomendação? | 16 de dezembro de 2026 | 3.13 na montagem; 3.15 no Mac | 16 |
 | 22 | Como funciona uma rede neural? | 16 de dezembro de 2026 | 3.8 a 3.12 e 3.15 | 7 |
 | 23 | Redes para imagem e sequência | 16 de dezembro de 2026 | 3.8 a 3.12 e 3.15 | 27 |
@@ -31,14 +31,14 @@ Os laboratórios foram executados na montagem dos PDFs, no Linux, com Python 3.1
 | 25 | Como funciona a geração de imagens? | 16 de dezembro de 2026 | 3.8 a 3.12 e 3.15 | 22 |
 | 26 | Do laboratório ao framework: PyTorch e MPS | 16 de dezembro de 2026 | 3.13 na montagem; 3.15 no Mac | 23 de 24; 1 na tolerância |
 | 27 | Como funciona um LLM? | 16 de dezembro de 2026 | 3.8 a 3.12 e 3.15 | laboratório inteiro |
-| 28 | Um modelo de linguagem do zero | 16 de dezembro de 2026 | 3.13 na montagem; 3.15 no Mac | 12 de 24; 1 na tolerância; 11 diferentes; parte IX não repetida |
-| 29 | Embeddings e recuperação | 16 de dezembro de 2026 | 3.8 a 3.12 e 3.15 | 34; parte VIII não repetida |
+| 28 | Um modelo de linguagem do zero | 16 de dezembro de 2026 | 3.13 na montagem; 3.15 no Mac | 17 de 29; 1 na tolerância; 11 diferentes |
+| 29 | Embeddings e recuperação | 16 de dezembro de 2026 | 3.8 a 3.12 e 3.15 | 39 de 40; o extra, sem scikit-learn |
 | 30 | Do laboratório ao framework: Hugging Face | 16 de dezembro de 2026 | 3.13 na montagem; 3.15 no Mac | 23 de 26; 2 na tolerância; 1 diferente |
 | 31 | Percepção aplicada: imagem e som | 16 de dezembro de 2026 | 3.13 na montagem | ainda não repetido |
-| 32 | Aplicações com modelos de linguagem | 16 de dezembro de 2026 | 3.13 na montagem; 3.15 no Mac | 23; parte VIII não repetida |
+| 32 | Aplicações com modelos de linguagem | 16 de dezembro de 2026 | 3.13 na montagem; 3.15 no Mac | 26 |
 | 33 | Agentes de IA na prática | 16 de dezembro de 2026 | 3.8 a 3.12 e 3.15 | 27 |
 | 34 | Segurança de sistemas de IA | 16 de dezembro de 2026 | 3.8 a 3.12 e 3.15 | 33 |
-| 35 | Modelos em produção | 16 de dezembro de 2026 | 3.13 na montagem; 3.15 no Mac | 11; partes VII a X não repetidas |
+| 35 | Modelos em produção | 16 de dezembro de 2026 | 3.13 na montagem; 3.15 no Mac | 11 de 11; partes VII a X não repetidas |
 | 36 | Projeto integrador: a feira de ponta a ponta | 16 de dezembro de 2026 | 3.8 a 3.12 e 3.15 | 24 |
 | 37 | Como funciona um computador quântico? | 16 de dezembro de 2026 | 3.8 a 3.12 e 3.15 | 29 |
 

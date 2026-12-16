@@ -46,7 +46,7 @@ def pedir(
                 texto = resposta.read().decode("utf-8")
                 return resposta.status, json.loads(texto) if texto else None
         except urllib.error.HTTPError as erro:
-            if erro.code == 503 and tentativa < tentativas:
+            if erro.code == 503 and metodo != "POST" and tentativa < tentativas:
                 time.sleep(espera * tentativa)
                 continue
             texto = erro.read().decode("utf-8")

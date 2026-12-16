@@ -41,7 +41,7 @@ def stock():
     print('semana de 23/11/2026, com a Black Friday')
     print(f'previsão da regressão: {prev:.0f} livros')
     print(f'em 52 semanas de validação, o real passou da previsão em mais de {math.exp(q) - 1:.0%} em 10% das semanas')
-    print(f'estoque para atender 90% das semanas: {prev:.0f} x {math.exp(q):.2f} = {prev * math.exp(q):.0f} livros')
+    print(f'estoque para atender 90% das semanas: {prev:.1f} x {math.exp(q):.4f} = {prev * math.exp(q):.0f} livros')
     print(f'vendas reais da semana: {real}')
 
 

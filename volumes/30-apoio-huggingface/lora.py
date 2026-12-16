@@ -34,10 +34,12 @@ class LoRALinear(nn.Module):
 
     def fundir(self):
         """Uma nn.Linear comum com W + escala · B·A: a mesma conta, sem custo extra no uso."""
-        nova = nn.Linear(self.base.in_features, self.base.out_features)
+        tem_vies = self.base.bias is not None
+        nova = nn.Linear(self.base.in_features, self.base.out_features, bias=tem_vies)
         with torch.no_grad():
             nova.weight.copy_(self.base.weight + self.escala * self.B @ self.A)
-            nova.bias.copy_(self.base.bias)
+            if tem_vies:
+                nova.bias.copy_(self.base.bias)
         return nova
 
 

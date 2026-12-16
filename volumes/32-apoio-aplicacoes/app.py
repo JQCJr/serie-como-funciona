@@ -74,7 +74,7 @@ def conferir_esquema(obj):
         return f'campos {sorted(obj)}'
     for campo, tipos in ESQUEMA.items():
         v = obj[campo]
-        if not isinstance(v, tipos) or (campo == 'valor' and v is True):
+        if not isinstance(v, tipos) or (campo == 'valor' and isinstance(v, bool)):
             return f'{campo} com tipo {type(v).__name__}'
     return None
 

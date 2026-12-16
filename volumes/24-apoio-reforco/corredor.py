@@ -7,11 +7,12 @@ import argparse
 
 
 def valores(casas, gama):
-    """Do fim para o começo: valor = recompensa imediata + gama × valor da casa seguinte."""
+    """Do fim para o começo: valor = recompensa do passo + gama × valor da casa seguinte.
+    A última casa encerra o episódio e vale 0; o passo que chega a ela rende 1."""
     v = [0.0] * casas
-    v[-1] = 1.0                      # chegar à última casa vale 1
     for i in range(casas - 2, -1, -1):
-        v[i] = 0.0 + gama * v[i + 1]
+        recompensa = 1.0 if i + 1 == casas - 1 else 0.0
+        v[i] = recompensa + gama * v[i + 1]
     return v
 
 

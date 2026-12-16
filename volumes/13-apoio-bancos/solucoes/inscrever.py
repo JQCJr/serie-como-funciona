@@ -6,11 +6,14 @@ import sys
 
 def inscrever(con, email, titulo):
     pessoa = con.execute("SELECT id FROM pessoas WHERE email = ?", (email,)).fetchone()
-    atividade = con.execute(
+    atividades = con.execute(
         "SELECT id, vagas FROM atividades WHERE titulo = ?", (titulo,)
-    ).fetchone()
-    if pessoa is None or atividade is None:
+    ).fetchall()
+    if pessoa is None or not atividades:
         return "pessoa ou atividade não encontrada"
+    if len(atividades) > 1:
+        return f"há {len(atividades)} sessões com esse título"
+    atividade = atividades[0]
     try:
         with con:
             con.execute(

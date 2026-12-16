@@ -86,7 +86,8 @@ def transformar(linha, regras):
     for genero in regras['generos']:
         saida['genero_' + genero] = int(linha['genero'] == genero)
     saida['genero_outro'] = int(linha['genero'] not in regras['generos'])
-    saida[ALVO] = int(linha[ALVO])
+    if linha[ALVO] != '':                  # pedido ainda sem retirada: sem alvo
+        saida[ALVO] = int(linha[ALVO])
     return saida
 
 

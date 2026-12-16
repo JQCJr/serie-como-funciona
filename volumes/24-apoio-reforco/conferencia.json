@@ -85,9 +85,9 @@
    "code": 0,
    "esperado": [
     "corredor | A → B → C | gama 0.9",
-    "valor de A | 0.8100",
-    "valor de B | 0.9000",
-    "valor de C | 1.0000"
+    "valor de A | 0.9000",
+    "valor de B | 1.0000",
+    "valor de C | 0.0000"
    ]
   },
   {
@@ -105,9 +105,9 @@
    "code": 0,
    "esperado": [
     "corredor | A → B → C | gama 0.5",
-    "valor de A | 0.2500",
-    "valor de B | 0.5000",
-    "valor de C | 1.0000"
+    "valor de A | 0.5000",
+    "valor de B | 1.0000",
+    "valor de C | 0.0000"
    ]
   },
   {
@@ -653,7 +653,7 @@
    "has": false,
    "code": 0,
    "esperado": [
-    "ok    | corredor: A vale 0,81, B vale 0,9 e C vale 1",
+    "ok    | corredor: A vale 0,9, B vale 1 e C, o fim, vale 0",
     "ok    | caça-níqueis: epsilon 0,1 ganha mais que 0 e que 1",
     "ok    | caça-níqueis: só explorar rende a média dos dez braços",
     "ok    | grade: o início vale 4,58 com gama 0,9",
@@ -689,11 +689,11 @@
    "code": 0,
    "esperado": [
     "corredor | A → B → C → D → E | gama 0.9",
-    "valor de A | 0.6561",
-    "valor de B | 0.7290",
-    "valor de C | 0.8100",
-    "valor de D | 0.9000",
-    "valor de E | 1.0000"
+    "valor de A | 0.7290",
+    "valor de B | 0.8100",
+    "valor de C | 0.9000",
+    "valor de D | 1.0000",
+    "valor de E | 0.0000"
    ]
   },
   {

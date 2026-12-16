@@ -71,7 +71,7 @@ class Feira(BaseHTTPRequestHandler):
         self.send_response_only(status)
         if dados is not None:
             self.send_header("Content-Type", "application/json; charset=utf-8")
-        self.send_header("Content-Length", str(len(corpo)))
+        if status != 204: self.send_header("Content-Length", str(len(corpo)))
         for nome, valor in (cabecalhos or {}).items():
             self.send_header(nome, valor)
         self.end_headers()

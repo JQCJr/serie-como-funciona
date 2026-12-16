@@ -28,9 +28,9 @@ def perto(a, b, folga=0.005):
     return abs(a - b) <= folga
 
 
-@teste('corredor: A vale 0,81, B vale 0,9 e C vale 1')
+@teste('corredor: A vale 0,9, B vale 1 e C, o fim, vale 0')
 def _():
-    return all(perto(x, y, 1e-9) for x, y in zip(corredor.valores(3, 0.9), (0.81, 0.9, 1.0)))
+    return all(perto(x, y, 1e-9) for x, y in zip(corredor.valores(3, 0.9), (0.9, 1.0, 0.0)))
 
 
 @teste('caça-níqueis: epsilon 0,1 ganha mais que 0 e que 1')

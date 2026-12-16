@@ -391,7 +391,6 @@ curl -i -X DELETE http://localhost:8011/atividades/5 \
 __st=$?
 confere 'p. 37 · Terminal · apague, com -i' 0 <<'FIM_DO_QUADRO'
 HTTP/1.1 204 No Content
-Content-Length: 0
 FIM_DO_QUADRO
 
 export GIT_AUTHOR_DATE="2026-06-01T09:25:00-03:00" GIT_COMMITTER_DATE="2026-06-01T09:25:00-03:00"

@@ -31,6 +31,8 @@ def reservar(codigo, quantidade, aprovado=False):
     livro = ler_catalogo().get(codigo)
     if livro is None:
         return {'decisao': 'recusada', 'motivo': f'título {codigo} não existe'}
+    if quantidade is None:
+        return {'decisao': 'recusada', 'motivo': 'quantidade não reconhecida'}
     if quantidade > 2:
         return {'decisao': 'recusada', 'motivo': 'o REG-2 limita a dois exemplares por título'}
     if quantidade > livro['estoque']:
@@ -50,7 +52,8 @@ def planejar(texto):
         catalogo = ler_catalogo()
         codigo = next((c for c, l in catalogo.items() if l['titulo'] in texto), None)
         palavra = re.search(r'\b(um|uma|dois|duas|três|quatro)\b', texto)
-        return 'reservar', {'codigo': codigo, 'quantidade': NUMEROS[palavra.group(1)]}
+        quantidade = NUMEROS[palavra.group(1)] if palavra else None
+        return 'reservar', {'codigo': codigo, 'quantidade': quantidade}
     return 'buscar', {'pergunta': texto}
 
 
