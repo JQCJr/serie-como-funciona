@@ -1,0 +1,3 @@
+arquivo | caracteres | tokens | caracteres por token | volta igual
+treino.txt | 58271 | 23706 | 2.46 | True
+validacao.txt | 6384 | 2579 | 2.48 | True

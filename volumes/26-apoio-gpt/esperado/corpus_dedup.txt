@@ -1,0 +1,10 @@
+repetições exatas | 58
+pares candidatos pelo MinHash | 251
+quase repetições, Jaccard >= 0,8 | 20
+exemplo | D0074 e D0475 | Jaccard 0.91
+fonte | documentos | palavras
+catalogo | 400 | 6479
+avisos | 60 | 4092
+regulamento | 1 | 293
+perguntas | 1 | 172
+total | 462 | 11036

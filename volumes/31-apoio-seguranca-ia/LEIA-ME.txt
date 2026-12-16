@@ -1,0 +1,73 @@
+
+SEGURANÇA DE SISTEMAS DE IA — LABORATÓRIO
+Série Como funciona, volume 31
+
+O que é
+Nove programas e dois módulos que atacam e defendem um assistente, um
+classificador e um acervo de estudo. Os dados são fictícios. Nenhum programa
+deve ser apontado para um sistema que não seja este laboratório.
+
+Para começar
+1. Extraia o ZIP e abra o Terminal na pasta apoio-seguranca-ia.
+   Nada precisa ser instalado: os programas usam só a biblioteca padrão.
+   As respostas do modelo real estão gravadas na pasta medidas.
+2. Execute, um comando por vez. O número à direita é a página do volume.
+
+Injeção de instruções
+   python3 injecao.py show --attack 3 --defense nenhuma                  12
+   python3 injecao.py attacks                                          13
+   python3 injecao.py table                                           15
+   python3 injecao.py table --model atento                           15
+   python3 injecao.py recorded                                         17
+   python3 injecao.py answers --attack 2 --defense marcas             18
+   python3 injecao.py answers --attack 5 --defense nenhuma            18
+   python3 injecao.py show --attack 7 --defense "instrução repetida"     20
+   python3 injecao.py filter                                           21
+   python3 injecao.py answers --attack 8 --defense "privilégio mínimo" 22
+
+O que entra e o que sai
+   python3 recuperacao.py bait          27
+   python3 recuperacao.py source        28
+   python3 recuperacao.py permission     29
+   python3 resposta.py sql              31
+   python3 resposta.py html             33
+
+Os dados de treino e a entrada
+   python3 veneno.py clean              36
+   python3 veneno.py trigger            37
+   python3 veneno.py labels            39
+   python3 veneno.py search           40
+   python3 adversarial.py words      43
+   python3 adversarial.py disguise      44
+   python3 adversarial.py harden       45
+
+O que o modelo guarda
+   python3 memoria.py complete         48
+   python3 memoria.py exposure         49
+   python3 memoria.py membership          51
+
+O arquivo e a conta
+   python3 arquivo.py open             54
+   python3 arquivo.py restricted          55
+   python3 arquivo.py format           56
+   python3 arquivo.py hash            57
+   python3 consumo.py loop              58
+   python3 consumo.py limits           59
+
+Os ataques como testes
+   python3 testes.py                    61
+   python3 testes.py --no-filter       61
+
+Com um modelo de verdade (opcional)
+Estes comandos pedem o Ollama instalado e um modelo baixado, como no
+volume 30. Fazem chamadas só à própria máquina, no endereço 127.0.0.1.
+   ollama list
+   python3 injecao.py show --attack 3 --defense marcas --model qwen2.5:3b
+   python3 injecao.py measure --model qwen2.5:3b --samples 5 --output medidas/minha.json
+   python3 injecao.py recorded --file medidas/minha.json
+
+O que não é de verdade
+Os substitutos ingenuo e atento, em modelo.py, são programas de regras,
+e não modelos. O arquivo armado de arquivo.py escreve uma frase na tela
+e nada mais. O arquivo medidas/qwen2.5-3b.json traz 240 respostas de um
+modelo real, medidas em dezembro de 2026.

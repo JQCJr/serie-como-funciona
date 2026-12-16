@@ -1,0 +1,4 @@
+[REG-1] Funcionamento: A feira abre de segunda a sábado, das 10h às 18h. Aos
+  domingos a feira não abre.
+[FAQ-4] Ingresso: A entrada na feira é gratuita e não exige ingresso.
+[FAQ-9] Internet: A rede sem fio FeiraLivros é aberta e não pede senha.

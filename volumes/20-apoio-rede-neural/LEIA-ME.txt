@@ -1,0 +1,13 @@
+COMO FUNCIONA UMA REDE NEURAL — APOIO DO LABORATÓRIO
+Série Como funciona, volume 20
+
+Extraia em Downloads e, no Terminal:
+
+    cd ~/Downloads/apoio-rede-neural
+    python3 lab_rede.py
+
+O programa roda os cinco primeiros experimentos em dez a vinte segundos e grava lab_rede.json na mesma pasta.
+Os experimentos 6 a 10 estão em lab_rede2.py: python3 lab_rede2.py overfitting | regularizers | depth | three_classes | optimizers
+extras/com_pytorch.py repete um passo de treino com PyTorch e pede o pacote torch instalado.
+Os programas usam só a biblioteca padrão do Python 3.
+A pasta referencia traz as saídas obtidas na montagem do PDF. O arquivo comandos.txt diz que comando gerou cada uma.

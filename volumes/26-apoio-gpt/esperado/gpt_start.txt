@@ -1,0 +1,2 @@
+loss antes do treino | 6.2495
+ln(512) | 6.2383

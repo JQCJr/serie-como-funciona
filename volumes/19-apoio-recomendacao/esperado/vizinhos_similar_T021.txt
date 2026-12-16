@@ -1,0 +1,6 @@
+T021 | Papel e chuva, volume 1 | Ficção
+  0.774 | T022 | Papel e chuva, volume 2 | Ficção
+  0.541 | T032 | Vento e jardim | Ficção
+  0.540 | T040 | Quintal e noite | Ficção
+  0.499 | T035 | Ponte e farol | Ficção
+  0.437 | T038 | Sertão e vento | Ficção

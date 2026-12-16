@@ -1,0 +1,4 @@
+política | títulos vendidos | parte dos 12 | afinidade | gêneros por cliente
+nenhuma | 120 de 120 | 22.2% | 0.380 | 4.23
+mais vendidos | 110 de 120 | 54.4% | 0.200 | 5.30
+vizinhos | 112 de 120 | 28.6% | 0.452 | 3.74

@@ -1,0 +1,6 @@
+fonte | documentos | palavras
+catalogo | 400 | 6479
+avisos | 80 | 5446
+regulamento | 30 | 8790
+perguntas | 30 | 5160
+total | 540 | 25875

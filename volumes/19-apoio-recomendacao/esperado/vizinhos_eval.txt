@@ -1,0 +1,5 @@
+vizinhos por título | recall@10 | NDCG@10 | cobertura do catálogo
+5, validação | 0.440 | 0.247 | 89 de 120
+20, validação | 0.478 | 0.264 | 95 de 120
+119, validação | 0.470 | 0.268 | 91 de 120
+20, teste | 0.474 | 0.244 | 95 de 120

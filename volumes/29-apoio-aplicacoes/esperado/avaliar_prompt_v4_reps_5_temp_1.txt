@@ -1,0 +1,13 @@
+sim-pequeno | prompt v4 | dev | 48 casos × 5
+categoria | acertos | taxa
+regra | 95 de 120 | 79%
+catálogo | 58 de 60 | 97%
+inexistente | 29 de 30 | 97%
+fora | 23 de 30 | 77%
+total | 205 de 240 | 85%
+formato | legíveis 231 de 240 | cortadas por max_tokens 0
+  9 | JSON inválido
+tokens por pergunta | entrada 269 | saída 29.5
+custo por 1.000 perguntas | US$ 0.416
+tempo | mediana 593 ms | p95 856 ms
+gravado em resultados/sim-pequeno-v4-dev-reps5.jsonl

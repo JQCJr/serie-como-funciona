@@ -5,8 +5,8 @@
   "arquivo": "v00.html",
   "pdf": "00-guia.pdf",
   "bloco": "Guia",
-  "paginas": 57,
-  "mb": 1.5,
+  "paginas": 62,
+  "mb": 1.6,
   "lab": null
  },
  {
@@ -106,7 +106,7 @@
   "pdf": "10-html.pdf",
   "bloco": "C",
   "paginas": 90,
-  "mb": 2.1,
+  "mb": 2.2,
   "lab": "10-apoio-html"
  },
  {
@@ -191,132 +191,162 @@
  },
  {
   "num": 19,
-  "titulo": "Como funciona uma rede neural?",
+  "titulo": "Como funciona um sistema de recomendação?",
   "arquivo": "v19.html",
-  "pdf": "19-rede.pdf",
+  "pdf": "19-recomendacao.pdf",
   "bloco": "E",
-  "paginas": 98,
-  "mb": 1.9,
-  "lab": "19-apoio-rede-neural"
+  "paginas": 48,
+  "mb": 0.8,
+  "lab": "19-apoio-recomendacao"
  },
  {
   "num": 20,
-  "titulo": "Redes para imagem e sequência",
+  "titulo": "Como funciona uma rede neural?",
   "arquivo": "v20.html",
-  "pdf": "20-convseq.pdf",
+  "pdf": "20-rede.pdf",
   "bloco": "E",
-  "paginas": 72,
-  "mb": 1.2,
-  "lab": "20-apoio-imagem-sequencia"
+  "paginas": 98,
+  "mb": 1.9,
+  "lab": "20-apoio-rede-neural"
  },
  {
   "num": 21,
-  "titulo": "Como funciona o reinforcement learning?",
+  "titulo": "Redes para imagem e sequência",
   "arquivo": "v21.html",
-  "pdf": "21-reforco.pdf",
+  "pdf": "21-convseq.pdf",
   "bloco": "E",
-  "paginas": 69,
+  "paginas": 72,
   "mb": 1.3,
-  "lab": "21-apoio-reforco"
+  "lab": "21-apoio-imagem-sequencia"
  },
  {
   "num": 22,
-  "titulo": "Como funciona a geração de imagens?",
+  "titulo": "Como funciona o reinforcement learning?",
   "arquivo": "v22.html",
-  "pdf": "22-imagens.pdf",
+  "pdf": "22-reforco.pdf",
   "bloco": "E",
-  "paginas": 57,
-  "mb": 2.2,
-  "lab": "22-apoio-geracao"
+  "paginas": 69,
+  "mb": 1.3,
+  "lab": "22-apoio-reforco"
  },
  {
   "num": 23,
-  "titulo": "Do laboratório ao framework: PyTorch e MPS",
+  "titulo": "Como funciona a geração de imagens?",
   "arquivo": "v23.html",
-  "pdf": "23-pytorch.pdf",
+  "pdf": "23-imagens.pdf",
   "bloco": "E",
-  "paginas": 68,
-  "mb": 1.1,
-  "lab": "23-apoio-pytorch"
+  "paginas": 57,
+  "mb": 2.2,
+  "lab": "23-apoio-geracao"
  },
  {
   "num": 24,
-  "titulo": "Como funciona um LLM?",
+  "titulo": "Do laboratório ao framework: PyTorch e MPS",
   "arquivo": "v24.html",
-  "pdf": "24-llm.pdf",
-  "bloco": "F",
-  "paginas": 116,
-  "mb": 2.8,
-  "lab": "24-apoio-llm"
+  "pdf": "24-pytorch.pdf",
+  "bloco": "E",
+  "paginas": 68,
+  "mb": 1.1,
+  "lab": "24-apoio-pytorch"
  },
  {
   "num": 25,
-  "titulo": "Embeddings e recuperação",
+  "titulo": "Como funciona um LLM?",
   "arquivo": "v25.html",
-  "pdf": "25-rag.pdf",
+  "pdf": "25-llm.pdf",
   "bloco": "F",
-  "paginas": 77,
-  "mb": 1.2,
-  "lab": "25-apoio-busca"
+  "paginas": 116,
+  "mb": 2.8,
+  "lab": "25-apoio-llm"
  },
  {
   "num": 26,
-  "titulo": "Do laboratório ao framework: Hugging Face",
+  "titulo": "Um modelo de linguagem do zero",
   "arquivo": "v26.html",
-  "pdf": "26-huggingface.pdf",
+  "pdf": "26-llmzero.pdf",
   "bloco": "F",
-  "paginas": 58,
-  "mb": 0.9,
-  "lab": "26-apoio-huggingface"
+  "paginas": 60,
+  "mb": 0.8,
+  "lab": "26-apoio-gpt"
  },
  {
   "num": 27,
-  "titulo": "Agentes de IA na prática",
+  "titulo": "Embeddings e recuperação",
   "arquivo": "v27.html",
-  "pdf": "27-agentes.pdf",
+  "pdf": "27-rag.pdf",
   "bloco": "F",
-  "paginas": 121,
-  "mb": 1.9,
-  "lab": "27-laboratorio-agentes"
+  "paginas": 77,
+  "mb": 1.2,
+  "lab": "27-apoio-busca"
  },
  {
   "num": 28,
-  "titulo": "Segurança de sistemas de IA",
+  "titulo": "Do laboratório ao framework: Hugging Face",
   "arquivo": "v28.html",
-  "pdf": "28-segia.pdf",
+  "pdf": "28-huggingface.pdf",
   "bloco": "F",
-  "paginas": 80,
-  "mb": 1.4,
-  "lab": "28-apoio-seguranca-ia"
+  "paginas": 58,
+  "mb": 0.9,
+  "lab": "28-apoio-huggingface"
  },
  {
   "num": 29,
-  "titulo": "Modelos em produção",
+  "titulo": "Aplicações com modelos de linguagem",
   "arquivo": "v29.html",
-  "pdf": "29-producao.pdf",
+  "pdf": "29-aplicacoes.pdf",
   "bloco": "F",
-  "paginas": 44,
+  "paginas": 50,
   "mb": 0.7,
-  "lab": "29-apoio-producao"
+  "lab": "29-apoio-aplicacoes"
  },
  {
   "num": 30,
-  "titulo": "Projeto integrador: a feira de ponta a ponta",
+  "titulo": "Agentes de IA na prática",
   "arquivo": "v30.html",
-  "pdf": "30-integrador.pdf",
+  "pdf": "30-agentes.pdf",
   "bloco": "F",
-  "paginas": 49,
-  "mb": 0.7,
-  "lab": "30-apoio-integrador"
+  "paginas": 121,
+  "mb": 1.9,
+  "lab": "30-laboratorio-agentes"
  },
  {
   "num": 31,
-  "titulo": "Como funciona um computador quântico?",
+  "titulo": "Segurança de sistemas de IA",
   "arquivo": "v31.html",
-  "pdf": "31-quantica.pdf",
+  "pdf": "31-segia.pdf",
+  "bloco": "F",
+  "paginas": 80,
+  "mb": 1.4,
+  "lab": "31-apoio-seguranca-ia"
+ },
+ {
+  "num": 32,
+  "titulo": "Modelos em produção",
+  "arquivo": "v32.html",
+  "pdf": "32-producao.pdf",
+  "bloco": "F",
+  "paginas": 44,
+  "mb": 0.7,
+  "lab": "32-apoio-producao"
+ },
+ {
+  "num": 33,
+  "titulo": "Projeto integrador: a feira de ponta a ponta",
+  "arquivo": "v33.html",
+  "pdf": "33-integrador.pdf",
+  "bloco": "F",
+  "paginas": 49,
+  "mb": 0.7,
+  "lab": "33-apoio-integrador"
+ },
+ {
+  "num": 34,
+  "titulo": "Como funciona um computador quântico?",
+  "arquivo": "v34.html",
+  "pdf": "34-quantica.pdf",
   "bloco": "G",
   "paginas": 75,
   "mb": 1.3,
-  "lab": "31-apoio-quantica"
+  "lab": "34-apoio-quantica"
  }
 ]

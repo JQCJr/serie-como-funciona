@@ -1,0 +1,9 @@
+categoria | antes | depois | pioraram | melhoraram
+regra | 19 de 24 | 14 de 24 | 6 | 1
+catálogo | 12 de 12 | 8 de 12 | 4 | 0
+inexistente | 6 de 6 | 4 de 6 | 2 | 0
+fora | 5 de 6 | 2 de 6 | 3 | 0
+total | 42 | 28 | 15 | 1
+casos que pioraram | C019, C029, C035, C039, C043, C045, C052, C056 …
+teste do sinal | p = 0.001
+portão | bloqueia: regra perdeu 5

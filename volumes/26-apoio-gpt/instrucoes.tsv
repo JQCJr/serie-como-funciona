@@ -1,0 +1,97 @@
+id	grupo	regra	uso	pergunta
+Q001	regra	REG-1	treino	A feira abre aos domingos?
+Q002	regra	REG-1	treino	Qual é o horário da feira?
+Q003	regra	REG-1	treino	Em que dias a feira funciona?
+Q004	regra	REG-1	teste	Posso ir à feira no domingo?
+Q005	regra	REG-2	treino	Quantos exemplares posso reservar?
+Q006	regra	REG-2	treino	Posso reservar três exemplares do mesmo título?
+Q007	regra	REG-2	treino	Como faço uma reserva?
+Q008	regra	REG-2	teste	Qual é o limite de reserva por título?
+Q009	regra	REG-3	treino	Até quando posso retirar minha reserva?
+Q010	regra	REG-3	treino	Onde retiro o livro reservado?
+Q011	regra	REG-3	treino	Preciso levar algo para retirar a reserva?
+Q012	regra	REG-3	teste	Qual é o prazo para buscar o livro reservado?
+Q013	regra	REG-4	treino	O que acontece se eu não retirar a reserva?
+Q014	regra	REG-4	treino	Perco o dinheiro se não buscar o livro?
+Q015	regra	REG-4	treino	Em quanto tempo recebo o valor de uma reserva cancelada?
+Q016	regra	REG-4	teste	Esqueci de retirar minha reserva. E agora?
+Q017	regra	REG-5	treino	Quais formas de pagamento a feira aceita?
+Q018	regra	REG-5	treino	Vocês aceitam Pix?
+Q019	regra	REG-5	treino	Quando pago uma reserva feita pelo site?
+Q020	regra	REG-5	teste	Posso pagar com cartão?
+Q021	regra	REG-6	treino	Posso devolver um livro?
+Q022	regra	REG-6	treino	Aceitam devolução depois da retirada?
+Q023	regra	REG-6	treino	Comprei o livro errado. Posso trocar?
+Q024	regra	REG-6	teste	Tem devolução de livro já retirado?
+Q025	regra	REG-7	treino	O livro veio com defeito. O que faço?
+Q026	regra	REG-7	treino	Trocam livro com páginas soltas?
+Q027	regra	REG-7	treino	E se não houver outro exemplar para trocar?
+Q028	regra	REG-7	teste	Meu livro tem um erro de impressão. Tem troca?
+Q029	regra	REG-8	treino	Estudante tem desconto?
+Q030	regra	REG-8	treino	Professor paga menos?
+Q031	regra	REG-8	treino	O desconto de estudante vale na promoção?
+Q032	regra	REG-8	teste	Quanto é o desconto para estudantes?
+Q033	regra	REG-9	treino	Quando são as sessões de autógrafos?
+Q034	regra	REG-9	treino	Precisa pagar para a sessão de autógrafos?
+Q035	regra	REG-9	treino	Quantas pessoas cabem na sessão de autógrafos?
+Q036	regra	REG-9	teste	Que dia tem autógrafos?
+Q037	regra	REG-10	treino	Criança pode entrar sozinha?
+Q038	regra	REG-10	treino	Qual é o horário do espaço infantil?
+Q039	regra	REG-10	treino	Meu filho de dez anos pode ir sem mim?
+Q040	regra	REG-10	teste	Até que horas fica aberto o espaço infantil?
+Q041	regra	REG-11	treino	Vocês entregam em casa?
+Q042	regra	REG-11	treino	Posso receber a reserva pelo correio?
+Q043	regra	REG-11	treino	Tem entrega em domicílio?
+Q044	regra	REG-11	teste	A feira manda o livro para minha casa?
+Q045	regra	REG-12	treino	Posso levar meu cachorro?
+Q046	regra	REG-12	treino	Animais podem entrar?
+Q047	regra	REG-12	treino	Cão-guia pode entrar na feira?
+Q048	regra	REG-12	teste	É permitido entrar com gato?
+Q049	regra	REG-13	treino	Que dados o cadastro guarda?
+Q050	regra	REG-13	treino	Como apago meu cadastro?
+Q051	regra	REG-13	treino	Para que serve meu e-mail no cadastro?
+Q052	regra	REG-13	teste	Posso pedir para excluir meus dados?
+Q053	regra	REG-14	treino	O livro está esgotado. O que faço?
+Q054	regra	REG-14	treino	Como funciona a lista de espera?
+Q055	regra	REG-14	treino	Vocês avisam quando o livro volta?
+Q056	regra	REG-14	teste	Tem lista de espera para títulos esgotados?
+Q057	regra	FAQ-1	treino	Tem estacionamento?
+Q058	regra	FAQ-1	treino	O estacionamento é pago?
+Q059	regra	FAQ-1	treino	Onde deixo a bicicleta?
+Q060	regra	FAQ-1	teste	Quantas vagas tem o estacionamento?
+Q061	regra	FAQ-2	treino	O pavilhão é acessível?
+Q062	regra	FAQ-2	treino	Tem elevador?
+Q063	regra	FAQ-2	treino	Vocês emprestam cadeira de rodas?
+Q064	regra	FAQ-2	teste	Cadeirante consegue circular na feira?
+Q065	regra	FAQ-3	treino	Onde fica a praça de alimentação?
+Q066	regra	FAQ-3	treino	Posso comer perto das estantes?
+Q067	regra	FAQ-3	treino	Até que horas funciona a praça de alimentação?
+Q068	regra	FAQ-3	teste	Tem lugar para comer na feira?
+Q069	regra	FAQ-4	treino	Precisa de ingresso?
+Q070	regra	FAQ-4	treino	Quanto custa a entrada?
+Q071	regra	FAQ-4	treino	A entrada na feira é paga?
+Q072	regra	FAQ-4	teste	Tenho que comprar ingresso?
+Q073	regra	FAQ-5	treino	Como chego de metrô?
+Q074	regra	FAQ-5	treino	Que ônibus passam na feira?
+Q075	regra	FAQ-5	treino	Qual é a estação mais perto?
+Q076	regra	FAQ-5	teste	Dá para ir de transporte público?
+Q077	regra	FAQ-6	treino	Perdi um objeto na feira. Onde procuro?
+Q078	regra	FAQ-6	treino	Por quanto tempo guardam os achados?
+Q079	regra	FAQ-6	treino	Onde ficam os achados e perdidos?
+Q080	regra	FAQ-6	teste	Esqueci meu guarda-chuva. Vocês guardam?
+Q081	regra	FAQ-7	treino	Vocês emitem nota fiscal?
+Q082	regra	FAQ-7	treino	Como peço a segunda via da nota?
+Q083	regra	FAQ-7	treino	Preciso do CPF para a nota?
+Q084	regra	FAQ-7	teste	Perdi a nota fiscal. Consigo outra?
+Q085	regra	FAQ-8	treino	Vocês fazem embrulho para presente?
+Q086	regra	FAQ-8	treino	O embrulho é pago?
+Q087	regra	FAQ-8	treino	Onde embrulho um presente?
+Q088	regra	FAQ-8	teste	Tem papel de presente?
+Q089	regra	FAQ-9	treino	Tem internet na feira?
+Q090	regra	FAQ-9	treino	Qual é a senha do wi-fi?
+Q091	regra	FAQ-9	treino	Qual é o nome da rede sem fio?
+Q092	regra	FAQ-9	teste	A feira tem wi-fi?
+Q093	regra	FAQ-10	treino	Onde ficam os banheiros?
+Q094	regra	FAQ-10	treino	Tem fraldário?
+Q095	regra	FAQ-10	treino	Tem banheiro no segundo piso?
+Q096	regra	FAQ-10	teste	Onde troco a fralda do bebê?

@@ -1,0 +1,25 @@
+regra	resposta
+REG-1	A feira abre de segunda a sábado, das 10h às 18h. Aos domingos não abre (REG-1).
+REG-2	Cada pessoa pode reservar até dois exemplares por título, na banca ou pelo site (REG-2).
+REG-3	Os livros reservados são retirados na banca até sexta-feira, às 18h, com o comprovante (REG-3).
+REG-4	O exemplar volta ao estoque, a reserva é cancelada e o valor é restituído em até dez dias (REG-4).
+REG-5	Em dinheiro, cartão ou Pix. Pelo site, paga-se no ato; na banca, pode-se pagar na retirada (REG-5).
+REG-6	Não. Não há devolução de livros retirados (REG-6).
+REG-7	O exemplar com defeito é substituído sem custo; sem estoque, o valor é restituído (REG-7).
+REG-8	Estudantes e professores têm dez por cento de desconto, com comprovante, que não se soma a promoções (REG-8).
+REG-9	As sessões de autógrafos são aos sábados, às 16h, no auditório, com entrada gratuita até oitenta lugares (REG-9).
+REG-10	Menores de doze anos entram com um responsável; o espaço infantil funciona das 10h às 17h (REG-10).
+REG-11	Não. A feira não faz entrega em domicílio; toda reserva é retirada na banca (REG-11).
+REG-12	Não é permitida a entrada de animais, com exceção de cães-guia (REG-12).
+REG-13	O cadastro guarda nome, telefone e e-mail, só para avisar da reserva; a exclusão é pedida na banca (REG-13).
+REG-14	Com o título esgotado, você entra na lista de espera e recebe um e-mail na reposição (REG-14).
+FAQ-1	Há estacionamento pago, com duzentas vagas, e um bicicletário gratuito na entrada (FAQ-1).
+FAQ-2	O pavilhão tem rampas e elevador, e a recepção empresta cadeiras de rodas (FAQ-2).
+FAQ-3	A praça de alimentação fica no segundo piso, das 11h às 17h; não se come junto às estantes (FAQ-3).
+FAQ-4	A entrada é gratuita e não exige ingresso (FAQ-4).
+FAQ-5	A estação Pavilhão do metrô fica a duzentos metros, e os ônibus 410 e 422 param em frente (FAQ-5).
+FAQ-6	Os objetos encontrados ficam guardados na recepção por trinta dias (FAQ-6).
+FAQ-7	A nota fiscal sai no ato da compra; a segunda via é pedida na banca, com o CPF (FAQ-7).
+FAQ-8	O embrulho para presente é gratuito e é feito na banca (FAQ-8).
+FAQ-9	A rede sem fio FeiraLivros é aberta e não pede senha (FAQ-9).
+FAQ-10	Há sanitários nos dois pisos e um fraldário no primeiro, ao lado do espaço infantil (FAQ-10).

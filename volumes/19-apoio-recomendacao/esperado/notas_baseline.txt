@@ -1,0 +1,4 @@
+notas | treino 1936 | validação 242 | teste 242
+modelo | RMSE no treino | na validação | no teste
+média de todas, 3.49 | 1.226 | 1.209 | 1.263
+média e vieses | 1.059 | 1.175 | 1.175

@@ -1,0 +1,4 @@
+texto | O título 912 custa R$ 96,90.
+campos | {"resposta": "O título 912 custa R$ 96,90.", "fonte": null,
+  "valor": 96.9, "sabe": true}
+tokens | 101 de entrada, 8 de saída | 468 ms | end_turn

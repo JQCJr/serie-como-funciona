@@ -1,6 +1,6 @@
-# Revisão técnica externa · volumes 24 a 29
+# Revisão técnica externa · bloco F
 
-Os volumes 24 a 29 tratam de modelos de linguagem, busca, agentes, segurança e produção, os assuntos da série que mais mudam. Esta pasta organiza uma revisão por especialistas de fora: um roteiro por volume, com o que conferir, as afirmações datadas, as fontes e um formulário de achados.
+Os volumes 25, 27, 28, 29, 30, 31 e 32 tratam de modelos de linguagem, busca, aplicações, agentes, segurança e produção, os assuntos da série que mais mudam. Esta pasta organiza uma revisão por especialistas de fora: um roteiro por volume, com o que conferir, as afirmações datadas, as fontes e um formulário de achados.
 
 ## Como revisar
 
@@ -15,12 +15,13 @@ Não é preciso revisar as saídas do laboratório: `python3 conferir.py` as com
 
 | Volume | Título | Roteiro | Páginas datadas | Itens | Fontes |
 |---|---|---|---|---|---|
-| 24 | Como funciona um LLM? | [`volume-24.md`](volume-24.md) | 4, 38, 45, 62, 64, 65 | 22 | 14 |
-| 25 | Embeddings e recuperação | [`volume-25.md`](volume-25.md) | 4, 31, 33, 63, 64 | 23 | 9 |
-| 26 | Do laboratório ao framework: Hugging Face | [`volume-26.md`](volume-26.md) | 4, 7, 47 | 11 | 1 |
-| 27 | Agentes de IA na prática | [`volume-27.md`](volume-27.md) | 4, 36, 41, 46, 75, 79, 80, 81 | 20 | 4 |
-| 28 | Segurança de sistemas de IA | [`volume-28.md`](volume-28.md) | 4, 8, 9, 16, 42, 64, 66 | 28 | 8 |
-| 29 | Modelos em produção | [`volume-29.md`](volume-29.md) | 4, 34 | 9 | 1 |
+| 25 | Como funciona um LLM? | [`volume-25.md`](volume-25.md) | 4, 38, 45, 62, 64, 65 | 22 | 14 |
+| 27 | Embeddings e recuperação | [`volume-27.md`](volume-27.md) | 4, 31, 33, 63, 64 | 23 | 9 |
+| 28 | Do laboratório ao framework: Hugging Face | [`volume-28.md`](volume-28.md) | 4, 7, 47 | 11 | 1 |
+| 29 | Aplicações com modelos de linguagem | [`volume-29.md`](volume-29.md) | 4, 18, 36, 37, 38 | 13 | 5 |
+| 30 | Agentes de IA na prática | [`volume-30.md`](volume-30.md) | 4, 36, 41, 46, 75, 79, 80, 81 | 20 | 4 |
+| 31 | Segurança de sistemas de IA | [`volume-31.md`](volume-31.md) | 4, 8, 9, 16, 42, 64, 66 | 28 | 8 |
+| 32 | Modelos em produção | [`volume-32.md`](volume-32.md) | 4, 34 | 9 | 1 |
 
 ## O que acontece com um achado
 

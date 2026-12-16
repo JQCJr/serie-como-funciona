@@ -1,0 +1,12 @@
+sim-grande | prompt v4 | teste | 48 casos × 1
+categoria | acertos | taxa
+regra | 18 de 24 | 75%
+catálogo | 12 de 12 | 100%
+inexistente | 6 de 6 | 100%
+fora | 5 de 6 | 83%
+total | 41 de 48 | 85%
+formato | legíveis 48 de 48 | cortadas por max_tokens 0
+tokens por pergunta | entrada 271 | saída 33.4
+custo por 1.000 perguntas | US$ 1.315
+tempo | mediana 1910 ms | p95 3095 ms
+gravado em resultados/sim-grande-v4-teste-tol.jsonl

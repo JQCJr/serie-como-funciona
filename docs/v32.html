@@ -1,0 +1,755 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Modelos em produção</title><style>@font-face{font-family:"Serif";font-weight:700;src:url("fonts/libre-baskerville-latin-700-normal.woff2")}
+@font-face{font-family:"Serif";font-weight:400;font-style:italic;src:url("fonts/libre-baskerville-latin-400-italic.woff2")}
+@font-face{font-family:"Serif";font-weight:400;src:url("fonts/libre-baskerville-latin-400-normal.woff2")}
+@font-face{font-family:"Sans";font-weight:400;src:url("fonts/nunito-sans-latin-400-normal.woff2")}
+@font-face{font-family:"Sans";font-weight:400;font-style:italic;src:url("fonts/nunito-sans-latin-400-italic.woff2")}
+@font-face{font-family:"Sans";font-weight:600;src:url("fonts/nunito-sans-latin-600-normal.woff2")}
+@font-face{font-family:"Sans";font-weight:700;src:url("fonts/nunito-sans-latin-700-normal.woff2")}
+@font-face{font-family:"Sans";font-weight:800;src:url("fonts/nunito-sans-latin-800-normal.woff2")}
+@font-face{font-family:"Mono";font-weight:400;src:url("fonts/dm-mono-latin-400-normal.woff2")}
+@font-face{font-family:"Mono";font-weight:500;src:url("fonts/dm-mono-latin-500-normal.woff2")}
+:root{--bg:#fbf8f0;--ink:#26362f;--g:#1f5644;--gd:#18382e;--l1:#ebefe4;--l2:#d6e5d3;--l3:#9eb6a3;--warm:#f8e6d8;--red:#a9432a;--amber:#d99a4e;--mut:#6d7a73;--rule:#d9d6cb}
+@page{size:600pt 800pt;margin:0}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg)}
+body{font-family:"Sans";color:var(--ink);font-size:11.5pt;line-height:1.52;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+section.page{width:600pt;height:800pt;position:relative;overflow:hidden;page-break-after:always;break-after:page;background:var(--bg)}
+header.rh{position:absolute;left:46pt;right:46pt;top:26pt;height:20pt;border-bottom:.6pt solid var(--rule);font-size:6.8pt;letter-spacing:.04em;text-transform:uppercase;color:var(--g);display:flex;justify-content:space-between}
+header.rh b{font-weight:800}
+header.rh span{font-weight:600;color:#4d6a5e}
+footer.rf{position:absolute;left:46pt;right:46pt;top:752pt;border-top:.6pt solid var(--rule);padding-top:10pt;font-size:7pt;color:var(--mut);display:flex;justify-content:space-between}
+footer.rf a{color:inherit;text-decoration:none}
+footer.rf .sm{font-weight:800;color:var(--g)}
+footer.rf .pg{font-family:"Mono";letter-spacing:.04em}
+main{position:absolute;left:46pt;right:46pt;top:62pt;height:682pt}
+h1{font-family:"Serif";font-weight:700;font-size:27pt;line-height:1.12;color:var(--gd);margin:6pt 0 9pt;letter-spacing:-.01em}
+h1.long{font-size:23pt}
+p.lead{font-size:13.6pt;line-height:1.45;margin:0 0 15pt;color:#2c3d36}
+h2{font-family:"Serif";font-weight:700;font-size:16.2pt;line-height:1.2;color:var(--gd);margin:17pt 0 5pt}
+h3{font-size:9.6pt;font-weight:800;color:var(--g);margin:10pt 0 2pt}
+p{margin:0 0 9.5pt}
+a{color:var(--g);text-decoration:none}
+a.pr{font-weight:700}
+table.t th a.pr{color:#fff}
+b,strong{font-weight:700}
+code{font-family:"Mono";font-size:.93em;background:#eef0e6;padding:0 2pt;border-radius:2pt}
+.lab{font-size:6.9pt;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--g);margin-bottom:5pt}
+table.t{width:100%;border-collapse:collapse;margin:7pt 0 13pt;font-size:10.2pt;line-height:1.38}
+table.t th{background:var(--g);color:#fff;text-align:left;font-weight:700;padding:6pt 10pt;font-size:9.2pt}
+table.t td{padding:6pt 10pt;vertical-align:top}
+table.t tr:nth-child(odd) td{background:var(--l1)}
+table.t tr:nth-child(even) td{background:#fdfcf7}
+.calc{background:var(--l2);padding:9pt 14pt 9pt;margin:8pt 0 12pt;border-radius:2pt}
+.calc .f{font-family:"Mono";font-size:12.4pt;letter-spacing:.02em;line-height:1.5;color:#22332c}
+.calc p{font-size:9.6pt;line-height:1.42;margin:4pt 0 0;color:#3a4a43}
+.calc.warm{background:var(--warm)}.calc.warm .lab{color:var(--red)}
+.box{background:var(--l1);border-left:2.2pt solid var(--g);padding:8pt 12pt 8pt;margin:10pt 0 10pt}
+.box .bt{font-weight:800;font-size:10pt;color:var(--gd);margin-bottom:2pt}
+.box p{font-size:9.8pt;line-height:1.43;margin:0 0 4pt}.box p:last-child{margin:0}
+.dark{background:var(--g);color:#fff;padding:11pt 16pt;margin:8pt 0 12pt;border-radius:2pt}
+.dark .lab{color:#bcd6c6}
+.dark .q{font-family:"Serif";font-weight:700;font-size:13.5pt;line-height:1.35}
+.dark .q small{float:right;font-family:"Sans";font-weight:600;font-size:8pt;color:#cfe2d6;margin-top:4pt}
+.fig{background:var(--l1);padding:11pt 14pt 9pt;margin:8pt 0 12pt;border-radius:2pt}
+.fig.plain{background:none;padding:0}
+.fig .cap{font-size:8.8pt;color:var(--mut);margin-top:6pt;line-height:1.4}
+.flow{display:flex;gap:0;align-items:stretch;margin:8pt 0 13pt}
+.flow .st{flex:1;background:var(--l1);padding:10pt 10pt;text-align:center;font-size:8.9pt;color:#4a5a53;position:relative;line-height:1.3}
+.flow .st b{display:block;font-size:10.8pt;color:var(--gd);margin-bottom:1pt}
+.flow .st.on{background:var(--g);color:#d8e8de}.flow .st.on b{color:#fff}
+.flow .ar{width:20pt;display:flex;align-items:center;justify-content:center;color:var(--g);font-size:12pt}
+.steps{margin:6pt 0 10pt}
+.steps .s{display:flex;gap:10pt;margin-bottom:7pt}
+.steps .n{flex:none;width:17pt;height:17pt;border-radius:50%;background:var(--g);color:#fff;font-weight:800;font-size:8.5pt;text-align:center;line-height:17pt;margin-top:1pt}
+.steps .s b{color:var(--gd)}
+.steps .s div{font-size:10.5pt;line-height:1.42}
+.stage{display:flex;gap:9pt;margin-bottom:6pt}
+.stage .n{flex:none;width:17pt;height:17pt;border-radius:50%;background:var(--g);color:#fff;font-weight:800;font-size:8.5pt;text-align:center;line-height:17pt;margin-top:8pt}
+.stage .b{flex:1;background:var(--l1);padding:8pt 13pt;border-radius:3pt;font-size:10.2pt;line-height:1.4}
+.stage.g .b{background:var(--l2)}.stage.w .b{background:var(--warm)}.stage.w .n{background:var(--red)}.stage.w .lab{color:var(--red)}
+.stage .m{font-family:"Mono";font-size:10.4pt;letter-spacing:.02em}
+.big{font-family:"Serif";font-weight:700;font-size:21pt;color:var(--g);line-height:1}
+.stage.w .big{color:var(--red)}
+.mono{font-family:"Mono"}
+.bars{width:100%;border-collapse:collapse;font-size:9.8pt}
+.bars td{padding:3pt 0;vertical-align:middle}
+.bars .nm{font-weight:700;white-space:nowrap;padding-right:10pt;width:1%}
+.bars .vl{font-family:"Mono";font-size:8.6pt;text-align:right;padding-left:8pt;width:1%;white-space:nowrap}
+.bars .tr{background:#fdfcf7;height:11pt;position:relative}
+.bars .tr i{display:block;height:11pt;background:var(--g)}
+.stk{display:flex;height:15pt;margin:3pt 0;font-size:7.6pt;font-weight:700;color:#fff;line-height:15pt;text-align:center}
+.stk i{font-style:normal;display:block;overflow:hidden;white-space:nowrap}
+.leg{font-size:8pt;color:#4a5a53;margin-top:5pt}
+.leg span{margin-right:12pt;white-space:nowrap}.leg i{display:inline-block;width:7pt;height:7pt;margin-right:4pt;vertical-align:-0.5pt}
+table.hm{border-collapse:separate;border-spacing:2pt;font-size:8.4pt;margin:0 auto}
+table.hm td{width:48pt;height:22pt;text-align:center;font-weight:700;background:#fdfcf7}
+table.hm th{font-family:"Mono";font-weight:400;font-size:8.2pt;padding:0 6pt;color:#3d4d46;white-space:nowrap}
+table.hm th.r{text-align:right}
+table.hm.sm td{width:17pt;height:17pt;font-size:7pt}
+table.hm.md td{width:58pt;height:24pt}
+.toks{display:flex;gap:5pt;margin:4pt 0}
+.toks span{font-family:"Mono";font-size:9pt;background:#fdfcf7;border:.6pt solid var(--l3);padding:3pt 7pt;border-radius:2pt}
+.toks span.h{background:var(--g);color:#fff;border-color:var(--g)}
+.toks span.w{background:var(--warm);border-color:#e3b79f}
+.toks span.x{border:none;background:none;color:var(--mut);padding-left:0}
+.cols{display:flex;gap:14pt}.cols>div{flex:1}
+.kpi{font-family:"Serif";font-weight:700;font-size:24pt;color:var(--g);line-height:1}
+.kpi small{font-family:"Sans";font-size:8.5pt;font-weight:600;color:#4a5a53;margin-left:6pt}
+svg text{font-family:"Sans";font-size:8.6pt;fill:#3d4d46}
+svg text.b{font-weight:800;fill:#18382e}svg text.m{font-family:"Mono"}svg text.s{font-size:7pt;fill:#6d7a73}
+svg text.w{fill:#fff;font-weight:700}svg text.r{fill:#a9432a;font-weight:800}svg text.g{fill:#1f5644;font-weight:800}
+svg{display:block;margin:0 auto}
+/* capa e aberturas */
+section.cover{background:var(--g);color:#fff}
+section.cover .top{position:absolute;left:46pt;right:46pt;top:30pt;font-size:6.8pt;letter-spacing:.08em;font-weight:800;text-transform:uppercase;color:#bcd6c6}
+section.cover h1{position:absolute;left:46pt;top:52pt;font-size:46pt;color:#fff;margin:0;line-height:1.05}
+section.cover .sub{position:absolute;left:46pt;top:168pt;width:400pt;font-size:13pt;line-height:1.4;color:#dcebe2}
+section.cover img{position:absolute;left:0;top:232pt;width:600pt;height:400pt;object-fit:cover}
+section.cover .bot{position:absolute;left:0;right:0;top:632pt;bottom:0;background:var(--bg);padding:26pt 46pt}
+section.cover .bot .q{font-family:"Serif";font-style:italic;font-size:15pt;color:var(--red)}
+section.cover .bot .a{font-size:11.5pt;color:#3d4d46;margin-top:6pt}
+section.cover .bot .ed{position:absolute;right:46pt;top:30pt;font-size:7pt;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--g);text-align:right;line-height:1.6}
+section.part{background:var(--g);color:#fff}
+section.part main{top:150pt}
+section.part .pn{font-size:7.5pt;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#bcd6c6}
+section.part h1{color:#fff;font-size:38pt;margin:10pt 0 14pt}
+section.part p.lead{color:#dcebe2;font-size:13.5pt;width:420pt}
+section.part .lst{margin-top:34pt;border-top:.6pt solid #4f8270}
+section.part .lst a{display:flex;justify-content:space-between;color:#fff;padding:9pt 0;border-bottom:.6pt solid #4f8270;font-size:11pt}
+section.part .lst a span{font-family:"Mono";font-size:9pt;color:#bcd6c6}
+section.part .lst a small{color:#bcd6c6;font-size:8.6pt;margin-left:8pt}
+section.part .niv{margin-top:26pt;font-size:9.5pt;color:#dcebe2;width:430pt}
+section.part footer.rf{border-color:#4f8270;color:#bcd6c6}section.part footer.rf .sm{color:#fff}
+.toc{display:flex;gap:26pt;margin-top:4pt}.toc>div{flex:1}
+.toc .ph{font-size:6.8pt;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--g);margin:10pt 0 3pt}
+.toc a{display:flex;gap:9pt;color:var(--ink);padding:4.2pt 0;border-bottom:.5pt solid var(--rule);font-size:9.6pt}
+.toc a span{font-family:"Mono";font-size:8pt;color:var(--red);width:16pt;flex:none;padding-top:1.5pt}
+.gl{margin-bottom:9pt;border-bottom:.5pt solid var(--rule);padding-bottom:7pt}
+.gl .h{display:flex;justify-content:space-between;font-weight:800;color:var(--gd);font-size:10pt}
+.gl .h a{font-family:"Mono";font-weight:400;font-size:8pt;color:var(--mut)}
+.gl p{margin:1pt 0 0;font-size:10pt;line-height:1.4}
+.rf2{display:flex;gap:9pt;border-bottom:.5pt solid var(--rule);padding:6pt 0}
+.rf2 .n{font-family:"Mono";font-size:8pt;color:var(--red);width:22pt;flex:none;padding-top:1.5pt}
+.rf2 a{font-weight:800;font-size:9.6pt;color:var(--g)}
+.rf2 div div{font-size:8.3pt;color:var(--mut);line-height:1.35}
+.q3{display:flex;gap:12pt;margin:5pt 0;border-bottom:.5pt solid var(--rule);padding-bottom:5pt;font-size:10.8pt}
+.q3 .n{font-family:"Mono";color:var(--red);font-size:9pt;width:18pt;flex:none;padding-top:1pt}
+.q3 b{display:block;color:var(--gd)}
+.lv{display:inline-block;font-size:6.6pt;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:1.5pt 6pt;border-radius:8pt;background:var(--l2);color:var(--g);vertical-align:2pt;margin-left:4pt}
+.lv.l2{background:#f3dfb9;color:#7a5412}.lv.l3{background:var(--warm);color:var(--red)}
+.card{display:inline-block;width:88pt;background:#fdfcf7;border:.7pt solid var(--l3);border-radius:5pt;padding:7pt 6pt;text-align:center;font-size:8.6pt;margin-right:8pt;vertical-align:top}
+.card .sw{height:13pt;border-radius:2pt;margin-top:5pt;color:#fff;font-weight:700;font-size:7.6pt;line-height:13pt}
+
+section.part a.pr{color:#fff;text-decoration:underline}
+.nv{display:inline-block;font-size:7pt;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:2pt 8pt;border-radius:9pt;background:#f3dfb9;color:#7a5412;margin:0 0 9pt}
+table.hm.lg td{width:34pt;height:26pt;font-size:10pt}
+.exl{font-size:8.6pt;font-weight:700;color:var(--gd);margin-top:12pt;border-top:.5pt solid var(--rule);padding-top:6pt}.exl a{color:var(--red)}
+/* volume 5: corpo maior, como no original */
+body{font-size:12.4pt;line-height:1.56}
+p{margin:0 0 11.5pt}
+p.lead{font-size:14.6pt;line-height:1.46;margin:0 0 18pt}
+h2{font-size:17.4pt;margin:21pt 0 7pt}
+table.t{font-size:11.2pt;margin:9pt 0 16pt}table.t th{font-size:10pt;padding:7pt 10pt}
+.calc{padding:12pt 16pt 12pt;margin:11pt 0 16pt}.calc .f{font-size:13.2pt}.calc p{font-size:10.6pt;margin:5pt 0 0}
+.box{padding:11pt 14pt 11pt;margin:13pt 0 13pt}.box .bt{font-size:11pt}.box p{font-size:10.8pt}
+.fig{padding:13pt 14pt 11pt;margin:11pt 0 16pt}.fig .cap{font-size:9.6pt}
+.lab{font-size:7.3pt}
+.exl{font-size:9.2pt}
+/* volume 6: corpo próximo ao do original (14 pt) */
+body{font-size:13.3pt;line-height:1.55}
+p{margin:0 0 12.5pt}
+p.lead{font-size:15pt;line-height:1.45;margin:0 0 19pt}
+h2{font-size:18pt;margin:22pt 0 8pt}
+table.t{font-size:11.9pt;margin:10pt 0 17pt}table.t th{font-size:10.6pt;padding:8pt 10pt}table.t td{padding-top:7pt;padding-bottom:7pt}
+.calc{padding:13pt 16pt 13pt;margin:12pt 0 17pt}.calc .f{font-size:13.8pt}.calc p{font-size:11.3pt;margin:6pt 0 0}
+.box{padding:12pt 15pt 12pt;margin:14pt 0 14pt}.box .bt{font-size:11.8pt}.box p{font-size:11.4pt}
+.fig{padding:14pt 14pt 12pt;margin:12pt 0 17pt}.fig .cap{font-size:10pt}
+.lab{font-size:7.6pt}
+.exl{font-size:9.8pt}
+.gl .h{font-size:11.2pt}.gl p{font-size:11pt}.gl{margin-bottom:11pt;padding-bottom:9pt}
+
+section.page .dt{position:absolute;right:46pt;top:49pt;font-size:6.2pt;letter-spacing:.05em;text-transform:uppercase;color:#8a6d2b;font-weight:700}
+/* volumes 10 e 11: livros de código */
+body{font-size:11.2pt;line-height:1.5}
+p{margin:0 0 8.5pt}
+p.lead{font-size:12.6pt;line-height:1.44;margin:0 0 12pt}
+h1{font-size:26pt;margin:2pt 0 9pt}h1.long{font-size:22pt}
+h2{font-size:14.5pt;margin:13pt 0 5pt}
+.kk{font-size:7.4pt;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--red);margin:0 0 2pt}
+.code{background:#f1efe4;border-left:2.2pt solid var(--l3);padding:8pt 12pt 9pt;margin:8pt 0 8pt;border-radius:2pt}
+.term{background:var(--gd);padding:8pt 12pt 9pt;margin:8pt 0 11pt;border-radius:2pt}
+.code .lab{color:#5d6b64;margin-bottom:4pt;text-transform:none;letter-spacing:.02em;font-size:7.6pt}
+.term .lab{color:#a9c9b8;margin-bottom:4pt;text-transform:none;letter-spacing:.02em;font-size:7.6pt}
+pre{margin:0;font-family:"Mono";line-height:1.36;color:#22332c;white-space:pre;overflow:hidden}
+.term pre{color:#f1f5ee}
+.code+.term{margin-top:-4pt}
+.fig{padding:9pt 12pt 9pt;margin:8pt 0 11pt}
+.fig .ft{font-weight:800;font-size:9.8pt;color:var(--gd);margin-bottom:5pt}
+.fig table.t{margin:0;font-size:9.6pt}.fig table.t th{font-size:8.8pt;padding:4.5pt 9pt}.fig table.t td{padding:4.5pt 9pt}
+.fig .cap{font-size:9pt}
+.flow{margin:0}.flow .st{background:#fdfcf7;padding:7pt 8pt;font-size:8.6pt}.flow .st small{display:block;font-size:7.6pt;color:var(--mut);margin-bottom:2pt}
+.flow .st b{font-family:"Mono";font-weight:500;font-size:10.4pt}
+table.t{font-size:10pt;margin:7pt 0 11pt}table.t th{font-size:9pt;padding:5pt 9pt}table.t td{padding:5pt 9pt}
+.box{padding:8pt 12pt;margin:9pt 0}.box .bt{font-size:10.2pt;display:flex;justify-content:space-between}.box p{font-size:10.2pt;line-height:1.44}
+.ex{background:var(--warm);border-left:2.2pt solid var(--red);padding:8pt 12pt;margin:10pt 0 0}
+.ex .bt{display:flex;justify-content:space-between;font-weight:800;font-size:9.4pt;color:var(--red);margin-bottom:2pt;text-transform:uppercase;letter-spacing:.04em}
+.ex .bt .lk{font-weight:700;text-transform:none;letter-spacing:0;color:#7a5246;font-size:8.6pt}.ex .bt .lk a{color:var(--red)}
+.box .bt .lk{font-weight:700;font-size:8.6pt;color:var(--mut)}
+.ex p{font-size:10.4pt;line-height:1.44;margin:0 0 4pt}.ex p:last-child{margin:0}
+.toc2 a{display:flex;gap:14pt;color:var(--ink);padding:7pt 0;border-bottom:.5pt solid var(--rule);font-size:9.8pt;line-height:1.4}
+.toc2 a span{font-family:"Mono";font-size:8.6pt;color:var(--red);width:44pt;flex:none;padding-top:1.5pt}
+.toc2 a b{font-size:11pt;color:var(--gd)}
+section.part .lst.dense a{padding:5.5pt 0;font-size:10.2pt}
+section.part .lst.xdense{margin-top:24pt}section.part .lst.xdense a{padding:4.4pt 0}section.part .lst.xdense+.niv{margin-top:16pt}
+section.part .lst a small{text-transform:none}
+.gl p{font-size:10pt}.gl .h{font-size:10.4pt}.gl{margin-bottom:7pt;padding-bottom:6pt}
+.cols2{display:flex;gap:18pt}.cols2>div{flex:1;min-width:0}
+.cv{position:absolute;left:46pt;top:236pt;width:508pt;height:220pt;background:var(--gd);border-radius:6pt;padding:20pt 24pt;color:#fff}
+.cv .cl{font-size:7.2pt;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#a9c9b8;margin-bottom:10pt}
+.cv .cc{font-family:"Mono";font-size:13pt;line-height:1.5;color:#f1f5ee}
+.cv .cs{display:flex;gap:10pt;margin-top:14pt}
+.cv .cs div{flex:1;background:#24503f;border-radius:3pt;padding:8pt 12pt}
+.cv .cs small{display:block;font-size:7.6pt;color:#a9c9b8}.cv .cs b{font-family:"Serif";font-size:18pt}
+.cv .cn{font-size:8pt;color:#a9c9b8;margin-top:8pt}
+body{font-size:11pt;line-height:1.47}
+p{margin:0 0 7.5pt}
+p.lead{font-size:12.3pt;margin:0 0 11pt}
+pre{line-height:1.33}
+.code{padding:7pt 12pt 8pt;margin:7pt 0 8pt}.term{padding:7pt 12pt 8pt;margin:7pt 0 10pt}
+.fig{padding:8pt 12pt 8pt;margin:7pt 0 10pt}
+.gl{margin-bottom:5pt;padding-bottom:4pt}
+.rf2{padding:5pt 0}
+.ex{margin-top:9pt}
+.brw{border:.8pt solid var(--l3);border-radius:4pt;overflow:hidden;margin:7pt 0 10pt;background:#fff}
+.brw .bar{background:#e4e7dc;padding:4pt 8pt;font-size:7.4pt;color:#4a5a53;display:flex;align-items:center;gap:3pt}
+.brw .bar i{width:5pt;height:5pt;border-radius:50%;background:#b9c2b4;display:block}
+.brw .bar span{margin-left:6pt;background:#fff;border-radius:3pt 3pt 0 0;padding:1.5pt 9pt;font-weight:700}
+.brw img{display:block;width:100%}
+.fig .brw{margin:0}
+.cols2 .brw{width:100%!important}
+.colsx{display:flex;gap:10pt;align-items:flex-start}.colsx .brw{width:100%!important}
+
+table.serie{font-size:8pt}table.serie td{padding:2.6pt 6pt}table.serie tr.bl td{font-weight:800;color:var(--g);font-size:7.2pt;letter-spacing:.06em;text-transform:uppercase;background:none;border-bottom:.6pt solid var(--l3);padding-top:7pt}
+table.serie tr.eu td{background:var(--gd);color:#fff;font-weight:700}table.serie i{font-style:normal;color:#8a918b;font-size:7pt}table.serie td:first-child{font-family:"Mono";color:inherit}
+
+.lv{display:inline-block;font-size:6.6pt;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:1.5pt 6pt;border-radius:8pt;background:var(--l2);color:var(--g);vertical-align:2pt;margin-left:4pt}
+.lv.l2{background:#f3dfb9;color:#7a5412}.lv.l3{background:var(--warm);color:var(--red)}
+
+.term pre .ar{display:inline-block;width:1ch;position:relative;left:-.32ch}
+
+.flow .st.on small{color:#c3dccd}
+</style><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="web.css"></head><body><nav class="web" aria-label="Série"><a class="casa" href="index.html">Série Como funciona</a><span>Volume 32 de 34</span><a href="pdf/32-producao.pdf">PDF</a><a href="https://github.com/JQCJr/serie-como-funciona/tree/main/volumes/32-apoio-producao">Laboratório</a><a href="https://github.com/JQCJr/serie-como-funciona/issues/new/choose">Relatar um erro</a></nav><section class="page cover" id="capa"><div class="top">Série Como funciona &nbsp;/&nbsp; Volume 32 de 34 &nbsp;/&nbsp; Bloco F · Linguagem, agentes e segurança<span style="float:right">1ª edição · dezembro de 2026</span></div>
+<h1><span style="font-size:30pt">Modelos<br>em produção</span></h1>
+<div class="sub">Do modelo treinado ao serviço que responde. O classificador da feira posto para atender pedidos: medido sob carga, encolhido, versionado e observado.</div>
+<div class="cv"><div class="cl">Quando a fila enche</div><div class="cc"><div>ocupação&nbsp;|&nbsp;resposta&nbsp;média&nbsp;|&nbsp;p95</div><div>50%&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;24.9&nbsp;ms&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;74.6&nbsp;ms</div><div>90%&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;129.2&nbsp;ms&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;390.5&nbsp;ms</div><div>95%&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;258.5&nbsp;ms&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;750.2&nbsp;ms</div></div><div class="cs"><div><small>Atendimento médio</small><b>12,5 ms</b></div><div><small>Pedidos simulados</small><b>200 mil</b></div><div><small>Capacidade, por segundo</small><b>80</b></div></div><div class="cn">Saída de python3 fila.py: um atendente, pedidos chegando ao acaso.</div></div>
+<div class="bot" style="top:486pt"><div class="q">O que acontece entre o modelo treinado e a resposta que chega a quem perguntou?</div><div class="a" style="width:340pt">O serviço, a validação, a fila, os percentis, os batches, a quantização, o cache de respostas, o primeiro token, o KV cache, a observação e a troca de versão. O laboratório está anexado a este PDF.</div></div></section><section class="page" id="sumario"><header aria-hidden="true" class="rh"><span>Modelos em produção</span><b>Sumário</b></header><main><h1>Sumário</h1>
+<p class="lead">O volume 28 treinou um classificador de mensagens da feira. Este volume o põe para atender pedidos: um serviço, a fila, a carga, um modelo menor, respostas guardadas, uma versão nova e a observação do que chega.</p>
+<div class="toc2"><a href="#pA"><span>06–09</span><div><b>Do modelo ao produto</b><br>O que muda quando um modelo sai do laboratório e passa a responder pedidos, o modelo escolhido para este volume e a ficha que vai com ele.</div></a><a href="#pB"><span>10–13</span><div><b>O serviço</b><br>O modelo atrás de um endereço HTTP: uma rota que diz se o serviço está de pé, uma que classifica, a validação do que chega e o registro do que saiu.</div></a><a href="#pC"><span>14–19</span><div><b>Fila e carga</b><br>Quanto tempo um pedido espera, por que a espera cresce sem proporção quando o serviço se aproxima do limite, e como juntar pedidos muda a conta.</div></a><a href="#pD"><span>20–23</span><div><b>Encolher e guardar</b><br>Duas formas de gastar menos por pedido: um modelo com weights de menos bits, e respostas guardadas para perguntas repetidas.</div></a><a href="#pE"><span>24–26</span><div><b>Um modelo de linguagem no ar</b><br>Um classificador responde de uma vez.</div></a><a href="#pF"><span>27–31</span><div><b>Observar e trocar de versão</b><br>O que chega ao serviço muda com o tempo.</div></a><a href="#pH"><span>32–39</span><div><b>Prática</b><br>A conferência do laboratório, na CPU e no Mac, cinco desafios e o gabarito comentado.</div></a><a href="#pZ"><span>40–44</span><div><b>Consulta</b><br>O mapa do laboratório, o glossário e as fontes.</div></a></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">02 / 44</span></footer></section><section class="page" id="usar"><header aria-hidden="true" class="rh"><span>Modelos em produção</span><b>Como usar este guia</b></header><main><h1>Como usar este guia</h1>
+<p class="lead">Este volume vem antes do projeto integrador, que fecha o bloco F. Usa o serviço HTTP do volume 11, os percentis do volume 15, o cache do volume 8 e os modelos do volume 28.</p>
+<h2>O que este volume cobre</h2>
+<table class="t"><colgroup><col style="width:56%"><col style="width:44%"></colgroup><tr><th>Assunto</th><th>Onde está</th></tr><tr><td>O que muda em produção, o modelo e a ficha</td><td>páginas <a class="pr" href="#a01">7</a> a <a class="pr" href="#a03">9</a></td></tr><tr><td>O serviço HTTP e a validação</td><td>páginas <a class="pr" href="#b01">11</a> a <a class="pr" href="#b03">13</a></td></tr><tr><td>Fila, percentis, carga e batches</td><td>páginas <a class="pr" href="#c01">15</a> a <a class="pr" href="#c05">19</a></td></tr><tr><td>Quantização e cache de respostas</td><td>páginas <a class="pr" href="#d01">21</a> a <a class="pr" href="#d03">23</a></td></tr><tr><td>Modelos de linguagem no ar: primeiro token e KV cache</td><td>páginas <a class="pr" href="#e01">25</a> e <a class="pr" href="#e02">26</a></td></tr><tr><td>Observar e trocar de versão</td><td>páginas <a class="pr" href="#f01">28</a> a <a class="pr" href="#f04">31</a></td></tr><tr><td>Conferência, desafios e gabarito</td><td>páginas <a class="pr" href="#l01">33</a> a <a class="pr" href="#ex3">37</a></td></tr></table>
+<h2>O laboratório</h2>
+<p>O arquivo apoio-producao.zip está anexado a este PDF. Pede o torch e o transformers, e os modelos do volume 28 no cache. Nada usa a internet. A página <a class="pr" href="#a02">8</a> mostra por onde começar.</p>
+<h2>O que cada parte pressupõe</h2>
+<table class="t"><colgroup><col style="width:14%"><col style="width:26%"><col style="width:60%"></colgroup><tr><th>Nível</th><th>Onde aparece</th><th>O que você precisa</th></tr><tr><td><span class="lv l1">nível 1</span></td><td>Partes I, II e VI</td><td>HTTP e JSON, do volume 11. O classificador da feira, do volume 28.</td></tr><tr><td><span class="lv l2">nível 2</span></td><td>Partes III e IV</td><td>Média e percentil, do volume 15. O cache, do volume 8.</td></tr><tr><td><span class="lv l3">nível 3</span></td><td>Parte V</td><td>O próximo token e a atenção, do volume 25. O mps, do volume 24.</td></tr></table></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">03 / 44</span></footer></section><section class="page" id="confp"><header aria-hidden="true" class="rh"><span>Modelos em produção</span><b>Como usar este guia</b></header><div class="dt">Conferido em dezembro de 2026</div><main><h1 class=long>O que este volume é, e o que não é</h1>
+<p class="lead">Um volume de engenharia. Trata do que acontece entre o modelo treinado e o pedido respondido: tempo, carga, memória, versões e o que muda nos dados. Não trata das decisões de uso, de risco ou de regulação.</p>
+<h2>Três coisas que é preciso dizer</h2>
+<table class="t"><colgroup><col style="width:28%"><col style="width:72%"></colgroup><tr><th>O quê</th><th>Por que é preciso dizer</th></tr><tr><td>O serviço</td><td>É escrito com o http.server, da biblioteca padrão. A documentação do Python não o recomenda para produção [1]. Serve para ver as peças; um serviço de verdade usa um servidor feito para isso, com as mesmas peças.</td></tr><tr><td>As medidas</td><td>Tempos, percentis e vazão dependem da máquina e do momento. As tabelas de tempo trazem a máquina da montagem, com 2 núcleos, e o Mac da edição. As proporções tendem a se repetir; os números, não.</td></tr><tr><td>A escala</td><td>Um classificador pequeno, em uma máquina. Serviços grandes repetem as mesmas questões em muitas máquinas ao mesmo tempo, e acrescentam outras.</td></tr></table>
+<h2>As condições da execução</h2>
+<table class="t"><colgroup><col style="width:34%"><col style="width:66%"></colgroup><tr><th>Condição</th><th>Valor</th></tr><tr><td>Montagem</td><td>Python 3.13, torch 2.15 e transformers 5.27, no Linux, com 2 núcleos e sem GPU.</td></tr><tr><td>Repetição em um Mac</td><td>Repetido em um Mac com chip da Apple, com macOS 27, Python 3.15 e torch 2.15, em 15 de dezembro de 2026: os 11 comandos comparados deram saídas iguais, e as medidas de tempo da CPU e da GPU estão na página <a class="pr" href="#l02">34</a>.</td></tr><tr><td>Sorteios</td><td>Semente 7, salvo indicação.</td></tr></table>
+<div class="box"><div class="bt"><span>O que este volume não cobre</span></div><p>Contêineres, nuvem, orquestração de várias máquinas, bancos de vetores, e as decisões de risco e de responsabilidade sobre o uso de modelos.</p></div>
+<p>Laboratório, conferência e errata também em github.com/JQCJr/serie-como-funciona: pasta <code style="white-space:nowrap">volumes/32-apoio-producao</code> e <code style="white-space:nowrap">python3 conferir.py 32</code>. Licenças: texto CC BY 4.0, código MIT.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">04 / 44</span></footer></section><section class="page" id="familia"><header aria-hidden="true" class="rh"><span>Modelos em produção</span><b>A série</b></header><main><h1>Onde este volume fica na série</h1>
+<p class="lead">Vem depois do volume 31, Segurança de sistemas de IA, que entrega: ataques medidos e defesas em volta do modelo. Prepara o volume 33, Projeto integrador: a feira de ponta a ponta. O volume 0, Guia da série, reúne o mapa dos 34 volumes, as trilhas de leitura e o glossário da série inteira.</p>
+<style>table.serie td{padding:0.4pt 6pt;line-height:1.2}table.serie tr.bl td{padding-top:2pt}</style><table class="t serie"><colgroup><col style="width:8%"><col style="width:42%"><col style="width:50%"></colgroup><tr class="bl"><td colspan="3">Bloco A · Ferramentas</td></tr><tr><td>1</td><td>Terminal no Mac</td><td>Pastas, comandos e como rodar um programa</td></tr><tr><td>2</td><td>Python do zero</td><td>Variáveis, funções e arquivos</td></tr><tr><td>3</td><td>Python intermediário</td><td>Módulos, testes e uma ferramenta de terminal</td></tr><tr><td>4</td><td>Git</td><td>Histórico e versões de um projeto</td></tr><tr class="bl"><td colspan="3">Bloco B · Máquina</td></tr><tr><td>5</td><td>Como funciona um computador?</td><td>Bits, portas lógicas e o percurso de um programa</td></tr><tr><td>6</td><td>Eletrônica básica para IA</td><td>Do transistor à placa</td></tr><tr><td>7</td><td>Como funcionam a CPU e a GPU?</td><td>Instruções, cache, paralelismo e o papel da GPU</td></tr><tr><td>8</td><td>Como funciona a memória de um computador?</td><td>Células, endereços, memória virtual e armazenamento</td></tr><tr><td>9</td><td>Do silício ao rack <i>aprofundamento</i></td><td>Fabricação, servidor e data center</td></tr><tr class="bl"><td colspan="3">Bloco C · Rede, dados e segurança</td></tr><tr><td>10</td><td>HTML do zero</td><td>O documento que a web transporta</td></tr><tr><td>11</td><td>Redes, HTTP e APIs</td><td>Pedido, resposta, JSON e serviços</td></tr><tr><td>12</td><td>Bancos de dados e SQL</td><td>Tabelas, chaves, joins e consultas</td></tr><tr><td>13</td><td>Como funciona a cibersegurança?</td><td>Resumos, senhas, chaves e as falhas mais comuns</td></tr><tr class="bl"><td colspan="3">Bloco D · Matemática</td></tr><tr><td>14</td><td>Cálculo para machine learning</td><td>Derivada, gradiente e descida</td></tr><tr><td>15</td><td>Estatística para machine learning</td><td>Média, variação, incerteza e erro</td></tr><tr><td>16</td><td>Matrizes e vetores para machine learning</td><td>Vetores, produtos, distância e transformações</td></tr><tr class="bl"><td colspan="3">Bloco E · Aprendizado de máquina</td></tr><tr><td>17</td><td>Dados para machine learning</td><td>Do arquivo bruto a treino, validação e teste</td></tr><tr><td>18</td><td>Machine learning clássico</td><td>Regressão, árvore, overfitting, avaliação e séries</td></tr><tr><td>19</td><td>Como funciona um sistema de recomendação?</td><td>Avaliações, vizinhos, fatoração e a medida de uma recomendação</td></tr><tr><td>20</td><td>Como funciona uma rede neural?</td><td>Layers, loss e treino</td></tr><tr><td>21</td><td>Redes para imagem e sequência</td><td>Convolução, recorrência e autoencoders</td></tr><tr><td>22</td><td>Como funciona o reinforcement learning?</td><td>Reward, value, policy e o elo com os modelos de linguagem</td></tr><tr><td>23</td><td>Como funciona a geração de imagens?</td><td>VAE, GANs, difusão e modelos multimodais</td></tr><tr><td>24</td><td>Do laboratório ao framework: PyTorch e MPS</td><td>Tensores, autograd, treino e a GPU do Mac</td></tr><tr class="bl"><td colspan="3">Bloco F · Linguagem, agentes e segurança</td></tr><tr><td>25</td><td>Como funciona um LLM?</td><td>Tokens, atenção e geração</td></tr><tr><td>26</td><td>Um modelo de linguagem do zero</td><td>Tokenizer, GPT, pré-treino e os dois ajustes, em código</td></tr><tr><td>27</td><td>Embeddings e recuperação</td><td>Busca por significado e resposta com fonte</td></tr><tr><td>28</td><td>Do laboratório ao framework: Hugging Face</td><td>Modelos prontos: baixar, rodar, medir e ajustar</td></tr><tr><td>29</td><td>Aplicações com modelos de linguagem</td><td>Prompt, saída estruturada, avaliação, custo e tempo</td></tr><tr><td>30</td><td>Agentes de IA na prática</td><td>Um agente que propõe, confere e observa</td></tr><tr><td>31</td><td>Segurança de sistemas de IA</td><td>Ataques medidos e defesas em volta do modelo</td></tr><tr class="eu"><td>32</td><td>Modelos em produção</td><td>Servir, medir, encolher, versionar e observar um modelo</td></tr><tr><td>33</td><td>Projeto integrador: a feira de ponta a ponta</td><td>Dados, modelo, busca, agente, ataque e defesa</td></tr><tr class="bl"><td colspan="3">Bloco G · Outra forma de computar</td></tr><tr><td>34</td><td>Como funciona um computador quântico?</td><td>Qubits, interferência, entanglement e o que se mede</td></tr></table></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">05 / 44</span></footer></section><section class="page part" id="pA"><main><div class="pn">Parte I</div>
+<h1>Do modelo ao produto</h1>
+<p class="lead">O que muda quando um modelo sai do laboratório e passa a responder pedidos, o modelo escolhido para este volume e a ficha que vai com ele.</p>
+<div class="lst"><a href="#a01"><div>O que muda em produção<small></small></div><span>07</span></a><a href="#a02"><div>O modelo que vai para produção<small></small></div><span>08</span></a><a href="#a03"><div>A ficha<small></small></div><span>09</span></a></div>
+<div class="niv"><span class="lv l1">nível 1</span> · O classificador da feira, do volume 28.</div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">06 / 44</span></footer></section><section class="page" id="a01"><header aria-hidden="true" class="rh"><span>Modelos em produção</span><b>Do modelo ao produto</b></header><main><h1>O que muda em produção</h1>
+<p class="lead">No laboratório, o modelo roda quando você manda, com os dados que você escolheu, e o tempo não importa. Em produção, os pedidos chegam quando chegam, de quem quiser mandar, e alguém espera a resposta.</p>
+<table class="t"><colgroup><col style="width:26%"><col style="width:37%"><col style="width:37%"></colgroup><tr><th></th><th>No laboratório</th><th>Em produção</th></tr><tr><td>Quem chama</td><td>Você, um comando por vez.</td><td>Muitos clientes, ao mesmo tempo, por HTTP.</td></tr><tr><td>O que chega</td><td>Os dados de teste, conhecidos.</td><td>Qualquer texto, inclusive vazio, enorme ou sem sentido.</td></tr><tr><td>O tempo</td><td>Importa pouco.</td><td>É parte da resposta: uma resposta certa e atrasada pode não servir.</td></tr><tr><td>A versão</td><td>A que está na memória.</td><td>Uma, identificada, que pode ser trocada e destrocada.</td></tr><tr><td>Os dados</td><td>Fixos.</td><td>Mudam com o tempo, sem avisar.</td></tr></table>
+<h2>Por que um volume sobre isso</h2>
+<p>Um artigo de 2015, escrito por engenheiros do Google, mostrou que sistemas com machine learning acumulam custos de manutenção altos e contínuos. Entre as causas, apontou as mudanças no mundo externo e as dependências de dados [2]. As partes deste volume tratam de cinco dessas questões, uma por vez, com o mesmo modelo.</p>
+<div class="box"><div class="bt"><span>O modelo do volume</span></div><p>O classificador de mensagens da feira do volume 28: o MiniLM, fixado em um commit, e uma layer de 2.310 números que separa seis temas. É pequeno o bastante para rodar em qualquer Mac, e real o bastante para ter todas as questões de um serviço.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref2">[2]</a></span><span class="pg" aria-hidden="true">07 / 44</span></footer></section><section class="page" id="a02"><header aria-hidden="true" class="rh"><span>Modelos em produção</span><b>Do modelo ao produto</b></header><main><h1>O modelo que vai para produção</h1>
+<p class="lead">modelo.py train treina a layer, como a sonda linear do volume 28, e grava dois arquivos em modelo-feira. É o primeiro comando do laboratório: os outros carregam o que ele grava.</p>
+<div class="term"><div class="lab">Saída de python3 modelo.py train</div><pre style="font-size:9.9pt">modelo-feira gravado | versão 1 | acerto no teste 93.3%
+arquivos: cabeca.safetensors, ficha.json</pre></div>
+<h2>Os dois arquivos</h2>
+<table class="t"><colgroup><col style="width:30%"><col style="width:70%"></colgroup><tr><th>Arquivo</th><th>Conteúdo</th></tr><tr><td>cabeca.safetensors</td><td>Os 2.310 números da layer, no formato safetensors do volume 28.</td></tr><tr><td>ficha.json</td><td>O que é preciso saber para usar e para reproduzir: a versão, o modelo-base e o commit, o resumo SHA-256 do arquivo, os temas, o acerto no teste, a semente.</td></tr></table>
+<h2>O que não vai junto</h2>
+<p>O MiniLM. A ficha diz qual é e em que commit. O serviço o carrega do cache do Hugging Face, como o volume 28 mostrou. A parte específica da feira tem 9 kB.</p>
+<div class="code"><div class="lab">modelo.py · linhas 68 a 88 de 111</div><pre style="font-size:8.0pt">class Modelo:
+    """Carrega a ficha, confere o arquivo da layer pelo resumo e classifica textos."""
+
+    def __init__(self, pasta=PASTA, dispositivo='cpu'):
+        from safetensors.torch import load_file
+        self.ficha = json.loads((pasta / 'ficha.json').read_text(encoding='utf-8'))
+        arquivo = pasta / self.ficha['cabeca']['arquivo']
+        if resumo(arquivo) != self.ficha['cabeca']['sha256']:
+            raise ValueError(f'{arquivo.name} não confere com a ficha')
+        pesos = load_file(arquivo)
+        self.temas = self.ficha['temas']
+        self.cabeca = nn.Linear(384, len(self.temas))
+        self.cabeca.load_state_dict(pesos)
+        self.vetores = Vetores(dispositivo)
+
+    def classificar(self, textos):
+        """Uma lista de (tema, confiança) na ordem dos textos."""
+        with torch.no_grad():
+            p = torch.softmax(self.cabeca(self.vetores(textos)), dim=1)
+        conf, k = p.max(dim=1)
+        return [(self.temas[i], round(c, 4)) for i, c in zip(k.tolist(), conf.tolist())]</pre></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">08 / 44</span></footer></section><section class="page" id="a03"><header aria-hidden="true" class="rh"><span>Modelos em produção</span><b>Do modelo ao produto</b></header><main><h1>A ficha</h1>
+<p class="lead">Um modelo em produção precisa de um documento que diga exatamente o que ele é. A ficha deste é um JSON curto, gravado pelo treino.</p>
+<div class="term"><div class="lab">Saída de python3 modelo.py card</div><pre style="font-size:9.9pt">"nome": "temas-da-feira",
+"versao": "1",
+"modelo": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+"commit": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42"
+"arquivo": "cabeca.safetensors",
+"acerto_no_teste": 0.9333,</pre></div>
+<h2>O resumo do arquivo</h2>
+<p>A ficha guarda o SHA-256 de cabeca.safetensors. Ao carregar, a classe Modelo recalcula o resumo e recusa um arquivo que não confira. Um arquivo trocado, corrompido ou de outra versão para na carga, e não na resposta errada de um cliente. O resumo muda de uma máquina para outra, porque os weights treinados mudam na última casa; por isso o conferir.py não o compara.</p>
+<div class="term"><div class="lab">Saída de python3 modelo.py predict "Tem estacionamento?"</div><pre style="font-size:9.9pt">Tem estacionamento? -&gt; horario (confiança 0.31)</pre></div>
+<p>Estacionamento não é nenhum dos seis temas. O modelo responde mesmo assim, com confiança baixa. A parte VI volta a esse caso.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">09 / 44</span></footer></section><section class="page part" id="pB"><main><div class="pn">Parte II</div>
+<h1>O serviço</h1>
+<p class="lead">O modelo atrás de um endereço HTTP: uma rota que diz se o serviço está de pé, uma que classifica, a validação do que chega e o registro do que saiu.</p>
+<div class="lst"><a href="#b01"><div>Um serviço HTTP<small></small></div><span>11</span></a><a href="#b02"><div>Rodar e chamar<small></small></div><span>12</span></a><a href="#b03"><div>Validar antes do modelo<small></small></div><span>13</span></a></div>
+<div class="niv"><span class="lv l1">nível 1</span> · Pedido, resposta, status e JSON, do volume 11.</div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">10 / 44</span></footer></section><section class="page" id="b01"><header aria-hidden="true" class="rh"><span>Modelos em produção</span><b>O serviço</b></header><main><h1>Um serviço HTTP</h1>
+<p class="lead">servir.py demo sobe o serviço, faz seis pedidos e para. Cada pedido mostra o que foi enviado, e embaixo o status e a resposta.</p>
+<div class="fig"><div class="lab">Um pedido, do cliente à resposta</div><svg viewBox="0 0 480 114" style="width:100%;max-width:480pt;height:auto;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Figura: Um pedido, do cliente à resposta. Rótulos: cliente; curl, um site; HTTP; validação; recusa com 400; fila ou lote; um por vez ou juntos; modelo; MiniLM e a layer; resposta; JSON; registro; uma linha JSON por pedido; O que o serviço faz com cada pedido."><rect x="6.0" y="30.0" width="70.0" height="34.0" rx="3" fill="#fdfcf7" stroke="#9eb6a3" stroke-width="0.8" /><text x="41.0" y="45.5" class="b" text-anchor="middle" >cliente</text><text x="41.0" y="56.0" class="s" text-anchor="middle" style="font-size:7pt;font-weight:400">curl, um site</text><line x1="76.0" y1="47.0" x2="99.0" y2="47.0" stroke="#1f5644" stroke-width="1.2" /><polygon points="104.0,47.0 99.0,49.5 99.0,44.5" fill="#1f5644"/><text x="90.0" y="40.0" class="s" text-anchor="middle" >HTTP</text><rect x="106.0" y="30.0" width="84.0" height="34.0" rx="3" fill="#f8e6d8" stroke="none" stroke-width="0.8" /><text x="148.0" y="45.5" class="b" text-anchor="middle" >validação</text><text x="148.0" y="56.0" class="s" text-anchor="middle" style="font-size:7pt;font-weight:400">recusa com 400</text><line x1="190.0" y1="47.0" x2="205.0" y2="47.0" stroke="#1f5644" stroke-width="1.2" /><polygon points="210.0,47.0 205.0,49.5 205.0,44.5" fill="#1f5644"/><rect x="212.0" y="30.0" width="84.0" height="34.0" rx="3" fill="#ebefe4" stroke="none" stroke-width="0.8" /><text x="254.0" y="45.5" class="b" text-anchor="middle" >fila ou lote</text><text x="254.0" y="56.0" class="s" text-anchor="middle" style="font-size:7pt;font-weight:400">um por vez ou juntos</text><line x1="296.0" y1="47.0" x2="311.0" y2="47.0" stroke="#1f5644" stroke-width="1.2" /><polygon points="316.0,47.0 311.0,49.5 311.0,44.5" fill="#1f5644"/><rect x="318.0" y="30.0" width="74.0" height="34.0" rx="3" fill="#d6e5d3" stroke="none" stroke-width="0.8" /><text x="355.0" y="45.5" class="b" text-anchor="middle" >modelo</text><text x="355.0" y="56.0" class="s" text-anchor="middle" style="font-size:7pt;font-weight:400">MiniLM e a layer</text><line x1="392.0" y1="47.0" x2="407.0" y2="47.0" stroke="#1f5644" stroke-width="1.2" /><polygon points="412.0,47.0 407.0,49.5 407.0,44.5" fill="#1f5644"/><rect x="414.0" y="30.0" width="62.0" height="34.0" rx="3" fill="#fdfcf7" stroke="#9eb6a3" stroke-width="0.8" /><text x="445.0" y="45.5" class="b" text-anchor="middle" >resposta</text><text x="445.0" y="56.0" class="s" text-anchor="middle" style="font-size:7pt;font-weight:400">JSON</text><line x1="254.0" y1="64.0" x2="254.0" y2="84.0" stroke="#9eb6a3" stroke-width="1" /><rect x="194.0" y="84.0" width="120.0" height="24.0" rx="3" fill="#ebefe4" stroke="none" stroke-width="0.8" /><text x="254.0" y="94.5" class="s" text-anchor="middle" >registro</text><text x="254.0" y="105.0" class="s" text-anchor="middle" style="font-size:7pt;font-weight:400">uma linha JSON por pedido</text><text x="6.0" y="16.0" class="b" text-anchor="start" >O que o serviço faz com cada pedido</text></svg></div>
+<div class="term"><div class="lab">Saída de python3 servir.py demo</div><pre style="font-size:8.7pt">GET /saude
+   200 {"ok": true, "versao": "1"}
+POST /classificar {"texto": "Vocês abrem no domingo?"}
+   200 {"tema": "horario", "confianca": 0.9928, "versao": "1"}
+POST /classificar {"texto": "Aceitam cartão?"}
+   200 {"tema": "pagamento", "confianca": 0.7747, "versao": "1"}
+POST /classificar {texto: sem aspas}
+   400 {"erro": "o corpo não é JSON"}
+POST /classificar {"mensagem": "campo errado"}
+   400 {"erro": "falta o campo texto"}
+POST /classificar {"texto": "xxxxxxxxxxxxx…xxxxxxxxxx"}
+   400 {"erro": "texto com mais de 500 caracteres"}
+registro, uma linha JSON por pedido, sem os tempos:
+   {"rota": "/saude", "status": 200}
+   {"rota": "/classificar", "status": 200, "tema": "horario", "confianca": 0.9928}
+   {"rota": "/classificar", "status": 200, "tema": "pagamento", "confianca": 0.7747}
+   {"rota": "/classificar", "status": 400}
+   {"rota": "/classificar", "status": 400}
+   {"rota": "/classificar", "status": 400}</pre></div>
+<h2>As duas rotas</h2>
+<p>/saude responde sem chamar o modelo. Quem cuida do serviço a consulta a cada poucos segundos para saber se ele está de pé. /classificar recebe um JSON com o campo texto e devolve o tema, a confiança e a versão do modelo que respondeu.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref1">[1]</a> <a href="#ref3">[3]</a></span><span class="pg" aria-hidden="true">11 / 44</span></footer></section><section class="page" id="b02"><header aria-hidden="true" class="rh"><span>Modelos em produção</span><b>O serviço</b></header><main><h1>Rodar e chamar</h1>
+<p class="lead">servir.py run deixa o serviço no ar até Control-C. Em outro Terminal, o curl do volume 11 faz os pedidos.</p>
+<div class="term"><div class="lab">No Terminal, na pasta do laboratório</div><pre style="font-size:9.9pt">python3 servir.py run
+servindo em http://127.0.0.1:8030 | Control-C para parar</pre></div>
+<div class="term"><div class="lab">Em outro Terminal</div><pre style="font-size:8.7pt">curl -s http://127.0.0.1:8030/saude
+{"ok": true, "versao": "1"}
+curl -s -X POST http://127.0.0.1:8030/classificar -d '{"texto": "Aceitam cartão?"}'
+{"tema": "pagamento", "confianca": 0.7747, "versao": "1"}</pre></div>
+<h2>O que o servidor faz por você</h2>
+<p>O ThreadingHTTPServer, da biblioteca padrão, atende cada pedido em uma thread própria [1]. Vários clientes são atendidos ao mesmo tempo, e o modelo é um só. O servir.py decide como esses pedidos chegam ao modelo: um por vez, com uma trava, ou juntos, em batches (lotes). A parte III mede as duas formas.</p>
+<div class="box"><div class="bt"><span>127.0.0.1</span></div><p>O serviço só aceita pedidos do próprio Mac. É o endereço de loopback do volume 11. Abrir para a rede pede cuidados que este volume não cobre.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref1">[1]</a></span><span class="pg" aria-hidden="true">12 / 44</span></footer></section><section class="page" id="b03"><header aria-hidden="true" class="rh"><span>Modelos em produção</span><b>O serviço</b></header><main><h1>Validar antes do modelo</h1>
+<p class="lead">Três dos seis pedidos da página <a class="pr" href="#b01">11</a> foram recusados com 400, antes de chegar ao modelo. O trecho que decide é este.</p>
+<div class="code"><div class="lab">servir.py · linhas 97 a 114 de 180</div><pre style="font-size:8.0pt">        def do_POST(self):
+            inicio = time.perf_counter()
+            if self.path != '/classificar':
+                return self.responder(404, {'erro': 'rota desconhecida'}, inicio)
+            tamanho = int(self.headers.get('Content-Length', 0))
+            try:
+                pedido = json.loads(self.rfile.read(tamanho))
+            except (json.JSONDecodeError, UnicodeDecodeError):
+                return self.responder(400, {'erro': 'o corpo não é JSON'}, inicio)
+            texto = pedido.get('texto') if isinstance(pedido, dict) else None
+            if not isinstance(texto, str) or not texto.strip():
+                return self.responder(400, {'erro': 'falta o campo texto'}, inicio)
+            if len(texto) &gt; LIMITE:
+                erro = f'texto com mais de {LIMITE} caracteres'
+                return self.responder(400, {'erro': erro}, inicio)
+            tema, conf = executor.classificar(texto)
+            self.responder(200, {'tema': tema, 'confianca': conf, 'versao': versao}, inicio,
+                           {'tema': tema, 'confianca': conf})</pre></div>
+<h2>Por que recusar cedo</h2>
+<table class="t"><colgroup><col style="width:30%"><col style="width:70%"></colgroup><tr><th>Verificação</th><th>O que evita</th></tr><tr><td>O corpo é JSON</td><td>Um erro de leitura dentro do serviço, sem resposta útil para o cliente.</td></tr><tr><td>Existe o campo texto, e é texto</td><td>Um modelo chamado com None ou com um número.</td></tr><tr><td>Até 500 caracteres</td><td>Um texto enorme que ocupa o modelo e atrasa todos os outros pedidos. O volume 31 chamou isso de consumo sem limite.</td></tr></table>
+<p>O status 400 diz ao cliente que o erro é do pedido, e a mensagem diz qual. Um erro do serviço seria 500.</p>
+<div class="box"><div class="bt"><span>O que o registro guarda</span></div><p>Rota, status, tempo, tema e confiança. Não guarda o texto da mensagem. Para a parte VI, que observa o que chega, o tema e a confiança bastam.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref1">[1]</a> <a href="#ref4">[4]</a></span><span class="pg" aria-hidden="true">13 / 44</span></footer></section><section class="page part" id="pC"><main><div class="pn">Parte III</div>
+<h1>Fila e carga</h1>
+<p class="lead">Quanto tempo um pedido espera, por que a espera cresce sem proporção quando o serviço se aproxima do limite, e como juntar pedidos muda a conta.</p>
+<div class="lst"><a href="#c01"><div>A fila<small></small></div><span>15</span></a><a href="#c02"><div>A lei de Little e os percentis<small></small></div><span>16</span></a><a href="#c03"><div>O serviço sob carga<small></small></div><span>17</span></a><a href="#c04"><div>Batches<small></small></div><span>18</span></a><a href="#c05"><div>Como o serviço junta pedidos<small></small></div><span>19</span></a></div>
+<div class="niv"><span class="lv l2">nível 2</span> · Média e percentil, do volume 15. Threads, do volume 8.</div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">14 / 44</span></footer></section><section class="page" id="c01"><header aria-hidden="true" class="rh"><span>Modelos em produção</span><b>Fila e carga</b></header><main><h1>A fila</h1>
+<p class="lead">Um pedido que chega com o atendente ocupado espera. fila.py simula um atendente só, com pedidos que chegam ao acaso e atendimento que varia ao acaso, em torno de 12,5 ms.</p>
+<div class="term"><div class="lab">Saída de python3 fila.py</div><pre style="font-size:8.0pt">atendimento médio 12.5 ms: capacidade de 80 pedidos por segundo | 200000 pedidos por linha
+ocupação | chegadas/s | resposta média, ms | teoria, ms | p95, ms | pedidos no sistema
+50% | 40 | 24.9 | 25.0 | 74.6 | 1.0
+70% | 56 | 41.5 | 41.7 | 124.8 | 2.3
+80% | 64 | 62.0 | 62.5 | 186.2 | 4.0
+90% | 72 | 129.2 | 125.0 | 390.5 | 9.3
+95% | 76 | 258.5 | 250.0 | 750.2 | 19.6
+99% | 79 | 1004.2 | 1250.0 | 2983.5 | 79.4</pre></div>
+<div class="fig"><div class="lab">A espera cresce sem proporção perto da capacidade</div><svg viewBox="0 0 480 150" style="width:100%;max-width:480pt;height:auto;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Figura: A espera cresce sem proporção perto da capacidade. Rótulos: capacidade; ocupação do atendente; resposta média, ms; linha: 12,5 / (1 − ocupação), a teoria; pontos: a simulação."><line x1="44.0" y1="126.0" x2="460.0" y2="126.0" stroke="#6d7a73" stroke-width="1" /><line x1="44.0" y1="20.0" x2="44.0" y2="126.0" stroke="#6d7a73" stroke-width="1" /><text x="40.0" y="129.0" class="s" text-anchor="end" >0</text><line x1="44.0" y1="126.0" x2="460.0" y2="126.0" stroke="#ebefe4" stroke-width="0.6" /><text x="40.0" y="95.0" class="s" text-anchor="end" >100</text><line x1="44.0" y1="92.0" x2="460.0" y2="92.0" stroke="#ebefe4" stroke-width="0.6" /><text x="40.0" y="61.0" class="s" text-anchor="end" >200</text><line x1="44.0" y1="58.0" x2="460.0" y2="58.0" stroke="#ebefe4" stroke-width="0.6" /><text x="40.0" y="27.0" class="s" text-anchor="end" >300</text><line x1="44.0" y1="24.0" x2="460.0" y2="24.0" stroke="#ebefe4" stroke-width="0.6" /><text x="113.3" y="138.0" class="s" text-anchor="middle" >50%</text><text x="182.7" y="138.0" class="s" text-anchor="middle" >60%</text><text x="252.0" y="138.0" class="s" text-anchor="middle" >70%</text><text x="321.3" y="138.0" class="s" text-anchor="middle" >80%</text><text x="390.7" y="138.0" class="s" text-anchor="middle" >90%</text><text x="460.0" y="138.0" class="s" text-anchor="middle" >100%</text><polyline points="44.0,118.9 44.7,118.9 45.4,118.9 46.1,118.9 46.8,118.9 47.5,118.9 48.2,118.8 48.9,118.8 49.5,118.8 50.2,118.8 50.9,118.8 51.6,118.8 52.3,118.8 53.0,118.8 53.7,118.7 54.4,118.7 55.1,118.7 55.8,118.7 56.5,118.7 57.2,118.7 57.9,118.7 58.6,118.7 59.3,118.6 59.9,118.6 60.6,118.6 61.3,118.6 62.0,118.6 62.7,118.6 63.4,118.6 64.1,118.6 64.8,118.5 65.5,118.5 66.2,118.5 66.9,118.5 67.6,118.5 68.3,118.5 69.0,118.5 69.7,118.5 70.3,118.4 71.0,118.4 71.7,118.4 72.4,118.4 73.1,118.4 73.8,118.4 74.5,118.4 75.2,118.3 75.9,118.3 76.6,118.3 77.3,118.3 78.0,118.3 78.7,118.3 79.4,118.3 80.1,118.2 80.7,118.2 81.4,118.2 82.1,118.2 82.8,118.2 83.5,118.2 84.2,118.2 84.9,118.1 85.6,118.1 86.3,118.1 87.0,118.1 87.7,118.1 88.4,118.1 89.1,118.1 89.8,118.0 90.5,118.0 91.1,118.0 91.8,118.0 92.5,118.0 93.2,118.0 93.9,118.0 94.6,117.9 95.3,117.9 96.0,117.9 96.7,117.9 97.4,117.9 98.1,117.9 98.8,117.8 99.5,117.8 100.2,117.8 100.9,117.8 101.5,117.8 102.2,117.8 102.9,117.7 103.6,117.7 104.3,117.7 105.0,117.7 105.7,117.7 106.4,117.7 107.1,117.7 107.8,117.6 108.5,117.6 109.2,117.6 109.9,117.6 110.6,117.6 111.3,117.6 111.9,117.5 112.6,117.5 113.3,117.5 114.0,117.5 114.7,117.5 115.4,117.4 116.1,117.4 116.8,117.4 117.5,117.4 118.2,117.4 118.9,117.4 119.6,117.3 120.3,117.3 121.0,117.3 121.7,117.3 122.3,117.3 123.0,117.3 123.7,117.2 124.4,117.2 125.1,117.2 125.8,117.2 126.5,117.2 127.2,117.1 127.9,117.1 128.6,117.1 129.3,117.1 130.0,117.1 130.7,117.1 131.4,117.0 132.1,117.0 132.7,117.0 133.4,117.0 134.1,117.0 134.8,116.9 135.5,116.9 136.2,116.9 136.9,116.9 137.6,116.9 138.3,116.8 139.0,116.8 139.7,116.8 140.4,116.8 141.1,116.8 141.8,116.7 142.5,116.7 143.1,116.7 143.8,116.7 144.5,116.7 145.2,116.6 145.9,116.6 146.6,116.6 147.3,116.6 148.0,116.6 148.7,116.5 149.4,116.5 150.1,116.5 150.8,116.5 151.5,116.4 152.2,116.4 152.9,116.4 153.5,116.4 154.2,116.4 154.9,116.3 155.6,116.3 156.3,116.3 157.0,116.3 157.7,116.3 158.4,116.2 159.1,116.2 159.8,116.2 160.5,116.2 161.2,116.1 161.9,116.1 162.6,116.1 163.3,116.1 163.9,116.0 164.6,116.0 165.3,116.0 166.0,116.0 166.7,116.0 167.4,115.9 168.1,115.9 168.8,115.9 169.5,115.9 170.2,115.8 170.9,115.8 171.6,115.8 172.3,115.8 173.0,115.7 173.7,115.7 174.3,115.7 175.0,115.7 175.7,115.6 176.4,115.6 177.1,115.6 177.8,115.6 178.5,115.5 179.2,115.5 179.9,115.5 180.6,115.5 181.3,115.4 182.0,115.4 182.7,115.4 183.4,115.3 184.1,115.3 184.7,115.3 185.4,115.3 186.1,115.2 186.8,115.2 187.5,115.2 188.2,115.2 188.9,115.1 189.6,115.1 190.3,115.1 191.0,115.0 191.7,115.0 192.4,115.0 193.1,115.0 193.8,114.9 194.5,114.9 195.1,114.9 195.8,114.8 196.5,114.8 197.2,114.8 197.9,114.8 198.6,114.7 199.3,114.7 200.0,114.7 200.7,114.6 201.4,114.6 202.1,114.6 202.8,114.5 203.5,114.5 204.2,114.5 204.9,114.5 205.5,114.4 206.2,114.4 206.9,114.4 207.6,114.3 208.3,114.3 209.0,114.3 209.7,114.2 210.4,114.2 211.1,114.2 211.8,114.1 212.5,114.1 213.2,114.1 213.9,114.0 214.6,114.0 215.3,114.0 215.9,113.9 216.6,113.9 217.3,113.9 218.0,113.8 218.7,113.8 219.4,113.8 220.1,113.7 220.8,113.7 221.5,113.6 222.2,113.6 222.9,113.6 223.6,113.5 224.3,113.5 225.0,113.5 225.7,113.4 226.3,113.4 227.0,113.4 227.7,113.3 228.4,113.3 229.1,113.2 229.8,113.2 230.5,113.2 231.2,113.1 231.9,113.1 232.6,113.0 233.3,113.0 234.0,113.0 234.7,112.9 235.4,112.9 236.1,112.8 236.7,112.8 237.4,112.8 238.1,112.7 238.8,112.7 239.5,112.6 240.2,112.6 240.9,112.6 241.6,112.5 242.3,112.5 243.0,112.4 243.7,112.4 244.4,112.3 245.1,112.3 245.8,112.2 246.5,112.2 247.1,112.2 247.8,112.1 248.5,112.1 249.2,112.0 249.9,112.0 250.6,111.9 251.3,111.9 252.0,111.8 252.7,111.8 253.4,111.7 254.1,111.7 254.8,111.6 255.5,111.6 256.2,111.5 256.9,111.5 257.5,111.4 258.2,111.4 258.9,111.3 259.6,111.3 260.3,111.2 261.0,111.2 261.7,111.1 262.4,111.1 263.1,111.0 263.8,111.0 264.5,110.9 265.2,110.9 265.9,110.8 266.6,110.8 267.3,110.7 267.9,110.7 268.6,110.6 269.3,110.5 270.0,110.5 270.7,110.4 271.4,110.4 272.1,110.3 272.8,110.3 273.5,110.2 274.2,110.1 274.9,110.1 275.6,110.0 276.3,110.0 277.0,109.9 277.7,109.8 278.3,109.8 279.0,109.7 279.7,109.7 280.4,109.6 281.1,109.5 281.8,109.5 282.5,109.4 283.2,109.3 283.9,109.3 284.6,109.2 285.3,109.1 286.0,109.1 286.7,109.0 287.4,108.9 288.1,108.9 288.7,108.8 289.4,108.7 290.1,108.7 290.8,108.6 291.5,108.5 292.2,108.4 292.9,108.4 293.6,108.3 294.3,108.2 295.0,108.1 295.7,108.1 296.4,108.0 297.1,107.9 297.8,107.8 298.5,107.8 299.1,107.7 299.8,107.6 300.5,107.5 301.2,107.4 301.9,107.4 302.6,107.3 303.3,107.2 304.0,107.1 304.7,107.0 305.4,106.9 306.1,106.9 306.8,106.8 307.5,106.7 308.2,106.6 308.9,106.5 309.5,106.4 310.2,106.3 310.9,106.2 311.6,106.1 312.3,106.0 313.0,106.0 313.7,105.9 314.4,105.8 315.1,105.7 315.8,105.6 316.5,105.5 317.2,105.4 317.9,105.3 318.6,105.2 319.3,105.1 319.9,105.0 320.6,104.9 321.3,104.8 322.0,104.6 322.7,104.5 323.4,104.4 324.1,104.3 324.8,104.2 325.5,104.1 326.2,104.0 326.9,103.9 327.6,103.7 328.3,103.6 329.0,103.5 329.7,103.4 330.3,103.3 331.0,103.2 331.7,103.0 332.4,102.9 333.1,102.8 333.8,102.6 334.5,102.5 335.2,102.4 335.9,102.3 336.6,102.1 337.3,102.0 338.0,101.9 338.7,101.7 339.4,101.6 340.1,101.4 340.7,101.3 341.4,101.1 342.1,101.0 342.8,100.9 343.5,100.7 344.2,100.6 344.9,100.4 345.6,100.2 346.3,100.1 347.0,99.9 347.7,99.8 348.4,99.6 349.1,99.4 349.8,99.3 350.5,99.1 351.1,98.9 351.8,98.8 352.5,98.6 353.2,98.4 353.9,98.2 354.6,98.0 355.3,97.9 356.0,97.7 356.7,97.5 357.4,97.3 358.1,97.1 358.8,96.9 359.5,96.7 360.2,96.5 360.9,96.3 361.5,96.1 362.2,95.9 362.9,95.6 363.6,95.4 364.3,95.2 365.0,95.0 365.7,94.7 366.4,94.5 367.1,94.3 367.8,94.0 368.5,93.8 369.2,93.6 369.9,93.3 370.6,93.1 371.3,92.8 371.9,92.5 372.6,92.3 373.3,92.0 374.0,91.7 374.7,91.4 375.4,91.2 376.1,90.9 376.8,90.6 377.5,90.3 378.2,90.0 378.9,89.7 379.6,89.4 380.3,89.0 381.0,88.7 381.7,88.4 382.3,88.1 383.0,87.7 383.7,87.4 384.4,87.0 385.1,86.6 385.8,86.3 386.5,85.9 387.2,85.5 387.9,85.1 388.6,84.7 389.3,84.3 390.0,83.9 390.7,83.5 391.4,83.1 392.1,82.6 392.7,82.2 393.4,81.7 394.1,81.3 394.8,80.8 395.5,80.3 396.2,79.8 396.9,79.3 397.6,78.8 398.3,78.2 399.0,77.7 399.7,77.1 400.4,76.6 401.1,76.0 401.8,75.4 402.5,74.8 403.1,74.2 403.8,73.5 404.5,72.9 405.2,72.2 405.9,71.5 406.6,70.8 407.3,70.1 408.0,69.3 408.7,68.6 409.4,67.8 410.1,67.0 410.8,66.1 411.5,65.3 412.2,64.4 412.9,63.5 413.5,62.6 414.2,61.6 414.9,60.6 415.6,59.6 416.3,58.5 417.0,57.5 417.7,56.3 418.4,55.2 419.1,54.0 419.8,52.7 420.5,51.4 421.2,50.1 421.9,48.7 422.6,47.3 423.3,45.8 423.9,44.3 424.6,42.7 425.3,41.0 426.0,39.3 426.7,37.5 427.4,35.6 428.1,33.6 428.8,31.6 429.5,29.4 430.2,27.2 430.9,24.8" fill="none" stroke="#1f5644" stroke-width="1.6" /><circle cx="113.3" cy="117.5" r="3" fill="#a9432a"/><circle cx="252.0" cy="111.9" r="3" fill="#a9432a"/><circle cx="321.3" cy="104.9" r="3" fill="#a9432a"/><circle cx="390.7" cy="82.1" r="3" fill="#a9432a"/><circle cx="425.3" cy="38.1" r="3" fill="#a9432a"/><line x1="460.0" y1="20.0" x2="460.0" y2="126.0" stroke="#a9432a" stroke-width="1" stroke-dasharray="3 2"/><text x="456.0" y="28.0" class="s" text-anchor="end" >capacidade</text><text x="240.0" y="148.0" class="s" text-anchor="middle" >ocupação do atendente</text><text x="4.0" y="8.0" class="s" text-anchor="start" >resposta média, ms</text><text x="57.9" y="41.0" class="s" text-anchor="start" >linha: 12,5 / (1 − ocupação), a teoria</text><text x="57.9" y="49.5" class="s" text-anchor="" style="fill:#a9432a">pontos: a simulação</text></svg><div class="cap">Atendimento médio de 12,5 ms, como um pedido ao serviço da feira na máquina da montagem.</div></div>
+<h2>A conta</h2>
+<p>Ocupação é a fração do tempo em que o atendente trabalha: chegadas por segundo divididas pela capacidade. Para esta fila, chamada M/M/1, a resposta média é 1 / (capacidade − chegadas), e a fila só se estabiliza com ocupação abaixo de 100% [3]. Com 12,5 ms de atendimento, a conta dá 12,5 / (1 − ocupação) ms. Com metade da ocupação, a resposta é o dobro do atendimento; com 95%, vinte vezes.</p>
+<div class="box"><div class="bt"><span>A linha de 99%</span></div><p>A simulação deu 1.004 ms, e a teoria, 1.250. Perto do limite, a fila demora muito a se estabilizar, e 200 mil pedidos não bastam. Rode com --requests 2000000 e compare.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref1">[1]</a> <a href="#ref5">[5]</a></span><span class="pg" aria-hidden="true">15 / 44</span></footer></section><section class="page" id="c02"><header aria-hidden="true" class="rh"><span>Modelos em produção</span><b>Fila e carga</b></header><main><h1>A lei de Little e os percentis</h1>
+<p class="lead">A última coluna de fila.py não vem da teoria da fila. Vem de uma relação que vale para quase qualquer sistema com entradas e saídas.</p>
+<h2>A lei de Little</h2>
+<p>O número médio de pedidos dentro do sistema é igual à taxa de chegada vezes o tempo médio que cada um passa lá dentro. Vale qualquer que seja a forma das chegadas, do atendimento e da ordem da fila [4]. Na linha de 80%: 64 pedidos por segundo × 0,062 s = 4,0 pedidos. O fila.py calcula essa coluna assim, na linha 20.</p>
+<div class="code"><div class="lab">fila.py · linhas 11 a 20 de 46</div><pre style="font-size:8.0pt">def simular(chegadas_por_s, atendimento_ms, n, semente=7):
+    """Os tempos de resposta (espera + atendimento), em ms, e a média de pedidos no sistema."""
+    sorteio = random.Random(semente)
+    t, livre, respostas = 0.0, 0.0, []
+    for _ in range(n):
+        t += sorteio.expovariate(chegadas_por_s / 1000)    # o próximo pedido chega
+        inicio = max(t, livre)                             # espera o atendente ficar livre
+        livre = inicio + sorteio.expovariate(1 / atendimento_ms)
+        respostas.append(livre - t)
+    return respostas, sum(respostas) / livre     # Little: L = λ · W = soma dos tempos / duração</pre></div>
+<h2>Por que olhar o p95 e não só a média</h2>
+<p>Na linha de 80%, a resposta média é 62 ms, e o p95, 186 ms: um pedido em cada vinte espera três vezes a média. O volume 15 definiu o percentil. Em produção, quem recebe a resposta lenta é uma pessoa, e não a média.</p>
+<div class="box"><div class="bt"><span>Quando um pedido depende de muitos</span></div><p>Um artigo do Google mostra o efeito em serviços que consultam muitas máquinas para responder a um pedido. Se cada máquina demora um segundo uma vez em cem, e o pedido espera cem delas, 63% dos pedidos demoram mais de um segundo [5]. A cauda de cada parte vira o caso comum do todo.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref1">[1]</a> <a href="#ref2">[2]</a></span><span class="pg" aria-hidden="true">16 / 44</span></footer></section><section class="page" id="c03"><header aria-hidden="true" class="rh"><span>Modelos em produção</span><b>Fila e carga</b></header><main><h1>O serviço sob carga</h1>
+<p class="lead">carga.py sobe o serviço em outro processo, abre clientes que fazem pedidos ao mesmo tempo e mede o tempo de cada resposta. Compara as duas formas de levar os pedidos ao modelo: um por vez, com uma trava, ou em batches.</p>
+<div class="term"><div class="lab">Saída de python3 carga.py compare, na máquina da montagem</div><pre style="font-size:9.9pt">240 pedidos por linha | tempos em ms | vazão em pedidos por segundo
+clientes, forma | pedidos | p50 | p95 | p99 | vazão | batch médio
+1, um por vez | 240 | 11.7 | 13.7 | 18.5 | 85 | 1.0
+1, em batches | 240 | 17.2 | 22.1 | 27.0 | 57 | 1.0
+4, um por vez | 240 | 64.0 | 91.5 | 118.8 | 59 | 1.0
+4, em batches | 240 | 28.8 | 36.7 | 153.6 | 125 | 4.0
+16, um por vez | 240 | 250.7 | 292.7 | 335.2 | 63 | 1.0
+16, em batches | 240 | 38.7 | 93.8 | 1061.1 | 91 | 5.9</pre></div>
+<h2>Leitura</h2>
+<table class="t"><colgroup><col style="width:26%"><col style="width:74%"></colgroup><tr><th>Situação</th><th>O que a tabela mostra</th></tr><tr><td>1 cliente</td><td>Em batches fica mais lento: o pedido espera até 5 ms por companhia que nunca chega, e o batch tem sempre 1.</td></tr><tr><td>4 clientes</td><td>Um por vez, os pedidos fazem fila na trava, e o p50 vai de 12 para 64 ms. Em batches, os quatro vão juntos ao modelo: o p50 fica em 29 ms, e a vazão dobra.</td></tr><tr><td>16 clientes</td><td>Um por vez, a fila cresce como na página <a class="pr" href="#c01">15</a>, e o p50 passa de 250 ms. Em batches, o p50 fica em 39 ms, mas o p99 passa de um segundo: a máquina, com 2 núcleos, roda o serviço e os 16 clientes ao mesmo tempo.</td></tr></table>
+<p>O p99 é a coluna mais instável: em outra execução, na mesma máquina, a linha de 16 clientes um por vez deu 1.306 ms. Por isso o conferir.py roda esta medida, mas não a compara. A página <a class="pr" href="#l02">34</a> traz a do Mac.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref1">[1]</a></span><span class="pg" aria-hidden="true">17 / 44</span></footer></section><section class="page" id="c04"><header aria-hidden="true" class="rh"><span>Modelos em produção</span><b>Fila e carga</b></header><main><h1>Batches</h1>
+<p class="lead">Calcular vários textos de uma vez custa menos que calcular cada um: a multiplicação de matrizes do volume 24 trata o batch inteiro em uma chamada. lote.py mede quantos textos por segundo o MiniLM processa conforme o tamanho do batch.</p>
+<div class="term"><div class="lab">Saída de python3 lote.py, na máquina da montagem</div><pre style="font-size:9.9pt">256 textos curtos | dispositivo cpu
+batch | chamadas | tempo, ms | textos por segundo
+1 | 256 | 2783 | 92
+4 | 64 | 1402 | 183
+16 | 16 | 896 | 286
+64 | 4 | 693 | 370
+256 | 1 | 654 | 391</pre></div>
+<p>De 1 para 64 textos por chamada, a vazão quadruplica; de 64 para 256, quase não muda. Com batches pequenos, o tempo vai no custo fixo de cada chamada; com batches grandes, vai na conta, e os 2 núcleos já estão ocupados.</p>
+<div class="fig"><div class="lab">Juntar pedidos</div><svg viewBox="0 0 480 130" style="width:100%;max-width:480pt;height:auto;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Figura: Juntar pedidos. Rótulos: Um por vez; Em lotes; pedido 1; pedido 2; pedido 3; pedido 4; espera; pedidos 1 a 4, juntos; Quatro chamadas pequenas contra uma maior. A chamada maior custa menos que as quatro somadas,; mas o primeiro pedido espera os outros: com um cliente só, o lote só atrasa.."><text x="10.0" y="15.0" class="b" text-anchor="start" >Um por vez</text><text x="10.0" y="75.0" class="b" text-anchor="start" >Em lotes</text><rect x="110.0" y="4.0" width="64.0" height="16.0" rx="2" fill="#d6e5d3" stroke="none" stroke-width="0.8" /><text x="142.0" y="15.0" class="s" text-anchor="middle" >pedido 1</text><rect x="180.0" y="4.0" width="64.0" height="16.0" rx="2" fill="#d6e5d3" stroke="none" stroke-width="0.8" /><text x="212.0" y="15.0" class="s" text-anchor="middle" >pedido 2</text><rect x="250.0" y="4.0" width="64.0" height="16.0" rx="2" fill="#d6e5d3" stroke="none" stroke-width="0.8" /><text x="282.0" y="15.0" class="s" text-anchor="middle" >pedido 3</text><rect x="320.0" y="4.0" width="64.0" height="16.0" rx="2" fill="#d6e5d3" stroke="none" stroke-width="0.8" /><text x="352.0" y="15.0" class="s" text-anchor="middle" >pedido 4</text><rect x="110.0" y="64.0" width="30.0" height="16.0" rx="2" fill="#ebefe4" stroke="#9eb6a3" stroke-width="0.6" /><text x="125.0" y="75.0" class="s" text-anchor="middle" >espera</text><rect x="144.0" y="64.0" width="170.0" height="16.0" rx="2" fill="#f8e6d8" stroke="none" stroke-width="0.8" /><text x="229.0" y="75.0" class="s" text-anchor="middle" >pedidos 1 a 4, juntos</text><text x="10.0" y="112.0" class="s" text-anchor="start" >Quatro chamadas pequenas contra uma maior. A chamada maior custa menos que as quatro somadas,</text><text x="10.0" y="124.0" class="s" text-anchor="start" >mas o primeiro pedido espera os outros: com um cliente só, o lote só atrasa.</text></svg></div>
+<h2>O custo do batch</h2>
+<p>Juntar pedidos aumenta a vazão e cobra em espera: o primeiro pedido do batch espera os outros. É o que a linha de 1 cliente da página <a class="pr" href="#c03">17</a> mostrou.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref1">[1]</a> <a href="#ref3">[3]</a></span><span class="pg" aria-hidden="true">18 / 44</span></footer></section><section class="page" id="c05"><header aria-hidden="true" class="rh"><span>Modelos em produção</span><b>Fila e carga</b></header><main><h1>Como o serviço junta pedidos</h1>
+<p class="lead">Cada pedido chega em uma thread própria. Na forma em batches, a thread põe o texto em uma fila e espera. Uma thread de trabalho tira da fila tudo o que chegou, até 16 textos ou 5 ms, e chama o modelo uma vez.</p>
+<div class="code"><div class="lab">servir.py · linhas 21 a 52 de 180</div><pre style="font-size:8.0pt">class Lotes:
+    """Junta pedidos que chegam quase juntos e classifica todos em uma chamada só."""
+
+    def __init__(self, modelo, tamanho=16, espera=0.005):
+        self.modelo, self.tamanho, self.espera = modelo, tamanho, espera
+        self.fila = queue.Queue()
+        self.lotes = []                                    # tamanho de cada lote, para conferir
+        threading.Thread(target=self._trabalhar, daemon=True).start()
+
+    def classificar(self, texto):
+        pronto, caixa = threading.Event(), []
+        self.fila.put((texto, pronto, caixa))
+        pronto.wait()
+        return caixa[0]
+
+    def _trabalhar(self):
+        while True:
+            itens = [self.fila.get()]                      # espera o primeiro pedido
+            limite = time.perf_counter() + self.espera
+            while len(itens) &lt; self.tamanho:               # e junta os que chegarem em 5 ms
+                resta = limite - time.perf_counter()
+                if resta &lt;= 0:
+                    break
+                try:
+                    itens.append(self.fila.get(timeout=resta))
+                except queue.Empty:
+                    break
+            self.lotes.append(len(itens))
+            respostas = self.modelo.classificar([t for t, _, _ in itens])
+            for (_, pronto, caixa), r in zip(itens, respostas):
+                caixa.append(r)
+                pronto.set()</pre></div>
+<h2>Os dois números</h2>
+<p>O batch máximo, 16, e a espera máxima, 5 ms, são uma escolha. Mais espera dá batches maiores e mais vazão; menos espera dá menos atraso quando há pouca carga. Na forma um por vez, a classe Um troca a fila por uma trava: só uma thread chama o modelo de cada vez.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref1">[1]</a></span><span class="pg" aria-hidden="true">19 / 44</span></footer></section><section class="page part" id="pD"><main><div class="pn">Parte IV</div>
+<h1>Encolher e guardar</h1>
+<p class="lead">Duas formas de gastar menos por pedido: um modelo com weights de menos bits, e respostas guardadas para perguntas repetidas.</p>
+<div class="lst"><a href="#d01"><div>Quantização<small></small></div><span>21</span></a><a href="#d02"><div>O que a quantização custa<small></small></div><span>22</span></a><a href="#d03"><div>Guardar respostas<small></small></div><span>23</span></a></div>
+<div class="niv"><span class="lv l2">nível 2</span> · Bits e tipos de número, do volume 24. O cache LRU, do volume 8.</div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">20 / 44</span></footer></section><section class="page" id="d01"><header aria-hidden="true" class="rh"><span>Modelos em produção</span><b>Encolher e guardar</b></header><main><h1>Quantização</h1>
+<p class="lead">Um weight em float32 ocupa 4 bytes. Quantizar é guardá-lo como um inteiro pequeno, com uma escala comum a vários weights. quantizar.py faz isso à mão, linha por linha das matrizes do MiniLM.</p>
+<div class="fig"><div class="lab">Quantizar uma linha</div><svg viewBox="0 0 480 122" style="width:100%;max-width:480pt;height:auto;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Figura: Quantizar uma linha. Rótulos: Uma linha de weights, em float32; +0,42; +0,15; +0,03; maior |w| = 0,42; Em int8: escala = 0,42 / 127; cada weight vira um inteiro de −127 a 127; 1 byte cada, mais a escala; Na conta, inteiro × escala volta perto do valor original. Em int4, os inteiros vão de −7 a 7.."><text x="10.0" y="14.0" class="b" text-anchor="start" >Uma linha de weights, em float32</text><rect x="10.0" y="22.0" width="54.0" height="20.0" rx="2" fill="#ebefe4" stroke="none" stroke-width="0.8" /><text x="37.0" y="36.0" class="m" text-anchor="middle" >+0,42</text><rect x="68.0" y="22.0" width="54.0" height="20.0" rx="2" fill="#ebefe4" stroke="none" stroke-width="0.8" /><text x="95.0" y="36.0" class="m" text-anchor="middle" >-0,07</text><rect x="126.0" y="22.0" width="54.0" height="20.0" rx="2" fill="#ebefe4" stroke="none" stroke-width="0.8" /><text x="153.0" y="36.0" class="m" text-anchor="middle" >+0,15</text><rect x="184.0" y="22.0" width="54.0" height="20.0" rx="2" fill="#ebefe4" stroke="none" stroke-width="0.8" /><text x="211.0" y="36.0" class="m" text-anchor="middle" >-0,31</text><rect x="242.0" y="22.0" width="54.0" height="20.0" rx="2" fill="#ebefe4" stroke="none" stroke-width="0.8" /><text x="269.0" y="36.0" class="m" text-anchor="middle" >+0,03</text><text x="310.0" y="36.0" class="s" text-anchor="start" >maior |w| = 0,42</text><text x="10.0" y="66.0" class="b" text-anchor="start" >Em int8: escala = 0,42 / 127; cada weight vira um inteiro de −127 a 127</text><rect x="10.0" y="74.0" width="54.0" height="20.0" rx="2" fill="#f8e6d8" stroke="none" stroke-width="0.8" /><text x="37.0" y="88.0" class="m" text-anchor="middle" >127</text><rect x="68.0" y="74.0" width="54.0" height="20.0" rx="2" fill="#f8e6d8" stroke="none" stroke-width="0.8" /><text x="95.0" y="88.0" class="m" text-anchor="middle" >-21</text><rect x="126.0" y="74.0" width="54.0" height="20.0" rx="2" fill="#f8e6d8" stroke="none" stroke-width="0.8" /><text x="153.0" y="88.0" class="m" text-anchor="middle" >45</text><rect x="184.0" y="74.0" width="54.0" height="20.0" rx="2" fill="#f8e6d8" stroke="none" stroke-width="0.8" /><text x="211.0" y="88.0" class="m" text-anchor="middle" >-94</text><rect x="242.0" y="74.0" width="54.0" height="20.0" rx="2" fill="#f8e6d8" stroke="none" stroke-width="0.8" /><text x="269.0" y="88.0" class="m" text-anchor="middle" >9</text><text x="310.0" y="88.0" class="s" text-anchor="start" >1 byte cada, mais a escala</text><text x="10.0" y="116.0" class="s" text-anchor="start" >Na conta, inteiro × escala volta perto do valor original. Em int4, os inteiros vão de −7 a 7.</text></svg></div>
+<div class="code"><div class="lab">quantizar.py · linhas 15 a 37 de 71</div><pre style="font-size:8.0pt">def quantizar_(w, bits):
+    """Simétrica, por linha: escala = maior |w| da linha / (2^(bits-1) − 1).
+    Devolve o tensor reconstruído."""
+    q = 2 ** (bits - 1) - 1                                  # 127 para 8 bits, 7 para 4
+    escala = w.abs().amax(dim=1, keepdim=True).clamp(min=1e-12) / q
+    inteiros = torch.clamp(torch.round(w / escala), -q, q)
+    return inteiros * escala
+
+
+def aplicar(modelo, bits):
+    """Troca, no MiniLM, todo weight de duas dimensões pela versão quantizada.
+    Devolve os bytes antes e depois."""
+    antes = depois = 0
+    with torch.no_grad():
+        for nome, p in modelo.vetores.modelo.named_parameters():
+            antes += p.numel() * 4
+            if p.dim() == 2 and bits &lt; 32:
+                p.copy_(quantizar_(p, bits))
+                # os inteiros e uma escala de 2 bytes por linha
+                depois += p.numel() * bits / 8 + p.shape[0] * 2
+            else:
+                depois += p.numel() * 4      # biases e normalizações ficam em float32
+    return antes, depois</pre></div>
+<h2>O que fica de fora</h2>
+<p>Só as matrizes, os weights com duas dimensões, são quantizadas. Biases e normalizações continuam em float32: são poucos números e pesam no resultado. O tamanho conta os inteiros e uma escala de 2 bytes por linha.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref1">[1]</a> <a href="#ref2">[2]</a></span><span class="pg" aria-hidden="true">21 / 44</span></footer></section><section class="page" id="d02"><header aria-hidden="true" class="rh"><span>Modelos em produção</span><b>Encolher e guardar</b></header><main><h1>O que a quantização custa</h1>
+<p class="lead">A mesma medida em três formatos: o acerto nos seis temas da feira, e a busca no acervo do volume 27, com o acerto entre os 3 primeiros e o MRR.</p>
+<div class="term"><div class="lab">Saída de python3 quantizar.py</div><pre style="font-size:8.0pt">weights | MB do MiniLM | acerto nos temas | busca: acerto entre 3 | busca: MRR | desvio máximo
+float32 | 470.6 | 93.3% | 0.7500 | 0.7035 | 0.0000
+int8 | 118.4 | 93.3% | 0.7500 | 0.7168 | 0.0039
+int4 | 59.6 | 93.3% | 0.7222 | 0.6945 | 0.0941</pre></div>
+<h2>Leitura</h2>
+<table class="t"><colgroup><col style="width:18%"><col style="width:82%"></colgroup><tr><th>Formato</th><th>O que acontece</th></tr><tr><td>int8</td><td>Um quarto do tamanho, o mesmo acerto nos temas e na busca. O MRR subiu de 0,7035 para 0,7168: com 36 perguntas, a troca de posição de uma ou duas respostas move o MRR assim, e isso não é melhora.</td></tr><tr><td>int4</td><td>Um oitavo do tamanho. Os vetores se afastam 24 vezes mais do original, e a busca perde: uma pergunta deixa de achar a resposta entre as 3 primeiras. A classificação dos temas ainda não sente.</td></tr></table>
+<p>Um artigo de 2022 levou a ideia aos modelos de linguagem grandes: multiplicação em 8 bits, com as poucas dimensões de valores extremos tratadas em 16 bits, sem perda medida [6]. O PyTorch e as bibliotecas do Hugging Face trazem formas prontas de quantizar. A daqui é à mão para que a conta fique à vista.</p>
+<div class="box"><div class="bt"><span>O que quantizar.py não mede</span></div><p>O tempo. Os inteiros são convertidos de volta em float32 antes da conta, por isso o modelo fica menor no disco, mas não mais rápido. Ganhar tempo pede multiplicações em inteiros, feitas pelo hardware, e isso depende da máquina.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref1">[1]</a> <a href="#ref2">[2]</a></span><span class="pg" aria-hidden="true">22 / 44</span></footer></section><section class="page" id="d03"><header aria-hidden="true" class="rh"><span>Modelos em produção</span><b>Encolher e guardar</b></header><main><h1>Guardar respostas</h1>
+<p class="lead">Muitas perguntas se repetem. cache.py simula 5.000 pedidos de um dia, com as 84 mensagens da feira escritas com variações de caixa, pontuação e espaços, e um cache LRU de respostas.</p>
+<div class="term"><div class="lab">Saída de python3 cache.py</div><pre style="font-size:8.7pt">5000 pedidos | 84 perguntas distintas | 544 textos distintos, contando as variações
+vagas no cache | acertos, texto exato | acertos, texto normalizado
+4 | 5.8% | 22.6%
+16 | 19.0% | 54.7%
+64 | 45.8% | 92.0%
+normalização: 'Preciso de carteirinha para ter desconto'
+           -&gt; 'preciso de carteirinha para ter desconto'</pre></div>
+<div class="code"><div class="lab">cache.py · linhas 16 a 33 de 82</div><pre style="font-size:9.3pt">class LRU:
+    """Guarda até n respostas. Quando enche, descarta a usada há mais tempo,
+    como o cache do volume 8."""
+
+    def __init__(self, n):
+        self.n, self.dados, self.acertos, self.pedidos = n, OrderedDict(), 0, 0
+
+    def buscar(self, chave, calcular):
+        self.pedidos += 1
+        if chave in self.dados:
+            self.acertos += 1
+            self.dados.move_to_end(chave)
+            return self.dados[chave]
+        valor = calcular()
+        self.dados[chave] = valor
+        if len(self.dados) &gt; self.n:
+            self.dados.popitem(last=False)
+        return valor</pre></div>
+<h2>Leitura</h2>
+<p>Algumas perguntas são muito mais frequentes que outras, como na lei de Zipf. Por isso 64 vagas, um oitavo dos textos distintos, acertam quase metade dos pedidos. A função normalizar, nas linhas seguintes do arquivo, passa o texto para minúsculas e tira acentos, pontuação e espaços repetidos. Normalizar antes de procurar junta "Aceitam cartão?", "aceitam cartão?" e "Aceitam cartão": os 544 textos voltam a ser 84 chaves, as 64 vagas guardam quase todas as que se repetem, e o acerto vai a 92%.</p>
+<div class="box"><div class="bt"><span>Quando o cache erra</span></div><p>A resposta guardada é a da versão que a calculou: ao trocar de versão, na parte VI, o cache é esvaziado. E a normalização não pode juntar textos que pedem respostas diferentes.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref1">[1]</a> <a href="#ref4">[4]</a></span><span class="pg" aria-hidden="true">23 / 44</span></footer></section><section class="page part" id="pE"><main><div class="pn">Parte V</div>
+<h1>Um modelo de linguagem no ar</h1>
+<p class="lead">Um classificador responde de uma vez. Um modelo de linguagem responde um token por vez, e isso muda o que se mede e o que se guarda.</p>
+<div class="lst"><a href="#e01"><div>O primeiro token<small></small></div><span>25</span></a><a href="#e02"><div>O KV cache<small></small></div><span>26</span></a></div>
+<div class="niv"><span class="lv l3">nível 3</span> · O próximo token e a atenção, do volume 25. O Qwen e o generate, do volume 28.</div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">24 / 44</span></footer></section><section class="page" id="e01"><header aria-hidden="true" class="rh"><span>Modelos em produção</span><b>Um modelo de linguagem no ar</b></header><main><h1>O primeiro token</h1>
+<p class="lead">Quem pergunta a um modelo de linguagem não espera a resposta inteira: lê enquanto ela chega. Duas medidas importam: quanto tempo até o primeiro pedaço de texto, e o ritmo dos seguintes.</p>
+<div class="term"><div class="lab">Saída de python3 llm.py ttft, na máquina da montagem</div><pre style="font-size:8.7pt">pergunta: 44 tokens | resposta: 48 tokens | dispositivo cpu
+tempo até o primeiro pedaço de texto: 304 ms
+tempo total: 5369 ms | depois do primeiro: 9.3 tokens por segundo
+início da resposta: 'A feira de livros é um evento cultural e econômico que ocorr'</pre></div>
+<div class="code"><div class="lab">llm.py · linhas 29 a 46 de 77</div><pre style="font-size:8.0pt">def primeiro(dispositivo, n=48):
+    tok, modelo, ids = carregar(dispositivo)
+    modelo.generate(**ids, max_new_tokens=2, do_sample=False)            # aquece
+    corrente = TextIteratorStreamer(tok, skip_prompt=True, skip_special_tokens=True)
+    args = dict(**ids, max_new_tokens=n, min_new_tokens=n, do_sample=False, streamer=corrente)
+    t0 = time.perf_counter()
+    threading.Thread(target=modelo.generate, kwargs=args).start()
+    marcas, partes = [], []
+    for pedaco in corrente:                                  # chega um pedaço por vez
+        marcas.append(time.perf_counter() - t0)
+        partes.append(pedaco)
+    tokens = ids['input_ids'].shape[1]
+    print(f'pergunta: {tokens} tokens | resposta: {n} tokens | dispositivo {dispositivo}')
+    print(f'tempo até o primeiro pedaço de texto: {marcas[0] * 1000:.0f} ms')
+    ritmo = (n - 1) / (marcas[-1] - marcas[0])
+    print(f'tempo total: {marcas[-1] * 1000:.0f} ms | '
+          f'depois do primeiro: {ritmo:.1f} tokens por segundo')
+    print('início da resposta:', repr(''.join(partes)[:60]))</pre></div>
+<h2>As duas fases</h2>
+<table class="t"><colgroup><col style="width:30%"><col style="width:70%"></colgroup><tr><th>Fase</th><th>O que o modelo faz</th></tr><tr><td>A pergunta inteira</td><td>Processa todos os tokens da pergunta de uma vez, em paralelo, e produz o primeiro token da resposta. O tempo cresce com o tamanho da pergunta.</td></tr><tr><td>Cada token seguinte</td><td>Processa um token só, o último, e produz o próximo. O ritmo depende do tamanho do modelo e da máquina.</td></tr></table>
+<p>Na máquina da montagem: 0,3 s até o primeiro pedaço, e 5,4 s até o fim. Quem lê começa 5 segundos antes de a resposta terminar. O TextIteratorStreamer, do transformers, entrega cada pedaço assim que ele é decodificado. Um serviço de chat o repassa ao cliente pela mesma conexão, sem esperar o fim.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref1">[1]</a></span><span class="pg" aria-hidden="true">25 / 44</span></footer></section><section class="page" id="e02"><header aria-hidden="true" class="rh"><span>Modelos em produção</span><b>Um modelo de linguagem no ar</b></header><main><h1>O KV cache</h1>
+<p class="lead">A atenção do volume 25 compara o token novo com todos os anteriores. As chaves e os valores dos anteriores não mudam; o KV cache os guarda, layer por layer, para não recalcular a cada token [7].</p>
+<div class="term"><div class="lab">Saída de python3 llm.py cache, na máquina da montagem</div><pre style="font-size:9.9pt">48 tokens gerados, sem sorteio | dispositivo cpu
+os mesmos tokens nos dois casos: True</pre></div>
+<table class="t"><colgroup><col style="width:40%"><col style="width:30%"><col style="width:30%"></colgroup><tr><th>Máquina da montagem, 48 tokens</th><th>KV cache ligado</th><th>KV cache desligado</th></tr><tr><td>Tempo</td><td>3.952 ms</td><td>14.203 ms</td></tr></table>
+<h2>Leitura</h2>
+<p>Os mesmos 48 tokens, quase quatro vezes mais depressa. Sem o cache, cada passo recalcula as chaves e os valores de todos os tokens anteriores, e o custo por passo cresce com o tamanho do texto; com o cache, cada passo calcula só os do token novo [7].</p>
+<div class="box"><div class="bt"><span>O preço do cache</span></div><p>Memória. Cada layer guarda dois tensores que crescem um token por passo [7]. Em um serviço com muitas conversas ao mesmo tempo, os KV caches de todas disputam a memória da máquina, e o tamanho do contexto passa a limitar quantas conversas cabem.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref1">[1]</a> <a href="#ref3">[3]</a></span><span class="pg" aria-hidden="true">26 / 44</span></footer></section><section class="page part" id="pF"><main><div class="pn">Parte VI</div>
+<h1>Observar e trocar de versão</h1>
+<p class="lead">O que chega ao serviço muda com o tempo. Esta parte mede a mudança, treina uma versão nova e a compara com a que está no ar antes da troca.</p>
+<div class="lst"><a href="#f01"><div>O que chega muda<small></small></div><span>28</span></a><a href="#f02"><div>O limite da confiança<small></small></div><span>29</span></a><a href="#f03"><div>Uma versão nova<small></small></div><span>30</span></a><a href="#f04"><div>Trocar ou não trocar<small></small></div><span>31</span></a></div>
+<div class="niv"><span class="lv l1">nível 1</span> · Treino e teste, do volume 18. A sonda linear, do volume 28.</div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">27 / 44</span></footer></section><section class="page" id="f01"><header aria-hidden="true" class="rh"><span>Modelos em produção</span><b>Observar e trocar de versão</b></header><main><h1>O que chega muda</h1>
+<p class="lead">Na primeira semana, chegam perguntas dos seis temas. Na segunda, chegam também perguntas sobre ônibus, estacionamento e wi-fi. observar.py classifica as duas semanas e acompanha a confiança.</p>
+<div class="term"><div class="lab">Saída de python3 observar.py</div><pre style="font-size:9.9pt">pedidos | confiança média | incertos (abaixo de 0.5) | temas mais atribuídos
+semana 1: 30 | 0.86 | 0.0% | reserva 6, horario 5, pagamento 5
+semana 2: 44 | 0.78 | 11.4% | horario 10, reserva 9, retirada 9
+   alerta: incertos subiram de 0.0% para 11.4%
+as perguntas novas, e o que o modelo respondeu:
+   Tem bicicletário?                      -&gt; horario 0.30
+   Posso levar meu lanche?                -&gt; retirada 0.91
+   Emprestam cadeira de rodas?            -&gt; reserva 0.56
+   O estacionamento é pago?               -&gt; pagamento 0.65
+   Qual linha de ônibus para em frente?   -&gt; horario 0.69
+   Preciso de ingresso?                   -&gt; retirada 0.84
+   Onde pego a segunda via da nota?       -&gt; retirada 0.33
+   Tem sinal de wi-fi no segundo piso?    -&gt; horario 0.51</pre></div>
+<h2>O que se observa sem saber a resposta certa</h2>
+<p>Em produção, ninguém diz ao serviço qual era o tema certo. O que se tem é o registro da página <a class="pr" href="#b03">13</a>: o tema e a confiança de cada pedido. Mudanças na distribuição dos temas e na confiança são os primeiros sinais de que o que chega mudou. O artigo de 2015 da página <a class="pr" href="#a01">7</a> lista as mudanças no mundo externo entre os riscos de um sistema de ML [2].</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref2">[2]</a></span><span class="pg" aria-hidden="true">28 / 44</span></footer></section><section class="page" id="f02"><header aria-hidden="true" class="rh"><span>Modelos em produção</span><b>Observar e trocar de versão</b></header><main><h1>O limite da confiança</h1>
+<p class="lead">O alerta disparou: os incertos foram de 0% para 11,4%. Mas a lista da página <a class="pr" href="#f01">28</a> mostra que a confiança não basta.</p>
+<table class="t"><colgroup><col style="width:36%"><col style="width:16%"><col style="width:48%"></colgroup><tr><th>Pergunta</th><th>Confiança</th><th>O que o modelo respondeu</th></tr><tr><td>Posso levar meu lanche?</td><td>0,91</td><td>retirada, com mais confiança que a média da semana 1</td></tr><tr><td>Preciso de ingresso?</td><td>0,84</td><td>retirada</td></tr><tr><td>O estacionamento é pago?</td><td>0,65</td><td>pagamento</td></tr><tr><td>Tem bicicletário?</td><td>0,30</td><td>horario</td></tr></table>
+<h2>Por quê</h2>
+<p>Uma layer com softmax distribui a confiança entre os seis temas que conhece. Não tem como responder "nenhum deles". Uma pergunta de fora cai no tema mais parecido, às vezes com confiança alta. Das oito perguntas novas, só duas ficaram abaixo de 0,5.</p>
+<div class="box"><div class="bt"><span>O que fazer com isso</span></div><p>Duas medidas, nesta ordem. Separar uma amostra do registro para uma pessoa conferir, porque só assim se sabe o acerto real. E ensinar ao modelo a resposta que falta: um tema para o que não é de nenhum dos seis. A página <a class="pr" href="#f03">30</a> faz a segunda.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref2">[2]</a></span><span class="pg" aria-hidden="true">29 / 44</span></footer></section><section class="page" id="f03"><header aria-hidden="true" class="rh"><span>Modelos em produção</span><b>Observar e trocar de versão</b></header><main><h1>Uma versão nova</h1>
+<p class="lead">A versão 2 é treinada com as mesmas mensagens e mais dez perguntas de fora dos temas, com o rótulo outros. A versão 1 fica onde está.</p>
+<div class="term"><div class="lab">Saída de python3 versao.py train</div><pre style="font-size:9.9pt">modelo-feira-v2 gravado | versão 2
+temas: desconto, devolucao, horario, outros, pagamento, reserva, retirada</pre></div>
+<div class="code"><div class="lab">versao.py · linhas 16 a 38 de 54</div><pre style="font-size:8.0pt">def acerto(modelo, pares):
+    r = modelo.classificar([t for t, _ in pares])
+    return sum(p == c for (p, _), (_, c) in zip(r, pares)) / len(pares)
+
+
+def compara():
+    v1, v2 = Modelo(), Modelo(V2)
+    print(f"versão 1: {len(v1.temas)} temas | versão 2: {len(v2.temas)} temas | novo: "
+          f"{', '.join(sorted(set(v2.temas) - set(v1.temas)))}")
+    teste = ler_mensagens()[0]['teste']
+    print('1. Regressão, nas 30 mensagens de teste dos seis temas')
+    print(f'   versão 1 {acerto(v1, teste):.1%} | versão 2 {acerto(v2, teste):.1%}')
+    print('2. As perguntas de fora dos temas, separadas para teste')
+    novos = [(t, 'outros') for t in fora('teste')]
+    print(f'   versão 2 marca como outros: {acerto(v2, novos):.1%}')
+    print('3. Sombra: as duas versões recebem a semana 2 inteira, e só a versão 1 responde')
+    textos = semanas()['semana 2']
+    r1, r2 = v1.classificar(textos), v2.classificar(textos)
+    iguais = sum(a[0] == b[0] for a, b in zip(r1, r2))
+    print(f'   respostas iguais: {iguais} de {len(textos)}')
+    for t, a, b in zip(textos, r1, r2):
+        if a[0] != b[0]:
+            print(f'   {t[:36]:36s} | v1 {a[0]} | v2 {b[0]}')</pre></div>
+<h2>Três comparações</h2>
+<table class="t"><colgroup><col style="width:24%"><col style="width:76%"></colgroup><tr><th>Comparação</th><th>Pergunta que responde</th></tr><tr><td>Regressão</td><td>A versão nova continua acertando o que a antiga acertava? As mesmas 30 mensagens de teste.</td></tr><tr><td>O caso novo</td><td>A versão nova faz o que foi treinada para fazer? Seis perguntas de fora, separadas para teste.</td></tr><tr><td>Sombra</td><td>O que mudaria para quem usa o serviço? As duas versões recebem os mesmos pedidos reais; só a antiga responde.</td></tr></table></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref2">[2]</a></span><span class="pg" aria-hidden="true">30 / 44</span></footer></section><section class="page" id="f04"><header aria-hidden="true" class="rh"><span>Modelos em produção</span><b>Observar e trocar de versão</b></header><main><h1>Trocar ou não trocar</h1>
+<p class="lead">versao.py compare faz as três comparações da página <a class="pr" href="#f03">30</a>.</p>
+<div class="term"><div class="lab">Saída de python3 versao.py compare</div><pre style="font-size:9.3pt">versão 1: 6 temas | versão 2: 7 temas | novo: outros
+1. Regressão, nas 30 mensagens de teste dos seis temas
+   versão 1 93.3% | versão 2 90.0%
+2. As perguntas de fora dos temas, separadas para teste
+   versão 2 marca como outros: 33.3%
+3. Sombra: as duas versões recebem a semana 2 inteira, e só a versão 1 responde
+   respostas iguais: 35 de 44
+   Tem Pix na banca?                    | v1 pagamento | v2 outros
+   Tem vaga para carro?                 | v1 horario | v2 outros
+   Tem fraldário?                       | v1 retirada | v2 outros
+   Tem bicicletário?                    | v1 horario | v2 outros
+   Emprestam cadeira de rodas?          | v1 reserva | v2 outros
+   O estacionamento é pago?             | v1 pagamento | v2 outros
+   Qual linha de ônibus para em frente? | v1 horario | v2 outros
+   Onde pego a segunda via da nota?     | v1 retirada | v2 outros
+   Tem sinal de wi-fi no segundo piso?  | v1 horario | v2 outros</pre></div>
+<div class="fig"><div class="lab">Sombra antes da troca</div><svg viewBox="0 0 480 118" style="width:100%;max-width:480pt;height:auto;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Figura: Sombra antes da troca. Rótulos: versão 1; responde; versão 2; só observa; comparar; regressão e sombra; trocar; se passar; não trocar; corrigir antes; a versão 1 fica; guardada: voltar; é trocar de novo; Os mesmos pedidos chegam às duas versões."><rect x="10.0" y="30.0" width="92.0" height="34.0" rx="3" fill="#d6e5d3" stroke="none" stroke-width="0.8" /><text x="56.0" y="45.5" class="b" text-anchor="middle" >versão 1</text><text x="56.0" y="56.0" class="s" text-anchor="middle" style="font-size:7pt;font-weight:400">responde</text><rect x="10.0" y="76.0" width="92.0" height="34.0" rx="3" fill="#f8e6d8" stroke="none" stroke-width="0.8" /><text x="56.0" y="91.5" class="b" text-anchor="middle" >versão 2</text><text x="56.0" y="102.0" class="s" text-anchor="middle" style="font-size:7pt;font-weight:400">só observa</text><line x1="102.0" y1="47.0" x2="135.3" y2="58.4" stroke="#1f5644" stroke-width="1.2" /><polygon points="140.0,60.0 134.5,60.7 136.1,56.0" fill="#1f5644"/><line x1="102.0" y1="93.0" x2="135.5" y2="76.2" stroke="#1f5644" stroke-width="1.2" /><polygon points="140.0,74.0 136.6,78.5 134.4,74.0" fill="#1f5644"/><rect x="142.0" y="50.0" width="110.0" height="34.0" rx="3" fill="#ebefe4" stroke="none" stroke-width="0.8" /><text x="197.0" y="65.5" class="b" text-anchor="middle" >comparar</text><text x="197.0" y="76.0" class="s" text-anchor="middle" style="font-size:7pt;font-weight:400">regressão e sombra</text><line x1="252.0" y1="67.0" x2="275.0" y2="67.0" stroke="#1f5644" stroke-width="1.2" /><polygon points="280.0,67.0 275.0,69.5 275.0,64.5" fill="#1f5644"/><rect x="282.0" y="22.0" width="92.0" height="30.0" rx="3" fill="#d6e5d3" stroke="none" stroke-width="0.8" /><text x="328.0" y="35.5" class="b" text-anchor="middle" >trocar</text><text x="328.0" y="46.0" class="s" text-anchor="middle" style="font-size:7pt;font-weight:400">se passar</text><rect x="282.0" y="82.0" width="92.0" height="30.0" rx="3" fill="#fdfcf7" stroke="#9eb6a3" stroke-width="0.8" /><text x="328.0" y="95.5" class="b" text-anchor="middle" >não trocar</text><text x="328.0" y="106.0" class="s" text-anchor="middle" style="font-size:7pt;font-weight:400">corrigir antes</text><line x1="252.0" y1="60.0" x2="277.8" y2="42.8" stroke="#1f5644" stroke-width="1.2" /><polygon points="282.0,40.0 279.2,44.9 276.5,40.7" fill="#1f5644"/><line x1="252.0" y1="74.0" x2="277.8" y2="91.2" stroke="#1f5644" stroke-width="1.2" /><polygon points="282.0,94.0 276.5,93.3 279.2,89.1" fill="#1f5644"/><text x="380.0" y="34.0" class="s" text-anchor="start" >a versão 1 fica</text><text x="380.0" y="46.0" class="s" text-anchor="start" >guardada: voltar</text><text x="380.0" y="58.0" class="s" text-anchor="start" >é trocar de novo</text><text x="10.0" y="16.0" class="b" text-anchor="start" >Os mesmos pedidos chegam às duas versões</text></svg></div>
+<h2>Leitura</h2>
+<p>A sombra mostra o que os números agregados escondem. Das nove respostas que mudariam, oito são perguntas de fora dos temas, que a versão 1 errava. Uma é "Tem Pix na banca?", que a versão 1 acertava e a versão 2 manda para outros: é a mensagem que a regressão perdeu, de 28 para 27 em 30. No teste separado, a versão 2 reconheceu só duas das seis perguntas de fora; na semana 2, oito das catorze.</p>
+<div class="box"><div class="bt"><span>A decisão</span></div><p>Com estes números, a versão 2 não substitui a versão 1: perde uma pergunta de pagamento e reconhece menos da metade das perguntas de fora. Dez exemplos de outros não bastam. O próximo passo é mais exemplos, um novo treino e a mesma comparação. A versão 1 continua no ar, e a ficha diz qual é.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref2">[2]</a></span><span class="pg" aria-hidden="true">31 / 44</span></footer></section><section class="page part" id="pH"><main><div class="pn">Parte VII</div>
+<h1>Prática</h1>
+<p class="lead">A conferência do laboratório, na CPU e no Mac, cinco desafios e o gabarito comentado.</p>
+<div class="lst"><a href="#l01"><div>Confira o laboratório<small></small></div><span>33</span></a><a href="#l02"><div>A conferência no Mac<small></small></div><span>34</span></a><a href="#ex1"><div>Cinco desafios<small></small></div><span>35</span></a><a href="#ex2"><div>Gabarito comentado<small></small></div><span>36</span></a><a href="#ex3"><div>As saídas dos desafios 1 e 2<small></small></div><span>37</span></a><a href="#ex4"><div>Mais oito desafios<small></small></div><span>38</span></a></div>
+<div class="niv"><span class="lv l2">nível 2</span> · Pede as partes I a VI.</div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">32 / 44</span></footer></section><section class="page" id="l01"><header aria-hidden="true" class="rh"><span>Modelos em produção</span><b>Prática</b></header><main><h1>Confira o laboratório</h1>
+<p class="lead">O programa conferir.py roda os 11 comandos cujas saídas não dependem do tempo e as compara com a pasta esperado. Depois roda as três medidas de tempo, sem comparar. Leva uns três minutos na máquina da montagem.</p>
+<div class="term"><div class="lab">Saída de python3 conferir.py, na máquina da montagem, até o resumo</div><pre style="font-size:9.9pt">torch 2.15.0+cpu | Python 3.13.18
+igual      python3 modelo.py train
+igual      python3 modelo.py card
+igual      python3 modelo.py predict "Tem estacionamento?"
+igual      python3 servir.py demo
+igual      python3 fila.py
+igual      python3 cache.py
+igual      python3 quantizar.py
+igual      python3 observar.py
+igual      python3 versao.py train
+igual      python3 versao.py compare
+igual      python3 llm.py cache
+comandos: 11 | iguais 11 | iguais dentro da tolerância 0 | diferentes 0</pre></div>
+<h2>O que é comparado</h2>
+<p>O texto de cada linha, e os números com a tolerância do volume 24: até 2 unidades na última casa impressa, ou 0,1% do valor. Linhas com tempo em ms e o resumo SHA-256 da ficha ficam de fora: mudam de uma máquina para outra. Em llm.py cache, o que se compara é a última linha: os tokens com e sem o KV cache são os mesmos.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">33 / 44</span></footer></section><section class="page" id="l02"><header aria-hidden="true" class="rh"><span>Modelos em produção</span><b>Prática</b></header><div class="dt">Conferido em dezembro de 2026</div><main><h1>A conferência no Mac</h1>
+<p class="lead">Num MacBook Pro com chip da Apple, Python 3.15 e torch 2.15, em 15 de dezembro de 2026: os 11 comandos comparados deram saídas iguais às da montagem. As medidas de tempo, que não se comparam, estão abaixo.</p>
+<h2>A carga, na CPU do Mac</h2>
+<table class="t"><colgroup><col style="width:30%"><col style="width:14%"><col style="width:14%"><col style="width:14%"><col style="width:14%"><col style="width:14%"></colgroup><tr><th>Clientes, forma</th><th>p50</th><th>p95</th><th>p99</th><th>Vazão</th><th>Batch médio</th></tr><tr><td>1, um por vez</td><td>4,6</td><td>4,9</td><td>5,0</td><td>218</td><td>1,0</td></tr><tr><td>1, em batches</td><td>12,6</td><td>13,5</td><td>13,9</td><td>80</td><td>1,0</td></tr><tr><td>4, um por vez</td><td>17,2</td><td>17,7</td><td>18,3</td><td>232</td><td>1,0</td></tr><tr><td>4, em batches</td><td>12,8</td><td>14,2</td><td>15,5</td><td>309</td><td>4,0</td></tr><tr><td>16, um por vez</td><td>68,9</td><td>70,6</td><td>71,2</td><td>231</td><td>1,0</td></tr><tr><td>16, em batches</td><td>16,7</td><td>18,2</td><td>19,0</td><td>966</td><td>16,0</td></tr></table>
+<p>Tempos em ms; vazão em pedidos por segundo. O padrão da página <a class="pr" href="#c03">17</a> se repete com mais folga: com 16 clientes, os batches dão um p99 de 19 ms contra 71 ms e quatro vezes a vazão. Com um cliente, os batches continuam piores.</p>
+<h2>Batches e modelo de linguagem, CPU e GPU</h2>
+<table class="t"><colgroup><col style="width:46%"><col style="width:27%"><col style="width:27%"></colgroup><tr><th>Medida</th><th>CPU do Mac</th><th>GPU, mps</th></tr><tr><td>Textos por segundo, batch de 1</td><td>246</td><td>202</td></tr><tr><td>Textos por segundo, batch de 256</td><td>1.622</td><td>6.358</td></tr><tr><td>Qwen: até o primeiro pedaço</td><td>59 ms</td><td>23 ms</td></tr><tr><td>Qwen: tokens por segundo depois dele</td><td>59,2</td><td>152,2</td></tr><tr><td>Qwen: 48 tokens, KV cache ligado e desligado</td><td>não medido</td><td>327 e 967 ms</td></tr></table>
+<p>Com um texto por chamada, a GPU perde para a CPU; com 256, faz quase quatro vezes mais. É a varredura do volume 24: a GPU só compensa quando há trabalho para dividir. O KV cache divide o tempo por três no mps, com os mesmos tokens.</p>
+<div class="box"><div class="bt"><span>Nesta edição</span></div><p>Repetido em um Mac com chip da Apple, com macOS 27, Python 3.15 e torch 2.15, em 15 de dezembro de 2026: os 11 comandos comparados deram saídas iguais, e as medidas de tempo da CPU e da GPU estão na página <a class="pr" href="#l02">34</a>.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">34 / 44</span></footer></section><section class="page" id="ex1"><header aria-hidden="true" class="rh"><span>Modelos em produção</span><b>Prática</b></header><main><h1>Cinco desafios</h1>
+<p class="lead">Faça a previsão antes de rodar. A página <a class="pr" href="#ex3">37</a> traz as saídas dos desafios 1 e 2, e a página <a class="pr" href="#ex4">38</a>, mais oito.</p>
+<table class="t"><colgroup><col style="width:22%"><col style="width:78%"></colgroup><tr><th>Questão</th><th>Tarefa</th></tr><tr><td>1 · Atendimento mais lento</td><td>Rode python3 fila.py --service-ms 25. O que acontece com a capacidade, com a resposta média e com a coluna de pedidos no sistema? Página <a class="pr" href="#c01">15</a>.</td></tr><tr><td>2 · Mais pedidos</td><td>Rode python3 fila.py --requests 2000000. A linha de 99% chega perto da teoria? Página <a class="pr" href="#c02">16</a>.</td></tr><tr><td>3 · Little no serviço</td><td>Na tabela da página <a class="pr" href="#c03">17</a>, a linha de 4 clientes em batches teve vazão de 125 pedidos por segundo e p50 de 29 ms. Quantos pedidos estavam, em média, dentro do serviço? O número faz sentido?</td></tr><tr><td>4 · Cache e versão</td><td>O serviço guarda respostas, como na página <a class="pr" href="#d03">23</a>, e a versão 2 entra no ar. O que acontece com quem pergunta "Tem bicicletário?" se o cache não for esvaziado?</td></tr><tr><td>5 · Outro limiar</td><td>O observar.py chama de incerta a resposta abaixo de 0,5. Pela lista da página <a class="pr" href="#f01">28</a>, o que mudaria com 0,7? E com 0,95?</td></tr></table></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">35 / 44</span></footer></section><section class="page" id="ex2"><header aria-hidden="true" class="rh"><span>Modelos em produção</span><b>Prática</b></header><main><h1>Gabarito comentado</h1>
+<p class="lead">Compare a sua previsão com o resultado.</p>
+<table class="t"><colgroup><col style="width:24%"><col style="width:76%"></colgroup><tr><th>Questão</th><th>Comentário</th></tr><tr><td>1 · Atendimento mais lento</td><td>A capacidade cai para 40 pedidos por segundo. Na mesma ocupação, cada tempo dobra, e os pedidos no sistema ficam iguais: dependem só da ocupação. A semente é a mesma, e os números são exatamente o dobro.</td></tr><tr><td>2 · Mais pedidos</td><td>Sim: 1.271 ms contra 1.250 da teoria. As outras linhas também se aproximam. Perto do limite, a fila leva muito tempo para chegar à média.</td></tr><tr><td>3 · Little no serviço</td><td>125 × 0,029 ≈ 3,6, perto de 4. Com 4 clientes que só mandam um pedido novo quando recebem a resposta, há no máximo 4 pedidos no serviço. A conta usa o p50 no lugar da média; por isso não dá exatamente 4.</td></tr><tr><td>4 · Cache e versão</td><td>Recebe a resposta guardada da versão 1, horario, enquanto a versão 2 responderia outros. Se o cache guarda só o tema, a resposta ainda sai com versão 2, e o registro mente sobre quem respondeu. A troca de versão esvazia o cache, ou a versão entra na chave do cache.</td></tr><tr><td>5 · Outro limiar</td><td>Com 0,7, seis das oito perguntas novas ficam incertas; só lanche e ingresso escapam. Mas 7 das 30 perguntas da semana 1, que o modelo trata, também ficam abaixo de 0,7: o ponto de partida do alerta sobe de 0% para 23%. Com 0,95, metade da semana 1 já é incerta. O limiar troca alarmes falsos por perguntas que passam sem aviso.</td></tr></table></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">36 / 44</span></footer></section><section class="page" id="ex3"><header aria-hidden="true" class="rh"><span>Modelos em produção</span><b>Prática</b></header><main><h1>As saídas dos desafios 1 e 2</h1>
+<p class="lead">Rode e compare.</p>
+<div class="term"><div class="lab">Saída de python3 fila.py --service-ms 25</div><pre style="font-size:8.0pt">atendimento médio 25.0 ms: capacidade de 40 pedidos por segundo | 200000 pedidos por linha
+ocupação | chegadas/s | resposta média, ms | teoria, ms | p95, ms | pedidos no sistema
+50% | 20 | 49.9 | 50.0 | 149.1 | 1.0
+70% | 28 | 83.0 | 83.3 | 249.6 | 2.3
+80% | 32 | 124.0 | 125.0 | 372.4 | 4.0
+90% | 36 | 258.4 | 250.0 | 780.9 | 9.3
+95% | 38 | 517.1 | 500.0 | 1500.5 | 19.6
+99% | 40 | 2008.5 | 2500.0 | 5967.0 | 79.4</pre></div>
+<div class="term"><div class="lab">Saída de python3 fila.py --requests 2000000</div><pre style="font-size:8.0pt">atendimento médio 12.5 ms: capacidade de 80 pedidos por segundo | 2000000 pedidos por linha
+ocupação | chegadas/s | resposta média, ms | teoria, ms | p95, ms | pedidos no sistema
+50% | 40 | 25.0 | 25.0 | 75.1 | 1.0
+70% | 56 | 41.7 | 41.7 | 125.5 | 2.3
+80% | 64 | 62.7 | 62.5 | 189.1 | 4.0
+90% | 72 | 125.8 | 125.0 | 377.8 | 9.1
+95% | 76 | 255.0 | 250.0 | 771.7 | 19.4
+99% | 79 | 1271.1 | 1250.0 | 3836.7 | 100.7</pre></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">37 / 44</span></footer></section><section class="page" id="ex4"><header aria-hidden="true" class="rh"><span>Modelos em produção</span><b>Prática</b></header><main><h1>Mais oito desafios</h1>
+<p class="lead">Para as partes que os cinco primeiros praticam pouco. Responda com as saídas do volume. As respostas estão na página <a class="pr" href="#ex5">39</a>.</p>
+<h2>6 · O tempo e os dados</h2>
+<p>Na tabela da página <a class="pr" href="#a01">7</a>, o que quer dizer que o tempo é parte da resposta em produção? Que outra linha a parte VI trata?</p>
+<h2>7 · O resumo na ficha</h2>
+<p>Por que a ficha guarda o SHA-256 de cabeca.safetensors? E por que o conferir.py não compara esse resumo? Rever a página <a class="pr" href="#a03">9</a>.</p>
+<h2>8 · Três recusas</h2>
+<p>Dos seis pedidos da demonstração, quais recebem 400, e por quê? Por que 400, e não 500? Rever as páginas <a class="pr" href="#b01">11</a> e <a class="pr" href="#b03">13</a>.</p>
+<h2>9 · Quem pode chamar</h2>
+<p>Em que endereço o servir.py run atende, e de onde ele aceita pedidos? Como atende vários clientes ao mesmo tempo? Rever a página <a class="pr" href="#b02">12</a>.</p>
+<h2>10 · int8</h2>
+<p>Quanto ocupa o MiniLM em int8, e que acerto dá nos temas? O MRR da busca subiu de 0,7035 para 0,7168: é uma melhora? Rever a página <a class="pr" href="#d02">22</a>.</p>
+<h2>11 · O primeiro pedaço</h2>
+<p>Na máquina da montagem, quanto tempo até o primeiro pedaço de texto, e até o fim? Quanto antes do fim quem lê começa? Rever a página <a class="pr" href="#e01">25</a>.</p>
+<h2>12 · O preço do KV cache</h2>
+<p>Quanto o KV cache poupou nos 48 tokens? E o que ele cobra em troca? Rever a página <a class="pr" href="#e02">26</a>.</p>
+<h2>13 · Trocar de versão</h2>
+<p>A versão 2 acerta 90,0% na regressão, contra 93,3% da versão 1, e a sombra mostra 9 respostas diferentes em 44. A versão 2 entra no ar? Rever a página <a class="pr" href="#f04">31</a>.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">38 / 44</span></footer></section><section class="page" id="ex5"><header aria-hidden="true" class="rh"><span>Modelos em produção</span><b>Prática</b></header><main><h1>Gabarito · desafios 6 a 13</h1>
+<p class="lead">Compare com o que você respondeu.</p>
+<h2>6 · Certa e atrasada</h2>
+<p>Uma resposta certa e atrasada pode não servir. A parte VI trata da linha dos dados: em produção, eles mudam com o tempo, sem avisar.</p>
+<h2>7 · Parar na carga</h2>
+<p>Ao carregar, a classe Modelo recalcula o resumo e recusa um arquivo que não confira: um arquivo trocado, corrompido ou de outra versão para na carga, e não na resposta de um cliente. O resumo muda de uma máquina para outra, porque os weights treinados mudam na última casa.</p>
+<h2>8 · O erro é do pedido</h2>
+<p>O corpo que não é JSON, o pedido sem o campo texto e o texto com mais de 500 caracteres. O 400 diz ao cliente que o erro é do pedido; um erro do serviço seria 500.</p>
+<h2>9 · 127.0.0.1:8030</h2>
+<p>Em http://127.0.0.1:8030, o endereço de loopback: só aceita pedidos do próprio Mac. O ThreadingHTTPServer atende cada pedido em uma thread própria, com um modelo só.</p>
+<h2>10 · Não é melhora</h2>
+<p>118,4 MB, um quarto dos 470,6 do float32, com os mesmos 93,3% nos temas. Com 36 perguntas, a troca de posição de uma ou duas respostas move o MRR assim.</p>
+<h2>11 · 304 ms e 5,4 s</h2>
+<p>304 ms até o primeiro pedaço e 5.369 ms até o fim: quem lê começa cerca de 5 segundos antes de a resposta terminar.</p>
+<h2>12 · Quase quatro vezes, e memória</h2>
+<p>3.952 ms com o cache, 14.203 ms sem ele, para os mesmos tokens. Em troca, cada layer guarda dois tensores que crescem um token por passo; com muitas conversas ao mesmo tempo, os caches disputam a memória.</p>
+<h2>13 · Não</h2>
+<p>Perde uma pergunta de pagamento, “Tem Pix na banca?”, e reconhece menos da metade das perguntas de fora. A versão 1 continua no ar; o próximo passo é mais exemplos, novo treino e a mesma comparação.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">39 / 44</span></footer></section><section class="page part" id="pZ"><main><div class="pn">Parte VIII</div>
+<h1>Consulta</h1>
+<p class="lead">O mapa do laboratório, o glossário e as fontes.</p>
+<div class="lst"><a href="#mapa"><div>O mapa do laboratório<small></small></div><span>41</span></a><a href="#gloss"><div>Glossário<small></small></div><span>42–43</span></a><a href="#refs"><div>Fontes<small></small></div><span>44</span></a></div>
+<div class="niv">Os quadros de código deste volume reproduzem os arquivos do anexo linha por linha.</div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">40 / 44</span></footer></section><section class="page" id="mapa"><header aria-hidden="true" class="rh"><span>Modelos em produção</span><b>Consulta · laboratório</b></header><main><h1>O mapa do laboratório</h1>
+<p class="lead">Treze grupos de arquivos, a pasta do acervo, a pasta esperado e um arquivo de instruções. Nada usa a internet; os modelos vêm do cache do volume 28.</p>
+<table class="t"><colgroup><col style="width:30%"><col style="width:9%"><col style="width:61%"></colgroup><tr><th>Arquivo</th><th>Linhas</th><th>O que faz</th></tr><tr><td>modelo.py</td><td>111</td><td>Treina a layer, grava a ficha e o arquivo, confere o resumo ao carregar e classifica.</td></tr><tr><td>servir.py</td><td>180</td><td>O serviço HTTP: saúde, classificação, validação, lotes e registro.</td></tr><tr><td>carga.py</td><td>108</td><td>Sobe o serviço em outro processo e mede percentis e vazão.</td></tr><tr><td>fila.py</td><td>46</td><td>A fila simulada, com a conta da teoria ao lado. Só a biblioteca padrão.</td></tr><tr><td>lote.py</td><td>35</td><td>Textos por segundo conforme o tamanho do lote, na CPU ou no mps.</td></tr><tr><td>quantizar.py</td><td>71</td><td>Weights em 8 e 4 bits, à mão, e a qualidade que resta.</td></tr><tr><td>cache.py</td><td>82</td><td>Um cache LRU de respostas e a normalização do texto. Só a biblioteca padrão.</td></tr><tr><td>llm.py</td><td>77</td><td>O Qwen: tempo até o primeiro pedaço de texto e o KV cache.</td></tr><tr><td>observar.py</td><td>49</td><td>Duas semanas de pedidos, a confiança e o alerta.</td></tr><tr><td>versao.py</td><td>54</td><td>A versão 2, com o tema outros, a regressão e a sombra.</td></tr><tr><td>comum.py, embed.py, acervo.py</td><td>211</td><td>Copiados do volume 28.</td></tr><tr><td>conferir.py</td><td>87</td><td>Compara 11 saídas e roda as medidas de tempo.</td></tr><tr><td>mensagens.tsv, fora.tsv</td><td>110</td><td>As mensagens da feira e as perguntas de fora dos temas.</td></tr></table>
+<h2>Quanto tempo leva</h2>
+<p>Na máquina da montagem, com 2 núcleos: modelo.py train, cerca de 10 segundos; fila.py e cache.py, menos de 1; quantizar.py, cerca de 30; carga.py compare, cerca de um minuto; llm.py cache, cerca de 20; conferir.py, uns três minutos.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">41 / 44</span></footer></section><section class="page" id="gloss"><header aria-hidden="true" class="rh"><span>Modelos em produção</span><b>Consulta · glossário</b></header><main><h1>Glossário</h1>
+<p class="lead">O número à direita leva à página em que o termo aparece em uso.</p>
+<div class="gl"><div class="h"><span>Batch</span><a href="#c04">p. 18</a></div><p>Vários pedidos levados juntos ao modelo, em uma só chamada.</p></div>
+<div class="gl"><div class="h"><span>Cauda</span><a href="#c02">p. 16</a></div><p>Os pedidos mais lentos, medidos pelos percentis altos, como o p95 e o p99.</p></div>
+<div class="gl"><div class="h"><span>Ficha do modelo</span><a href="#a03">p. 9</a></div><p>O documento que vai com o modelo: versão, modelo-base e commit, resumo do arquivo, temas, acerto e semente.</p></div>
+<div class="gl"><div class="h"><span>Fila M/M/1</span><a href="#c01">p. 15</a></div><p>Uma fila com chegadas ao acaso, atendimento que varia ao acaso e um atendente só.</p></div>
+<div class="gl"><div class="h"><span>KV cache</span><a href="#e02">p. 26</a></div><p>As chaves e os valores da atenção dos tokens anteriores, guardados para não recalcular a cada token gerado.</p></div>
+<div class="gl"><div class="h"><span>Lei de Little</span><a href="#c02">p. 16</a></div><p>Pedidos dentro do sistema = taxa de chegada × tempo médio dentro dele.</p></div>
+<div class="gl"><div class="h"><span>Normalização do texto</span><a href="#d03">p. 23</a></div><p>Minúsculas, sem acentos, sem pontuação e sem espaços repetidos, para que pedidos iguais tenham a mesma chave.</p></div>
+<div class="gl"><div class="h"><span>Ocupação</span><a href="#c01">p. 15</a></div><p>A fração do tempo em que o atendente trabalha: chegadas por segundo divididas pela capacidade.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">42 / 44</span></footer></section><section class="page" id="gloss2"><header aria-hidden="true" class="rh"><span>Modelos em produção</span><b>Consulta · glossário</b></header><main><h1>Glossário, continuação</h1>
+<div class="gl"><div class="h"><span>Primeiro token</span><a href="#e01">p. 25</a></div><p>O tempo entre o pedido e o primeiro pedaço da resposta de um modelo de linguagem. Em inglês, time to first token.</p></div>
+<div class="gl"><div class="h"><span>Quantização</span><a href="#d01">p. 21</a></div><p>Guardar weights como inteiros pequenos e uma escala, em vez de float32.</p></div>
+<div class="gl"><div class="h"><span>Regressão</span><a href="#f03">p. 30</a></div><p>Na troca de versão, perder um acerto que a versão anterior tinha.</p></div>
+<div class="gl"><div class="h"><span>Rota de saúde</span><a href="#b01">p. 11</a></div><p>Uma rota que responde sem chamar o modelo, para quem cuida do serviço saber se ele está de pé.</p></div>
+<div class="gl"><div class="h"><span>Sombra</span><a href="#f03">p. 30</a></div><p>Mandar os mesmos pedidos à versão nova, sem usar as respostas dela, para comparar antes da troca.</p></div>
+<div class="gl"><div class="h"><span>Streaming</span><a href="#e01">p. 25</a></div><p>Entregar a resposta em pedaços, à medida que é gerada.</p></div>
+<div class="gl"><div class="h"><span>Validação</span><a href="#b03">p. 13</a></div><p>Recusar, antes do modelo, os pedidos malformados ou grandes demais.</p></div>
+<div class="gl"><div class="h"><span>Vazão</span><a href="#c03">p. 17</a></div><p>Pedidos atendidos por segundo.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">43 / 44</span></footer></section><section class="page" id="refs"><header aria-hidden="true" class="rh"><span>Modelos em produção</span><b>Consulta · fontes</b></header><main><h1>Fontes</h1>
+<p class="lead">As páginas e os artigos abertos para esta edição.</p>
+<div class="rf2" id="ref1"><span class="n">[1]</span><div><a href="https://docs.python.org/3/library/http.server.html">http.server: HTTP servers</a><div>Documentação do Python · O módulo não é recomendado para produção e só faz verificações básicas de segurança; ThreadingHTTPServer atende cada pedido em uma thread. Em inglês.</div></div></div><div class="rf2" id="ref2"><span class="n">[2]</span><div><a href="https://papers.nips.cc/paper/5656-hidden-technical-debt-in-machine-learning-systems">Hidden Technical Debt in Machine Learning Systems</a><div>Sculley e colaboradores, NIPS 2015 · Sistemas com ML acumulam custos de manutenção contínuos; entre os riscos, dependências de dados e mudanças no mundo externo. Em inglês.</div></div></div><div class="rf2" id="ref3"><span class="n">[3]</span><div><a href="https://en.wikipedia.org/wiki/M/M/1_queue">M/M/1 queue</a><div>Wikipedia · A resposta média 1 / (μ − λ) e a condição de estabilidade, ocupação abaixo de 1. Em inglês.</div></div></div><div class="rf2" id="ref4"><span class="n">[4]</span><div><a href="https://en.wikipedia.org/wiki/Little%27s_law">Little's law</a><div>Wikipedia · L = λW, para qualquer forma de chegada, de atendimento e de ordem da fila. Em inglês.</div></div></div><div class="rf2" id="ref5"><span class="n">[5]</span><div><a href="https://cacm.acm.org/research/the-tail-at-scale/">The Tail at Scale</a><div>Dean e Barroso, Communications of the ACM, 2013 · Em serviços que consultam muitas máquinas por pedido, a lentidão rara de cada uma vira o caso comum. Em inglês.</div></div></div><div class="rf2" id="ref6"><span class="n">[6]</span><div><a href="https://arxiv.org/abs/2208.07339">LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale</a><div>Dettmers e colaboradores, 2022 · Multiplicação em 8 bits, com as dimensões de valores extremos em 16 bits, sem perda medida em modelos de até 175 bilhões de parâmetros. Em inglês.</div></div></div><div class="rf2" id="ref7"><span class="n">[7]</span><div><a href="https://huggingface.co/docs/transformers/main/en/cache_explanation">Caching</a><div>Documentação do transformers · O que o KV cache guarda, por que o custo por passo deixa de crescer com o texto, e a memória que ele ocupa. Em inglês.</div></div></div><div class="rf2" id="ref8"><span class="n">[8]</span><div><a href="https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct">Qwen/Qwen2.5-0.5B-Instruct e paraphrase-multilingual-MiniLM-L12-v2</a><div>Model cards no Hugging Face · Os dois modelos do volume 28, nos commits fixados. Em inglês.</div></div></div>
+<div class="box"><div class="bt"><span>Como as fontes foram usadas</span></div><p>Os artigos 2, 5 e 6 são citados pela ideia central. As contas da fila e a lei de Little foram conferidas pela simulação do fila.py. Todos os números de laboratório saíram dos programas do anexo.</p></div>
+<div class="box"><div class="bt"><span>Repetição em um Mac</span></div><p>Repetido em um Mac com chip da Apple, com macOS 27, Python 3.15 e torch 2.15, em 15 de dezembro de 2026: os 11 comandos comparados deram saídas iguais, e as medidas de tempo da CPU e da GPU estão na página <a class="pr" href="#l02">34</a>.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">44 / 44</span></footer></section><footer class="web"><p>1ª edição · dezembro de 2026. Texto e figuras sob <a href="https://creativecommons.org/licenses/by/4.0/deed.pt">CC BY 4.0</a>; código dos laboratórios sob licença MIT. <a href="https://github.com/JQCJr/serie-como-funciona">Repositório da série</a>.</p></footer><script>function capa(){var w=Math.min(1,(document.documentElement.clientWidth-8)/800);document.querySelectorAll("section.cover").forEach(function(c){c.style.zoom=w});}capa();addEventListener("resize",capa);</script></body></html>

@@ -3,7 +3,7 @@
 Uso, na pasta do repositório:
     python3 conferir.py 18          um volume
     python3 conferir.py 18 -v       mostra as diferenças
-    python3 conferir.py todos       os 31 volumes, um depois do outro
+    python3 conferir.py todos       os 34 volumes, um depois do outro
     python3 conferir.py lista       os volumes e o modo de conferência de cada um
 
 Cada pasta de volume traz um conferencia.json. Há três modos:
@@ -51,7 +51,7 @@ NUM = re.compile(r"[-+]?\d+(?:\.\d+)?(?:e[-+]?\d+)?%?")
 
 
 def _perto(a, b):
-    """Duas linhas iguais a menos de arredondamento: a mesma regra dos programas de conferência dos volumes 23, 26 e 29."""
+    """Duas linhas iguais a menos de arredondamento: a mesma regra dos programas de conferência dos volumes 24, 26, 28 e 32."""
     if a == b or (TEMPO.search(a) and TEMPO.search(b)):
         return True
     if NUM.sub("#", a) != NUM.sub("#", b):

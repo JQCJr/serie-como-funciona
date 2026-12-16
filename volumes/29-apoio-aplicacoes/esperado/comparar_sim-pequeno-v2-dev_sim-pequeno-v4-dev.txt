@@ -1,0 +1,9 @@
+categoria | antes | depois | pioraram | melhoraram
+regra | 16 de 24 | 19 de 24 | 2 | 5
+catálogo | 11 de 12 | 12 de 12 | 0 | 1
+inexistente | 4 de 6 | 6 de 6 | 0 | 2
+fora | 4 de 6 | 5 de 6 | 0 | 1
+total | 35 | 42 | 2 | 9
+casos que pioraram | C025, C033
+teste do sinal | p = 0.065
+portão | passa

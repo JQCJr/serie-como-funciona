@@ -1,0 +1,4 @@
+história de cada cliente do teste | recall@10: mais vendidos | vizinhos | BPR
+últimas 1 | 0.172 | 0.134 | 0.159
+últimas 3 | 0.194 | 0.216 | 0.203
+todas | 0.246 | 0.474 | 0.478

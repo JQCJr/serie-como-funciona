@@ -1,0 +1,33 @@
+pedido:
+{
+ "model": "sim-pequeno",
+ "max_tokens": 100,
+ "temperature": 0,
+ "system": "Você é o assistente da feira.",
+ "messages": [
+  {
+   "role": "user",
+   "content": "Contexto:\n[REG-1] Funcionamento: A feira abre de segunda a
+  sábado, das 10h às 18h. Aos domingos a feira não abre.\n\nPergunta: A
+  feira abre no domingo?"
+  }
+ ]
+}
+resposta, em 242 ms:
+{
+ "id": "msg_sim_1a2de1b07417",
+ "type": "message",
+ "role": "assistant",
+ "model": "sim-pequeno",
+ "content": [
+  {
+   "type": "text",
+   "text": "A feira abre de segunda a sábado, das 10h às 18h."
+  }
+ ],
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 46,
+  "output_tokens": 13
+ }
+}

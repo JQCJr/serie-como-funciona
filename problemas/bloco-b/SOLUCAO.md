@@ -29,5 +29,5 @@ A máquina A não comporta cinquenta conversas de 4.096 tokens nem em 4 bits. A 
 ## O que a conta não diz
 
 - **O cálculo.** O teto aqui é o da banda, como no volume 8. Com 150 conversas por passo, a conta de multiplicações do volume 7 também pesa, e o limite pode passar a ser o cálculo.
-- **Tudo o que não é a GPU.** Rede, fila e a espera por companhia para formar o batch, que o volume 29 mede, ficam de fora.
+- **Tudo o que não é a GPU.** Rede, fila e a espera por companhia para formar o batch, que o volume 32 mede, ficam de fora.
 - **Respostas iguais.** Escolhas de projeto como cache KV em 8 bits ou janela de atenção limitada mudam todos os números. Quem as usou terá respostas diferentes e igualmente certas, se as contas estiverem explicadas.

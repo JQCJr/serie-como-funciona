@@ -1,0 +1,4 @@
+modelo | US$ por milhão de tokens de entrada | de saída | latência base, ms
+sim-pequeno | 1.00 | 5.00 | 350
+sim-pequeno-2 | 1.00 | 5.00 | 330
+sim-grande | 3.00 | 15.00 | 900

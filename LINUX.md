@@ -47,9 +47,9 @@ O zsh é opcional. Sem ele, `python3 conferir.py` roda os scripts de conferênci
 - Os caminhos dos exemplos começam em `/home/ana`.
 - Para guardar o token do GitHub, o GitHub CLI usa o chaveiro do sistema quando há um. O Git Credential Manager, no Linux, pede que o lugar seja escolhido, por exemplo com `git config --global credential.credentialStore secretservice`.
 
-## Volumes 23, 26 e 29 · PyTorch
+## Volumes 24, 26, 28 e 32 · PyTorch
 
-Os programas escolhem a GPU do Mac (`mps`) quando ela existe e, sem ela, a CPU. As saídas impressas foram obtidas na CPU, no Linux, e a conferência compara com tolerância os números que variam no arredondamento. As medições da parte V do volume 23, sobre a GPU do Mac, pedem um Mac com chip da Apple. Com uma GPU NVIDIA, o PyTorch usa `cuda`, mas os programas da série não a escolhem sozinhos, e os tempos seriam outros.
+Os programas escolhem a GPU do Mac (`mps`) quando ela existe e, sem ela, a CPU. As saídas impressas foram obtidas na CPU, no Linux, e a conferência compara com tolerância os números que variam no arredondamento. O volume 26 roda na CPU, com uma thread, salvo com `--device mps`. As medições da parte V do volume 24, sobre a GPU do Mac, pedem um Mac com chip da Apple. Com uma GPU NVIDIA, o PyTorch usa `cuda`, mas os programas da série não a escolhem sozinhos, e os tempos seriam outros.
 
 ## Volume 11 · Redes, HTTP e APIs
 

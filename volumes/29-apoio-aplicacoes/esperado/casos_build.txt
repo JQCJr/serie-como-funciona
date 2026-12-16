@@ -1,0 +1,10 @@
+categoria | desenvolvimento | teste
+regra | 24 | 24
+catálogo | 12 | 12
+inexistente | 6 | 6
+fora | 6 | 6
+exemplos:
+  C001 | regra | A feira abre aos domingos? | fonte REG-1
+  C049 | catálogo | Quanto custa o título 454? | fonte T454, valor 55.9
+  C073 | inexistente | Quanto custa o título 644? | -
+  C085 | fora | Qual é a capital da França? | -

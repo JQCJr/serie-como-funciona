@@ -1,12 +1,12 @@
 # Série Como funciona
 
-Laboratórios, conferência e errata da **Série Como funciona**: 31 volumes ilustrados, do Terminal do Mac à computação quântica, e um Volume 0 que guia a leitura.
+Laboratórios, conferência e errata da **Série Como funciona**: 34 volumes ilustrados, do Terminal do Mac à computação quântica, e um Volume 0 que guia a leitura.
 
 **Edição:** 1ª edição, dezembro de 2026.
 
 Cada volume é um PDF com o laboratório anexado. Este repositório guarda os mesmos laboratórios, um por pasta, para quem não consegue abrir o anexo e para registrar as correções.
 
-**Edição para ler no navegador:** https://jqcjr.github.io/serie-como-funciona/, com o texto dos 32 volumes, uma busca e os PDFs para baixar. Os arquivos do site estão na pasta [`docs`](docs).
+**Edição para ler no navegador:** https://jqcjr.github.io/serie-como-funciona/, com o texto dos 35 volumes, uma busca e os PDFs para baixar. Os arquivos do site estão na pasta [`docs`](docs).
 
 ## Como usar
 
@@ -18,7 +18,7 @@ Cada volume é um PDF com o laboratório anexado. Este repositório guarda os me
 python3 conferir.py 18
 ```
 
-A última linha diz quantas comparações deram resultado igual. Com `-v`, o programa mostra as diferenças. `python3 conferir.py todos` confere os 31 volumes, e `python3 conferir.py lista` mostra o modo de cada um.
+A última linha diz quantas comparações deram resultado igual. Com `-v`, o programa mostra as diferenças. `python3 conferir.py todos` confere os 34 volumes, e `python3 conferir.py lista` mostra o modo de cada um.
 
 A conferência tem três modos:
 
@@ -29,10 +29,10 @@ A conferência tem três modos:
 O que varia de uma máquina para outra é tratado como nos próprios volumes:
 
 - os comandos que só descrevem a máquina, como as versões do Python e do torch, não são comparados, e a linha final diz quantos foram deixados de lado;
-- nos volumes 23, 26 e 29, um número que difere só no arredondamento conta como igual dentro da tolerância, com a mesma regra dos programas de conferência desses volumes;
+- nos volumes 24, 26, 28 e 32, um número que difere só no arredondamento conta como igual dentro da tolerância, com a mesma regra dos programas de conferência desses volumes;
 - no volume 18, a página do scikit-learn explica um empate entre vizinhos, e os três valores que ele pode dar são aceitos.
 
-Os laboratórios usam só a biblioteca padrão do Python, menos os dos volumes 23, 26 e 29, que pedem o `torch` e, no 26 e no 29, também o `transformers`. A conferência desses três leva mais tempo e depende do que cada volume pede para instalar e baixar. O comando do volume 19 que usa o PyTorch é pulado se o `torch` não estiver instalado.
+Os laboratórios usam só a biblioteca padrão do Python, menos os dos volumes 24, 26, 28 e 32, que pedem o `torch` e, no 28 e no 32, também o `transformers`. A conferência desses quatro leva mais tempo e depende do que cada volume pede para instalar e baixar. O comando do volume 20 que usa o PyTorch é pulado se o `torch` não estiver instalado. O volume 29 confere a aplicação contra um simulador local; nenhum comando da conferência chama uma API paga.
 
 ## Os volumes
 
@@ -78,29 +78,32 @@ Os laboratórios usam só a biblioteca padrão do Python, menos os dos volumes 2
 |---|---|---|---|---|
 | 17 | Dados para machine learning | [`volumes/17-feira-ml`](volumes/17-feira-ml) | `python3 conferir.py 17` · comandos | Python 3. A parte VIII, pandas e scikit-learn |
 | 18 | Machine learning clássico | [`volumes/18-apoio-ml`](volumes/18-apoio-ml) | `python3 conferir.py 18` · comandos | Python 3. O programa extra, scikit-learn |
-| 19 | Como funciona uma rede neural? | [`volumes/19-apoio-rede-neural`](volumes/19-apoio-rede-neural) | `python3 conferir.py 19` · comandos | Python 3. O programa extra, PyTorch |
-| 20 | Redes para imagem e sequência | [`volumes/20-apoio-imagem-sequencia`](volumes/20-apoio-imagem-sequencia) | `python3 conferir.py 20` · comandos | Python 3 |
-| 21 | Como funciona o reinforcement learning? | [`volumes/21-apoio-reforco`](volumes/21-apoio-reforco) | `python3 conferir.py 21` · comandos | Python 3 |
-| 22 | Como funciona a geração de imagens? | [`volumes/22-apoio-geracao`](volumes/22-apoio-geracao) | `python3 conferir.py 22` · comandos | Python 3 |
-| 23 | Do laboratório ao framework: PyTorch e MPS | [`volumes/23-apoio-pytorch`](volumes/23-apoio-pytorch) | `python3 conferir.py 23` · comandos | Python 3 e torch. A parte V, um Mac com chip da Apple |
+| 19 | Como funciona um sistema de recomendação? | [`volumes/19-apoio-recomendacao`](volumes/19-apoio-recomendacao) | `python3 conferir.py 19` · comandos | Python 3 |
+| 20 | Como funciona uma rede neural? | [`volumes/20-apoio-rede-neural`](volumes/20-apoio-rede-neural) | `python3 conferir.py 20` · comandos | Python 3. O programa extra, PyTorch |
+| 21 | Redes para imagem e sequência | [`volumes/21-apoio-imagem-sequencia`](volumes/21-apoio-imagem-sequencia) | `python3 conferir.py 21` · comandos | Python 3 |
+| 22 | Como funciona o reinforcement learning? | [`volumes/22-apoio-reforco`](volumes/22-apoio-reforco) | `python3 conferir.py 22` · comandos | Python 3 |
+| 23 | Como funciona a geração de imagens? | [`volumes/23-apoio-geracao`](volumes/23-apoio-geracao) | `python3 conferir.py 23` · comandos | Python 3 |
+| 24 | Do laboratório ao framework: PyTorch e MPS | [`volumes/24-apoio-pytorch`](volumes/24-apoio-pytorch) | `python3 conferir.py 24` · comandos | Python 3 e torch. A parte V, um Mac com chip da Apple |
 
 ### Bloco F · Linguagem, agentes e segurança
 
 | Nº | Volume | Pasta | Conferência | O que o laboratório pede |
 |---|---|---|---|---|
-| 24 | Como funciona um LLM? | [`volumes/24-apoio-llm`](volumes/24-apoio-llm) | `python3 conferir.py 24` · comandos | Python 3 |
-| 25 | Embeddings e recuperação | [`volumes/25-apoio-busca`](volumes/25-apoio-busca) | `python3 conferir.py 25` · comandos | Python 3. Os extras, scikit-learn, sentence-transformers e Ollama |
-| 26 | Do laboratório ao framework: Hugging Face | [`volumes/26-apoio-huggingface`](volumes/26-apoio-huggingface) | `python3 conferir.py 26` · comandos | Python 3, torch e transformers; peft em um comando. Um download de 1,5 GB, uma vez |
-| 27 | Agentes de IA na prática | [`volumes/27-laboratorio-agentes`](volumes/27-laboratorio-agentes) | `python3 conferir.py 27` · comandos | Python 3. O modo com modelo, Ollama e qwen2.5:3b |
-| 28 | Segurança de sistemas de IA | [`volumes/28-apoio-seguranca-ia`](volumes/28-apoio-seguranca-ia) | `python3 conferir.py 28` · comandos | Python 3. As respostas do modelo vêm gravadas |
-| 29 | Modelos em produção | [`volumes/29-apoio-producao`](volumes/29-apoio-producao) | `python3 conferir.py 29` · comandos | Python 3, torch e transformers. Os modelos do volume 26 no cache |
-| 30 | Projeto integrador: a feira de ponta a ponta | [`volumes/30-apoio-integrador`](volumes/30-apoio-integrador) | `python3 conferir.py 30` · comandos | Python 3.8 ou superior |
+| 25 | Como funciona um LLM? | [`volumes/25-apoio-llm`](volumes/25-apoio-llm) | `python3 conferir.py 25` · comandos | Python 3 |
+| 26 | Um modelo de linguagem do zero | [`volumes/26-apoio-gpt`](volumes/26-apoio-gpt) | `python3 conferir.py 26` · comandos | Python 3 e torch |
+| 27 | Embeddings e recuperação | [`volumes/27-apoio-busca`](volumes/27-apoio-busca) | `python3 conferir.py 27` · comandos | Python 3. Os extras, scikit-learn, sentence-transformers e Ollama |
+| 28 | Do laboratório ao framework: Hugging Face | [`volumes/28-apoio-huggingface`](volumes/28-apoio-huggingface) | `python3 conferir.py 28` · comandos | Python 3, torch e transformers; peft em um comando. Um download de 1,5 GB, uma vez |
+| 29 | Aplicações com modelos de linguagem | [`volumes/29-apoio-aplicacoes`](volumes/29-apoio-aplicacoes) | `python3 conferir.py 29` · comandos | Python 3. A parte VII, uma chave de API da Anthropic |
+| 30 | Agentes de IA na prática | [`volumes/30-laboratorio-agentes`](volumes/30-laboratorio-agentes) | `python3 conferir.py 30` · comandos | Python 3. O modo com modelo, Ollama e qwen2.5:3b |
+| 31 | Segurança de sistemas de IA | [`volumes/31-apoio-seguranca-ia`](volumes/31-apoio-seguranca-ia) | `python3 conferir.py 31` · comandos | Python 3. As respostas do modelo vêm gravadas |
+| 32 | Modelos em produção | [`volumes/32-apoio-producao`](volumes/32-apoio-producao) | `python3 conferir.py 32` · comandos | Python 3, torch e transformers. Os modelos do volume 28 no cache |
+| 33 | Projeto integrador: a feira de ponta a ponta | [`volumes/33-apoio-integrador`](volumes/33-apoio-integrador) | `python3 conferir.py 33` · comandos | Python 3.8 ou superior |
 
 ### Bloco G · Outra forma de computar
 
 | Nº | Volume | Pasta | Conferência | O que o laboratório pede |
 |---|---|---|---|---|
-| 31 | Como funciona um computador quântico? | [`volumes/31-apoio-quantica`](volumes/31-apoio-quantica) | `python3 conferir.py 31` · comandos | Python 3 |
+| 34 | Como funciona um computador quântico? | [`volumes/34-apoio-quantica`](volumes/34-apoio-quantica) | `python3 conferir.py 34` · comandos | Python 3 |
 
 ## Problemas abertos
 
@@ -113,7 +116,7 @@ A série foi escrita para o Mac. O que muda no Linux está em [`LINUX.md`](LINUX
 ## Erros e revisão
 
 - Um erro se relata nas [Issues](https://github.com/JQCJr/serie-como-funciona/issues/new/choose), com o modelo **Relato de erro**.
-- Os volumes 24 a 29 têm um roteiro de revisão técnica externa, na pasta [`revisao`](revisao), e um modelo de Issue para os achados.
+- Os volumes 25, 27 a 32 têm um roteiro de revisão técnica externa, na pasta [`revisao`](revisao), e um modelo de Issue para os achados.
 
 ## Versões e errata
 

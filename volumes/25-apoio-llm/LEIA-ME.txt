@@ -1,0 +1,11 @@
+COMO FUNCIONA UM LLM — APOIO DO LABORATÓRIO
+Série Como funciona, volume 25
+
+Extraia em Downloads e, no Terminal:
+
+    cd ~/Downloads/apoio-llm
+    python3 lab_atencao.py
+
+O programa treina uma atenção de uma cabeça em três experimentos e grava lab_atencao.json na mesma pasta.
+Usa só a biblioteca padrão do Python 3.
+A pasta referencia traz a saída obtida na montagem do PDF.

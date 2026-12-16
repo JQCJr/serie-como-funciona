@@ -1,0 +1,4 @@
+clientes | 300 | títulos | 120 | células | 36000
+compras | 3444 | células preenchidas | 3444 (9.6%)
+compras com nota | 2420 | média das notas | 3.47
+compras por cliente | mínimo 3 | mediana 9 | máximo 40

@@ -1,0 +1,12 @@
+sim-pequeno | prompt v4 | teste | 48 casos × 1
+categoria | acertos | taxa
+regra | 18 de 24 | 75%
+catálogo | 12 de 12 | 100%
+inexistente | 6 de 6 | 100%
+fora | 5 de 6 | 83%
+total | 41 de 48 | 85%
+formato | legíveis 48 de 48 | cortadas por max_tokens 0
+tokens por pergunta | entrada 271 | saída 29.4
+custo por 1.000 perguntas | US$ 0.418
+tempo | mediana 605 ms | p95 900 ms
+gravado em resultados/sim-pequeno-v4-teste-tol.jsonl

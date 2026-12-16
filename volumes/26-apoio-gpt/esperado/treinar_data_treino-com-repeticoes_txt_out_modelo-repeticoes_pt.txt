@@ -1,0 +1,10 @@
+tokens de treino 72593 | de validação 2579 | batch 16 x 96
+passo | loss de treino | loss de validação | perplexidade de validação
+1 | 6.244 | 6.245 | 515.5
+250 | 2.810 | 1.373 | 3.9
+500 | 0.435 | 0.780 | 2.2
+750 | 0.272 | 0.709 | 2.0
+1000 | 0.238 | 0.637 | 1.9
+1250 | 0.209 | 0.653 | 1.9
+1500 | 0.191 | 0.657 | 1.9
+gravado | modelo-repeticoes.pt, com os pesos do passo 1000, o de menor loss de validação

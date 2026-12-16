@@ -1,10 +1,10 @@
-# Revisão do volume 25 · Embeddings e recuperação
+# Revisão do volume 25 · Como funciona um LLM?
 
-PDF: `25 - Embeddings e recuperacao.pdf`, 77 páginas. Laboratório: `volumes/25-apoio-busca`, conferência com `python3 conferir.py 25`.
+PDF: `25 - Como funciona um LLM.pdf`, 116 páginas. Laboratório: `volumes/25-apoio-llm`, conferência com `python3 conferir.py 25`.
 
 ## O que conferir
 
-1. As 5 páginas abaixo levam no alto a marca "Conferido em dezembro de 2026". Para cada afirmação listada, diga se ela continua certa na data da revisão e qual fonte o mostra.
+1. As 6 páginas abaixo levam no alto a marca "Conferido em dezembro de 2026". Para cada afirmação listada, diga se ela continua certa na data da revisão e qual fonte o mostra.
 2. As fontes citadas em cada página: o link funciona, a fonte diz o que o volume atribui a ela, e há uma versão mais nova.
 3. O que o volume diz como regra geral e não tem marca, mas que um especialista sabe ter mudado. Esses achados são os mais valiosos.
 4. As saídas do laboratório não precisam de revisão de conteúdo: `conferir.py` já as compara. Uma diferença que ele aponte é um achado.
@@ -13,78 +13,83 @@ As afirmações foram extraídas do texto-fonte por um programa: são as frases 
 
 ## Página 4 · O que foi conferido, e onde
 
-- [ ] Tabela: O quê · Por que é preciso dizer
-    - O acervo · Os 50 chunks foram escritos para este volume. São curtos e limpos. Documentos reais têm tabelas, repetições e erros.
-    - As perguntas · As 36 perguntas e seu gabarito também. Um terço usa as palavras dos documentos, um terço usa outras, um terço pede nomes ou códigos.
-    - O texto de treino dos vetores · Um modelo real aprende vetores em bilhões de palavras. Aqui, 3000 frases são montadas por moldes em que sinônimos ocupam o mesmo lugar. A página indicada no volume mostra os moldes.
 - [ ] Tabela: Condição · Valor
-    - Montagem · Python 3.13, no Linux. Repetida com Python 3.8 a 3.12 e 3.15, no Linux, com saídas iguais.
-    - Pasta extras · com_sklearn.py rodou com scikit-learn 1.9.1. com_sbert.py rodou uma vez, com sentence-transformers 6.3, e sua saída está na página indicada no volume. com_modelo.py rodou uma vez, em um Mac, com o Ollama, e o resultado está na página indicada no volume.
-    - Repetição em um Mac · Repetido em um Mac, com macOS 27 e Python 3.15, em dezembro de 2026: os 34 comandos, já em inglês, deram saídas iguais, incluídos o do scikit-learn e o do modelo real.
-
-## Página 31 · O que um modelo real faz diferente
-
-- [ ] Tabela: Neste volume · Em um modelo de embeddings atual
-    - O texto de treino · 3000 frases de moldes · Bilhões de palavras de texto real
-    - O vetor de uma palavra · Um só, fixo · Um para cada ocorrência, calculado a partir da frase inteira
-    - O vetor de um texto · Média dos vetores das palavras · Saída de uma rede que lê o texto em ordem
-- [ ] Os que dependem da frase chamam-se contextuais [6].
-- [ ] Um trabalho de 2019 adaptou um modelo de linguagem para produzir vetores de frases comparáveis pelo cosseno [9].
-- [ ] Outro, de 2020, treinou um codificador com pares de pergunta e chunk e superou o BM25 em vários conjuntos de perguntas [10].
-- [ ] Um segundo programa, extras/com_modelo.py, pede os vetores a um modelo servido pelo Ollama, pelo endereço /api/embed [18].
-- [ ] Rodou em um Mac, com o Ollama 0.40.22 e o modelo nomic-embed-text, de 768 coordenadas.
-- [ ] Acertou as 12 perguntas com as mesmas palavras, 4 das 14 com outras palavras e 9 das 10 com nome ou código.
-- [ ] O programa enviou os textos sem os prefixos de tarefa que a ficha do modelo exige, e a ficha traz só o inglês como idioma [21].
+    - Montagem · Python 3.13, no Linux. Repetida com Python 3.8 a 3.12 e 3.15, com saídas iguais.
+    - Repetição em um Mac · Repetida em um Mac, com macOS 27 e Python 3.15, em dezembro de 2026, com saída igual.
+    - Fontes · Reabertas em 14 de dezembro de 2026 e comparadas com as frases que as citam.
+- [ ] A saída do laboratório foi obtida no Linux, com Python 3.13, e repetida com Python 3.8 a 3.12 e 3.15. Repetida em um Mac, com macOS 27 e Python 3.15, em dezembro de 2026, com saída igual. Os números das páginas sobre o artigo de 2017 foram conferidos no texto integral do artigo [1].
+- [ ] Em 14 de dezembro de 2026, as fontes foram reabertas e comparadas com as frases que as citam, e da 20 foi lido só um trecho, por uma busca.
+- [ ] Na maioria, foi lido o resumo; os trabalhos 6, 34, 53 e 56 a 59 foram abertos no texto integral.
+- [ ] As dimensões do Llama 3 vêm de cópias públicas do arquivo de configuração, e não do cartão [39].
 
 Fontes citadas nesta página:
 
-- [6] Embeddings. https://web.stanford.edu/~jurafsky/slp3/5.pdf
-- [8] Efficient Estimation of Word Representations in Vector Space. https://arxiv.org/abs/1301.3781
-- [9] Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks. https://arxiv.org/abs/1908.10084
-- [10] Dense Passage Retrieval for Open-Domain Question Answering. https://arxiv.org/abs/2004.04906
-- [18] Generate embeddings. https://docs.ollama.com/api/embed
-- [21] nomic-embed-text-v1.5. https://huggingface.co/nomic-ai/nomic-embed-text-v1.5
+- [1] Attention Is All You Need. https://arxiv.org/abs/1706.03762
+- [39] Llama 3 8B · cartão do modelo. https://huggingface.co/meta-llama/Meta-Llama-3-8B
 
-## Página 33 · Um modelo real, medido
+## Página 38 · Modelos treinados para raciocinar
 
-- [ ] As mesmas 36 perguntas e os mesmos 46 chunks, com os vetores de um modelo treinado em texto real.
-- [ ] Uma rede da família do trabalho citado na página indicada no volume, que transforma frases e parágrafos em vetores de 384 coordenadas e atende 50 idiomas [20].
-- [ ] Nas perguntas feitas com outras palavras, o modelo real acerta 8 de 14.
-- [ ] Os vetores deste volume acertam as 14.
-- [ ] Para “título 014”, traz o aviso e a ficha certos em primeiro e segundo.
-- [ ] Para a pergunta da capa, traz REG-3 em segundo lugar.
-- [ ] A soma com o BM25 acerta 30 das 36, contra 33 da soma da página indicada no volume.
-- [ ] Um modelo pequeno, de uso geral, sem ajuste, em 36 perguntas.
-- [ ] A saída veio de sentence-transformers 6.3 com PyTorch 2.15, no Linux, e não é refeita a cada montagem do PDF.
+- [ ] Desde o fim de 2024, há modelos treinados para isso: aprendem, por tentativa e reward (recompensa), a gastar mais cálculo antes de responder.
+- [ ] É o reinforcement learning do volume 22, com o texto gerado no lugar das jogadas.
+- [ ] Um trabalho de 2025 relata que a capacidade de raciocinar pode ser incentivada só com esse tipo de treino, sem exemplos de raciocínio escritos por pessoas, e que surgem comportamentos como rever o próprio passo e conferir o resultado [51].
+- [ ] Um estudo de 2024 comparou as duas e relata que, em problemas nos quais o modelo menor já tem algum sucesso, o cálculo extra na resposta pode superar um modelo 14 vezes maior, com o mesmo total de operações [52].
+- [ ] O volume 30 mostra duas medições sobre isso.
 
 Fontes citadas nesta página:
 
-- [9] Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks. https://arxiv.org/abs/1908.10084
-- [20] paraphrase-multilingual-MiniLM-L12-v2. https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+- [51] DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning. https://arxiv.org/abs/2501.12948
+- [52] Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters. https://arxiv.org/abs/2408.03314
 
-## Página 63 · Duas perguntas que a busca por chunks não responde
+## Página 45 · Placar público ou prova própria?
 
-- [ ] Um trabalho de 2024 trata esse caso em etapas [23]:
-- [ ] Em perguntas globais sobre coleções da ordem de um milhão de tokens, os autores relatam respostas mais abrangentes e mais variadas que as da busca comum [23].
-- [ ] Tabela: Caminho · Como funciona
-    - Descrever na preparação · O modelo lê cada página como imagem e escreve uma descrição, que é indexada como texto.
-    - Buscar pela imagem · A página é indexada pelo próprio visual, sem extrair texto. Um trabalho de 2024 gera os vetores diretamente da imagem de cada página e relata resultado bem superior ao dos sistemas que primeiro extraem o texto, com preparação mais simples [24].
+- [ ] Um trabalho de 2023 registra que isso faz o modelo parecer melhor que os não contaminados naquela prova, e que a extensão do problema é desconhecida, por ser difícil de medir [50].
+- [ ] O volume 30 mostra quantos casos uma prova precisa ter para distinguir dois candidatos.
 
 Fontes citadas nesta página:
 
-- [23] From Local to Global: A Graph RAG Approach to Query-Focused Summarization. https://arxiv.org/abs/2404.16130
-- [24] ColPali: Efficient Document Retrieval with Vision Language Models. https://arxiv.org/abs/2407.01449
+- [18] Holistic Evaluation of Language Models. https://arxiv.org/abs/2211.09110
+- [50] NLP Evaluation in Trouble: On the Need to Measure LLM Data Contamination for Each Benchmark. https://arxiv.org/abs/2310.18018
 
-## Página 64 · O que não foi executado
+## Página 62 · O que mudou desde 2017, e o que ficou
 
-- [ ] Tabela: O que falta · Como medir
-    - Outros modelos de embeddings · A página indicada no volume mediu um. extras/com_modelo.py repete a medida com um modelo servido pelo Ollama [18].
-    - A resposta redigida · Envie o texto da página indicada no volume a um modelo e confira, pergunta a pergunta, se a fonte citada é do gabarito e se a resposta diz o que o chunk diz.
-    - A recusa do modelo · Use as oito perguntas de fora e as perguntas em que a busca falha. Conte quantas vezes o modelo admite que os chunks não respondem.
+- [ ] O artigo aumenta a learning rate aos poucos nos primeiros 4.000 passos e depois a reduz [1].
+- [ ] Um trabalho de 2020 explicou a necessidade desse warmup (aquecimento): com a normalização depois de cada sublayer, os gradientes perto da saída são grandes no início do treino, e uma taxa alta o desestabiliza.
+- [ ] Com a normalização antes, os gradientes se comportam bem e o warmup pode ser dispensado [47].
+- [ ] Que os senos permitissem lidar com textos mais longos aparece como possibilidade, e não como experimento [1].
 
 Fontes citadas nesta página:
 
-- [18] Generate embeddings. https://docs.ollama.com/api/embed
+- [1] Attention Is All You Need. https://arxiv.org/abs/1706.03762
+- [11] RoFormer: Enhanced Transformer with Rotary Position Embedding. https://arxiv.org/abs/2104.09864
+- [21] Root Mean Square Layer Normalization. https://arxiv.org/abs/1910.07467
+- [47] On Layer Normalization in the Transformer Architecture. https://arxiv.org/abs/2002.04745
+
+## Página 64 · Depois da atenção
+
+- [ ] Tabela: Nome · Ideia · O que os autores relatam
+    - RWKV, 2023 · Uma rede recorrente que pode ser treinada em paralelo, como um Transformer, e usada passo a passo, com cálculo e memória constantes por token. · Modelos de até 14 bilhões de parâmetros, com desempenho no nível de Transformers do mesmo tamanho [62].
+    - Mamba, 2023 · Um modelo de espaço de estados: um resumo do que já foi lido, atualizado a cada token por regras que dependem do próprio token. Sem atenção. · Custo linear no tamanho da sequência, vazão cerca de 5 vezes maior na geração e um modelo de 3 bilhões que supera Transformers do mesmo tamanho [63].
+    - Jamba, 2024 · Um híbrido: layers de atenção intercaladas com layers do Mamba, e mixture of experts em parte delas. · Contexto de até 256 mil tokens, com menos memória que um Transformer comum [64].
+- [ ] A rede recorrente do volume 21 guardava o passado em um vetor de tamanho fixo, e o começo do texto se perdia.
+
+Fontes citadas nesta página:
+
+- [62] RWKV: Reinventing RNNs for the Transformer Era. https://arxiv.org/abs/2305.13048
+- [63] Mamba: Linear-Time Sequence Modeling with Selective State Spaces. https://arxiv.org/abs/2312.00752
+- [64] Jamba: A Hybrid Transformer-Mamba Language Model. https://arxiv.org/abs/2403.19887
+
+## Página 65 · Capacidades que surgem com a escala?
+
+- [ ] Um trabalho de 2022 chamou de emergente a capacidade ausente nos modelos menores e presente nos maiores, que não se prevê prolongando a curva dos menores [65].
+- [ ] Outro, de 2023, respondeu que parte desses saltos vem da medida escolhida: medidas de tudo ou nada produzem degraus, e medidas contínuas mostram melhora gradual [66].
+- [ ] Tabela: Acerto por token · 50% · 70% · 80% · 90% · 95% · 99%
+    - Resposta de 10 tokens toda certa · 0,1% · 2,8% · 10,7% · 34,9% · 59,9% · 90,4%
+- [ ] A segunda linha é a primeira elevada a 10.
+
+Fontes citadas nesta página:
+
+- [65] Emergent Abilities of Large Language Models. https://arxiv.org/abs/2206.07682
+- [66] Are Emergent Abilities of Large Language Models a Mirage?. https://arxiv.org/abs/2304.15004
 
 ## Formulário de achados
 

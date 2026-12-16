@@ -1,0 +1,4 @@
+max_tokens | cortadas | legíveis | acertos
+12 | 48 | 0 de 48 | 0
+24 | 40 | 8 de 48 | 8
+300 | 0 | 46 de 48 | 42

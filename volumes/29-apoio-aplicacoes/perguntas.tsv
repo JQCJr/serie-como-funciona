@@ -1,0 +1,49 @@
+regra	uso	pergunta
+REG-1	dev	A feira abre aos domingos?
+REG-1	teste	Posso ir à feira no domingo?
+REG-2	dev	Quantos exemplares posso reservar?
+REG-2	teste	Qual é o limite de reserva por título?
+REG-3	dev	Até quando posso retirar minha reserva?
+REG-3	teste	Qual é o prazo para buscar o livro reservado?
+REG-4	dev	O que acontece se eu não retirar a reserva?
+REG-4	teste	Esqueci de retirar minha reserva. E agora?
+REG-5	dev	Quais formas de pagamento a feira aceita?
+REG-5	teste	Posso pagar com cartão?
+REG-6	dev	Posso devolver um livro?
+REG-6	teste	Tem devolução de livro já retirado?
+REG-7	dev	O livro veio com defeito. O que faço?
+REG-7	teste	Meu livro tem um erro de impressão. Tem troca?
+REG-8	dev	Estudante tem desconto?
+REG-8	teste	Quanto é o desconto para estudantes?
+REG-9	dev	Quando são as sessões de autógrafos?
+REG-9	teste	Que dia tem autógrafos?
+REG-10	dev	Criança pode entrar sozinha?
+REG-10	teste	Até que horas fica aberto o espaço infantil?
+REG-11	dev	Vocês entregam em casa?
+REG-11	teste	A feira manda o livro para minha casa?
+REG-12	dev	Posso levar meu cachorro?
+REG-12	teste	É permitido entrar com gato?
+REG-13	dev	Que dados o cadastro guarda?
+REG-13	teste	Posso pedir para excluir meus dados?
+REG-14	dev	O livro está esgotado. O que faço?
+REG-14	teste	Tem lista de espera para títulos esgotados?
+FAQ-1	dev	Tem estacionamento?
+FAQ-1	teste	Quantas vagas tem o estacionamento?
+FAQ-2	dev	O pavilhão é acessível?
+FAQ-2	teste	Cadeirante consegue circular na feira?
+FAQ-3	dev	Onde fica a praça de alimentação?
+FAQ-3	teste	Tem lugar para comer na feira?
+FAQ-4	dev	Precisa de ingresso?
+FAQ-4	teste	Tenho que comprar ingresso?
+FAQ-5	dev	Como chego de metrô?
+FAQ-5	teste	Dá para ir de transporte público?
+FAQ-6	dev	Perdi um objeto na feira. Onde procuro?
+FAQ-6	teste	Esqueci meu guarda-chuva. Vocês guardam?
+FAQ-7	dev	Vocês emitem nota fiscal?
+FAQ-7	teste	Perdi a nota fiscal. Consigo outra?
+FAQ-8	dev	Vocês fazem embrulho para presente?
+FAQ-8	teste	Tem papel de presente?
+FAQ-9	dev	Tem internet na feira?
+FAQ-9	teste	A feira tem wi-fi?
+FAQ-10	dev	Onde ficam os banheiros?
+FAQ-10	teste	Onde troco a fralda do bebê?

@@ -1,5 +1,5 @@
 """Solução do problema aberto do bloco E: uma rede em PyTorch contra a árvore do volume 18.
-Usa os dados e o preparo do apoio-ml (volume 18) e o PyTorch do volume 23, só na CPU.
+Usa os dados e o preparo do apoio-ml (volume 18) e o PyTorch do volume 24, só na CPU.
 Uso: python3 mlp.py   (procura ../../volumes/18-apoio-ml; ou python3 mlp.py CAMINHO-DO-APOIO-ML)"""
 import sys
 from pathlib import Path

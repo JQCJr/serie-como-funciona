@@ -1,5 +1,5 @@
 name: Achado de revisão
-description: Para a revisão técnica dos volumes 24 a 29. Os roteiros estão na pasta revisao.
+description: Para a revisão técnica dos volumes do bloco F com páginas datadas. Os roteiros estão na pasta revisao.
 title: "[Revisão] Volume N, página P: "
 labels: ["revisão"]
 body:
@@ -12,12 +12,13 @@ body:
     attributes:
       label: Volume
       options:
-        - "24 · Como funciona um LLM?"
-        - "25 · Embeddings e recuperação"
-        - "26 · Do laboratório ao framework: Hugging Face"
-        - "27 · Agentes de IA na prática"
-        - "28 · Segurança de sistemas de IA"
-        - "29 · Modelos em produção"
+        - "25 · Como funciona um LLM?"
+        - "27 · Embeddings e recuperação"
+        - "28 · Do laboratório ao framework: Hugging Face"
+        - "29 · Aplicações com modelos de linguagem"
+        - "30 · Agentes de IA na prática"
+        - "31 · Segurança de sistemas de IA"
+        - "32 · Modelos em produção"
     validations:
       required: true
   - type: input

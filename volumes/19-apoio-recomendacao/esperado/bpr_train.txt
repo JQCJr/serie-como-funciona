@@ -1,0 +1,8 @@
+época | recall@10 na validação | NDCG@10 na validação
+1 | 0.112 | 0.047
+5 | 0.207 | 0.105
+10 | 0.349 | 0.205
+20 | 0.431 | 0.246
+30 | 0.431 | 0.242
+modelo | recall@10 | NDCG@10 | cobertura do catálogo
+BPR, teste | 0.478 | 0.257 | 102 de 120

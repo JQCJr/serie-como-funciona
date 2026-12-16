@@ -1,0 +1,6 @@
+pares de treino | 132 | regras 72, catálogo 60
+pares de teste | 54 | as regras com outras palavras e outros títulos
+fora da perda | <|pergunta|>|A| fei|ra| a|bre| a|os| do|m|in|gos|?|<|resposta|>
+dentro da perda | A| fei|ra| a|bre| de| segun|da| a| s|á|b|ado|,| d|as| 10|h| à|s| 18|h
+                | .| A|os| do|m|in|gos| n|ão| a|bre| |(|R|E|G|-|1|)|.|<|fim|>
+tokens | 57, dos quais 43 contam

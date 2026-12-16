@@ -1,0 +1,6 @@
+T064 | Chuva e vento | Técnico
+  0.564 | T078 | Ponte e noite | Técnico
+  0.533 | T075 | Porto e cidade | Técnico
+  0.465 | T058 | Chuva e quintal | Infantil
+  0.459 | T080 | Farol e manhã | Técnico
+  0.435 | T040 | Quintal e noite | Ficção

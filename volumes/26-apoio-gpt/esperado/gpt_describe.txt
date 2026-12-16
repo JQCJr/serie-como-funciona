@@ -1,0 +1,8 @@
+parte | parâmetros
+embedding de tokens (também a cabeça) | 32768
+embedding de posições | 6144
+bloco 1: atenção 16640, MLP 33088, normas 256 | 49984
+bloco 2: atenção 16640, MLP 33088, normas 256 | 49984
+bloco 3: atenção 16640, MLP 33088, normas 256 | 49984
+norma final | 128
+total | 188992

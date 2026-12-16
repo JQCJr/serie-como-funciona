@@ -1,0 +1,65 @@
+
+COMO FUNCIONA O Reinforcement learning? — LABORATÓRIO
+Série Como funciona, volume 22
+
+O que é
+Um mundo em grade, um caça-níqueis e os agentes do volume. Tudo roda
+em um computador comum, em poucos segundos, sem rede e sem instalar nada.
+
+Para começar
+1. Extraia o ZIP e abra o Terminal na pasta apoio-reforco.
+2. Execute, um comando por vez. O número à direita é a página do volume.
+
+O problema
+   python3 bandido.py arms                                  9
+   python3 bandido.py compare                               10
+   python3 bandido.py optimistic                            12
+
+Valor, com o mapa
+   python3 corredor.py                                      14
+   python3 corredor.py --gamma 0.5                          15
+   python3 valor.py map                                     16
+   python3 valor.py sweep                                   18
+   python3 valor.py policy                                  19
+   python3 valor.py policy --slip 0.2                       20
+   python3 valor.py policy --gamma 0.5                      21
+
+Sem o mapa
+   python3 qlearning.py steps                               25
+   python3 qlearning.py learn                               27
+   python3 qlearning.py compare                             29
+   python3 qlearning.py cliff                               31
+   python3 qlearning.py learn --slip 0.2                    33
+
+Política direta
+   python3 politica.py learn                                38
+   python3 politica.py learn --baseline                     38
+   python3 politica.py compare                              39
+
+Reforço e modelos de linguagem
+   python3 preferencia.py compare                           48
+   python3 preferencia.py reward                            49
+   python3 preferencia.py policy                            50
+   python3 preferencia.py policy --seed 8                   50
+   python3 preferencia.py reward --bias 0.8                 51
+   python3 preferencia.py policy --bias 0.8                 51
+
+Quando a recompensa engana
+   python3 recompensa.py right                              54
+   python3 recompensa.py skewed                             54
+   python3 recompensa.py fix                                56
+
+Prática
+   python3 conferir.py                                      59
+   python3 corredor.py --cells 5                            60
+   python3 qlearning.py learn --epsilon 0 --episodes 100    60
+
+Convenções
+O estado é um par (linha, coluna), com (0, 0) no canto de cima à
+esquerda. Os sorteios usam o módulo random com semente fixa: a mesma
+semente repete a mesma saída.
+
+Limites do laboratório
+Os mundos têm no máximo 48 casas e os valores ficam em tabelas. Não há
+rede neural. O avaliador de preferencia.py é um sorteio com regras
+fixas, e não uma pessoa. Nenhum modelo de linguagem é treinado aqui.

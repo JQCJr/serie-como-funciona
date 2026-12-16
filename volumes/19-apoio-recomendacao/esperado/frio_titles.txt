@@ -1,0 +1,7 @@
+títulos sem compra no treino | 5 | T007, T036, T050, T100, T103
+vezes em que os vizinhos os recomendaram | 0
+T007 | Poesia | pelo gênero, iria para C010, C148, C113
+T036 | Ficção | pelo gênero, iria para C180, C001, C171
+T050 | Infantil | pelo gênero, iria para C151, C087, C063
+T100 | História | pelo gênero, iria para C014, C051, C101
+T103 | Culinária | pelo gênero, iria para C028, C043, C023

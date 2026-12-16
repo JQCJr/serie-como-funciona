@@ -1,0 +1,4 @@
+texto | Não sei: esse título não está no contexto.
+campos | {"resposta": "Não sei: esse título não está no contexto.", "fonte":
+  null, "valor": null, "sabe": false}
+tokens | 164 de entrada, 12 de saída | 482 ms | end_turn

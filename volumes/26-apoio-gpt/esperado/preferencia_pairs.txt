@@ -1,0 +1,10 @@
+pares | 60 | 30 títulos que existem, 30 que não existem
+pergunta | Quantas páginas tem o título 083?
+  preferida | O título 083, Mar de vento, tem 160 páginas.
+  rejeitada | O catálogo da feira não tem o título 083.
+pergunta | Quantas páginas tem o título 824?
+  preferida | O catálogo da feira não tem o título 824.
+  rejeitada | O título 20, Mar e noite, tem28 páginas.
+pergunta | Quantas páginas tem o título 521?
+  preferida | O catálogo da feira não tem o título 521.
+  rejeitada | O título 221, Casa e quintal, tem 236 páginas.

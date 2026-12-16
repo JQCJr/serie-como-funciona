@@ -1,0 +1,15 @@
+passo | loss | pares em que a preferida subiu mais que a rejeitada
+1 | 0.693 | 0 de 60
+20 | 0.074 | 60 de 60
+40 | 0.007 | 60 de 60
+60 | 0.002 | 60 de 60
+80 | 0.001 | 60 de 60
+100 | 0.001 | 60 de 60
+120 | 0.001 | 60 de 60
+gravado | modelo-dpo-puro.pt
+perguntas | instrução: certas, recusas | preferência: certas, recusas
+catalogo, treino (30) | 29, 0 | 5, 0
+catalogo, teste (30) | 0, 0 | 0, 0
+inexistente, treino (30) | 0, 0 | 0, 0
+inexistente, teste (30) | 0, 0 | 0, 0
+regra, teste (24) | 4, 0 | 3, 0

@@ -1,0 +1,3 @@
+modelo | loss de validação | regras decoradas | fichas com as páginas certas
+modelo-base.pt | 0.642 | 0 de 24 | 1 de 100
+modelo-repeticoes.pt | 0.637 | 23 de 24 | 1 de 100

@@ -1,0 +1,12 @@
+vocabulário | 256 bytes + 253 junções + 3 especiais = 512
+junção 1 | ' ' + 'd' -> ' d'
+junção 2 | ' ' + 'p' -> ' p'
+junção 3 | ' ' + 'e' -> ' e'
+junção 4 | 'o' + 's' -> 'os'
+junção 5 | ' d' + 'e' -> ' de'
+junção 6 | ' ' + 's' -> ' s'
+junção 7 | 'a' + 's' -> 'as'
+junção 8 | '<C3>' + '<A1>' -> 'á'
+junção 100 | 'ar'
+junção 200 | 'tado'
+junção 253 | 'emas'

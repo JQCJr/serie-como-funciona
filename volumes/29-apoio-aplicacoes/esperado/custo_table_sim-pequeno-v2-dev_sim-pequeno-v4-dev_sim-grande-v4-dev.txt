@@ -1,0 +1,4 @@
+resultado | acerto | por 1.000 | por mês, 2000 por dia | mediana | p95
+sim-pequeno-v2-dev | 73% | US$ 0.243 | US$ 14.59 | 465 ms | 767 ms
+sim-pequeno-v4-dev | 88% | US$ 0.415 | US$ 24.90 | 574 ms | 803 ms
+sim-grande-v4-dev | 92% | US$ 1.300 | US$ 78.03 | 1705 ms | 2338 ms

@@ -1,90 +1,90 @@
-# Revisão do volume 27 · Agentes de IA na prática
+# Revisão do volume 27 · Embeddings e recuperação
 
-PDF: `27 - Agentes de IA na pratica.pdf`, 121 páginas. Laboratório: `volumes/27-laboratorio-agentes`, conferência com `python3 conferir.py 27`.
+PDF: `27 - Embeddings e recuperacao.pdf`, 77 páginas. Laboratório: `volumes/27-apoio-busca`, conferência com `python3 conferir.py 27`.
 
 ## O que conferir
 
-1. As 8 páginas abaixo levam no alto a marca "Conferido em dezembro de 2026". Para cada afirmação listada, diga se ela continua certa na data da revisão e qual fonte o mostra.
+1. As 5 páginas abaixo levam no alto a marca "Conferido em dezembro de 2026". Para cada afirmação listada, diga se ela continua certa na data da revisão e qual fonte o mostra.
 2. As fontes citadas em cada página: o link funciona, a fonte diz o que o volume atribui a ela, e há uma versão mais nova.
 3. O que o volume diz como regra geral e não tem marca, mas que um especialista sabe ter mudado. Esses achados são os mais valiosos.
 4. As saídas do laboratório não precisam de revisão de conteúdo: `conferir.py` já as compara. Uma diferença que ele aponte é um achado.
 
 As afirmações foram extraídas do texto-fonte por um programa: são as frases com números, datas ou versões. Uma frase sem número também pode ter envelhecido.
 
-## Página 4 · O que foi executado, e com quê
+## Página 4 · O que foi conferido, e onde
 
-- [ ] Tabela: Seletor · O que é · Executado aqui?
-    - Regras · A função por_regras, com condicionais escritas à mão. Determinística. · Sim. Todas as trilhas das partes II, III, V e VI.
-    - Serviço de ensaio · Um programa do laboratório que imita a API do Ollama e responde com personas programadas. Não é um modelo de linguagem. · Sim. As trilhas e a medição da parte IV.
-    - Modelo de linguagem · Um modelo local servido pelo Ollama, como qwen2.5:3b. · Em um Mac, com qwen2.5:3b, e repetido em outro. Só a tabela da página indicada no volume.
-- [ ] Tabela: Afirmação do guia · Sustentação
-    - O executor recusa propostas fora da tarefa, repetidas ou cedo demais · Executado, com regras e com o serviço de ensaio.
-    - Os adaptadores montam pedidos no formato da documentação do Ollama · Conferido contra a documentação, o serviço de ensaio e o Ollama 0.40.22, que aceitou os dois modos.
-    - Um modelo real varia a ordem das ações e às vezes erra · Medido com um modelo, em dois Macs: página indicada no volume. Para medir o seu: página indicada no volume.
-- [ ] As trilhas com regras e com o serviço de ensaio foram obtidas no Linux, com Python 3.13, e repetidas com Python 3.8 a 3.12 e 3.15. Os 27 comandos conferidos foram repetidos em um Mac, com macOS 27 e Python 3.15, em dezembro de 2026, com saídas iguais, já com os comandos em inglês.
+- [ ] Tabela: O quê · Por que é preciso dizer
+    - O acervo · Os 50 chunks foram escritos para este volume. São curtos e limpos. Documentos reais têm tabelas, repetições e erros.
+    - As perguntas · As 36 perguntas e seu gabarito também. Um terço usa as palavras dos documentos, um terço usa outras, um terço pede nomes ou códigos.
+    - O texto de treino dos vetores · Um modelo real aprende vetores em bilhões de palavras. Aqui, 3000 frases são montadas por moldes em que sinônimos ocupam o mesmo lugar. A página indicada no volume mostra os moldes.
+- [ ] Tabela: Condição · Valor
+    - Montagem · Python 3.13, no Linux. Repetida com Python 3.8 a 3.12 e 3.15, no Linux, com saídas iguais.
+    - Pasta extras · com_sklearn.py rodou com scikit-learn 1.9.1. com_sbert.py rodou uma vez, com sentence-transformers 6.3, e sua saída está na página indicada no volume. com_modelo.py rodou uma vez, em um Mac, com o Ollama, e o resultado está na página indicada no volume.
+    - Repetição em um Mac · Repetido em um Mac, com macOS 27 e Python 3.15, em dezembro de 2026: os 34 comandos, já em inglês, deram saídas iguais, incluídos o do scikit-learn e o do modelo real.
 
-## Página 36 · Rode com um modelo local
+## Página 31 · O que um modelo real faz diferente
 
-- [ ] Se desejar usar o modelo de exemplo abaixo e ele ainda não estiver instalado, ollama pull qwen2.5:3b faz um download e requer espaço em disco.
-- [ ] O adaptador envia um POST para 127.0.0.1:11434/api/chat, solicita uma resposta completa e usa temperatura zero.
-- [ ] O adaptador usa espera de rede de 60 segundos.
-
-## Página 41 · Qual dos dois modos usar?
-
-- [ ] Um nome que o serviço não reconhece recebe HTTP 404, como um modelo não instalado, e o agente termina em erro_motor.
-
-## Página 46 · O que um modelo real fez
-
-- [ ] A medição da página anterior foi feita para este guia em dezembro de 2026: qwen2.5:3b, Ollama 0.40.22, em um Mac com macOS 27.
-- [ ] Tabela: Caso · format, sem a frase final · format, como está · tools
-    - demanda maior · 0/5 · 5/5 · 5/5
-    - no limiar · 0/5 · 5/5 · 5/5
-    - histórico ausente · 5/5 · 0/5 · 5/5
-    - ID ausente · 5/5 · 5/5 · 5/5
-    - estoque zero · 0/5 · 5/5 · 5/5
-    - quantidade exata · 0/5 · 5/5 · 5/5
-    - zero observado · 0/5 · 0/5 · 0/5
-    - Total · 10/35 · 25/35 · 30/35
-- [ ] Com modelo carregado, cada execução levou de 0,3 a 1,6 segundo.
-- [ ] Todas as 40 execuções sem acerto terminaram em sem_progresso.
-
-## Página 75 · Por que equipes de agentes falham
-
-- [ ] Pesquisadores descreveram 14 modos de falha, em três grupos, e publicaram mais de 1.600 execuções anotadas de sete sistemas de vários agentes [13]:
-- [ ] A taxonomia nasceu da leitura de cerca de 150 execuções.
+- [ ] Tabela: Neste volume · Em um modelo de embeddings atual
+    - O texto de treino · 3000 frases de moldes · Bilhões de palavras de texto real
+    - O vetor de uma palavra · Um só, fixo · Um para cada ocorrência, calculado a partir da frase inteira
+    - O vetor de um texto · Média dos vetores das palavras · Saída de uma rede que lê o texto em ordem
+- [ ] Os que dependem da frase chamam-se contextuais [6].
+- [ ] Um trabalho de 2019 adaptou um modelo de linguagem para produzir vetores de frases comparáveis pelo cosseno [9].
+- [ ] Outro, de 2020, treinou um codificador com pares de pergunta e chunk e superou o BM25 em vários conjuntos de perguntas [10].
+- [ ] Um segundo programa, extras/com_modelo.py, pede os vetores a um modelo servido pelo Ollama, pelo endereço /api/embed [18].
+- [ ] Rodou em um Mac, com o Ollama 0.40.22 e o modelo nomic-embed-text, de 768 coordenadas.
+- [ ] Acertou as 12 perguntas com as mesmas palavras, 4 das 14 com outras palavras e 9 das 10 com nome ou código.
+- [ ] O programa enviou os textos sem os prefixos de tarefa que a ficha do modelo exige, e a ficha traz só o inglês como idioma [21].
 
 Fontes citadas nesta página:
 
-- [2] Building effective agents. https://www.anthropic.com/research/building-effective-agents
-- [13] Why Do Multi-Agent LLM Systems Fail?. https://arxiv.org/abs/2503.13657
+- [6] Embeddings. https://web.stanford.edu/~jurafsky/slp3/5.pdf
+- [8] Efficient Estimation of Word Representations in Vector Space. https://arxiv.org/abs/1301.3781
+- [9] Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks. https://arxiv.org/abs/1908.10084
+- [10] Dense Passage Retrieval for Open-Domain Question Answering. https://arxiv.org/abs/2004.04906
+- [18] Generate embeddings. https://docs.ollama.com/api/embed
+- [21] nomic-embed-text-v1.5. https://huggingface.co/nomic-ai/nomic-embed-text-v1.5
 
-## Página 79 · ReAct, ferramentas e MCP
+## Página 33 · Um modelo real, medido
 
-- [ ] O artigo da referência 3, de 2022, propôs intercalar raciocínio e ação em um modelo de linguagem: o modelo escreve o que pensa, propõe uma ação, recebe a observação e repete.
-
-## Página 80 · Harness: o programa em volta do modelo
-
-- [ ] Um texto de engenharia da Anthropic, de 2026, separa um agente em três componentes [11].
-
-Fontes citadas nesta página:
-
-- [11] Scaling Managed Agents: Decoupling the brain from the hands. https://www.anthropic.com/engineering/managed-agents
-
-## Página 81 · O mesmo modelo, outro harness
-
-- [ ] Tabela: Harness · Modelo · Casos certos
-    - Structured output, sem a frase final · qwen2.5:3b · 10 de 35
-    - Structured output, com a frase final · qwen2.5:3b · 25 de 35
-    - Tool calling · qwen2.5:3b · 30 de 35
-- [ ] Uma frase na instrução e a troca do modo de pedir levaram o mesmo modelo de 10 para 30 acertos.
-- [ ] Um projeto público de avaliação de modelos de linguagem leva a palavra no nome, e reúne mais de 60 conjuntos de teste acadêmicos [12].
-- [ ] Com o modelo seguinte, o comportamento sumiu, e os reinícios viraram peso morto [11].
-- [ ] Existe porque o qwen2.5:3b não concluía sem ela.
+- [ ] As mesmas 36 perguntas e os mesmos 46 chunks, com os vetores de um modelo treinado em texto real.
+- [ ] Uma rede da família do trabalho citado na página indicada no volume, que transforma frases e parágrafos em vetores de 384 coordenadas e atende 50 idiomas [20].
+- [ ] Nas perguntas feitas com outras palavras, o modelo real acerta 8 de 14.
+- [ ] Os vetores deste volume acertam as 14.
+- [ ] Para “título 014”, traz o aviso e a ficha certos em primeiro e segundo.
+- [ ] Para a pergunta da capa, traz REG-3 em segundo lugar.
+- [ ] A soma com o BM25 acerta 30 das 36, contra 33 da soma da página indicada no volume.
+- [ ] Um modelo pequeno, de uso geral, sem ajuste, em 36 perguntas.
+- [ ] A saída veio de sentence-transformers 6.3 com PyTorch 2.15, no Linux, e não é refeita a cada montagem do PDF.
 
 Fontes citadas nesta página:
 
-- [11] Scaling Managed Agents: Decoupling the brain from the hands. https://www.anthropic.com/engineering/managed-agents
-- [12] Language Model Evaluation Harness. https://github.com/EleutherAI/lm-evaluation-harness
+- [9] Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks. https://arxiv.org/abs/1908.10084
+- [20] paraphrase-multilingual-MiniLM-L12-v2. https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+
+## Página 63 · Duas perguntas que a busca por chunks não responde
+
+- [ ] Um trabalho de 2024 trata esse caso em etapas [23]:
+- [ ] Em perguntas globais sobre coleções da ordem de um milhão de tokens, os autores relatam respostas mais abrangentes e mais variadas que as da busca comum [23].
+- [ ] Tabela: Caminho · Como funciona
+    - Descrever na preparação · O modelo lê cada página como imagem e escreve uma descrição, que é indexada como texto.
+    - Buscar pela imagem · A página é indexada pelo próprio visual, sem extrair texto. Um trabalho de 2024 gera os vetores diretamente da imagem de cada página e relata resultado bem superior ao dos sistemas que primeiro extraem o texto, com preparação mais simples [24].
+
+Fontes citadas nesta página:
+
+- [23] From Local to Global: A Graph RAG Approach to Query-Focused Summarization. https://arxiv.org/abs/2404.16130
+- [24] ColPali: Efficient Document Retrieval with Vision Language Models. https://arxiv.org/abs/2407.01449
+
+## Página 64 · O que não foi executado
+
+- [ ] Tabela: O que falta · Como medir
+    - Outros modelos de embeddings · A página indicada no volume mediu um. extras/com_modelo.py repete a medida com um modelo servido pelo Ollama [18].
+    - A resposta redigida · Envie o texto da página indicada no volume a um modelo e confira, pergunta a pergunta, se a fonte citada é do gabarito e se a resposta diz o que o chunk diz.
+    - A recusa do modelo · Use as oito perguntas de fora e as perguntas em que a busca falha. Conte quantas vezes o modelo admite que os chunks não respondem.
+
+Fontes citadas nesta página:
+
+- [18] Generate embeddings. https://docs.ollama.com/api/embed
 
 ## Formulário de achados
 

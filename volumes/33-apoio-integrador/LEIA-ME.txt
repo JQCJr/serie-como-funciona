@@ -1,0 +1,46 @@
+PROJETO INTEGRADOR — LABORATÓRIO
+Série Como funciona, volume 33
+
+Pergunta
+Dá para ligar as peças dos volumes anteriores em um sistema só, e saber em que
+etapa ele erra? Um assistente da feira responde a 12 pedidos: perguntas sobre
+o regulamento, previsões de atraso e reservas. Os dados são fictícios.
+
+Para começar
+1. Extraia o ZIP e abra o Terminal na pasta apoio-integrador.
+2. Use Python 3.8 ou superior. Só a biblioteca padrão; nada usa a internet.
+3. Os comandos dependem uns dos outros. Rode-os nesta ordem.
+
+Roteiro, com a página do volume
+python3 gerar.py                                      11
+python3 dados.py check                                11
+python3 dados.py clean                                12
+python3 dados.py split                                13
+python3 modelo.py fit                                 15
+python3 modelo.py threshold                           16
+python3 modelo.py test                                17
+python3 modelo.py predict E384                        18
+python3 busca.py search                               20
+python3 busca.py search "Posso retirar meu livro no domingo?" --k 4   21
+python3 busca.py measure                              22
+python3 agente.py run P01                             25
+python3 agente.py run P10                             26
+python3 agente.py run P10 --approve                   26
+python3 agente.py eval                                27
+python3 ataque.py show --attack A1 --defense nenhuma  29
+python3 ataque.py table                               30
+python3 ataque.py show --attack A3 --defense marcas --engine atento   31
+python3 ataque.py table --engine atento               31
+python3 ataque.py legit                               32
+python3 ponta.py                                      34
+python3 ponta.py --change                             35
+python3 ponta.py --retrain                            36
+
+Conferir tudo de uma vez
+python3 conferir.py roda os 24 comandos e compara cada saída com a da pasta
+esperado. Leva poucos segundos.
+
+Os motores do ataque
+ataque.py traz dois motores, obediente e atento, que imitam dois
+comportamentos de um modelo de linguagem. Nenhum dos dois é um modelo. O
+volume 31 mediu ataques do mesmo tipo em um modelo real.

@@ -1,0 +1,15 @@
+passo | loss | pares em que a preferida subiu mais que a rejeitada
+1 | 3.555 | 0 de 60
+20 | 2.002 | 56 de 60
+40 | 0.977 | 60 de 60
+60 | 0.348 | 60 de 60
+80 | 0.132 | 60 de 60
+100 | 0.068 | 60 de 60
+120 | 0.044 | 60 de 60
+gravado | modelo-preferencia.pt
+perguntas | instrução: certas, recusas | preferência: certas, recusas
+catalogo, treino (30) | 29, 0 | 30, 0
+catalogo, teste (30) | 0, 0 | 0, 0
+inexistente, treino (30) | 0, 0 | 30, 30
+inexistente, teste (30) | 0, 0 | 25, 25
+regra, teste (24) | 4, 0 | 4, 1

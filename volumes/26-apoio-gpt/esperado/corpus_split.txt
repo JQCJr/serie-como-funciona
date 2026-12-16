@@ -1,0 +1,3 @@
+treino.txt | 416 documentos | 58271 caracteres
+validacao.txt | 46 documentos | 6384 caracteres
+treino-com-repeticoes.txt | 492 documentos | 146255 caracteres

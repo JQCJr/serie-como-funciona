@@ -1,0 +1,8 @@
+Contexto:
+[T412] Vento e porto | Técnico | 368 páginas | R$ 112,90 | 6 em estoque
+[REG-14] Lista de espera: Quando um título está esgotado, a pessoa pode
+  entrar na lista de espera e é avisada por e-mail quando houver reposição.
+[REG-2] Reservas: Cada pessoa pode reservar até dois exemplares por título.
+  A reserva pode ser feita na banca ou pelo site.
+
+Pergunta: Quanto custa o título 412?

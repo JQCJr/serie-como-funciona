@@ -1,0 +1,4 @@
+treino | 2980 compras
+validação | 232 clientes, a penúltima compra de cada um
+teste | 232 clientes, a última compra de cada um
+títulos do teste que nunca aparecem no treino | 0

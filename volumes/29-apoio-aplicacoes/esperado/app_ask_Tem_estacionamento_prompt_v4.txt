@@ -1,0 +1,5 @@
+texto | {"resposta": "O pavilhão tem estacionamento pago, com duzentas
+  vagas.", "fonte": "FAQ-1", "valor": null, "sabe": true}
+campos | {"resposta": "O pavilhão tem estacionamento pago, com duzentas
+  vagas.", "fonte": "FAQ-1", "valor": null, "sabe": true}
+tokens | 265 de entrada, 30 de saída | 518 ms | end_turn
