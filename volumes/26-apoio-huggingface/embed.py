@@ -38,7 +38,7 @@ def junta():
               'Os livros reservados podem ser retirados na banca até sexta-feira.',
               'A feira não faz entrega em domicílio.']
     lote = v.tok(frases, padding=True, return_tensors='pt')
-    print('tokens por frase:', lote['attention_mask'].sum(dim=1).tolist(), '| o lote foi completado até', lote['input_ids'].shape[1])
+    print('tokens por frase:', lote['attention_mask'].sum(dim=1).tolist(), '| o batch foi completado até', lote['input_ids'].shape[1])
     with torch.no_grad():
         print('last_hidden_state:', tuple(v.modelo(**lote).last_hidden_state.shape), '| um vetor por token')
     e = v(frases)
@@ -46,7 +46,7 @@ def junta():
     s = e @ e.T
     print(f'cosseno, pergunta e retirada: {s[0, 1]:.4f} | pergunta e entrega: {s[0, 2]:.4f}')
     sozinha = v([frases[0]])
-    print(f'a pergunta sozinha e dentro do lote: diferença máxima {(sozinha[0] - e[0]).abs().max().item():.1e}')
+    print(f'a pergunta sozinha e dentro do batch: diferença máxima {(sozinha[0] - e[0]).abs().max().item():.1e}')
 
 
 def mede(dispositivo='cpu'):

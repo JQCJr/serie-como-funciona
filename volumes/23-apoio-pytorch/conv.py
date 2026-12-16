@@ -30,7 +30,7 @@ def mesmo_filtro():
     print('maior diferença em relação a convolucao.py:', dif)
     camada = nn.Conv2d(1, 16, 3, padding=1)
     print('nn.Conv2d(1, 16, 3, padding=1): weight', tuple(camada.weight.shape), '| bias', tuple(camada.bias.shape))
-    print('a mesma camada aplicada à imagem 8 × 8:', tuple(camada(x).shape))
+    print('a mesma layer aplicada à imagem 8 × 8:', tuple(camada(x).shape))
 
 
 class Convolucional(nn.Module):

@@ -1,5 +1,5 @@
-h = relu(w·x + b) = 0.50 | perda = (h − alvo)² = 2.25
-o grafo, lido da perda para trás:
+h = relu(w·x + b) = 0.50 | loss = (h − alvo)² = 2.25
+o grafo, lido da loss para trás:
     PowBackward0
         SubBackward0
             ReluBackward0
@@ -8,4 +8,4 @@ o grafo, lido da perda para trás:
                         AccumulateGrad -> guarda em w.grad
                     AccumulateGrad -> guarda em b.grad
 w.grad = -9.00 | b.grad = -3.00 | x.grad = None
-à mão: d perda/d w = 2·(h − alvo)·x = -9.00
+à mão: d loss/d w = 2·(h − alvo)·x = -9.00

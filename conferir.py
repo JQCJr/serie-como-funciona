@@ -170,6 +170,10 @@ def conferir(n, pasta, verboso):
 
 
 def main():
+    try:
+        sys.stdout.reconfigure(line_buffering=True)
+    except AttributeError:
+        pass
     v = volumes()
     if len(sys.argv) < 2 or sys.argv[1] == "lista":
         for n, p in v.items():

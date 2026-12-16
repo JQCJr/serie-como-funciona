@@ -53,12 +53,12 @@ def grafo():
     NOMES.update({id(w): 'w', id(b): 'b'})
     h = torch.relu(w * x + b)
     perda = (h - alvo) ** 2
-    print(f'h = relu(w·x + b) = {h.item():.2f} | perda = (h − alvo)² = {perda.item():.2f}')
-    print('o grafo, lido da perda para trás:')
+    print(f'h = relu(w·x + b) = {h.item():.2f} | loss = (h − alvo)² = {perda.item():.2f}')
+    print('o grafo, lido da loss para trás:')
     caminho(perda.grad_fn, 1)
     perda.backward()
     print(f'w.grad = {w.grad.item():.2f} | b.grad = {b.grad.item():.2f} | x.grad = {x.grad}')
-    print(f'à mão: d perda/d w = 2·(h − alvo)·x = {2 * (h.item() - 2.0) * 3.0:.2f}')
+    print(f'à mão: d loss/d w = 2·(h − alvo)·x = {2 * (h.item() - 2.0) * 3.0:.2f}')
 
 
 def acumula():

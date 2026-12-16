@@ -1,4 +1,4 @@
-"""Carga sobre o serviço: latência por percentil e vazão, com e sem lotes.
+"""Carga sobre o serviço: latência por percentil e vazão, com e sem batches.
 
 Uso: python3 carga.py [--clients K] [--requests N] [--batch]
      python3 carga.py compare
@@ -82,11 +82,11 @@ def linha(nome, r):
 
 def compara(pedidos=240):
     print(f'{pedidos} pedidos por linha | tempos em ms | vazão em pedidos por segundo')
-    print('clientes, forma | pedidos | p50 | p95 | p99 | vazão | lote médio')
+    print('clientes, forma | pedidos | p50 | p95 | p99 | vazão | batch médio')
     for clientes in (1, 4, 16):
         for em_lotes in (False, True):
             r = medir(clientes, pedidos, em_lotes)
-            print(linha(f"{clientes}, {'em lotes' if em_lotes else 'um por vez'}", r))
+            print(linha(f"{clientes}, {'em batches' if em_lotes else 'um por vez'}", r))
 
 
 def main():
@@ -100,8 +100,8 @@ def main():
         compara(opt.pedidos)
         return
     r = medir(opt.clientes, opt.pedidos, opt.lotes)
-    print('clientes, forma | pedidos | p50 | p95 | p99 | vazão | lote médio')
-    print(linha(f"{opt.clientes}, {'em lotes' if opt.lotes else 'um por vez'}", r))
+    print('clientes, forma | pedidos | p50 | p95 | p99 | vazão | batch médio')
+    print(linha(f"{opt.clientes}, {'em batches' if opt.lotes else 'um por vez'}", r))
 
 
 if __name__ == '__main__':

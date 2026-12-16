@@ -1,4 +1,4 @@
-"""Quantos textos por segundo o MiniLM transforma em vetores, conforme o tamanho do lote.
+"""Quantos textos por segundo o MiniLM transforma em vetores, conforme o tamanho do batch.
 
 Uso: python3 lote.py [--device cpu|mps]
 """
@@ -20,7 +20,7 @@ def main():
     textos = ([t for t, _ in dados['treino'] + dados['teste']] * 4)[:256]
     v(textos[:8])                                          # aquece
     print(f'{len(textos)} textos curtos | dispositivo {d}')
-    print('lote | chamadas | tempo, ms | textos por segundo')
+    print('batch | chamadas | tempo, ms | textos por segundo')
     for lote in (1, 4, 16, 64, 256):
         comum.esperar(d)
         t0 = time.perf_counter()
