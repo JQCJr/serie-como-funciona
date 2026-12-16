@@ -6,7 +6,7 @@ Laboratórios, conferência e histórico de versões da **Série Como funciona**
 
 Cada volume é um PDF com o laboratório anexado. Este repositório guarda os mesmos laboratórios, um por pasta, para quem não consegue abrir o anexo e para registrar as correções.
 
-**Para ler no navegador:** https://jqcjr.github.io/serie-como-funciona/, com o texto dos 37 volumes e do Volume 0, uma busca e os PDFs para baixar. Os arquivos do site estão na pasta [`docs`](docs).
+**Para ler no navegador:** https://jqcjr.github.io/serie-como-funciona/, com o texto dos 37 volumes e do Volume 0, uma busca, um botão para copiar cada quadro de código e os PDFs e os laboratórios para baixar. Os arquivos do site estão na pasta [`docs`](docs).
 
 ## Como usar
 
@@ -120,7 +120,7 @@ A série foi escrita para o Mac. O que muda no Linux está em [`LINUX.md`](LINUX
 
 - Um erro se relata nas [Issues](https://github.com/JQCJr/serie-como-funciona/issues/new/choose), com o modelo **Relato de erro**.
 
-## Versões e errata
+## Versões e histórico
 
 - [`VERSOES.md`](VERSOES.md): em que versões cada laboratório foi conferido.
 - [`HISTORICO.md`](HISTORICO.md): a versão atual de cada volume e o que mudou em cada versão.

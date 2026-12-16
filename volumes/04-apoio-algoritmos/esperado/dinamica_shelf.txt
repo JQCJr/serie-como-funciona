@@ -1,0 +1,13 @@
+vitrine | 100 cm | os títulos vão de frente, de 12 a 24 cm cada
+candidatos | método | combinações ou casas | vendas dos escolhidos
+16 | todos os subconjuntos | 65536 | 3837
+16 | tabela | 1616 | 3837
+16 | guloso, vendas por cm | — | 3734
+200 | tabela | 20200 | 10919
+200 | guloso, vendas por cm | — | 10100
+escolhidos entre os 16:
+  Lua, areia e papel | 13 cm | 824 vendas
+  Café, tempo e sertão | 24 cm | 638 vendas
+  Areia, nuvem e carta | 21 cm | 786 vendas
+  Areia, campo e fogo | 21 cm | 623 vendas
+  Casa, papel e areia | 13 cm | 966 vendas

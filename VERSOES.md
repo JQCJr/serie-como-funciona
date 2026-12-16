@@ -6,9 +6,9 @@ Os laboratórios foram executados na montagem dos PDFs, no Linux, com Python 3.1
 |---|---|---|---|---|
 | 1 | Terminal no Mac | 16 de dezembro de 2026 | — | 53 |
 | 2 | Python do zero | 16 de dezembro de 2026 | 3.15 no Mac | 79 |
-| 3 | Python intermediário | 16 de dezembro de 2026 | 3.10 ou superior; 3.15 no Mac | 76 |
+| 3 | Python intermediário | 16 de dezembro de 2026 | 3.10 ou superior; 3.15 no Mac | 76; aula 33 não repetida |
 | 4 | Algoritmos e estruturas de dados | 16 de dezembro de 2026 | 3.13 na montagem | ainda não repetido |
-| 5 | Git | 16 de dezembro de 2026 | 3.15 no Mac | 70 |
+| 5 | Git | 16 de dezembro de 2026 | 3.15 no Mac | 70; página do stash não repetida |
 | 6 | Como funciona um computador? | 16 de dezembro de 2026 | 3.15 no Mac | laboratório inteiro |
 | 7 | Eletrônica básica para IA | 16 de dezembro de 2026 | 3.15 no Mac | 17 |
 | 8 | Como funcionam a CPU e a GPU? | 16 de dezembro de 2026 | 3.15 no Mac | laboratório inteiro |

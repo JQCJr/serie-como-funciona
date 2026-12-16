@@ -1,0 +1,8 @@
+soma([230, 105, 41])
+  soma([105, 41])
+    soma([41])
+      soma([]) → 0, caso-base
+    ← 41
+  ← 146
+← 376
+resultado | 376

@@ -1,0 +1,5 @@
+valor | maneiras | chamadas sem memória | chamadas com memória | casas da tabela
+20 reais | 33 | 164 | 41 | 21
+40 reais | 4646 | 21439 | 101 | 41
+60 reais | 595641 | 2762084 | 161 | 61
+100 reais | 9898980705 | — | — | 101

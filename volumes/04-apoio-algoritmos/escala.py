@@ -1,4 +1,4 @@
-"""Parte VIII. Do custo ao modelo: a conta da atenção e a busca por vizinhos
+"""Parte IX. Do custo ao modelo: a conta da atenção e a busca por vizinhos
 com e sem índice.
 
 Uso:

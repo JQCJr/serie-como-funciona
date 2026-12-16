@@ -1,0 +1,7 @@
+appends | regra | trocas de bloco | itens copiados | cópias por append
+1000 | um lugar a mais | 1000 | 499500 | 499.50
+1000 | o dobro | 11 | 1023 | 1.02
+1000 | a regra do CPython | 28 | 7556 | 7.56
+20000 | um lugar a mais | 20000 | 199990000 | 9999.50
+20000 | o dobro | 16 | 32767 | 1.64
+20000 | a regra do CPython | 53 | 170688 | 8.53

@@ -17,11 +17,14 @@ AQUI = Path(__file__).resolve().parent
 COMANDOS = [linha.strip() for linha in """
 catalogo.py
 custo.py grow
+custo.py append
 busca.py linear L75870
 busca.py linear L71630
 busca.py binary L71630
 busca.py missing
 busca.py range 30 35
+recursao.py trace
+recursao.py depth
 ordenar.py compare
 ordenar.py keys
 ordenar.py bound
@@ -40,6 +43,8 @@ arvores.py index chuva farol
 arvores.py edit "Chuva, vneto e farol"
 grafos.py bfs
 grafos.py dijkstra
+dinamica.py ways
+dinamica.py shelf
 escala.py attention
 escala.py knn
 """.strip().split('\n')]

@@ -61,3 +61,9 @@ Quando um volume entra no meio da série, os números dos seguintes mudam, e a v
 - Volume 21, Como funciona um sistema de recomendação: uma página com os vizinhos do volume no goodbooks-10k, 6 milhões de notas reais.
 - Série renumerada para 37 volumes, com dois volumes novos: Séries temporais e previsão, no bloco E, e Percepção aplicada: imagem e som, no bloco F.
 - Séries temporais e previsão e Embeddings e recuperação: nota sobre o feriado municipal de 11 de junho de 2026 nos avisos da feira.
+- Volume 4, Algoritmos e estruturas de dados: recursão e pilha de chamadas antes da intercalação, custo amortizado e parte VIII nova, Programação dinâmica. A tabela de pré-requisitos deixa de atribuir a recursão ao volume 3, que não a ensina.
+- Volume 3, Python intermediário: aula 33, depuração com breakpoint() e pdb.
+- Volume 5, Git: git stash, que antes ficava entre os comandos não ensinados.
+- Volumes 8 e 9: a explicação de bits do volume 6 vira um quadro de retomada.
+- Volume 9: o glossário levava Falso compartilhamento para a página errada. Volume 16: Confundimento, uma página adiante da definição.
+- Todos os volumes: a abertura citava a errata, que deixou de existir; passa a citar o histórico. No site, cada quadro de código tem um botão Copiar, e cada volume, o laboratório para baixar.

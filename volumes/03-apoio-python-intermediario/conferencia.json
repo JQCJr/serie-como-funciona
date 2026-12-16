@@ -1195,6 +1195,53 @@
    ]
   },
   {
+   "pagina": "d33",
+   "cmd": "python3 aulas/33_depurar.py",
+   "novo": true,
+   "cwd": null,
+   "stdin": "p descricao, valor|c|p descricao, valor|n|p total|c|c",
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": true,
+   "code": 0,
+   "esperado": [
+    "(Pdb) p descricao, valor",
+    "('café', '4,50')",
+    "(Pdb) c",
+    "(Pdb) p descricao, valor",
+    "('pão', '12')",
+    "(Pdb) n",
+    "-> total += int(valor.replace(\",\", \"\"))",
+    "(Pdb) p total",
+    "450",
+    "(Pdb) c",
+    "total em centavos: 982"
+   ]
+  },
+  {
+   "pagina": "d33s",
+   "cmd": "python3 solucoes/33_depurar.py",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "4,50 -> 450",
+    "12 -> 1200",
+    "5,2 -> 520",
+    "total em centavos: 2170"
+   ]
+  },
+  {
    "pagina": "b049",
    "cmd": "python3 -m extrato dados/compras.json",
    "novo": true,

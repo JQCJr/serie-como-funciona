@@ -48,6 +48,29 @@
    ]
   },
   {
+   "pagina": "b04",
+   "cmd": "python3 custo.py append",
+   "novo": false,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "appends | regra | trocas de bloco | itens copiados | cópias por append",
+    "1000 | um lugar a mais | 1000 | 499500 | 499.50",
+    "1000 | o dobro | 11 | 1023 | 1.02",
+    "1000 | a regra do CPython | 28 | 7556 | 7.56",
+    "20000 | um lugar a mais | 20000 | 199990000 | 9999.50",
+    "20000 | o dobro | 16 | 32767 | 1.64",
+    "20000 | a regra do CPython | 53 | 170688 | 8.53"
+   ]
+  },
+  {
    "pagina": "c01",
    "cmd": "python3 busca.py linear L71630",
    "novo": false,
@@ -101,6 +124,53 @@
     "linear | 10069.0 | 20000.0",
     "binária | 13.4 | 14.4",
     "títulos | 20000 | log2 de 20000 | 14.29"
+   ]
+  },
+  {
+   "pagina": "c04a",
+   "cmd": "python3 recursao.py trace",
+   "novo": false,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "soma([230, 105, 41])",
+    "  soma([105, 41])",
+    "    soma([41])",
+    "      soma([]) → 0, caso-base",
+    "    ← 41",
+    "  ← 146",
+    "← 376",
+    "resultado | 376"
+   ]
+  },
+  {
+   "pagina": "c04b",
+   "cmd": "python3 recursao.py depth",
+   "novo": false,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "intercalação | chamadas ao todo | abertas ao mesmo tempo, no máximo",
+    "8 títulos | 15 | 4",
+    "1000 títulos | 1999 | 11",
+    "20000 títulos | 39999 | 16",
+    "limite de chamadas abertas do Python | 1000",
+    "soma recursiva de 500 itens | 501 chamadas abertas | ok",
+    "soma recursiva de 5000 itens | 5001 chamadas abertas | RecursionError"
    ]
   },
   {
@@ -503,6 +573,56 @@
    ]
   },
   {
+   "pagina": "i01",
+   "cmd": "python3 dinamica.py ways",
+   "novo": false,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "valor | maneiras | chamadas sem memória | chamadas com memória | casas da tabela",
+    "20 reais | 33 | 164 | 41 | 21",
+    "40 reais | 4646 | 21439 | 101 | 41",
+    "60 reais | 595641 | 2762084 | 161 | 61",
+    "100 reais | 9898980705 | — | — | 101"
+   ]
+  },
+  {
+   "pagina": "i03",
+   "cmd": "python3 dinamica.py shelf",
+   "novo": false,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "vitrine | 100 cm | os títulos vão de frente, de 12 a 24 cm cada",
+    "candidatos | método | combinações ou casas | vendas dos escolhidos",
+    "16 | todos os subconjuntos | 65536 | 3837",
+    "16 | tabela | 1616 | 3837",
+    "16 | guloso, vendas por cm | — | 3734",
+    "200 | tabela | 20200 | 10919",
+    "200 | guloso, vendas por cm | — | 10100",
+    "escolhidos entre os 16:",
+    "  Lua, areia e papel | 13 cm | 824 vendas",
+    "  Café, tempo e sertão | 24 cm | 638 vendas",
+    "  Areia, nuvem e carta | 21 cm | 786 vendas",
+    "  Areia, campo e fogo | 21 cm | 623 vendas",
+    "  Casa, papel e areia | 13 cm | 966 vendas"
+   ]
+  },
+  {
    "pagina": "h01",
    "cmd": "python3 escala.py attention",
    "novo": false,
@@ -561,7 +681,7 @@
    "err": false,
    "outonly": false,
    "tail": null,
-   "head": "29",
+   "head": "34",
    "lines": null,
    "has": false,
    "code": 0,
@@ -569,11 +689,14 @@
     "Python 3.13.18",
     "igual      python3 catalogo.py",
     "igual      python3 custo.py grow",
+    "igual      python3 custo.py append",
     "igual      python3 busca.py linear L75870",
     "igual      python3 busca.py linear L71630",
     "igual      python3 busca.py binary L71630",
     "igual      python3 busca.py missing",
     "igual      python3 busca.py range 30 35",
+    "igual      python3 recursao.py trace",
+    "igual      python3 recursao.py depth",
     "igual      python3 ordenar.py compare",
     "igual      python3 ordenar.py keys",
     "igual      python3 ordenar.py bound",
@@ -592,9 +715,11 @@
     "igual      python3 arvores.py edit \"Chuva, vneto e farol\"",
     "igual      python3 grafos.py bfs",
     "igual      python3 grafos.py dijkstra",
+    "igual      python3 dinamica.py ways",
+    "igual      python3 dinamica.py shelf",
     "igual      python3 escala.py attention",
     "igual      python3 escala.py knn",
-    "comandos: 27 | iguais 27 | diferentes 0"
+    "comandos: 32 | iguais 32 | diferentes 0"
    ],
    "maquina": true
   }

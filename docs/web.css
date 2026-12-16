@@ -14,6 +14,9 @@
   section.page .dt { display: block; text-align: right; margin: -8px 0 10px; }
   section.page main svg, section.page main img { max-width: 100%; height: auto; }
   section.page pre { overflow-x: auto; }
+  button.copiar { float: right; margin: 0 0 4px 8px; padding: 2px 10px; border: 1px solid var(--g); border-radius: 3px;
+    background: #fff; color: var(--g); font: 600 12px/1.4 "Sans", sans-serif; cursor: pointer; }
+  button.copiar:hover, button.copiar:focus { background: var(--g); color: #fff; }
   section.page main { overflow-x: auto; }
   section.part main { padding-top: 40px; }
   section.part p.lead, section.part .niv { width: auto; }
@@ -28,4 +31,4 @@
   section.page.cover { margin: 0 auto; }
   nav.web { padding: 8px 12px; font-size: 13px; }
 }
-@media print { nav.web, footer.web { display: none; } }
+@media print { nav.web, footer.web, button.copiar { display: none; } }

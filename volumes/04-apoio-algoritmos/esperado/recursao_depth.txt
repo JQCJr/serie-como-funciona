@@ -1,0 +1,7 @@
+intercalação | chamadas ao todo | abertas ao mesmo tempo, no máximo
+8 títulos | 15 | 4
+1000 títulos | 1999 | 11
+20000 títulos | 39999 | 16
+limite de chamadas abertas do Python | 1000
+soma recursiva de 500 itens | 501 chamadas abertas | ok
+soma recursiva de 5000 itens | 5001 chamadas abertas | RecursionError
