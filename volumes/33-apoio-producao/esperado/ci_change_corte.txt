@@ -1,0 +1,7 @@
+mudança proposta em embed.py: corta cada mensagem em 8 tokens, para responder mais rápido
+passo 1 | requisitos fixados | ok     | 6 bibliotecas com versão exata
+passo 2 | testes do serviço  | ok     | testes: 7 | passaram 7 | falharam 0
+passo 3 | testes do modelo   | FALHOU | testes: 3 | passaram 2 | falharam 1
+   FALHOU modelo  | acerto no teste
+   AssertionError: acerto 86.7%, abaixo do mínimo de 90%
+esteira parada no passo 3: a mudança não vai para produção

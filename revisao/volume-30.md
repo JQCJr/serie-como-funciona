@@ -1,90 +1,81 @@
-# Revisão do volume 30 · Agentes de IA na prática
+# Revisão do volume 30 · Aplicações com modelos de linguagem
 
-PDF: `30 - Agentes de IA na pratica.pdf`, 121 páginas. Laboratório: `volumes/30-laboratorio-agentes`, conferência com `python3 conferir.py 30`.
+PDF: `30 - Aplicacoes com modelos de linguagem.pdf`, 50 páginas. Laboratório: `volumes/30-apoio-aplicacoes`, conferência com `python3 conferir.py 30`.
 
 ## O que conferir
 
-1. As 8 páginas abaixo levam no alto a marca "Conferido em dezembro de 2026". Para cada afirmação listada, diga se ela continua certa na data da revisão e qual fonte o mostra.
+1. As 5 páginas abaixo levam no alto a marca "Conferido em dezembro de 2026". Para cada afirmação listada, diga se ela continua certa na data da revisão e qual fonte o mostra.
 2. As fontes citadas em cada página: o link funciona, a fonte diz o que o volume atribui a ela, e há uma versão mais nova.
 3. O que o volume diz como regra geral e não tem marca, mas que um especialista sabe ter mudado. Esses achados são os mais valiosos.
 4. As saídas do laboratório não precisam de revisão de conteúdo: `conferir.py` já as compara. Uma diferença que ele aponte é um achado.
 
 As afirmações foram extraídas do texto-fonte por um programa: são as frases com números, datas ou versões. Uma frase sem número também pode ter envelhecido.
 
-## Página 4 · O que foi executado, e com quê
+## Página 4 · O que este volume é, e o que não é
 
-- [ ] Tabela: Seletor · O que é · Executado aqui?
-    - Regras · A função por_regras, com condicionais escritas à mão. Determinística. · Sim. Todas as trilhas das partes II, III, V e VI.
-    - Serviço de ensaio · Um programa do laboratório que imita a API do Ollama e responde com personas programadas. Não é um modelo de linguagem. · Sim. As trilhas e a medição da parte IV.
-    - Modelo de linguagem · Um modelo local servido pelo Ollama, como qwen2.5:3b. · Em um Mac, com qwen2.5:3b, e repetido em outro. Só a tabela da página indicada no volume.
-- [ ] Tabela: Afirmação do guia · Sustentação
-    - O executor recusa propostas fora da tarefa, repetidas ou cedo demais · Executado, com regras e com o serviço de ensaio.
-    - Os adaptadores montam pedidos no formato da documentação do Ollama · Conferido contra a documentação, o serviço de ensaio e o Ollama 0.40.22, que aceitou os dois modos.
-    - Um modelo real varia a ordem das ações e às vezes erra · Medido com um modelo, em dois Macs: página indicada no volume. Para medir o seu: página indicada no volume.
-- [ ] As trilhas com regras e com o serviço de ensaio foram obtidas no Linux, com Python 3.13, e repetidas com Python 3.8 a 3.12 e 3.15. Os 27 comandos conferidos foram repetidos em um Mac, com macOS 27 e Python 3.15, em dezembro de 2026, com saídas iguais, já com os comandos em inglês.
-
-## Página 36 · Rode com um modelo local
-
-- [ ] Se desejar usar o modelo de exemplo abaixo e ele ainda não estiver instalado, ollama pull qwen2.5:3b faz um download e requer espaço em disco.
-- [ ] O adaptador envia um POST para 127.0.0.1:11434/api/chat, solicita uma resposta completa e usa temperatura zero.
-- [ ] O adaptador usa espera de rede de 60 segundos.
-
-## Página 41 · Qual dos dois modos usar?
-
-- [ ] Um nome que o serviço não reconhece recebe HTTP 404, como um modelo não instalado, e o agente termina em erro_motor.
-
-## Página 46 · O que um modelo real fez
-
-- [ ] A medição da página anterior foi feita para este guia em dezembro de 2026: qwen2.5:3b, Ollama 0.40.22, em um Mac com macOS 27.
-- [ ] Tabela: Caso · format, sem a frase final · format, como está · tools
-    - demanda maior · 0/5 · 5/5 · 5/5
-    - no limiar · 0/5 · 5/5 · 5/5
-    - histórico ausente · 5/5 · 0/5 · 5/5
-    - ID ausente · 5/5 · 5/5 · 5/5
-    - estoque zero · 0/5 · 5/5 · 5/5
-    - quantidade exata · 0/5 · 5/5 · 5/5
-    - zero observado · 0/5 · 0/5 · 0/5
-    - Total · 10/35 · 25/35 · 30/35
-- [ ] Com modelo carregado, cada execução levou de 0,3 a 1,6 segundo.
-- [ ] Todas as 40 execuções sem acerto terminaram em sem_progresso.
-
-## Página 75 · Por que equipes de agentes falham
-
-- [ ] Pesquisadores descreveram 14 modos de falha, em três grupos, e publicaram mais de 1.600 execuções anotadas de sete sistemas de vários agentes [13]:
-- [ ] A taxonomia nasceu da leitura de cerca de 150 execuções.
+- [ ] Tabela: O quê · Por que é preciso dizer
+    - O simulador · Imita a API e alguns comportamentos de um modelo com regras escritas à mão. Não é um modelo de linguagem. Os números das partes II a VI dizem como a aplicação reage a esses comportamentos.
+    - Os preços · Os dos modelos simulados são inventados. Os de um fornecedor real estão na página indicada no volume, com a data em que foram conferidos.
+    - A API · O formato do pedido segue a Messages API da Anthropic [1]. Outros fornecedores usam formatos parecidos; o cliente.py é o único arquivo que mudaria.
+- [ ] Tabela: Condição · Valor
+    - Montagem · Python 3.13, no Linux, com o simulador. Nenhum pedido a uma API real.
+    - Repetição em um Mac · Repetido em 16 de dezembro de 2026, num Mac com Python 3.15.2, com o simulador: os 23 comandos comparados deram as mesmas saídas. Os pedidos à API real não foram feitos.
+    - Sorteios · O simulador sorteia com uma semente tirada do próprio pedido: o mesmo pedido dá a mesma resposta.
+- [ ] Agentes e ferramentas, que são o volume 31; ataques ao prompt, que são o volume 32; servir um modelo próprio, que é o volume 33; e streaming, cache de prompt e processamento em lote.
 
 Fontes citadas nesta página:
 
-- [2] Building effective agents. https://www.anthropic.com/research/building-effective-agents
-- [13] Why Do Multi-Agent LLM Systems Fail?. https://arxiv.org/abs/2503.13657
+- [1] Create a Message. https://platform.claude.com/docs/en/api/messages/create
 
-## Página 79 · ReAct, ferramentas e MCP
+## Página 18 · O esquema no pedido
 
-- [ ] O artigo da referência 3, de 2022, propôs intercalar raciocínio e ação em um modelo de linguagem: o modelo escreve o que pensa, propõe uma ação, recebe a observação e repete.
-
-## Página 80 · Harness: o programa em volta do modelo
-
-- [ ] Um texto de engenharia da Anthropic, de 2026, separa um agente em três componentes [11].
-
-Fontes citadas nesta página:
-
-- [11] Scaling Managed Agents: Decoupling the brain from the hands. https://www.anthropic.com/engineering/managed-agents
-
-## Página 81 · O mesmo modelo, outro harness
-
-- [ ] Tabela: Harness · Modelo · Casos certos
-    - Structured output, sem a frase final · qwen2.5:3b · 10 de 35
-    - Structured output, com a frase final · qwen2.5:3b · 25 de 35
-    - Tool calling · qwen2.5:3b · 30 de 35
-- [ ] Uma frase na instrução e a troca do modo de pedir levaram o mesmo modelo de 10 para 30 acertos.
-- [ ] Um projeto público de avaliação de modelos de linguagem leva a palavra no nome, e reúne mais de 60 conjuntos de teste acadêmicos [12].
-- [ ] Com o modelo seguinte, o comportamento sumiu, e os reinícios viraram peso morto [11].
-- [ ] Existe porque o qwen2.5:3b não concluía sem ela.
+- [ ] Com ele, a resposta sai em JSON válido que segue o esquema [2].
+- [ ] A garantia vem de restringir a geração: a cada token, só são permitidos os que mantêm o texto dentro do que o esquema aceita [7].
+- [ ] Tabela: Caso · Por quê
+    - Resposta cortada · Se a resposta bate no max_tokens, o JSON fica incompleto. A página indicada no volume mostra isso.
+    - Conteúdo errado · O esquema garante o formato, e não que a fonte ou o número estejam certos.
+    - Recusa · O modelo pode recusar o pedido; a resposta então não segue o esquema [2].
 
 Fontes citadas nesta página:
 
-- [11] Scaling Managed Agents: Decoupling the brain from the hands. https://www.anthropic.com/engineering/managed-agents
-- [12] Language Model Evaluation Harness. https://github.com/EleutherAI/lm-evaluation-harness
+- [2] Structured outputs. https://platform.claude.com/docs/en/build-with-claude/structured-outputs
+- [7] Efficient Guided Generation for Large Language Models. https://arxiv.org/abs/2307.09702
+
+## Página 36 · A chave e o pedido real
+
+- [ ] O 429 diz que a conta passou de um limite; o 529, que o serviço está sobrecarregado [4].
+- [ ] Nos dois, as linhas 59 a 65 do cliente.py tentam de novo duas vezes, com espera, e depois param com a mensagem do serviço.
+
+Fontes citadas nesta página:
+
+- [1] Create a Message. https://platform.claude.com/docs/en/api/messages/create
+- [4] Errors. https://platform.claude.com/docs/en/api/errors
+
+## Página 37 · Modelos e preços
+
+- [ ] Dois modelos da Anthropic, com os preços por milhão de tokens conferidos em dezembro de 2026 [3].
+- [ ] Tabela: Modelo, identificador na API · Entrada · Saída · Leitura de cache
+    - Claude Haiku 5.5, claude-haiku-5-5 · US$ 0,10 · US$ 0,50 · US$ 0,01
+    - Claude Sonnet 5.5, claude-sonnet-5-5 · US$ 2 · US$ 10 · US$ 0,10
+- [ ] Tabela: Detalhe · O que diz
+    - Prompt longo · No Haiku 5.5, os preços da tabela valem para pedidos de até 100 mil tokens de entrada. Acima disso, sobem para US$ 0,50 e US$ 2,50.
+    - Lote · A API de lotes cobra metade, para pedidos que podem esperar a resposta.
+    - Tokenizer · Os modelos a partir do Claude 4.7 usam um tokenizer que produz cerca de 30% mais tokens para o mesmo texto que o anterior.
+- [ ] Com as contagens do simulador, 269 tokens de entrada e 29 de saída por pergunta, as 96 perguntas custariam cerca de meio centavo de dólar no Haiku 5.5 e oito centavos no Sonnet 5.5.
+
+Fontes citadas nesta página:
+
+- [3] Pricing. https://platform.claude.com/docs/en/about-claude/pricing
+
+## Página 38 · O roteiro no Mac
+
+- [ ] Tabela: Passo · O que faz
+    - 1 · Põe a chave na sessão do Terminal; ela some quando a janela fecha.
+    - 2 · Uma pergunta, para ver o pedido funcionar.
+    - 3 · Os 48 casos de desenvolvimento, com o esquema.
+    - 4 · O simulador contra o modelo real, caso a caso. Pede antes o avaliar.py --prompt v4 --schema, sem --real.
+    - 5 · A medida final, uma vez.
+- [ ] Repetido em 16 de dezembro de 2026, num Mac com Python 3.15.2, com o simulador: os 23 comandos comparados deram as mesmas saídas. Os pedidos à API real não foram feitos.
 
 ## Formulário de achados
 

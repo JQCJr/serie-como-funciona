@@ -7,7 +7,7 @@ from urllib.parse import urlparse, parse_qs
 LIMITE_CORPO = 2048          # bytes
 TENTATIVAS = 5               # erros seguidos por usuário antes do bloqueio
 BLOQUEIO = 60                # segundos
-SCRYPT_N = 2 ** 17           # 128 MiB por tentativa, como recomenda o volume 13
+SCRYPT_N = 2 ** 17           # 128 MiB por tentativa, como recomenda o volume 14
 
 
 def resumo_senha(senha, sal):

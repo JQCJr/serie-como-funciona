@@ -1,0 +1,52 @@
+EMBEDDINGS E RECUPERAÇÃO — LABORATÓRIO
+Série Como funciona, volume 28
+
+Objetivo
+Achar, em 46 trechos dos documentos de uma feira de livros, o que responde a
+uma pergunta, e medir quantas vezes a busca acerta. A feira, os documentos e
+as perguntas são fictícios.
+
+Primeiro contato
+1. Extraia o ZIP inteiro e abra a pasta apoio-busca no Terminal.
+2. Use Python 3.8 ou superior. Os programas usam só a biblioteca padrão.
+   extras/com_sklearn.py pede o pacote scikit-learn.
+   extras/com_sbert.py pede o pacote sentence-transformers e baixa um modelo de 470 MB.
+   extras/com_modelo.py pede o Ollama em execução. Rodou uma vez, em um Mac.
+
+Roteiro executável (um comando por linha)
+python3 base.py                      o acervo e as perguntas (p. 8)
+python3 busca.py exact               procurar o texto exato (p. 9)
+python3 busca.py weights             TF-IDF de um trecho (p. 14)
+python3 busca.py search              TF-IDF e BM25 em três perguntas (p. 16)
+python3 medir.py stems               palavras inteiras ou radicais (p. 18)
+python3 gerar_frases.py              as frases de treino (p. 21)
+python3 embeddings.py counts         coocorrência e PPMI (p. 22)
+python3 embeddings.py train          os vetores (p. 24)
+python3 embeddings.py neighbors      palavras vizinhas (p. 25)
+python3 skipgram.py                  os vetores por gradiente (p. 26)
+python3 densa.py chunk               o vetor de um trecho (p. 28)
+python3 densa.py search              busca por vetores (p. 29)
+python3 embeddings.py dimension      quantas coordenadas (p. 30)
+python3 medir.py example             três medidas em uma pergunta (p. 36)
+python3 medir.py compare             quatro métodos, três tipos de pergunta (p. 37)
+python3 medir.py errors              onde cada método falha (p. 37)
+python3 medir.py k                   recall conforme k (p. 38)
+python3 medir.py fusion              duas listas em uma (p. 39)
+python3 medir.py test                ajuste e teste (p. 40)
+python3 medir.py rerank              segunda etapa (p. 41)
+python3 trechos.py example           uma seção em três recortes (p. 43)
+python3 trechos.py compare           o tamanho do trecho (p. 44)
+python3 indice.py exact              o custo de comparar com todos (p. 48)
+python3 indice.py lsh                hiperplanos sorteados (p. 49)
+python3 indice.py ivf                células (p. 50)
+python3 indice.py graph              grafo de vizinhos (p. 51)
+python3 guardar.py                   trechos e vetores em SQLite (p. 53)
+python3 responder.py context         o texto enviado ao modelo (p. 56)
+python3 responder.py answer          respostas com fonte (p. 57)
+python3 responder.py refuse          quando não responder (p. 58)
+python3 responder.py validity        documento revogado (p. 59)
+python3 responder.py evaluate        a fonte certa em 36 perguntas (p. 60)
+python3 extras/com_sklearn.py        o mesmo TF-IDF na biblioteca (p. 66)
+python3 extras/com_sbert.py          um modelo de embeddings real (p. 33)
+
+Os programas gravam em duas pastas, treino e saida, que podem ser apagadas.

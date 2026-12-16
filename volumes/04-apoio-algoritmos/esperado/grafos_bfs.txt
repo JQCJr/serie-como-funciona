@@ -1,0 +1,3 @@
+pontos | 30 | trechos | 42
+A1 > A2 > A3 > A4 > A5
+trechos | 4 | metros | 128 | pontos visitados | 14

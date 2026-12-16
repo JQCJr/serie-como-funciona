@@ -1,0 +1,2 @@
+A1 > B1 > B2 > C2 > C3 > B3 > B4 > B5 > A5
+trechos | 8 | metros | 80 | pontos visitados | 26

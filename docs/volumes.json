@@ -41,312 +41,322 @@
  },
  {
   "num": 4,
-  "titulo": "Git",
+  "titulo": "Algoritmos e estruturas de dados",
   "arquivo": "v04.html",
-  "pdf": "04-git.pdf",
+  "pdf": "04-algoritmos.pdf",
   "bloco": "A",
-  "paginas": 80,
-  "mb": 1.3,
-  "lab": "04-apoio-git"
+  "paginas": 55,
+  "mb": 0.7,
+  "lab": "04-apoio-algoritmos"
  },
  {
   "num": 5,
-  "titulo": "Como funciona um computador?",
+  "titulo": "Git",
   "arquivo": "v05.html",
-  "pdf": "05-computador.pdf",
-  "bloco": "B",
-  "paginas": 74,
-  "mb": 1.5,
-  "lab": "05-apoio-computador"
+  "pdf": "05-git.pdf",
+  "bloco": "A",
+  "paginas": 80,
+  "mb": 1.3,
+  "lab": "05-apoio-git"
  },
  {
   "num": 6,
-  "titulo": "Eletrônica básica para IA",
+  "titulo": "Como funciona um computador?",
   "arquivo": "v06.html",
-  "pdf": "06-eletronica.pdf",
+  "pdf": "06-computador.pdf",
   "bloco": "B",
-  "paginas": 90,
-  "mb": 1.3,
-  "lab": "06-apoio-eletronica"
+  "paginas": 74,
+  "mb": 1.5,
+  "lab": "06-apoio-computador"
  },
  {
   "num": 7,
-  "titulo": "Como funcionam a CPU e a GPU?",
+  "titulo": "Eletrônica básica para IA",
   "arquivo": "v07.html",
-  "pdf": "07-cpugpu.pdf",
+  "pdf": "07-eletronica.pdf",
   "bloco": "B",
-  "paginas": 97,
-  "mb": 2.1,
-  "lab": "07-apoio-cpu-gpu"
+  "paginas": 90,
+  "mb": 1.3,
+  "lab": "07-apoio-eletronica"
  },
  {
   "num": 8,
-  "titulo": "Como funciona a memória de um computador?",
+  "titulo": "Como funcionam a CPU e a GPU?",
   "arquivo": "v08.html",
-  "pdf": "08-memoria.pdf",
+  "pdf": "08-cpugpu.pdf",
   "bloco": "B",
-  "paginas": 99,
-  "mb": 1.5,
-  "lab": "08-apoio-memoria"
+  "paginas": 97,
+  "mb": 2.1,
+  "lab": "08-apoio-cpu-gpu"
  },
  {
   "num": 9,
-  "titulo": "Do silício ao rack",
+  "titulo": "Como funciona a memória de um computador?",
   "arquivo": "v09.html",
-  "pdf": "09-silicio.pdf",
+  "pdf": "09-memoria.pdf",
   "bloco": "B",
-  "paginas": 125,
-  "mb": 1.8,
-  "lab": "09-apoio-silicio"
+  "paginas": 99,
+  "mb": 1.5,
+  "lab": "09-apoio-memoria"
  },
  {
   "num": 10,
-  "titulo": "HTML do zero",
+  "titulo": "Do silício ao rack",
   "arquivo": "v10.html",
-  "pdf": "10-html.pdf",
-  "bloco": "C",
-  "paginas": 90,
-  "mb": 2.2,
-  "lab": "10-apoio-html"
+  "pdf": "10-silicio.pdf",
+  "bloco": "B",
+  "paginas": 125,
+  "mb": 1.8,
+  "lab": "10-apoio-silicio"
  },
  {
   "num": 11,
-  "titulo": "Redes, HTTP e APIs",
+  "titulo": "HTML do zero",
   "arquivo": "v11.html",
-  "pdf": "11-redes.pdf",
+  "pdf": "11-html.pdf",
   "bloco": "C",
-  "paginas": 76,
-  "mb": 1.3,
-  "lab": "11-apoio-redes"
+  "paginas": 90,
+  "mb": 2.2,
+  "lab": "11-apoio-html"
  },
  {
   "num": 12,
-  "titulo": "Bancos de dados e SQL",
+  "titulo": "Redes, HTTP e APIs",
   "arquivo": "v12.html",
-  "pdf": "12-bancos.pdf",
+  "pdf": "12-redes.pdf",
   "bloco": "C",
-  "paginas": 65,
-  "mb": 1.1,
-  "lab": "12-apoio-bancos"
+  "paginas": 76,
+  "mb": 1.3,
+  "lab": "12-apoio-redes"
  },
  {
   "num": 13,
-  "titulo": "Como funciona a cibersegurança?",
+  "titulo": "Bancos de dados e SQL",
   "arquivo": "v13.html",
-  "pdf": "13-seguranca.pdf",
+  "pdf": "13-bancos.pdf",
   "bloco": "C",
-  "paginas": 92,
-  "mb": 1.5,
-  "lab": "13-apoio-seguranca"
+  "paginas": 65,
+  "mb": 1.1,
+  "lab": "13-apoio-bancos"
  },
  {
   "num": 14,
-  "titulo": "Cálculo para machine learning",
+  "titulo": "Como funciona a cibersegurança?",
   "arquivo": "v14.html",
-  "pdf": "14-calculo.pdf",
-  "bloco": "D",
-  "paginas": 154,
-  "mb": 2.2,
-  "lab": "14-apoio-calculo"
+  "pdf": "14-seguranca.pdf",
+  "bloco": "C",
+  "paginas": 92,
+  "mb": 1.5,
+  "lab": "14-apoio-seguranca"
  },
  {
   "num": 15,
-  "titulo": "Estatística para machine learning",
+  "titulo": "Cálculo para machine learning",
   "arquivo": "v15.html",
-  "pdf": "15-estatistica.pdf",
+  "pdf": "15-calculo.pdf",
   "bloco": "D",
-  "paginas": 126,
-  "mb": 1.9,
-  "lab": "15-apoio-estatistica"
+  "paginas": 154,
+  "mb": 2.2,
+  "lab": "15-apoio-calculo"
  },
  {
   "num": 16,
-  "titulo": "Matrizes e vetores para machine learning",
+  "titulo": "Estatística para machine learning",
   "arquivo": "v16.html",
-  "pdf": "16-matrizes.pdf",
+  "pdf": "16-estatistica.pdf",
   "bloco": "D",
-  "paginas": 146,
-  "mb": 2.1,
-  "lab": "16-apoio-matrizes"
+  "paginas": 126,
+  "mb": 1.9,
+  "lab": "16-apoio-estatistica"
  },
  {
   "num": 17,
-  "titulo": "Dados para machine learning",
+  "titulo": "Matrizes e vetores para machine learning",
   "arquivo": "v17.html",
-  "pdf": "17-dados.pdf",
-  "bloco": "E",
-  "paginas": 102,
-  "mb": 1.6,
-  "lab": "17-feira-ml"
+  "pdf": "17-matrizes.pdf",
+  "bloco": "D",
+  "paginas": 146,
+  "mb": 2.1,
+  "lab": "17-apoio-matrizes"
  },
  {
   "num": 18,
-  "titulo": "Machine learning clássico",
+  "titulo": "Dados para machine learning",
   "arquivo": "v18.html",
-  "pdf": "18-mlclassico.pdf",
+  "pdf": "18-dados.pdf",
   "bloco": "E",
-  "paginas": 100,
-  "mb": 1.8,
-  "lab": "18-apoio-ml"
+  "paginas": 102,
+  "mb": 1.6,
+  "lab": "18-feira-ml"
  },
  {
   "num": 19,
-  "titulo": "Como funciona um sistema de recomendação?",
+  "titulo": "Machine learning clássico",
   "arquivo": "v19.html",
-  "pdf": "19-recomendacao.pdf",
+  "pdf": "19-mlclassico.pdf",
   "bloco": "E",
-  "paginas": 48,
-  "mb": 0.8,
-  "lab": "19-apoio-recomendacao"
+  "paginas": 100,
+  "mb": 1.8,
+  "lab": "19-apoio-ml"
  },
  {
   "num": 20,
-  "titulo": "Como funciona uma rede neural?",
+  "titulo": "Como funciona um sistema de recomendação?",
   "arquivo": "v20.html",
-  "pdf": "20-rede.pdf",
+  "pdf": "20-recomendacao.pdf",
   "bloco": "E",
-  "paginas": 98,
-  "mb": 1.9,
-  "lab": "20-apoio-rede-neural"
+  "paginas": 48,
+  "mb": 0.8,
+  "lab": "20-apoio-recomendacao"
  },
  {
   "num": 21,
-  "titulo": "Redes para imagem e sequência",
+  "titulo": "Como funciona uma rede neural?",
   "arquivo": "v21.html",
-  "pdf": "21-convseq.pdf",
+  "pdf": "21-rede.pdf",
   "bloco": "E",
-  "paginas": 72,
-  "mb": 1.3,
-  "lab": "21-apoio-imagem-sequencia"
+  "paginas": 98,
+  "mb": 1.9,
+  "lab": "21-apoio-rede-neural"
  },
  {
   "num": 22,
-  "titulo": "Como funciona o reinforcement learning?",
+  "titulo": "Redes para imagem e sequência",
   "arquivo": "v22.html",
-  "pdf": "22-reforco.pdf",
+  "pdf": "22-convseq.pdf",
   "bloco": "E",
-  "paginas": 69,
+  "paginas": 72,
   "mb": 1.3,
-  "lab": "22-apoio-reforco"
+  "lab": "22-apoio-imagem-sequencia"
  },
  {
   "num": 23,
-  "titulo": "Como funciona a geração de imagens?",
+  "titulo": "Como funciona o reinforcement learning?",
   "arquivo": "v23.html",
-  "pdf": "23-imagens.pdf",
+  "pdf": "23-reforco.pdf",
   "bloco": "E",
-  "paginas": 57,
-  "mb": 2.2,
-  "lab": "23-apoio-geracao"
+  "paginas": 69,
+  "mb": 1.3,
+  "lab": "23-apoio-reforco"
  },
  {
   "num": 24,
-  "titulo": "Do laboratório ao framework: PyTorch e MPS",
+  "titulo": "Como funciona a geração de imagens?",
   "arquivo": "v24.html",
-  "pdf": "24-pytorch.pdf",
+  "pdf": "24-imagens.pdf",
   "bloco": "E",
-  "paginas": 68,
-  "mb": 1.1,
-  "lab": "24-apoio-pytorch"
+  "paginas": 57,
+  "mb": 2.2,
+  "lab": "24-apoio-geracao"
  },
  {
   "num": 25,
-  "titulo": "Como funciona um LLM?",
+  "titulo": "Do laboratório ao framework: PyTorch e MPS",
   "arquivo": "v25.html",
-  "pdf": "25-llm.pdf",
-  "bloco": "F",
-  "paginas": 116,
-  "mb": 2.8,
-  "lab": "25-apoio-llm"
+  "pdf": "25-pytorch.pdf",
+  "bloco": "E",
+  "paginas": 68,
+  "mb": 1.1,
+  "lab": "25-apoio-pytorch"
  },
  {
   "num": 26,
-  "titulo": "Um modelo de linguagem do zero",
+  "titulo": "Como funciona um LLM?",
   "arquivo": "v26.html",
-  "pdf": "26-llmzero.pdf",
+  "pdf": "26-llm.pdf",
   "bloco": "F",
-  "paginas": 61,
-  "mb": 0.9,
-  "lab": "26-apoio-gpt"
+  "paginas": 116,
+  "mb": 2.8,
+  "lab": "26-apoio-llm"
  },
  {
   "num": 27,
-  "titulo": "Embeddings e recuperação",
+  "titulo": "Um modelo de linguagem do zero",
   "arquivo": "v27.html",
-  "pdf": "27-rag.pdf",
+  "pdf": "27-llmzero.pdf",
   "bloco": "F",
-  "paginas": 77,
-  "mb": 1.2,
-  "lab": "27-apoio-busca"
+  "paginas": 61,
+  "mb": 0.9,
+  "lab": "27-apoio-gpt"
  },
  {
   "num": 28,
-  "titulo": "Do laboratório ao framework: Hugging Face",
+  "titulo": "Embeddings e recuperação",
   "arquivo": "v28.html",
-  "pdf": "28-huggingface.pdf",
+  "pdf": "28-rag.pdf",
   "bloco": "F",
-  "paginas": 58,
-  "mb": 0.9,
-  "lab": "28-apoio-huggingface"
+  "paginas": 77,
+  "mb": 1.2,
+  "lab": "28-apoio-busca"
  },
  {
   "num": 29,
-  "titulo": "Aplicações com modelos de linguagem",
+  "titulo": "Do laboratório ao framework: Hugging Face",
   "arquivo": "v29.html",
-  "pdf": "29-aplicacoes.pdf",
+  "pdf": "29-huggingface.pdf",
   "bloco": "F",
-  "paginas": 50,
-  "mb": 0.7,
-  "lab": "29-apoio-aplicacoes"
+  "paginas": 58,
+  "mb": 0.9,
+  "lab": "29-apoio-huggingface"
  },
  {
   "num": 30,
-  "titulo": "Agentes de IA na prática",
+  "titulo": "Aplicações com modelos de linguagem",
   "arquivo": "v30.html",
-  "pdf": "30-agentes.pdf",
+  "pdf": "30-aplicacoes.pdf",
   "bloco": "F",
-  "paginas": 121,
-  "mb": 1.9,
-  "lab": "30-laboratorio-agentes"
+  "paginas": 50,
+  "mb": 0.7,
+  "lab": "30-apoio-aplicacoes"
  },
  {
   "num": 31,
-  "titulo": "Segurança de sistemas de IA",
+  "titulo": "Agentes de IA na prática",
   "arquivo": "v31.html",
-  "pdf": "31-segia.pdf",
+  "pdf": "31-agentes.pdf",
   "bloco": "F",
-  "paginas": 80,
-  "mb": 1.4,
-  "lab": "31-apoio-seguranca-ia"
+  "paginas": 121,
+  "mb": 1.9,
+  "lab": "31-laboratorio-agentes"
  },
  {
   "num": 32,
-  "titulo": "Modelos em produção",
+  "titulo": "Segurança de sistemas de IA",
   "arquivo": "v32.html",
-  "pdf": "32-producao.pdf",
+  "pdf": "32-segia.pdf",
   "bloco": "F",
-  "paginas": 44,
-  "mb": 0.7,
-  "lab": "32-apoio-producao"
+  "paginas": 80,
+  "mb": 1.5,
+  "lab": "32-apoio-seguranca-ia"
  },
  {
   "num": 33,
-  "titulo": "Projeto integrador: a feira de ponta a ponta",
+  "titulo": "Modelos em produção",
   "arquivo": "v33.html",
-  "pdf": "33-integrador.pdf",
+  "pdf": "33-producao.pdf",
   "bloco": "F",
-  "paginas": 49,
-  "mb": 0.7,
-  "lab": "33-apoio-integrador"
+  "paginas": 83,
+  "mb": 1.2,
+  "lab": "33-apoio-producao"
  },
  {
   "num": 34,
-  "titulo": "Como funciona um computador quântico?",
+  "titulo": "Projeto integrador: a feira de ponta a ponta",
   "arquivo": "v34.html",
-  "pdf": "34-quantica.pdf",
+  "pdf": "34-integrador.pdf",
+  "bloco": "F",
+  "paginas": 49,
+  "mb": 0.7,
+  "lab": "34-apoio-integrador"
+ },
+ {
+  "num": 35,
+  "titulo": "Como funciona um computador quântico?",
+  "arquivo": "v35.html",
+  "pdf": "35-quantica.pdf",
   "bloco": "G",
   "paginas": 75,
   "mb": 1.3,
-  "lab": "34-apoio-quantica"
+  "lab": "35-apoio-quantica"
  }
 ]

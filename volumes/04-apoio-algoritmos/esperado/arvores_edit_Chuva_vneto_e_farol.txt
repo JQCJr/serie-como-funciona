@@ -1,0 +1,7 @@
+"Porto" e "Ponto" | 1
+"farol" e "faro" | 1
+todos | 20000 títulos | 7977180 células
+com uma palavra da consulta | 2893 títulos | 1155820 células
+  2 | Chuva, vento e farol
+  3 | Chuva, verão e farol
+  4 | Chuva, fogo e farol

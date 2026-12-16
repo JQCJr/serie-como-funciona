@@ -1,0 +1,18 @@
+{
+  "python": "3.13.18",
+  "sistema": "Linux x86_64",
+  "bibliotecas": {
+    "torch": "2.15.0",
+    "transformers": "5.27.1",
+    "safetensors": "0.8.0",
+    "huggingface_hub": "2.7.0",
+    "tokenizers": "0.23.3",
+    "numpy": "2.5.3"
+  },
+  "modelo_base": {
+    "nome": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "commit": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42"
+  },
+  "cabeca_sha256": "a94383e909bbb3a6c99407046f538838c3c42a9b8bba70578346d191a648b6c3",
+  "versao_do_modelo": "1"
+}

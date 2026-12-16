@@ -1,0 +1,3 @@
+ordem | atrasadas | horas de atraso somadas
+chegada | 7 | 39
+prazo | 0 | 0

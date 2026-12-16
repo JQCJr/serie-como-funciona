@@ -1,0 +1,9 @@
+títulos | 20000
+os três primeiros a chegar:
+  L31244 | Quintal, rio e porto | Iara Teixeira | Culinária | 2008 | 37.10 | 58 vendas
+  L34901 | Porto, quintal e janela | Sara Rocha | Culinária | 1964 | 45.90 | 116 vendas
+  L75870 | Livro, carta e farol | Otávio Moura | Ficção | 1986 | 23.90 | 1212 vendas
+o último:
+  L39738 | Jardim, quintal e carta | Elisa Teixeira | História | 2019 | 30.40 | 35 vendas
+menor código | L10004 | maior | L99996
+vendas somadas | 5177382

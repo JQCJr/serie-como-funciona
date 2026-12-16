@@ -1,0 +1,3 @@
+duas montagens seguidas, mesmo resumo: True
+a mesma montagem uma hora depois, com a hora no zip, mesmo resumo: False
+os mesmos arquivos em outra ordem, mesmo resumo: False

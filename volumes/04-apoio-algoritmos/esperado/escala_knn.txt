@@ -1,0 +1,8 @@
+vetores | 4000 | números por vetor | 16
+busca | multiplicações por consulta | recall@10
+exata, todos os vetores | 64000 | 1.000
+20 grupos, olhando 1 | 3778 | 0.518
+20 grupos, olhando 2 | 6979 | 0.752
+20 grupos, olhando 4 | 13225 | 0.930
+construir os grupos | 5120000 multiplicações, uma vez
+vetores por grupo | menor 15 | maior 356

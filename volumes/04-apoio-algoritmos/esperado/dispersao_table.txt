@@ -1,0 +1,5 @@
+L71630 | Jardim, barco e praça | Rui Teixeira | Ficção | 2026 | 105.90 | 230 vendas
+comparações para achar L71630 | 2
+fnv1a("L71630") | 2744895720 | balde 2280
+baldes | 16384 | vazios 4834 | maior balde 7
+comparações em média | presente 1.61 | ausente 1.23

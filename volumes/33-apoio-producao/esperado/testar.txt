@@ -1,0 +1,13 @@
+ok     modelo  | acerto no teste
+ok     modelo  | arquivo adulterado é recusado
+ok     modelo  | exemplos fixos
+ok     pacote  | duas montagens iguais
+ok     pacote  | modelo no pacote confere com a ficha
+ok     servico | contrato da resposta
+ok     servico | corpo que não é json
+ok     servico | limite de tamanho
+ok     servico | rota desconhecida
+ok     servico | saúde
+ok     servico | sem o campo texto
+ok     servico | texto em branco
+testes: 12 | passaram 12 | falharam 0

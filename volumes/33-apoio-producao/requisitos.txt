@@ -1,0 +1,8 @@
+# As bibliotecas do serviço, com a versão exata usada na montagem deste volume.
+# Instale com: python3 -m pip install -r requisitos.txt
+torch==2.15.0
+transformers==5.27.1
+safetensors==0.8.0
+huggingface_hub==2.7.0
+tokenizers==0.23.3
+numpy==2.5.3

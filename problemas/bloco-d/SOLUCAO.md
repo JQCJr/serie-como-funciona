@@ -1,6 +1,6 @@
 # Bloco D · A mesma reta por três caminhos
 
-Solução comentada do problema aberto do volume 16. Os números saem de `python3 reta.py`, que usa só a biblioteca padrão. A saída está em `saida.txt`.
+Solução comentada do problema aberto do volume 17. Os números saem de `python3 reta.py`, que usa só a biblioteca padrão. A saída está em `saida.txt`.
 
 ## 1. Pelas matrizes
 
@@ -19,7 +19,7 @@ A loss é a metade da média dos quadrados dos erros. O gradiente é (1/n) Xᵀ(
 | 0,13 | Chega em 909 passos |
 | 0,14 | Diverge: passa de 2/λmax = 0,1319 |
 
-A descida é lenta porque os dois autovalores estão longe um do outro: a razão passa de 100. O passo seguro é limitado pelo maior, e o progresso na direção do menor é pequeno. Centrar x na média (3,4917) torna as duas direções independentes; com taxa 0,5, a mesma inclinação sai em 32 passos. É o argumento do volume 16 sobre o número de condição, visto em uma conta do volume 14.
+A descida é lenta porque os dois autovalores estão longe um do outro: a razão passa de 100. O passo seguro é limitado pelo maior, e o progresso na direção do menor é pequeno. Centrar x na média (3,4917) torna as duas direções independentes; com taxa 0,5, a mesma inclinação sai em 32 passos. É o argumento do volume 17 sobre o número de condição, visto em uma conta do volume 15.
 
 ## 3. Pela estatística
 

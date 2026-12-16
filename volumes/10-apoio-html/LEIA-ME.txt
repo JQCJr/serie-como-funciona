@@ -1,8 +1,0 @@
-Laboratório do guia "HTML do zero" (Série Como funciona, volume 10).
-
-Extraia a pasta inteira e abra index.html com dois cliques.
-Cada arquivo tem o mesmo caminho impresso acima do código no PDF.
-
-Pastas: aulas, solucoes, projeto, projeto2, desafio, apoio.
-Para servir a pasta por HTTP: python3 -m http.server 8000
-Para testar um formulário POST: python3 apoio/servidor.py

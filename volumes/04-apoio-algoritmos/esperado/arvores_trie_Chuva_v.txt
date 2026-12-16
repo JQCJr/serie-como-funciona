@@ -1,0 +1,7 @@
+nós da trie | 105514 | letras dos 20.000 títulos | 398859
+"Chuva, v" | 8 passos até o prefixo | 26 títulos
+  Chuva, vento e areia
+  Chuva, vento e café
+  Chuva, vento e campo
+  Chuva, vento e carta
+  Chuva, vento e espelho

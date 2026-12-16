@@ -1,6 +1,6 @@
-"""Solução do problema aberto do bloco E: uma rede em PyTorch contra a árvore do volume 18.
-Usa os dados e o preparo do apoio-ml (volume 18) e o PyTorch do volume 24, só na CPU.
-Uso: python3 mlp.py   (procura ../../volumes/18-apoio-ml; ou python3 mlp.py CAMINHO-DO-APOIO-ML)"""
+"""Solução do problema aberto do bloco E: uma rede em PyTorch contra a árvore do volume 19.
+Usa os dados e o preparo do apoio-ml (volume 19) e o PyTorch do volume 25, só na CPU.
+Uso: python3 mlp.py   (procura ../../volumes/19-apoio-ml; ou python3 mlp.py CAMINHO-DO-APOIO-ML)"""
 import sys
 from pathlib import Path
 from statistics import mean, pstdev
@@ -8,7 +8,7 @@ from statistics import mean, pstdev
 import torch
 from torch import nn
 
-APOIO = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parents[2] / 'volumes' / '18-apoio-ml'
+APOIO = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parents[2] / 'volumes' / '19-apoio-ml'
 sys.path.insert(0, str(APOIO))
 from base import dividir, ler, mae, montar  # noqa: E402
 from arvore import crescer, prever  # noqa: E402
@@ -85,7 +85,7 @@ def main():
     print(f'média | {epocas} | {mean(vals):.4f} (desvio {pstdev(vals):.4f})')
     (Bt, byt), (Bv, byv) = montar(partes['treino'], [partes['validacao']], escalar=False)
     arv = crescer(Bt, byt, 4, min_folha=1)
-    print(f'árvore, profundidade 4 (volume 18) | MAE na validação {mae([prever(arv, x) for x in Bv], byv):.4f}')
+    print(f'árvore, profundidade 4 (volume 19) | MAE na validação {mae([prever(arv, x) for x in Bv], byv):.4f}')
 
     print('\n3. Treino com 480 linhas e uma única medida no teste')
     (Xa, ya), (Xte2, yte2) = montar(partes['treino'] + partes['validacao'], [partes['teste']])

@@ -1,0 +1,6 @@
+títulos | inseridos em | altura | altura mínima
+1000 | ordem de chegada | 24 | 10
+1000 | ordem crescente | 1000 | 10
+4000 | ordem de chegada | 30 | 12
+4000 | ordem crescente | 4000 | 12
+20000 | ordem de chegada | 36 | 15

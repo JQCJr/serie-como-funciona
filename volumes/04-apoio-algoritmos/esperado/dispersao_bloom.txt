@@ -1,0 +1,5 @@
+bits por título | k | bytes | falsos positivos, medidos | pela fórmula
+4 | 3 | 10000 | 15.88% | 14.69%
+8 | 6 | 20000 | 2.28% | 2.16%
+16 | 11 | 40000 | 0.06% | 0.05%
+títulos testados que não existem | 20000

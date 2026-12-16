@@ -1,6 +1,6 @@
 # A série fora do Mac
 
-Os laboratórios foram executados primeiro no Linux, em bash, com Python 3.13, e depois repetidos em um Mac. Quatro volumes falam do Mac nos comandos: 1, 4, 11 e 12. Três usam a GPU do Mac quando ela existe: 23, 26 e 29. Nos outros 24, os comandos e as saídas são os mesmos. O Volume 0 resume este arquivo na página "Fora do Mac".
+Os laboratórios foram executados primeiro no Linux, em bash, com Python 3.13, e depois repetidos em um Mac. Quatro volumes falam do Mac nos comandos: 1, 5, 12 e 13. Quatro usam a GPU do Mac quando ela existe: 25, 27, 29 e 33. Nos outros 27, os comandos e as saídas são os mesmos. O Volume 0 resume este arquivo na página "Fora do Mac".
 
 ## Instalar o que os quatro volumes pedem
 
@@ -41,21 +41,21 @@ O zsh é opcional. Sem ele, `python3 conferir.py` roda os scripts de conferênci
 | Command + Espaço, para abrir o Terminal | Ctrl + Alt + T, no GNOME e no Ubuntu |
 | Finder | O gerenciador de arquivos da distribuição |
 
-## Volume 4 · Git
+## Volume 5 · Git
 
 - O Git vem do gerenciador de pacotes, e não das Command Line Tools.
 - Os caminhos dos exemplos começam em `/home/ana`.
 - Para guardar o token do GitHub, o GitHub CLI usa o chaveiro do sistema quando há um. O Git Credential Manager, no Linux, pede que o lugar seja escolhido, por exemplo com `git config --global credential.credentialStore secretservice`.
 
-## Volumes 24, 26, 28 e 32 · PyTorch
+## Volumes 25, 27, 29 e 33 · PyTorch
 
-Os programas escolhem a GPU do Mac (`mps`) quando ela existe e, sem ela, a CPU. As saídas impressas foram obtidas na CPU, no Linux, e a conferência compara com tolerância os números que variam no arredondamento. O volume 26 roda na CPU, com uma thread, salvo com `--device mps`, e pede também o NumPy. As medições da parte V do volume 24, sobre a GPU do Mac, pedem um Mac com chip da Apple. Com uma GPU NVIDIA, o PyTorch usa `cuda`, mas os programas da série não a escolhem sozinhos, e os tempos seriam outros.
+Os programas escolhem a GPU do Mac (`mps`) quando ela existe e, sem ela, a CPU. As saídas impressas foram obtidas na CPU, no Linux, e a conferência compara com tolerância os números que variam no arredondamento. O volume 27 roda na CPU, com uma thread, salvo com `--device mps`, e pede também o NumPy. As medições da parte V do volume 25, sobre a GPU do Mac, pedem um Mac com chip da Apple. Com uma GPU NVIDIA, o PyTorch usa `cuda`, mas os programas da série não a escolhem sozinhos, e os tempos seriam outros.
 
-## Volume 11 · Redes, HTTP e APIs
+## Volume 12 · Redes, HTTP e APIs
 
 Nada no texto depende do Mac. As saídas impressas foram obtidas no Linux, com curl 8.5. O curl pode precisar ser instalado.
 
-## Volume 12 · Bancos de dados e SQL
+## Volume 13 · Bancos de dados e SQL
 
 O programa `sqlite3`, de linha de comando, nem sempre vem com a distribuição. O módulo `sqlite3` do Python vem com o Python e é o que o `sql.py` do anexo usa.
 
@@ -65,9 +65,9 @@ Em dezembro de 2026, sem o zsh, no Linux:
 
 ```
 python3 conferir.py 1     # volume 1: quadros 53 | iguais 53 | diferentes 0
-python3 conferir.py 4     # volume 4: quadros 70 | iguais 70 | diferentes 0
-python3 conferir.py 11    # volume 11: quadros 42 | iguais 42 | diferentes 0
-python3 conferir.py 12    # volume 12: quadros 50 | iguais 50 | diferentes 0
+python3 conferir.py 5     # volume 5: quadros 70 | iguais 70 | diferentes 0
+python3 conferir.py 12    # volume 12: quadros 42 | iguais 42 | diferentes 0
+python3 conferir.py 13    # volume 13: quadros 50 | iguais 50 | diferentes 0
 ```
 
 ## Windows

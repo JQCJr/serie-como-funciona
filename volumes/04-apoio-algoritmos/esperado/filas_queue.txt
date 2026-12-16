@@ -1,0 +1,4 @@
+primeiros atendidos | L31244 L34901 L75870
+pedidos | 20000
+list.pop(0) | itens deslocados 199990000
+deque.popleft() | itens deslocados 0

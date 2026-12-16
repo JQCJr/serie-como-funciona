@@ -1,0 +1,9 @@
+os 10 mais vendidos:
+  L39008 | Ponte, quintal e farol | Fábio Faria | Culinária | 1961 | 16.80 | 1994 vendas
+  L38297 | Areia, praça e inverno | Lia Rocha | História | 1960 | 39.80 | 1993 vendas
+  L87050 | Livro, ponte e nuvem | Elisa Souza | Culinária | 1977 | 100.10 | 1992 vendas
+  L97639 | Feira, vento e farol | Vítor Gomes | Poesia | 2011 | 95.30 | 1991 vendas
+  L52591 | Ponte, sal e rio | Rui Queiroz | Culinária | 1990 | 20.90 | 1991 vendas
+  ...
+comparações com o heap de 10 | 20351
+mesmo resultado do heapq.nlargest | True

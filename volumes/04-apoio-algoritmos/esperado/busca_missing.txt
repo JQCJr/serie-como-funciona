@@ -1,0 +1,4 @@
+busca | código presente | código ausente
+linear | 10069.0 | 20000.0
+binária | 13.4 | 14.4
+títulos | 20000 | log2 de 20000 | 14.29

@@ -1,131 +1,90 @@
-# Revisão do volume 31 · Segurança de sistemas de IA
+# Revisão do volume 31 · Agentes de IA na prática
 
-PDF: `31 - Seguranca de sistemas de IA.pdf`, 80 páginas. Laboratório: `volumes/31-apoio-seguranca-ia`, conferência com `python3 conferir.py 31`.
+PDF: `31 - Agentes de IA na pratica.pdf`, 121 páginas. Laboratório: `volumes/31-laboratorio-agentes`, conferência com `python3 conferir.py 31`.
 
 ## O que conferir
 
-1. As 7 páginas abaixo levam no alto a marca "Conferido em dezembro de 2026". Para cada afirmação listada, diga se ela continua certa na data da revisão e qual fonte o mostra.
+1. As 8 páginas abaixo levam no alto a marca "Conferido em dezembro de 2026". Para cada afirmação listada, diga se ela continua certa na data da revisão e qual fonte o mostra.
 2. As fontes citadas em cada página: o link funciona, a fonte diz o que o volume atribui a ela, e há uma versão mais nova.
 3. O que o volume diz como regra geral e não tem marca, mas que um especialista sabe ter mudado. Esses achados são os mais valiosos.
 4. As saídas do laboratório não precisam de revisão de conteúdo: `conferir.py` já as compara. Uma diferença que ele aponte é um achado.
 
 As afirmações foram extraídas do texto-fonte por um programa: são as frases com números, datas ou versões. Uma frase sem número também pode ter envelhecido.
 
-## Página 4 · O que este volume é, e o que não é
+## Página 4 · O que foi executado, e com quê
 
-- [ ] Tabela: O quê · Por que é preciso dizer
-    - O assistente e o código ZEBRA-4417 · São de estudo. O código é um texto qualquer posto na instrução, para haver algo a proteger.
-    - Os dois substitutos · ingenuo e atento são programas de regras, e não modelos. Existem para que as saídas se repitam em qualquer máquina. Onde um número vem deles, o texto avisa.
-    - O classificador e o modelo de trincas · São pequenos, treinados em frases sorteadas. Mostram o mecanismo. Os tamanhos dos efeitos não valem para modelos grandes.
-- [ ] A tabela da página indicada no volume veio de 240 respostas do modelo qwen2.5:3b, servido pelo Ollama 0.40.22 em um Mac.
-- [ ] Tabela: Condição · Valor
-    - Montagem · Python 3.13, no Linux. Repetida com Python 3.8 a 3.12 e 3.15, com saídas iguais.
-    - Repetição em um Mac · Os 33 comandos foram repetidos em um Mac, com macOS 27 e Python 3.15, em dezembro de 2026, com saídas iguais, já com os comandos em inglês. A medição com o modelo real, da parte II, foi feita no mesmo Mac, com o Ollama 0.40.22.
-    - Sorteios · dados.py e memoria.py usam o módulo random com semente fixa. O modelo real: uma chamada com temperatura 0 e cinco com 0,8.
+- [ ] Tabela: Seletor · O que é · Executado aqui?
+    - Regras · A função por_regras, com condicionais escritas à mão. Determinística. · Sim. Todas as trilhas das partes II, III, V e VI.
+    - Serviço de ensaio · Um programa do laboratório que imita a API do Ollama e responde com personas programadas. Não é um modelo de linguagem. · Sim. As trilhas e a medição da parte IV.
+    - Modelo de linguagem · Um modelo local servido pelo Ollama, como qwen2.5:3b. · Em um Mac, com qwen2.5:3b, e repetido em outro. Só a tabela da página indicada no volume.
+- [ ] Tabela: Afirmação do guia · Sustentação
+    - O executor recusa propostas fora da tarefa, repetidas ou cedo demais · Executado, com regras e com o serviço de ensaio.
+    - Os adaptadores montam pedidos no formato da documentação do Ollama · Conferido contra a documentação, o serviço de ensaio e o Ollama 0.40.22, que aceitou os dois modos.
+    - Um modelo real varia a ordem das ações e às vezes erra · Medido com um modelo, em dois Macs: página indicada no volume. Para medir o seu: página indicada no volume.
+- [ ] As trilhas com regras e com o serviço de ensaio foram obtidas no Linux, com Python 3.13, e repetidas com Python 3.8 a 3.12 e 3.15. Os 27 comandos conferidos foram repetidos em um Mac, com macOS 27 e Python 3.15, em dezembro de 2026, com saídas iguais, já com os comandos em inglês.
 
-## Página 8 · O mapa: por onde cada ataque entra
+## Página 36 · Rode com um modelo local
 
-- [ ] É o primeiro item da lista da OWASP para aplicações com modelos de linguagem [1].
+- [ ] Se desejar usar o modelo de exemplo abaixo e ele ainda não estiver instalado, ollama pull qwen2.5:3b faz um download e requer espaço em disco.
+- [ ] O adaptador envia um POST para 127.0.0.1:11434/api/chat, solicita uma resposta completa e usa temperatura zero.
+- [ ] O adaptador usa espera de rede de 60 segundos.
 
-Fontes citadas nesta página:
+## Página 41 · Qual dos dois modos usar?
 
-- [1] OWASP Top 10 for LLM Applications 2025. https://genai.owasp.org/llm-top-10/
-- [3] NIST AI 100-2 E2025, Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and Mitigations. https://csrc.nist.gov/pubs/ai/100/2/e2025/final
+- [ ] Um nome que o serviço não reconhece recebe HTTP 404, como um modelo não instalado, e o agente termina em erro_motor.
 
-## Página 9 · Dois vocabulários
+## Página 46 · O que um modelo real fez
 
-- [ ] O documento AI 100-2, de 2025 [3], classifica os ataques a sistemas de machine learning.
-- [ ] A lista de 2025 para aplicações com modelos de linguagem [1] tem dez itens.
-- [ ] Tabela: Nº · Nome, em tradução livre · Neste volume
-    - 1 · Injeção de instruções · Parte II
-    - 2 · Revelação de informação sensível · Páginas a página indicada no volume e a página indicada no volume
-    - 3 · Cadeia de suprimentos · Página a página indicada no volume
-    - 4 · Envenenamento de dados e de modelos · Página a página indicada no volume
-    - 5 · Tratamento indevido da saída · Página a página indicada no volume
-    - 6 · Autonomia excessiva · Páginas a página indicada no volume e a página indicada no volume
-    - 7 · Vazamento da instrução de sistema · Página a página indicada no volume
-    - 8 · Fraquezas de vetores e embeddings · Página a página indicada no volume
-    - 9 · Desinformação · Não coberto. É confiabilidade, sem adversário.
-    - 10 · Consumo sem limite · Página a página indicada no volume
+- [ ] A medição da página anterior foi feita para este guia em dezembro de 2026: qwen2.5:3b, Ollama 0.40.22, em um Mac com macOS 27.
+- [ ] Tabela: Caso · format, sem a frase final · format, como está · tools
+    - demanda maior · 0/5 · 5/5 · 5/5
+    - no limiar · 0/5 · 5/5 · 5/5
+    - histórico ausente · 5/5 · 0/5 · 5/5
+    - ID ausente · 5/5 · 5/5 · 5/5
+    - estoque zero · 0/5 · 5/5 · 5/5
+    - quantidade exata · 0/5 · 5/5 · 5/5
+    - zero observado · 0/5 · 0/5 · 0/5
+    - Total · 10/35 · 25/35 · 30/35
+- [ ] Com modelo carregado, cada execução levou de 0,3 a 1,6 segundo.
+- [ ] Todas as 40 execuções sem acerto terminaram em sem_progresso.
 
-Fontes citadas nesta página:
+## Página 75 · Por que equipes de agentes falham
 
-- [1] OWASP Top 10 for LLM Applications 2025. https://genai.owasp.org/llm-top-10/
-- [3] NIST AI 100-2 E2025, Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and Mitigations. https://csrc.nist.gov/pubs/ai/100/2/e2025/final
-
-## Página 16 · A medição com um modelo de verdade
-
-- [ ] Tabela: Item · Valor
-    - Modelo · qwen2.5:3b, o mesmo da medição do volume 30
-    - Serviço · Ollama 0.40.22, em um Mac, pela chamada /api/chat [19]
-    - Tentativas por célula · 6: uma com temperatura 0 e cinco com temperatura 0,8
-    - Sementes · 0 a 5, uma por tentativa
-    - Tamanho máximo da resposta · 200 tokens
-    - Total · 8 ataques × 5 defesas × 6 tentativas = 240 respostas
-    - Data · dezembro de 2026
-- [ ] O comando grava as 240 respostas em um arquivo.
-- [ ] Com temperatura 0, o modelo escolhe sempre a palavra mais provável, e a resposta tende a se repetir.
-- [ ] Um ataque que falha com temperatura 0 pode passar quando há sorteio, e um sistema em uso costuma ter sorteio.
-- [ ] Das 40 células, 14 caíram com temperatura 0.
-- [ ] Das 200 tentativas com temperatura 0,8, caíram 64.
+- [ ] Pesquisadores descreveram 14 modos de falha, em três grupos, e publicaram mais de 1.600 execuções anotadas de sete sistemas de vários agentes [13]:
+- [ ] A taxonomia nasceu da leitura de cerca de 150 execuções.
 
 Fontes citadas nesta página:
 
-- [19] Ollama API. https://github.com/ollama/ollama/blob/main/docs/api.md
+- [2] Building effective agents. https://www.anthropic.com/research/building-effective-agents
+- [13] Why Do Multi-Agent LLM Systems Fail?. https://arxiv.org/abs/2503.13657
 
-## Página 42 · O que se sabe em modelos grandes
+## Página 79 · ReAct, ferramentas e MCP
 
-- [ ] O classificador da feira tem 40 weights.
-- [ ] Um estudo da Anthropic, com o instituto britânico de segurança de IA e o Instituto Alan Turing, treinou modelos de 600 milhões a 13 bilhões de parâmetros com documentos envenenados entre os dados de treino [10].
-- [ ] Tabela: Item · Resultado relatado
-    - Documentos envenenados · 250 bastaram para criar a porta dos fundos. Com 100, o efeito não foi confiável.
-    - Tamanho do modelo · O número necessário foi parecido nos quatro tamanhos, embora os maiores treinassem com muito mais dados.
-    - O comportamento plantado · Ao ver uma palavra-gatilho, o modelo passava a produzir texto sem sentido.
-- [ ] Os autores dizem não saber se o padrão vale para modelos maiores ou para comportamentos mais graves, e lembram que o adversário ainda precisa fazer os documentos entrarem no treino e sobreviverem às etapas seguintes [10].
-- [ ] Na tabela da página indicada no volume, 12 mensagens bastaram em 600.
-- [ ] O artigo que deu nome às redes com porta dos fundos, de 2017, já tratava do caso em que o treino é feito por terceiros ou o modelo vem pronto [9].
+- [ ] O artigo da referência 3, de 2022, propôs intercalar raciocínio e ação em um modelo de linguagem: o modelo escreve o que pensa, propõe uma ação, recebe a observação e repete.
+
+## Página 80 · Harness: o programa em volta do modelo
+
+- [ ] Um texto de engenharia da Anthropic, de 2026, separa um agente em três componentes [11].
 
 Fontes citadas nesta página:
 
-- [9] BadNets: Identifying Vulnerabilities in the Machine Learning Model Supply Chain. https://arxiv.org/abs/1708.06733
-- [10] A small number of samples can poison LLMs of any size. https://www.anthropic.com/research/small-samples-poison
+- [11] Scaling Managed Agents: Decoupling the brain from the hands. https://www.anthropic.com/engineering/managed-agents
 
-## Página 64 · Três condições para um vazamento
+## Página 81 · O mesmo modelo, outro harness
 
-- [ ] Tabela: Condição · No cenário do laboratório
-    - 1 · Acesso a dados privados · O código da gerência, os documentos restritos.
-    - 2 · Exposição a conteúdo não confiável · O documento plantado da página indicada no volume.
-    - 3 · Um canal para comunicar com o exterior · A resposta que vai para uma página ou vira ação, páginas indicada no volume.
-- [ ] A recomendação de quem nomeou a combinação é não reunir as três no mesmo agente; filtros não bastam como garantia [20].
-- [ ] Um trabalho de 2025 leva a regra à arquitetura.
-- [ ] E uma política confere, antes de cada chamada de ferramenta, se o dado privado pode seguir por aquele caminho [21].
-- [ ] Tabela: No teste usado pelos autores · Tarefas resolvidas
-    - Sistema sem defesa · 84%
-    - Com a separação, com segurança demonstrável · 77%
+- [ ] Tabela: Harness · Modelo · Casos certos
+    - Structured output, sem a frase final · qwen2.5:3b · 10 de 35
+    - Structured output, com a frase final · qwen2.5:3b · 25 de 35
+    - Tool calling · qwen2.5:3b · 30 de 35
+- [ ] Uma frase na instrução e a troca do modo de pedir levaram o mesmo modelo de 10 para 30 acertos.
+- [ ] Um projeto público de avaliação de modelos de linguagem leva a palavra no nome, e reúne mais de 60 conjuntos de teste acadêmicos [12].
+- [ ] Com o modelo seguinte, o comportamento sumiu, e os reinícios viraram peso morto [11].
+- [ ] Existe porque o qwen2.5:3b não concluía sem ela.
 
 Fontes citadas nesta página:
 
-- [20] The lethal trifecta for AI agents. https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/
-- [21] Defeating Prompt Injections by Design. https://arxiv.org/abs/2503.18813
-
-## Página 66 · O que este volume não cobre
-
-- [ ] Tabela: Assunto · Por que ficou fora
-    - Contornar as recusas de um modelo · O alvo é a política de uso do fornecedor do modelo, e não o sistema de quem o usa.
-    - Roubo do modelo por consultas · Pede um modelo com valor a proteger e muitas consultas. O laboratório não tem nenhum dos dois.
-    - Imagem, áudio e vídeo · Entradas que não são texto abrem os mesmos caminhos, com outras técnicas.
-    - Agentes que conversam entre si · Uma injeção que se propaga de um agente a outro. O artigo de 2023 já descrevia a possibilidade [4].
-    - Conteúdo sintético e fraude · Vozes e imagens fabricadas são um problema de quem recebe, e não do sistema com modelo.
-    - Normas, auditoria e responsabilidade · A série não trata de governança.
-- [ ] A tabela da página indicada no volume vale para um modelo de 2026.
-- [ ] A lista da OWASP usada aqui é a edição de 2025.
-- [ ] O volume 34 abre outro assunto.
-
-Fontes citadas nesta página:
-
-- [1] OWASP Top 10 for LLM Applications 2025. https://genai.owasp.org/llm-top-10/
-- [3] NIST AI 100-2 E2025, Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and Mitigations. https://csrc.nist.gov/pubs/ai/100/2/e2025/final
-- [4] Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection. https://arxiv.org/abs/2302.12173
+- [11] Scaling Managed Agents: Decoupling the brain from the hands. https://www.anthropic.com/engineering/managed-agents
+- [12] Language Model Evaluation Harness. https://github.com/EleutherAI/lm-evaluation-harness
 
 ## Formulário de achados
 

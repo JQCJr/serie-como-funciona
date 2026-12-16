@@ -1,0 +1,18 @@
+# A esteira do ci.py, rodada pelo GitHub Actions a cada envio ao repositório.
+# Não foi executada nesta edição: o laboratório roda os mesmos passos com python3 ci.py.
+name: ci
+on: [push, pull_request]
+jobs:
+  esteira:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      # o índice da CPU evita baixar o torch com CUDA, que a esteira não usa
+      - run: python3 -m pip install -r requisitos.txt
+               --extra-index-url https://download.pytorch.org/whl/cpu
+      - run: python3 -c "import comum; comum.pasta(comum.VETOR, rede=True)"
+      - run: python3 modelo.py train
+      - run: python3 ci.py

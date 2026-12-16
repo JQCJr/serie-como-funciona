@@ -1,0 +1,6 @@
+preço de 30.00 a 35.00 | 1016 títulos
+posições na lista ordenada | 2926 a 3941
+os três primeiros:
+  L45171 | Janela, areia e tempo | Rui Vidal | Técnico | 2018 | 30.00 | 21 vendas
+  L29279 | Trem, nuvem e noite | Paula Queiroz | Infantil | 1962 | 30.00 | 28 vendas
+  L73645 | Janela e livro | Tiago Rocha | Culinária | 1988 | 30.00 | 28 vendas

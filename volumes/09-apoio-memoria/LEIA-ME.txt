@@ -1,0 +1,10 @@
+MEMÓRIA — APOIO DO LABORATÓRIO
+Série Como funciona, volume 9
+
+Extraia em Downloads e, no Terminal:
+
+    cd ~/Downloads/apoio-memoria
+    python3 lab_memoria.py --help
+
+O programa usa só a biblioteca padrão do Python 3.
+A pasta referencia traz as saídas obtidas na montagem do PDF, para comparação.

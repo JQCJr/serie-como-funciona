@@ -1,0 +1,5 @@
+L39008 | Ponte, quintal e farol | Fábio Faria | Culinária | 1961 | 16.80 | 1994 vendas
+L87050 | Livro, ponte e nuvem | Elisa Souza | Culinária | 1977 | 100.10 | 1992 vendas
+L52591 | Ponte, sal e rio | Rui Queiroz | Culinária | 1990 | 20.90 | 1991 vendas
+L60067 | Estrada, mar e janela | Lia Rocha | Culinária | 1994 | 96.90 | 1985 vendas
+duas ordenações estáveis = uma com chave dupla | True

@@ -1,10 +1,10 @@
 # Bloco B · Servir um modelo de 7 bilhões de parâmetros
 
-Solução comentada do problema aberto do volume 9. Os números saem de `python3 servir.py`, que usa só a biblioteca padrão. A saída está em `saida.txt`.
+Solução comentada do problema aberto do volume 10. Os números saem de `python3 servir.py`, que usa só a biblioteca padrão. A saída está em `saida.txt`.
 
 ## As contas que o problema pede
 
-**O cache KV.** Cada token guarda uma chave e um valor em cada layer: 2 × 32 × 8 × 128 × 2 bytes = 131.072 bytes, ou 128 KiB. Uma conversa de 4.096 tokens ocupa 0,50 GiB. O comando `python3 lab_memoria.py ai --tokens 4096 --batch 1`, do volume 8, dá o mesmo número.
+**O cache KV.** Cada token guarda uma chave e um valor em cada layer: 2 × 32 × 8 × 128 × 2 bytes = 131.072 bytes, ou 128 KiB. Uma conversa de 4.096 tokens ocupa 0,50 GiB. O comando `python3 lab_memoria.py ai --tokens 4096 --batch 1`, do volume 9, dá o mesmo número.
 
 **Quantas conversas cabem.** Memória menos weights menos a reserva de 1,5 GiB, dividida por 0,50 GiB:
 
@@ -28,6 +28,6 @@ A máquina A não comporta cinquenta conversas de 4.096 tokens nem em 4 bits. A 
 
 ## O que a conta não diz
 
-- **O cálculo.** O teto aqui é o da banda, como no volume 8. Com 150 conversas por passo, a conta de multiplicações do volume 7 também pesa, e o limite pode passar a ser o cálculo.
-- **Tudo o que não é a GPU.** Rede, fila e a espera por companhia para formar o batch, que o volume 32 mede, ficam de fora.
+- **O cálculo.** O teto aqui é o da banda, como no volume 9. Com 150 conversas por passo, a conta de multiplicações do volume 8 também pesa, e o limite pode passar a ser o cálculo.
+- **Tudo o que não é a GPU.** Rede, fila e a espera por companhia para formar o batch, que o volume 33 mede, ficam de fora.
 - **Respostas iguais.** Escolhas de projeto como cache KV em 8 bits ou janela de atenção limitada mudam todos os números. Quem as usou terá respostas diferentes e igualmente certas, se as contas estiverem explicadas.

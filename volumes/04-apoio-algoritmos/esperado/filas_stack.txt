@@ -1,0 +1,3 @@
+certa  | ok | <ul><li><b>Chuva e vento</b></li><li>Porto e mapa</li></ul>
+errada | </li> fecha o que não abriu por último | <ul><li><b>Chuva e vento</li></b></ul>
+errada | </p> fecha o que não abriu por último | <p>Feira de domingo <i>e de sábado</p>

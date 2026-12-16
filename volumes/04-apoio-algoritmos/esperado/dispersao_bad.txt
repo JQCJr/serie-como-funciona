@@ -1,0 +1,4 @@
+função | baldes usados | maior balde | comparações, presente
+soma das letras | 1608 | 57 | 11.7
+fnv1a | 11525 | 7 | 1.6
+maior soma de letras de um título | 3145

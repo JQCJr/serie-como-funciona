@@ -36,7 +36,7 @@ semente | melhor epoch | MAE na validação
 3 | 216 | 1.0508
 4 | 412 | 1.0555
 média | 232 | 1.0549 (desvio 0.0048)
-árvore, profundidade 4 (volume 18) | MAE na validação 1.0346
+árvore, profundidade 4 (volume 19) | MAE na validação 1.0346
 
 3. Treino com 480 linhas e uma única medida no teste
 rede, 232 epochs, cinco sementes | MAE no teste 1.1302 (de 1.1183 a 1.1387)

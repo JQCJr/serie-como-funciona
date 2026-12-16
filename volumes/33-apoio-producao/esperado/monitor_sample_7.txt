@@ -1,0 +1,30 @@
+X  A entrega em Botafogo demora quantos dias?     | certo entrega   | modelo retirada 0.73
+ok [app] Comprei Trem e lua repetido, aceitam dev | certo devolucao | modelo devolucao 0.84
+ok [app] Quero reservar Chuva e vento.            | certo reserva   | modelo reserva 0.92
+X  [app] Quanto custa a entrega na Tijuca?        | certo entrega   | modelo pagamento 0.45
+ok [app] Outra pessoa pode retirar Ilha e sal por | certo retirada  | modelo retirada 0.53
+ok Já posso buscar Ilha e sal?                    | certo retirada  | modelo retirada 0.41
+ok Posso pagar Café e serra com cartão de débito? | certo pagamento | modelo pagamento 0.94
+X  [app] Já posso buscar Janela e farol?          | certo retirada  | modelo devolucao 0.60
+ok Outra pessoa pode retirar Trem e lua por mim?  | certo retirada  | modelo retirada 0.81
+ok [app] Até que horas vocês ficam abertos na seg | certo horario   | modelo horario 0.99
+X  [app] Vocês entregam Chuva e vento em casa?    | certo entrega   | modelo retirada 0.29
+X  [app] Posso receber Café e serra pelo correio? | certo entrega   | modelo reserva 0.38
+X  Posso receber Trem e lua pelo correio?         | certo entrega   | modelo retirada 0.73
+X  A entrega na Barra demora quantos dias?        | certo entrega   | modelo retirada 0.79
+X  [app] Posso receber Porto e mapa pelo correio? | certo entrega   | modelo reserva 0.38
+X  [app] Posso receber Porto e mapa pelo correio? | certo entrega   | modelo reserva 0.38
+ok Outra pessoa pode retirar Trem e lua por mim?  | certo retirada  | modelo retirada 0.81
+X  [app] Quanto custa a entrega em Botafogo?      | certo entrega   | modelo pagamento 0.32
+X  Posso receber Trem e lua pelo correio?         | certo entrega   | modelo retirada 0.73
+ok [app] Posso devolver Janela e farol?           | certo devolucao | modelo devolucao 0.92
+ok [app] Até que horas vocês ficam abertos no sáb | certo horario   | modelo horario 0.99
+ok [app] Posso reservar dois exemplares de Porto  | certo reserva   | modelo reserva 0.93
+X  [app] Posso receber Chuva e vento pelo correio | certo entrega   | modelo retirada 0.31
+X  [app] Quanto custa a entrega em Niterói?       | certo entrega   | modelo pagamento 0.54
+ok [app] Dá para separar Porto e mapa para mim?   | certo reserva   | modelo reserva 0.86
+ok Posso reservar dois exemplares de Café e serra | certo reserva   | modelo reserva 0.89
+X  [app] Quanto custa a entrega na Barra?         | certo entrega   | modelo pagamento 0.45
+X  Quanto custa a entrega na Barra?               | certo entrega   | modelo pagamento 0.48
+ok Existe preço especial para professor?          | certo desconto  | modelo desconto 1.00
+X  [app] A entrega na Barra demora quantos dias?  | certo entrega   | modelo retirada 0.67

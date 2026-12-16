@@ -1,6 +1,6 @@
 # Bloco A · Uma agenda que aceita erros
 
-Solução comentada do problema aberto do volume 4. Os arquivos estão em `solucao/`, e os três arquivos dos voluntários, em `entrada/`.
+Solução comentada do problema aberto do volume 5. Os arquivos estão em `solucao/`, e os três arquivos dos voluntários, em `entrada/`.
 
 ## 1. O programa em Python
 
@@ -27,7 +27,7 @@ agenda.txt: 7 atividades; 2 linhas recusadas
 
 ## 2. O script do Terminal
 
-`atualizar.zsh` roda o `juntar.py`, guarda o código de saída em `estado`, gera `resumo.txt` com a contagem do `contagem.py` do volume 4 e devolve o mesmo código. Assim, quem chama o script, inclusive outro script, sabe que houve linhas recusadas. Para rodar: copie `solucao/` para uma pasta nova, ponha ali as três agendas de `entrada/` e rode `zsh atualizar.zsh`. As mensagens de erro vão para a tela, e não para o resumo: é a separação entre saída e saída de erro do volume 1.
+`atualizar.zsh` roda o `juntar.py`, guarda o código de saída em `estado`, gera `resumo.txt` com a contagem do `contagem.py` do volume 5 e devolve o mesmo código. Assim, quem chama o script, inclusive outro script, sabe que houve linhas recusadas. Para rodar: copie `solucao/` para uma pasta nova, ponha ali as três agendas de `entrada/` e rode `zsh atualizar.zsh`. As mensagens de erro vão para a tela, e não para o resumo: é a separação entre saída e saída de erro do volume 1.
 
 ## 3. O histórico no Git
 
@@ -48,7 +48,7 @@ Três decisões:
 
 - `agenda.txt` e `resumo.txt` estão no `.gitignore`. São gerados a partir dos arquivos versionados: guardá-los repetiria informação e criaria conflitos a cada atualização.
 - As agendas dos voluntários entram no histórico. São a matéria-prima, e o histórico mostra quando cada uma chegou.
-- A mudança de formato foi feita em um branch e fundida com `--no-ff`. O commit de fusão deixa registrado que houve um trabalho separado, como no volume 4.
+- A mudança de formato foi feita em um branch e fundida com `--no-ff`. O commit de fusão deixa registrado que houve um trabalho separado, como no volume 5.
 
 ## Outras soluções certas
 

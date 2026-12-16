@@ -1,6 +1,6 @@
 # Bloco E · Uma rede contra a árvore
 
-Solução comentada do problema aberto do volume 24. O script `mlp.py` usa os dados e o preparo de `volumes/18-apoio-ml` e o PyTorch do volume 24, só na CPU. Leva cerca de 15 segundos. A saída está em `saida.txt`.
+Solução comentada do problema aberto do volume 25. O script `mlp.py` usa os dados e o preparo de `volumes/19-apoio-ml` e o PyTorch do volume 25, só na CPU. Leva cerca de 15 segundos. A saída está em `saida.txt`.
 
 ```
 python3 mlp.py
@@ -10,14 +10,14 @@ O script trabalha em float64 e com uma thread, para que os números se repitam d
 
 ## 1. A escolha, só na validação
 
-As entradas são as seis do volume 18, com a escala aprendida no treino: páginas, preço, canal e três gêneros. O alvo é o número de dias até a retirada. O treino usa as 355 linhas de 36 clientes, em full batch, com Adam e taxa 0,01. A cada epoch o script mede o MAE na validação, guarda a melhor epoch e para depois de 200 epochs sem melhora.
+As entradas são as seis do volume 19, com a escala aprendida no treino: páginas, preço, canal e três gêneros. O alvo é o número de dias até a retirada. O treino usa as 355 linhas de 36 clientes, em full batch, com Adam e taxa 0,01. A cada epoch o script mede o MAE na validação, guarda a melhor epoch e para depois de 200 epochs sem melhora.
 
 A grade testa 24 combinações: loss MSE ou L1, uma ou duas layers ocultas, largura 4, 16 ou 64, weight decay 0 ou 0,01. A melhor foi MSE, duas layers ocultas de 64 e weight decay 0,01, com MAE de 1,0496 na validação na epoch 199.
 
 Duas observações sobre a grade:
 
 - **A loss L1 não ganhou**, embora seja a própria medida usada para comparar. Uma explicação provável: o gradiente da L1 tem o mesmo tamanho para qualquer erro, e com taxa fixa o treino oscila perto do mínimo. O script não testa essa hipótese. A melhor L1, 1,0498, ficou empatada com a melhor MSE.
-- **As redes pequenas ficaram perto da regressão linear do volume 18**, que faz 1,1291. Com 4 unidades, a rede quase não tem o que acrescentar a uma reta.
+- **As redes pequenas ficaram perto da regressão linear do volume 19**, que faz 1,1291. Com 4 unidades, a rede quase não tem o que acrescentar a uma reta.
 
 ## 2. Cinco sementes
 
@@ -27,7 +27,7 @@ Há um otimismo embutido nesses números. A validação escolheu a configuraçã
 
 ## 3. Uma única medida no teste
 
-Como no fim da Parte VIII do volume 18, os dois modelos são treinados de novo com as 480 linhas de treino e validação e medidos uma vez nos 120 do teste. Sem validação para parar, a rede treina 232 epochs, a média das cinco sementes.
+Como no fim da Parte VIII do volume 19, os dois modelos são treinados de novo com as 480 linhas de treino e validação e medidos uma vez nos 120 do teste. Sem validação para parar, a rede treina 232 epochs, a média das cinco sementes.
 
 | Modelo | MAE no teste |
 |---|---|
@@ -35,7 +35,7 @@ Como no fim da Parte VIII do volume 18, os dois modelos são treinados de novo c
 | Rede, duas layers ocultas de 64, cinco sementes | 1,1302, de 1,1183 a 1,1387 |
 | Média do treino | 1,6473 |
 
-A árvore reproduz o número do volume 18. A rede perde por 0,05 dia, e nenhuma das cinco sementes chega à árvore.
+A árvore reproduz o número do volume 19. A rede perde por 0,05 dia, e nenhuma das cinco sementes chega à árvore.
 
 ## O que o resultado ensina
 
