@@ -1,0 +1,57 @@
+name: Achado de revisão
+description: Para a revisão técnica dos volumes 24 a 29. Os roteiros estão na pasta revisao.
+title: "[Revisão] Volume N, página P: "
+labels: ["revisão"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Um achado por Issue. O roteiro de cada volume está em revisao/volume-N.md.
+  - type: dropdown
+    id: volume
+    attributes:
+      label: Volume
+      options:
+        - "24 · Como funciona um LLM?"
+        - "25 · Embeddings e recuperação"
+        - "26 · Do laboratório ao framework: Hugging Face"
+        - "27 · Agentes de IA na prática"
+        - "28 · Segurança de sistemas de IA"
+        - "29 · Modelos em produção"
+    validations:
+      required: true
+  - type: input
+    id: pagina
+    attributes:
+      label: Página
+    validations:
+      required: true
+  - type: textarea
+    id: afirmacao
+    attributes:
+      label: A afirmação, como está no volume
+    validations:
+      required: true
+  - type: dropdown
+    id: situacao
+    attributes:
+      label: Situação
+      options:
+        - Confirmada
+        - Desatualizada
+        - Errada
+        - Sem fonte que a confirme
+        - Afirmação sem marca de data que deixou de valer
+    validations:
+      required: true
+  - type: textarea
+    id: fonte
+    attributes:
+      label: Fonte consultada, com a data da consulta
+      placeholder: "https://... , consultada em 10 de janeiro de 2027"
+    validations:
+      required: true
+  - type: textarea
+    id: correcao
+    attributes:
+      label: Correção proposta

@@ -1,0 +1,2 @@
+Fontes Libre Baskerville, Nunito Sans e DM Mono, sob a SIL Open Font License 1.1.
+Arquivos do projeto Fontsource. As licenças estão nos arquivos LICENSE-*.txt desta pasta.

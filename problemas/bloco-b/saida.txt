@@ -1,0 +1,23 @@
+cache KV: 131072 bytes por token, 0.50 GiB por conversa de 4096 tokens
+
+--- weights em 16 bits: 14.0 GB (13.04 GiB)
+A · computador pessoal: cabem 18 conversas de 4096 tokens | teto de 8.6 tokens/s com uma | teto de 91 tokens/s somados com 18
+   energia no teto com 18 conversas: 438 J por mil tokens (0.122 Wh)
+   energia no teto com uma conversa: 4667 J por mil tokens (1.296 Wh)
+B · servidor com uma GPU: cabem 130 conversas de 4096 tokens | teto de 142.9 tokens/s com uma | teto de 3103 tokens/s somados com 130
+   energia no teto com 130 conversas: 322 J por mil tokens (0.090 Wh)
+   energia no teto com uma conversa: 7000 J por mil tokens (1.944 Wh)
+
+--- weights em 4 bits: 3.5 GB (3.26 GiB)
+A · computador pessoal: cabem 38 conversas de 4096 tokens | teto de 34.3 tokens/s com uma | teto de 191 tokens/s somados com 38
+   energia no teto com 38 conversas: 210 J por mil tokens (0.058 Wh)
+   energia no teto com uma conversa: 1167 J por mil tokens (0.324 Wh)
+B · servidor com uma GPU: cabem 150 conversas de 4096 tokens | teto de 571.4 tokens/s com uma | teto de 3570 tokens/s somados com 150
+   energia no teto com 150 conversas: 280 J por mil tokens (0.078 Wh)
+   energia no teto com uma conversa: 1750 J por mil tokens (0.486 Wh)
+
+--- cinquenta usuários ao mesmo tempo, cada um com uma conversa de 4096 tokens
+16 bits, A · computador pessoal: não cabem 50 conversas
+16 bits, B · servidor com uma GPU: 2448 tokens/s somados, 49.0 por usuário, no teto da banda
+4 bits, A · computador pessoal: não cabem 50 conversas
+4 bits, B · servidor com uma GPU: 3296 tokens/s somados, 65.9 por usuário, no teto da banda

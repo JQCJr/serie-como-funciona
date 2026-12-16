@@ -1,0 +1,105 @@
+name: Relato de erro
+description: Um erro em um volume, em um laboratório ou em uma solução dos problemas abertos.
+title: "[Erro] Volume N, página P: "
+labels: ["erro"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigado por relatar. Um erro confirmado entra no ERRATA.md e, na edição seguinte, no volume.
+  - type: dropdown
+    id: volume
+    attributes:
+      label: Volume
+      options:
+        - "0 · Guia da série"
+        - "1 · Terminal no Mac"
+        - "2 · Python do zero"
+        - "3 · Python intermediário"
+        - "4 · Git"
+        - "5 · Como funciona um computador?"
+        - "6 · Eletrônica básica para IA"
+        - "7 · Como funcionam a CPU e a GPU?"
+        - "8 · Como funciona a memória de um computador?"
+        - "9 · Do silício ao rack"
+        - "10 · HTML do zero"
+        - "11 · Redes, HTTP e APIs"
+        - "12 · Bancos de dados e SQL"
+        - "13 · Como funciona a cibersegurança?"
+        - "14 · Cálculo para machine learning"
+        - "15 · Estatística para machine learning"
+        - "16 · Matrizes e vetores para machine learning"
+        - "17 · Dados para machine learning"
+        - "18 · Machine learning clássico"
+        - "19 · Como funciona uma rede neural?"
+        - "20 · Redes para imagem e sequência"
+        - "21 · Como funciona o reinforcement learning?"
+        - "22 · Como funciona a geração de imagens?"
+        - "23 · Do laboratório ao framework: PyTorch e MPS"
+        - "24 · Como funciona um LLM?"
+        - "25 · Embeddings e recuperação"
+        - "26 · Do laboratório ao framework: Hugging Face"
+        - "27 · Agentes de IA na prática"
+        - "28 · Segurança de sistemas de IA"
+        - "29 · Modelos em produção"
+        - "30 · Projeto integrador: a feira de ponta a ponta"
+        - "31 · Como funciona um computador quântico?"
+        - "Problemas abertos"
+        - "Repositório (conferir.py, README, outro arquivo)"
+    validations:
+      required: true
+  - type: input
+    id: pagina
+    attributes:
+      label: Página ou arquivo
+      description: O número impresso no rodapé da página, ou o caminho do arquivo no repositório.
+      placeholder: "página 42, ou volumes/18-apoio-ml/arvore.py"
+    validations:
+      required: true
+  - type: input
+    id: edicao
+    attributes:
+      label: Edição
+      description: Está na capa e na página 4 de cada volume.
+      value: "1ª edição, dezembro de 2026"
+    validations:
+      required: true
+  - type: dropdown
+    id: tipo
+    attributes:
+      label: Tipo de erro
+      options:
+        - Texto ou explicação
+        - Conta ou número
+        - Saída de programa diferente da impressa
+        - Código do laboratório
+        - Link, remissão ou número de página
+        - Figura
+        - Fonte citada
+        - Acessibilidade
+        - Outro
+    validations:
+      required: true
+  - type: textarea
+    id: escrito
+    attributes:
+      label: O que está escrito
+      description: Copie o trecho, a saída ou a linha de código.
+    validations:
+      required: true
+  - type: textarea
+    id: correcao
+    attributes:
+      label: O que deveria estar
+    validations:
+      required: true
+  - type: textarea
+    id: como
+    attributes:
+      label: Como você confirmou
+      description: A conta refeita, o comando rodado, a fonte consultada.
+  - type: input
+    id: maquina
+    attributes:
+      label: Sistema e versões, se o erro envolve um programa
+      placeholder: "macOS 27, Python 3.15; ou Ubuntu 24.04, Python 3.12"

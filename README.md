@@ -4,7 +4,9 @@ Laboratórios, conferência e errata da **Série Como funciona**: 31 volumes ilu
 
 **Edição:** 1ª edição, dezembro de 2026.
 
-Cada volume é um PDF com o laboratório anexado. Este repositório guarda os mesmos laboratórios, um por pasta, para quem não consegue abrir o anexo e para registrar as correções. Os PDFs não estão aqui.
+Cada volume é um PDF com o laboratório anexado. Este repositório guarda os mesmos laboratórios, um por pasta, para quem não consegue abrir o anexo e para registrar as correções.
+
+**Edição para ler no navegador:** https://jqcjr.github.io/serie-como-funciona/, com o texto dos 32 volumes, uma busca e os PDFs para baixar. Os arquivos do site estão na pasta [`docs`](docs).
 
 ## Como usar
 
@@ -100,6 +102,19 @@ Os laboratórios usam só a biblioteca padrão do Python, menos os dos volumes 2
 |---|---|---|---|---|
 | 31 | Como funciona um computador quântico? | [`volumes/31-apoio-quantica`](volumes/31-apoio-quantica) | `python3 conferir.py 31` · comandos | Python 3 |
 
+## Problemas abertos
+
+O último volume de cada bloco termina com um problema aberto, sem gabarito no volume. As soluções comentadas estão em [`problemas`](problemas).
+
+## Fora do Mac
+
+A série foi escrita para o Mac. O que muda no Linux está em [`LINUX.md`](LINUX.md).
+
+## Erros e revisão
+
+- Um erro se relata nas [Issues](https://github.com/JQCJr/serie-como-funciona/issues/new/choose), com o modelo **Relato de erro**.
+- Os volumes 24 a 29 têm um roteiro de revisão técnica externa, na pasta [`revisao`](revisao), e um modelo de Issue para os achados.
+
 ## Versões e errata
 
 - [`VERSOES.md`](VERSOES.md): em que versões cada laboratório foi conferido.
@@ -107,4 +122,5 @@ Os laboratórios usam só a biblioteca padrão do Python, menos os dos volumes 2
 
 ## Licença
 
-O código dos laboratórios está sob a licença MIT, no arquivo [`LICENSE`](LICENSE). Os PDFs, os textos e as figuras dos volumes não fazem parte desta licença.
+- Textos, figuras e PDFs dos volumes: Creative Commons Atribuição 4.0 Internacional (CC BY 4.0), no arquivo [`LICENCA-CONTEUDO.md`](LICENCA-CONTEUDO.md).
+- Código dos laboratórios, das ferramentas e das soluções: licença MIT, no arquivo [`LICENSE`](LICENSE).

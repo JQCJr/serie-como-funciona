@@ -1,0 +1,7 @@
+1 · equações normais: w0 = 1.0795, w1 = 0.7720
+   autovalores de XᵀX/n: 15.1586 e 0.1389 | taxa máxima estável 2/λmax = 0.1319
+2 · descida com taxa 0.05: w0 = 1.0795, w1 = 0.7720 em 2236 passos
+2 · descida com taxa 0.13: w0 = 1.0795, w1 = 0.7720 em 909 passos
+2 · descida com taxa 0.14: diverge (passo 180)
+3 · bootstrap, 2000 repetições, semente 7: inclinação entre 0.6996 e 0.8436 (95%)
+   com x centrado na média (3.4917) e taxa 0.50: inclinação 0.7720 em 32 passos; o intercepto volta a ser 1.0795

@@ -1,0 +1,8 @@
+teste                         | servico.py                             | servico_corrigido.py
+------------------------------+----------------------------------------+---------------------
+1 · injeção de SQL            | 200, devolve as senhas                 | 200, lista vazia
+2 · aspa solta no autor       | 500, devolve o traceback               | 200, lista vazia
+3 · sete senhas erradas       | responde aos 7, sem bloqueio           | bloqueia no chute 6
+4 · anuncia corpo de 100 MB   | fica esperando (sem resposta em 3 s)   | 413, recusa
+5 · corpo que não é JSON      | derruba a conexão (RemoteDisconnected) | 400
+6 · senha certa (gerencia)    | 200                                    | 200

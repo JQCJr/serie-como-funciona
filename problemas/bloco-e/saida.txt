@@ -1,0 +1,44 @@
+linhas | treino 355 | validação 125 | teste 120
+
+1. Escolha na validação (semente 0, Adam, taxa 0,01, full batch)
+loss | layers ocultas | largura | weight decay | melhor epoch | MAE na validação
+MSE | 1 | 4 | 0 | 1006 | 1.1115
+MSE | 1 | 4 | 0.01 | 1132 | 1.1137
+MSE | 1 | 16 | 0 | 438 | 1.1207
+MSE | 1 | 16 | 0.01 | 203 | 1.1284
+MSE | 1 | 64 | 0 | 390 | 1.0594
+MSE | 1 | 64 | 0.01 | 591 | 1.0734
+MSE | 2 | 4 | 0 | 578 | 1.1113
+MSE | 2 | 4 | 0.01 | 1054 | 1.0804
+MSE | 2 | 16 | 0 | 257 | 1.1095
+MSE | 2 | 16 | 0.01 | 391 | 1.0945
+MSE | 2 | 64 | 0 | 294 | 1.0666
+MSE | 2 | 64 | 0.01 | 199 | 1.0496
+L1 | 1 | 4 | 0 | 413 | 1.1386
+L1 | 1 | 4 | 0.01 | 663 | 1.1237
+L1 | 1 | 16 | 0 | 216 | 1.1354
+L1 | 1 | 16 | 0.01 | 150 | 1.1257
+L1 | 1 | 64 | 0 | 404 | 1.1389
+L1 | 1 | 64 | 0.01 | 232 | 1.1003
+L1 | 2 | 4 | 0 | 440 | 1.1428
+L1 | 2 | 4 | 0.01 | 229 | 1.1430
+L1 | 2 | 16 | 0 | 234 | 1.0945
+L1 | 2 | 16 | 0.01 | 103 | 1.1291
+L1 | 2 | 64 | 0 | 130 | 1.0498
+L1 | 2 | 64 | 0.01 | 356 | 1.0594
+escolhida | MSE, 2 layers ocultas de 64, decay 0.01, 199 epochs | 1.0496
+
+2. A mesma escolha com cinco sementes
+semente | melhor epoch | MAE na validação
+0 | 199 | 1.0496
+1 | 156 | 1.0632
+2 | 176 | 1.0555
+3 | 216 | 1.0508
+4 | 412 | 1.0555
+média | 232 | 1.0549 (desvio 0.0048)
+árvore, profundidade 4 (volume 18) | MAE na validação 1.0346
+
+3. Treino com 480 linhas e uma única medida no teste
+rede, 232 epochs, cinco sementes | MAE no teste 1.1302 (de 1.1183 a 1.1387)
+árvore, profundidade 4 | MAE no teste 1.0799
+média do treino | MAE no teste 1.6473

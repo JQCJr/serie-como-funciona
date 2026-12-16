@@ -1,0 +1,20 @@
+histórico:
+*   Funde o formato 24 horas
+|\  
+| * Escreve os horários no formato 24 horas na agenda final
+|/  
+* Acrescenta as agendas recebidas
+* Acrescenta o script que gera o resumo
+* Junta as agendas dos voluntários e recusa linhas inválidas
+* Começa o relatório da feira com a contagem por pavilhão
+
+git status:
+
+agenda.txt:
+09:00 Sul Abertura
+10:00 Norte Poesia
+10:00 Sul Troca
+14:00 Norte Autores
+14:00 Sul Capas
+16:00 Norte Leitura
+18:00 Leste Sarau

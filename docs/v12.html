@@ -1,0 +1,1198 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Bancos de dados e SQL</title><style>@font-face{font-family:"Serif";font-weight:700;src:url("fonts/libre-baskerville-latin-700-normal.woff2")}
+@font-face{font-family:"Serif";font-weight:400;font-style:italic;src:url("fonts/libre-baskerville-latin-400-italic.woff2")}
+@font-face{font-family:"Serif";font-weight:400;src:url("fonts/libre-baskerville-latin-400-normal.woff2")}
+@font-face{font-family:"Sans";font-weight:400;src:url("fonts/nunito-sans-latin-400-normal.woff2")}
+@font-face{font-family:"Sans";font-weight:400;font-style:italic;src:url("fonts/nunito-sans-latin-400-italic.woff2")}
+@font-face{font-family:"Sans";font-weight:600;src:url("fonts/nunito-sans-latin-600-normal.woff2")}
+@font-face{font-family:"Sans";font-weight:700;src:url("fonts/nunito-sans-latin-700-normal.woff2")}
+@font-face{font-family:"Sans";font-weight:800;src:url("fonts/nunito-sans-latin-800-normal.woff2")}
+@font-face{font-family:"Mono";font-weight:400;src:url("fonts/dm-mono-latin-400-normal.woff2")}
+@font-face{font-family:"Mono";font-weight:500;src:url("fonts/dm-mono-latin-500-normal.woff2")}
+:root{--bg:#fbf8f0;--ink:#26362f;--g:#1f5644;--gd:#18382e;--l1:#ebefe4;--l2:#d6e5d3;--l3:#9eb6a3;--warm:#f8e6d8;--red:#a9432a;--amber:#d99a4e;--mut:#6d7a73;--rule:#d9d6cb}
+@page{size:600pt 800pt;margin:0}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg)}
+body{font-family:"Sans";color:var(--ink);font-size:11.5pt;line-height:1.52;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+section.page{width:600pt;height:800pt;position:relative;overflow:hidden;page-break-after:always;break-after:page;background:var(--bg)}
+header.rh{position:absolute;left:46pt;right:46pt;top:26pt;height:20pt;border-bottom:.6pt solid var(--rule);font-size:6.8pt;letter-spacing:.04em;text-transform:uppercase;color:var(--g);display:flex;justify-content:space-between}
+header.rh b{font-weight:800}
+header.rh span{font-weight:600;color:#4d6a5e}
+footer.rf{position:absolute;left:46pt;right:46pt;top:752pt;border-top:.6pt solid var(--rule);padding-top:10pt;font-size:7pt;color:var(--mut);display:flex;justify-content:space-between}
+footer.rf a{color:inherit;text-decoration:none}
+footer.rf .sm{font-weight:800;color:var(--g)}
+footer.rf .pg{font-family:"Mono";letter-spacing:.04em}
+main{position:absolute;left:46pt;right:46pt;top:62pt;height:682pt}
+h1{font-family:"Serif";font-weight:700;font-size:27pt;line-height:1.12;color:var(--gd);margin:6pt 0 9pt;letter-spacing:-.01em}
+h1.long{font-size:23pt}
+p.lead{font-size:13.6pt;line-height:1.45;margin:0 0 15pt;color:#2c3d36}
+h2{font-family:"Serif";font-weight:700;font-size:16.2pt;line-height:1.2;color:var(--gd);margin:17pt 0 5pt}
+h3{font-size:9.6pt;font-weight:800;color:var(--g);margin:10pt 0 2pt}
+p{margin:0 0 9.5pt}
+a{color:var(--g);text-decoration:none}
+a.pr{font-weight:700}
+table.t th a.pr{color:#fff}
+b,strong{font-weight:700}
+code{font-family:"Mono";font-size:.93em;background:#eef0e6;padding:0 2pt;border-radius:2pt}
+.lab{font-size:6.9pt;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--g);margin-bottom:5pt}
+table.t{width:100%;border-collapse:collapse;margin:7pt 0 13pt;font-size:10.2pt;line-height:1.38}
+table.t th{background:var(--g);color:#fff;text-align:left;font-weight:700;padding:6pt 10pt;font-size:9.2pt}
+table.t td{padding:6pt 10pt;vertical-align:top}
+table.t tr:nth-child(odd) td{background:var(--l1)}
+table.t tr:nth-child(even) td{background:#fdfcf7}
+.calc{background:var(--l2);padding:9pt 14pt 9pt;margin:8pt 0 12pt;border-radius:2pt}
+.calc .f{font-family:"Mono";font-size:12.4pt;letter-spacing:.02em;line-height:1.5;color:#22332c}
+.calc p{font-size:9.6pt;line-height:1.42;margin:4pt 0 0;color:#3a4a43}
+.calc.warm{background:var(--warm)}.calc.warm .lab{color:var(--red)}
+.box{background:var(--l1);border-left:2.2pt solid var(--g);padding:8pt 12pt 8pt;margin:10pt 0 10pt}
+.box .bt{font-weight:800;font-size:10pt;color:var(--gd);margin-bottom:2pt}
+.box p{font-size:9.8pt;line-height:1.43;margin:0 0 4pt}.box p:last-child{margin:0}
+.dark{background:var(--g);color:#fff;padding:11pt 16pt;margin:8pt 0 12pt;border-radius:2pt}
+.dark .lab{color:#bcd6c6}
+.dark .q{font-family:"Serif";font-weight:700;font-size:13.5pt;line-height:1.35}
+.dark .q small{float:right;font-family:"Sans";font-weight:600;font-size:8pt;color:#cfe2d6;margin-top:4pt}
+.fig{background:var(--l1);padding:11pt 14pt 9pt;margin:8pt 0 12pt;border-radius:2pt}
+.fig.plain{background:none;padding:0}
+.fig .cap{font-size:8.8pt;color:var(--mut);margin-top:6pt;line-height:1.4}
+.flow{display:flex;gap:0;align-items:stretch;margin:8pt 0 13pt}
+.flow .st{flex:1;background:var(--l1);padding:10pt 10pt;text-align:center;font-size:8.9pt;color:#4a5a53;position:relative;line-height:1.3}
+.flow .st b{display:block;font-size:10.8pt;color:var(--gd);margin-bottom:1pt}
+.flow .st.on{background:var(--g);color:#d8e8de}.flow .st.on b{color:#fff}
+.flow .ar{width:20pt;display:flex;align-items:center;justify-content:center;color:var(--g);font-size:12pt}
+.steps{margin:6pt 0 10pt}
+.steps .s{display:flex;gap:10pt;margin-bottom:7pt}
+.steps .n{flex:none;width:17pt;height:17pt;border-radius:50%;background:var(--g);color:#fff;font-weight:800;font-size:8.5pt;text-align:center;line-height:17pt;margin-top:1pt}
+.steps .s b{color:var(--gd)}
+.steps .s div{font-size:10.5pt;line-height:1.42}
+.stage{display:flex;gap:9pt;margin-bottom:6pt}
+.stage .n{flex:none;width:17pt;height:17pt;border-radius:50%;background:var(--g);color:#fff;font-weight:800;font-size:8.5pt;text-align:center;line-height:17pt;margin-top:8pt}
+.stage .b{flex:1;background:var(--l1);padding:8pt 13pt;border-radius:3pt;font-size:10.2pt;line-height:1.4}
+.stage.g .b{background:var(--l2)}.stage.w .b{background:var(--warm)}.stage.w .n{background:var(--red)}.stage.w .lab{color:var(--red)}
+.stage .m{font-family:"Mono";font-size:10.4pt;letter-spacing:.02em}
+.big{font-family:"Serif";font-weight:700;font-size:21pt;color:var(--g);line-height:1}
+.stage.w .big{color:var(--red)}
+.mono{font-family:"Mono"}
+.bars{width:100%;border-collapse:collapse;font-size:9.8pt}
+.bars td{padding:3pt 0;vertical-align:middle}
+.bars .nm{font-weight:700;white-space:nowrap;padding-right:10pt;width:1%}
+.bars .vl{font-family:"Mono";font-size:8.6pt;text-align:right;padding-left:8pt;width:1%;white-space:nowrap}
+.bars .tr{background:#fdfcf7;height:11pt;position:relative}
+.bars .tr i{display:block;height:11pt;background:var(--g)}
+.stk{display:flex;height:15pt;margin:3pt 0;font-size:7.6pt;font-weight:700;color:#fff;line-height:15pt;text-align:center}
+.stk i{font-style:normal;display:block;overflow:hidden;white-space:nowrap}
+.leg{font-size:8pt;color:#4a5a53;margin-top:5pt}
+.leg span{margin-right:12pt;white-space:nowrap}.leg i{display:inline-block;width:7pt;height:7pt;margin-right:4pt;vertical-align:-0.5pt}
+table.hm{border-collapse:separate;border-spacing:2pt;font-size:8.4pt;margin:0 auto}
+table.hm td{width:48pt;height:22pt;text-align:center;font-weight:700;background:#fdfcf7}
+table.hm th{font-family:"Mono";font-weight:400;font-size:8.2pt;padding:0 6pt;color:#3d4d46;white-space:nowrap}
+table.hm th.r{text-align:right}
+table.hm.sm td{width:17pt;height:17pt;font-size:7pt}
+table.hm.md td{width:58pt;height:24pt}
+.toks{display:flex;gap:5pt;margin:4pt 0}
+.toks span{font-family:"Mono";font-size:9pt;background:#fdfcf7;border:.6pt solid var(--l3);padding:3pt 7pt;border-radius:2pt}
+.toks span.h{background:var(--g);color:#fff;border-color:var(--g)}
+.toks span.w{background:var(--warm);border-color:#e3b79f}
+.toks span.x{border:none;background:none;color:var(--mut);padding-left:0}
+.cols{display:flex;gap:14pt}.cols>div{flex:1}
+.kpi{font-family:"Serif";font-weight:700;font-size:24pt;color:var(--g);line-height:1}
+.kpi small{font-family:"Sans";font-size:8.5pt;font-weight:600;color:#4a5a53;margin-left:6pt}
+svg text{font-family:"Sans";font-size:8.6pt;fill:#3d4d46}
+svg text.b{font-weight:800;fill:#18382e}svg text.m{font-family:"Mono"}svg text.s{font-size:7pt;fill:#6d7a73}
+svg text.w{fill:#fff;font-weight:700}svg text.r{fill:#a9432a;font-weight:800}svg text.g{fill:#1f5644;font-weight:800}
+svg{display:block;margin:0 auto}
+/* capa e aberturas */
+section.cover{background:var(--g);color:#fff}
+section.cover .top{position:absolute;left:46pt;right:46pt;top:30pt;font-size:6.8pt;letter-spacing:.08em;font-weight:800;text-transform:uppercase;color:#bcd6c6}
+section.cover h1{position:absolute;left:46pt;top:52pt;font-size:46pt;color:#fff;margin:0;line-height:1.05}
+section.cover .sub{position:absolute;left:46pt;top:168pt;width:400pt;font-size:13pt;line-height:1.4;color:#dcebe2}
+section.cover img{position:absolute;left:0;top:232pt;width:600pt;height:400pt;object-fit:cover}
+section.cover .bot{position:absolute;left:0;right:0;top:632pt;bottom:0;background:var(--bg);padding:26pt 46pt}
+section.cover .bot .q{font-family:"Serif";font-style:italic;font-size:15pt;color:var(--red)}
+section.cover .bot .a{font-size:11.5pt;color:#3d4d46;margin-top:6pt}
+section.cover .bot .ed{position:absolute;right:46pt;top:30pt;font-size:7pt;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--g);text-align:right;line-height:1.6}
+section.part{background:var(--g);color:#fff}
+section.part main{top:150pt}
+section.part .pn{font-size:7.5pt;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#bcd6c6}
+section.part h1{color:#fff;font-size:38pt;margin:10pt 0 14pt}
+section.part p.lead{color:#dcebe2;font-size:13.5pt;width:420pt}
+section.part .lst{margin-top:34pt;border-top:.6pt solid #4f8270}
+section.part .lst a{display:flex;justify-content:space-between;color:#fff;padding:9pt 0;border-bottom:.6pt solid #4f8270;font-size:11pt}
+section.part .lst a span{font-family:"Mono";font-size:9pt;color:#bcd6c6}
+section.part .lst a small{color:#bcd6c6;font-size:8.6pt;margin-left:8pt}
+section.part .niv{margin-top:26pt;font-size:9.5pt;color:#dcebe2;width:430pt}
+section.part footer.rf{border-color:#4f8270;color:#bcd6c6}section.part footer.rf .sm{color:#fff}
+.toc{display:flex;gap:26pt;margin-top:4pt}.toc>div{flex:1}
+.toc .ph{font-size:6.8pt;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--g);margin:10pt 0 3pt}
+.toc a{display:flex;gap:9pt;color:var(--ink);padding:4.2pt 0;border-bottom:.5pt solid var(--rule);font-size:9.6pt}
+.toc a span{font-family:"Mono";font-size:8pt;color:var(--red);width:16pt;flex:none;padding-top:1.5pt}
+.gl{margin-bottom:9pt;border-bottom:.5pt solid var(--rule);padding-bottom:7pt}
+.gl .h{display:flex;justify-content:space-between;font-weight:800;color:var(--gd);font-size:10pt}
+.gl .h a{font-family:"Mono";font-weight:400;font-size:8pt;color:var(--mut)}
+.gl p{margin:1pt 0 0;font-size:10pt;line-height:1.4}
+.rf2{display:flex;gap:9pt;border-bottom:.5pt solid var(--rule);padding:6pt 0}
+.rf2 .n{font-family:"Mono";font-size:8pt;color:var(--red);width:22pt;flex:none;padding-top:1.5pt}
+.rf2 a{font-weight:800;font-size:9.6pt;color:var(--g)}
+.rf2 div div{font-size:8.3pt;color:var(--mut);line-height:1.35}
+.q3{display:flex;gap:12pt;margin:5pt 0;border-bottom:.5pt solid var(--rule);padding-bottom:5pt;font-size:10.8pt}
+.q3 .n{font-family:"Mono";color:var(--red);font-size:9pt;width:18pt;flex:none;padding-top:1pt}
+.q3 b{display:block;color:var(--gd)}
+.lv{display:inline-block;font-size:6.6pt;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:1.5pt 6pt;border-radius:8pt;background:var(--l2);color:var(--g);vertical-align:2pt;margin-left:4pt}
+.lv.l2{background:#f3dfb9;color:#7a5412}.lv.l3{background:var(--warm);color:var(--red)}
+.card{display:inline-block;width:88pt;background:#fdfcf7;border:.7pt solid var(--l3);border-radius:5pt;padding:7pt 6pt;text-align:center;font-size:8.6pt;margin-right:8pt;vertical-align:top}
+.card .sw{height:13pt;border-radius:2pt;margin-top:5pt;color:#fff;font-weight:700;font-size:7.6pt;line-height:13pt}
+
+section.part a.pr{color:#fff;text-decoration:underline}
+.nv{display:inline-block;font-size:7pt;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:2pt 8pt;border-radius:9pt;background:#f3dfb9;color:#7a5412;margin:0 0 9pt}
+table.hm.lg td{width:34pt;height:26pt;font-size:10pt}
+.exl{font-size:8.6pt;font-weight:700;color:var(--gd);margin-top:12pt;border-top:.5pt solid var(--rule);padding-top:6pt}.exl a{color:var(--red)}
+/* volume 5: corpo maior, como no original */
+body{font-size:12.4pt;line-height:1.56}
+p{margin:0 0 11.5pt}
+p.lead{font-size:14.6pt;line-height:1.46;margin:0 0 18pt}
+h2{font-size:17.4pt;margin:21pt 0 7pt}
+table.t{font-size:11.2pt;margin:9pt 0 16pt}table.t th{font-size:10pt;padding:7pt 10pt}
+.calc{padding:12pt 16pt 12pt;margin:11pt 0 16pt}.calc .f{font-size:13.2pt}.calc p{font-size:10.6pt;margin:5pt 0 0}
+.box{padding:11pt 14pt 11pt;margin:13pt 0 13pt}.box .bt{font-size:11pt}.box p{font-size:10.8pt}
+.fig{padding:13pt 14pt 11pt;margin:11pt 0 16pt}.fig .cap{font-size:9.6pt}
+.lab{font-size:7.3pt}
+.exl{font-size:9.2pt}
+/* volume 6: corpo próximo ao do original (14 pt) */
+body{font-size:13.3pt;line-height:1.55}
+p{margin:0 0 12.5pt}
+p.lead{font-size:15pt;line-height:1.45;margin:0 0 19pt}
+h2{font-size:18pt;margin:22pt 0 8pt}
+table.t{font-size:11.9pt;margin:10pt 0 17pt}table.t th{font-size:10.6pt;padding:8pt 10pt}table.t td{padding-top:7pt;padding-bottom:7pt}
+.calc{padding:13pt 16pt 13pt;margin:12pt 0 17pt}.calc .f{font-size:13.8pt}.calc p{font-size:11.3pt;margin:6pt 0 0}
+.box{padding:12pt 15pt 12pt;margin:14pt 0 14pt}.box .bt{font-size:11.8pt}.box p{font-size:11.4pt}
+.fig{padding:14pt 14pt 12pt;margin:12pt 0 17pt}.fig .cap{font-size:10pt}
+.lab{font-size:7.6pt}
+.exl{font-size:9.8pt}
+.gl .h{font-size:11.2pt}.gl p{font-size:11pt}.gl{margin-bottom:11pt;padding-bottom:9pt}
+
+section.page .dt{position:absolute;right:46pt;top:49pt;font-size:6.2pt;letter-spacing:.05em;text-transform:uppercase;color:#8a6d2b;font-weight:700}
+/* volumes 10 e 11: livros de código */
+body{font-size:11.2pt;line-height:1.5}
+p{margin:0 0 8.5pt}
+p.lead{font-size:12.6pt;line-height:1.44;margin:0 0 12pt}
+h1{font-size:26pt;margin:2pt 0 9pt}h1.long{font-size:22pt}
+h2{font-size:14.5pt;margin:13pt 0 5pt}
+.kk{font-size:7.4pt;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--red);margin:0 0 2pt}
+.code{background:#f1efe4;border-left:2.2pt solid var(--l3);padding:8pt 12pt 9pt;margin:8pt 0 8pt;border-radius:2pt}
+.term{background:var(--gd);padding:8pt 12pt 9pt;margin:8pt 0 11pt;border-radius:2pt}
+.code .lab{color:#5d6b64;margin-bottom:4pt;text-transform:none;letter-spacing:.02em;font-size:7.6pt}
+.term .lab{color:#a9c9b8;margin-bottom:4pt;text-transform:none;letter-spacing:.02em;font-size:7.6pt}
+pre{margin:0;font-family:"Mono";line-height:1.36;color:#22332c;white-space:pre;overflow:hidden}
+.term pre{color:#f1f5ee}
+.code+.term{margin-top:-4pt}
+.fig{padding:9pt 12pt 9pt;margin:8pt 0 11pt}
+.fig .ft{font-weight:800;font-size:9.8pt;color:var(--gd);margin-bottom:5pt}
+.fig table.t{margin:0;font-size:9.6pt}.fig table.t th{font-size:8.8pt;padding:4.5pt 9pt}.fig table.t td{padding:4.5pt 9pt}
+.fig .cap{font-size:9pt}
+.flow{margin:0}.flow .st{background:#fdfcf7;padding:7pt 8pt;font-size:8.6pt}.flow .st small{display:block;font-size:7.6pt;color:var(--mut);margin-bottom:2pt}
+.flow .st b{font-family:"Mono";font-weight:500;font-size:10.4pt}
+table.t{font-size:10pt;margin:7pt 0 11pt}table.t th{font-size:9pt;padding:5pt 9pt}table.t td{padding:5pt 9pt}
+.box{padding:8pt 12pt;margin:9pt 0}.box .bt{font-size:10.2pt;display:flex;justify-content:space-between}.box p{font-size:10.2pt;line-height:1.44}
+.ex{background:var(--warm);border-left:2.2pt solid var(--red);padding:8pt 12pt;margin:10pt 0 0}
+.ex .bt{display:flex;justify-content:space-between;font-weight:800;font-size:9.4pt;color:var(--red);margin-bottom:2pt;text-transform:uppercase;letter-spacing:.04em}
+.ex .bt .lk{font-weight:700;text-transform:none;letter-spacing:0;color:#7a5246;font-size:8.6pt}.ex .bt .lk a{color:var(--red)}
+.box .bt .lk{font-weight:700;font-size:8.6pt;color:var(--mut)}
+.ex p{font-size:10.4pt;line-height:1.44;margin:0 0 4pt}.ex p:last-child{margin:0}
+.toc2 a{display:flex;gap:14pt;color:var(--ink);padding:7pt 0;border-bottom:.5pt solid var(--rule);font-size:9.8pt;line-height:1.4}
+.toc2 a span{font-family:"Mono";font-size:8.6pt;color:var(--red);width:44pt;flex:none;padding-top:1.5pt}
+.toc2 a b{font-size:11pt;color:var(--gd)}
+section.part .lst.dense a{padding:5.5pt 0;font-size:10.2pt}
+section.part .lst.xdense{margin-top:24pt}section.part .lst.xdense a{padding:4.4pt 0}section.part .lst.xdense+.niv{margin-top:16pt}
+section.part .lst a small{text-transform:none}
+.gl p{font-size:10pt}.gl .h{font-size:10.4pt}.gl{margin-bottom:7pt;padding-bottom:6pt}
+.cols2{display:flex;gap:18pt}.cols2>div{flex:1;min-width:0}
+.cv{position:absolute;left:46pt;top:236pt;width:508pt;height:220pt;background:var(--gd);border-radius:6pt;padding:20pt 24pt;color:#fff}
+.cv .cl{font-size:7.2pt;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#a9c9b8;margin-bottom:10pt}
+.cv .cc{font-family:"Mono";font-size:13pt;line-height:1.5;color:#f1f5ee}
+.cv .cs{display:flex;gap:10pt;margin-top:14pt}
+.cv .cs div{flex:1;background:#24503f;border-radius:3pt;padding:8pt 12pt}
+.cv .cs small{display:block;font-size:7.6pt;color:#a9c9b8}.cv .cs b{font-family:"Serif";font-size:18pt}
+.cv .cn{font-size:8pt;color:#a9c9b8;margin-top:8pt}
+body{font-size:11pt;line-height:1.47}
+p{margin:0 0 7.5pt}
+p.lead{font-size:12.3pt;margin:0 0 11pt}
+pre{line-height:1.33}
+.code{padding:7pt 12pt 8pt;margin:7pt 0 8pt}.term{padding:7pt 12pt 8pt;margin:7pt 0 10pt}
+.fig{padding:8pt 12pt 8pt;margin:7pt 0 10pt}
+.gl{margin-bottom:5pt;padding-bottom:4pt}
+.rf2{padding:5pt 0}
+.ex{margin-top:9pt}
+.brw{border:.8pt solid var(--l3);border-radius:4pt;overflow:hidden;margin:7pt 0 10pt;background:#fff}
+.brw .bar{background:#e4e7dc;padding:4pt 8pt;font-size:7.4pt;color:#4a5a53;display:flex;align-items:center;gap:3pt}
+.brw .bar i{width:5pt;height:5pt;border-radius:50%;background:#b9c2b4;display:block}
+.brw .bar span{margin-left:6pt;background:#fff;border-radius:3pt 3pt 0 0;padding:1.5pt 9pt;font-weight:700}
+.brw img{display:block;width:100%}
+.fig .brw{margin:0}
+.cols2 .brw{width:100%!important}
+.colsx{display:flex;gap:10pt;align-items:flex-start}.colsx .brw{width:100%!important}
+
+table.serie{font-size:8pt}table.serie td{padding:2.6pt 6pt}table.serie tr.bl td{font-weight:800;color:var(--g);font-size:7.2pt;letter-spacing:.06em;text-transform:uppercase;background:none;border-bottom:.6pt solid var(--l3);padding-top:7pt}
+table.serie tr.eu td{background:var(--gd);color:#fff;font-weight:700}table.serie i{font-style:normal;color:#8a918b;font-size:7pt}table.serie td:first-child{font-family:"Mono";color:inherit}
+
+.lv{display:inline-block;font-size:6.6pt;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:1.5pt 6pt;border-radius:8pt;background:var(--l2);color:var(--g);vertical-align:2pt;margin-left:4pt}
+.lv.l2{background:#f3dfb9;color:#7a5412}.lv.l3{background:var(--warm);color:var(--red)}
+
+.term pre .ar{display:inline-block;width:1ch;position:relative;left:-.32ch}
+
+.flow .st.on small{color:#c3dccd}
+</style><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="web.css"></head><body><nav class="web" aria-label="Série"><a class="casa" href="index.html">Série Como funciona</a><span>Volume 12 de 31</span><a href="pdf/12-bancos.pdf">PDF</a><a href="https://github.com/JQCJr/serie-como-funciona/tree/main/volumes/12-apoio-bancos">Laboratório</a><a href="https://github.com/JQCJr/serie-como-funciona/issues/new/choose">Relatar um erro</a></nav><section class="page cover" id="capa"><div class="top">Série Como funciona &nbsp;/&nbsp; Volume 12 de 31 &nbsp;/&nbsp; Bloco C · Rede, dados e segurança<span style="float:right">1ª edição · dezembro de 2026</span></div>
+<h1><span style="font-size:33pt">Bancos de dados e SQL</span></h1>
+<div class="sub">Da tabela à consulta em Python, com a feira de livros guardada em um banco de verdade.</div>
+<div class="cv"><div class="cl">Uma pergunta feita aos dados</div><div class="cc"><div>SELECT&nbsp;pavilhao,&nbsp;count(*)</div><div>FROM&nbsp;atividades&nbsp;GROUP&nbsp;BY&nbsp;pavilhao;</div></div><div class="cs"><div><small>Tabelas</small><b>4</b></div><div><small>Linhas</small><b>25</b></div><div><small>Linguagem</small><b>SQL</b></div></div><div class="cn">Em SQL, você descreve o resultado que quer. O banco decide como chegar a ele</div></div>
+<div class="bot" style="top:486pt"><div class="q">Onde os dados ficam, e como perguntar a eles?</div><div class="a" style="width:340pt">Tabelas, chaves, consultas, agrupamentos, joins, transações e índices, e depois o mesmo banco usado de dentro de um programa. Tudo roda com o SQLite que já vem no Python, e todas as respostas impressas vieram de execução.</div><div class="ed">Python 3.9 ou superior</div></div></section><section class="page" id="sumario"><header aria-hidden="true" class="rh"><span>Bancos de dados e SQL</span><b>Sumário</b></header><main><h1>Sumário</h1>
+<p class="lead">As partes I a III trabalham com uma tabela só: criar, consultar, alterar. A parte IV divide os dados em quatro tabelas e ensina a juntá-las. A parte V usa o banco de dentro de um programa em Python.</p>
+<div class="toc2"><a href="#pA"><span>06–12</span><div><b>Da lista à tabela</b><br>O que um banco de dados faz que um arquivo não faz, o que é uma tabela e como criar a primeira.</div></a><a href="#pB"><span>13–22</span><div><b>Consultar</b><br>SELECT, cláusula por cláusula: escolher colunas, filtrar linhas, ordenar, contar, agrupar, e o caso do valor ausente.</div></a><a href="#pC"><span>23–28</span><div><b>Alterar</b><br>Mudar e apagar linhas, agrupar alterações que só fazem sentido juntas e deixar o banco recusar dados errados.</div></a><a href="#pD"><span>29–40</span><div><b>Várias tabelas</b><br>Cada assunto em sua tabela, ligadas por chaves, e as consultas que juntam tudo de novo.</div></a><a href="#pE"><span>41–49</span><div><b>SQL em Python</b><br>O mesmo banco, usado de dentro de um programa: consultar, passar valores com segurança, gravar e devolver os dados em dicionários.</div></a><a href="#pF"><span>50–57</span><div><b>Prática</b><br>Dois desafios no banco da feira, com solução executada, e sete exercícios de leitura.</div></a><a href="#pG"><span>58–65</span><div><b>Consulta</b><br>As mensagens de erro, o SQL em uma página, o Python em outra, o glossário e as fontes.</div></a></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">02 / 65</span></footer></section><section class="page" id="usar"><header aria-hidden="true" class="rh"><span>Bancos de dados e SQL</span><b>Como usar este guia</b></header><main><h1>Como usar este guia</h1>
+<p class="lead">Digite cada comando no Terminal e compare a resposta com a impressa. Os dados são poucos de propósito: oito atividades, para que você confira cada resultado de cabeça.</p>
+<h2>O que você precisa saber antes</h2>
+<table class="t"><colgroup><col style="width:50%"><col style="width:50%"></colgroup><tr><th>Assunto</th><th>Onde está</th></tr><tr><td>Abrir o Terminal, entrar em pastas, ler um arquivo</td><td>volume 1</td></tr><tr><td>Rodar um programa em Python, usar listas e dicionários</td><td>volume 2</td></tr><tr><td>Tratar exceções, usar with, ler um arquivo CSV</td><td>volume 3</td></tr><tr><td>JSON, para uma página da parte V</td><td>volume 11</td></tr></table>
+<h2>O projeto</h2>
+<p>A agenda da feira de livros já foi um arquivo de texto e um dicionário na memória de um servidor. Aqui ela vira um banco de dados: primeiro uma tabela, depois quatro, com pavilhões, atividades, pessoas e inscrições.</p>
+<h2>O anexo</h2>
+<p>O arquivo apoio-bancos.zip está anexado a este PDF. No leitor de PDF, abra o painel de anexos, que costuma ter o ícone de um clipe, salve o arquivo em Downloads e extraia com dois cliques. Ele traz o programa sql.py, que roda os comandos de SQL e mostra o resultado em colunas, os arquivos de SQL das páginas, os programas da parte V e o verificador da página seguinte. Nada precisa ser instalado.</p>
+<h2>O que cada parte pressupõe</h2>
+<table class="t"><colgroup><col style="width:14%"><col style="width:30%"><col style="width:56%"></colgroup><tr><th>Nível</th><th>Onde aparece</th><th>O que você precisa</th></tr><tr><td><span class="lv l1">nível 1</span></td><td>Partes I a III</td><td>Os volumes 1 e 2.</td></tr><tr><td><span class="lv l2">nível 2</span></td><td>Parte IV</td><td>As partes I a III.</td></tr><tr><td><span class="lv l3">nível 3</span></td><td>Partes V e VI</td><td>Tudo o que veio antes e o volume 3.</td></tr></table></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">03 / 65</span></footer></section><section class="page" id="confp"><header aria-hidden="true" class="rh"><span>Bancos de dados e SQL</span><b>Como usar este guia</b></header><main><h1>O que foi conferido, e onde</h1>
+<p class="lead">Um guia de comandos precisa dizer quais saídas foram obtidas por execução. Neste volume, quase todas.</p>
+<h2>Como ler os quadros</h2>
+<table class="t"><colgroup><col style="width:30%"><col style="width:70%"></colgroup><tr><th>Quadro</th><th>O que traz</th></tr><tr><td>Escuro, rótulo iniciado por Terminal</td><td>Linhas para você digitar. Um comando de SQL entre aspas pode ocupar várias linhas: digite até fechar as aspas.</td></tr><tr><td>Escuro, rótulo Saída conferida</td><td>O que os comandos do quadro anterior escreveram quando foram executados na montagem deste PDF.</td></tr><tr><td>Escuro, rótulo Exemplo de resposta</td><td>Uma saída que depende da versão de um programa, escrita como ilustração.</td></tr><tr><td>Claro</td><td>O conteúdo de um arquivo do anexo.</td></tr></table>
+<h2>As condições da execução</h2>
+<table class="t"><colgroup><col style="width:34%"><col style="width:66%"></colgroup><tr><th>Condição</th><th>Valor</th></tr><tr><td>Sistema e shell</td><td>Linux, bash, e uma repetição em um Mac, em zsh, descrita na página <a class="pr" href="#refs2">65</a></td></tr><tr><td>Python</td><td>3.13, só com a biblioteca padrão</td></tr><tr><td>SQLite</td><td>3.53, a versão embutida nesse Python</td></tr><tr><td>Programa</td><td>sql.py, do anexo, com as chaves estrangeiras ligadas</td></tr></table>
+<p>O texto das mensagens de erro vem do SQLite e pode mudar um pouco de uma versão para outra. O significado não muda.</p>
+<p>As saídas dependem da ordem. O banco guarda o que você cria e apaga. Se você pular um quadro, os resultados seguintes podem ser outros. Para recomeçar, rode de novo o arquivo sql/agenda.sql, nas partes I a III, ou sql/criar_feira.sql, nas partes IV a VI.</p>
+<div class="box"><div class="bt"><span>Confira no seu Mac</span></div><p>O anexo traz o programa verificar-guia.zsh. Ele copia o laboratório para uma pasta temporária, repete ali todos os quadros conferidos e compara cada saída com a impressa. Use zsh ~/Downloads/apoio-bancos/verificar-guia.zsh. Ele não toca no seu arquivo feira.db.</p></div>
+<p>Laboratório, conferência e errata também em github.com/JQCJr/serie-como-funciona: pasta <code style="white-space:nowrap">volumes/12-apoio-bancos</code> e <code style="white-space:nowrap">python3 conferir.py 12</code>. Licenças: texto CC BY 4.0, código MIT.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">04 / 65</span></footer></section><section class="page" id="familia"><header aria-hidden="true" class="rh"><span>Bancos de dados e SQL</span><b>A série</b></header><main><h1>Onde este volume fica na série</h1>
+<p class="lead">Vem depois do volume 11, Redes, HTTP e APIs, que entrega: pedido, resposta, JSON e serviços. Prepara o volume 13, Como funciona a cibersegurança. O volume 0, Guia da série, reúne o mapa dos 31 volumes, as trilhas de leitura e o glossário da série inteira.</p>
+<style>table.serie td{padding:0.55pt 6pt}table.serie tr.bl td{padding-top:2pt}</style><table class="t serie"><colgroup><col style="width:8%"><col style="width:42%"><col style="width:50%"></colgroup><tr class="bl"><td colspan="3">Bloco A · Ferramentas</td></tr><tr><td>1</td><td>Terminal no Mac</td><td>Pastas, comandos e como rodar um programa</td></tr><tr><td>2</td><td>Python do zero</td><td>Variáveis, funções e arquivos</td></tr><tr><td>3</td><td>Python intermediário</td><td>Módulos, testes e uma ferramenta de terminal</td></tr><tr><td>4</td><td>Git</td><td>Histórico e versões de um projeto</td></tr><tr class="bl"><td colspan="3">Bloco B · Máquina</td></tr><tr><td>5</td><td>Como funciona um computador?</td><td>Bits, portas lógicas e o percurso de um programa</td></tr><tr><td>6</td><td>Eletrônica básica para IA</td><td>Do transistor à placa</td></tr><tr><td>7</td><td>Como funcionam a CPU e a GPU?</td><td>Instruções, cache, paralelismo e o papel da GPU</td></tr><tr><td>8</td><td>Como funciona a memória de um computador?</td><td>Células, endereços, memória virtual e armazenamento</td></tr><tr><td>9</td><td>Do silício ao rack <i>aprofundamento</i></td><td>Fabricação, servidor e data center</td></tr><tr class="bl"><td colspan="3">Bloco C · Rede, dados e segurança</td></tr><tr><td>10</td><td>HTML do zero</td><td>O documento que a web transporta</td></tr><tr><td>11</td><td>Redes, HTTP e APIs</td><td>Pedido, resposta, JSON e serviços</td></tr><tr class="eu"><td>12</td><td>Bancos de dados e SQL</td><td>Tabelas, chaves, joins e consultas</td></tr><tr><td>13</td><td>Como funciona a cibersegurança?</td><td>Resumos, senhas, chaves e as falhas mais comuns</td></tr><tr class="bl"><td colspan="3">Bloco D · Matemática</td></tr><tr><td>14</td><td>Cálculo para machine learning</td><td>Derivada, gradiente e descida</td></tr><tr><td>15</td><td>Estatística para machine learning</td><td>Média, variação, incerteza e erro</td></tr><tr><td>16</td><td>Matrizes e vetores para machine learning</td><td>Vetores, produtos, distância e transformações</td></tr><tr class="bl"><td colspan="3">Bloco E · Aprendizado de máquina</td></tr><tr><td>17</td><td>Dados para machine learning</td><td>Do arquivo bruto a treino, validação e teste</td></tr><tr><td>18</td><td>Machine learning clássico</td><td>Regressão, árvore, overfitting, avaliação e séries</td></tr><tr><td>19</td><td>Como funciona uma rede neural?</td><td>Layers, loss e treino</td></tr><tr><td>20</td><td>Redes para imagem e sequência</td><td>Convolução, recorrência e autoencoders</td></tr><tr><td>21</td><td>Como funciona o reinforcement learning?</td><td>Reward, value, policy e o elo com os modelos de linguagem</td></tr><tr><td>22</td><td>Como funciona a geração de imagens?</td><td>VAE, GANs, difusão e modelos multimodais</td></tr><tr><td>23</td><td>Do laboratório ao framework: PyTorch e MPS</td><td>Tensores, autograd, treino e a GPU do Mac</td></tr><tr class="bl"><td colspan="3">Bloco F · Linguagem, agentes e segurança</td></tr><tr><td>24</td><td>Como funciona um LLM?</td><td>Tokens, atenção e geração</td></tr><tr><td>25</td><td>Embeddings e recuperação</td><td>Busca por significado e resposta com fonte</td></tr><tr><td>26</td><td>Do laboratório ao framework: Hugging Face</td><td>Modelos prontos: baixar, rodar, medir e ajustar</td></tr><tr><td>27</td><td>Agentes de IA na prática</td><td>Um agente que propõe, confere e observa</td></tr><tr><td>28</td><td>Segurança de sistemas de IA</td><td>Ataques medidos e defesas em volta do modelo</td></tr><tr><td>29</td><td>Modelos em produção</td><td>Servir, medir, encolher, versionar e observar um modelo</td></tr><tr><td>30</td><td>Projeto integrador: a feira de ponta a ponta</td><td>Dados, modelo, busca, agente, ataque e defesa</td></tr><tr class="bl"><td colspan="3">Bloco G · Outra forma de computar</td></tr><tr><td>31</td><td>Como funciona um computador quântico?</td><td>Qubits, interferência, entanglement e o que se mede</td></tr></table>
+<div class="box"><div class="bt"><span>Como ler a tabela</span></div><p>Cada volume usa só o que os anteriores ensinaram e entrega o que o seguinte precisa. A coluna da direita diz o que cada um entrega. Os blocos B, C e D não dependem um do outro e podem ser lidos em outra ordem.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">05 / 65</span></footer></section><section class="page part" id="pA"><main><div class="pn">Parte I</div>
+<h1>Da lista à tabela</h1>
+<p class="lead">O que um banco de dados faz que um arquivo não faz, o que é uma tabela e como criar a primeira.</p>
+<div class="lst"><a href="#b01"><div>O que um arquivo não faz<small></small></div><span>07</span></a><a href="#b02"><div>Tabela, linha e coluna<small></small></div><span>08</span></a><a href="#b03"><div>SQLite: o banco em um arquivo<small></small></div><span>09</span></a><a href="#b04"><div>Criar a tabela<small></small></div><span>10</span></a><a href="#b05"><div>Inserir linhas<small></small></div><span>11</span></a><a href="#b06"><div>O programa sqlite3<small></small></div><span>12</span></a></div>
+<div class="niv">Ao fim desta parte, a agenda da feira estará em uma tabela, com oito linhas.</div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">06 / 65</span></footer></section><section class="page" id="b01"><header aria-hidden="true" class="rh"><span>Bancos de dados e SQL</span><b>Da lista à tabela</b></header><main><h1>O que um arquivo não faz</h1>
+<p class="lead">A agenda em um arquivo de texto funcionou enquanto uma pessoa mexia nela, de vez em quando, com poucas linhas. Um sistema que guarda dados de verdade precisa de quatro garantias que um arquivo não dá.</p>
+<table class="t"><colgroup><col style="width:26%"><col style="width:37%"><col style="width:37%"></colgroup><tr><th>Necessidade</th><th>Com um arquivo de texto</th><th>Com um banco de dados</th></tr><tr><td>Perguntar</td><td>Ler tudo e filtrar em um programa</td><td>Descrever o que se quer, em uma linha de SQL</td></tr><tr><td>Manter coerência</td><td>Nada impede uma linha sem horário ou repetida</td><td>Regras gravadas junto com os dados recusam o que as viola</td></tr><tr><td>Alterar com segurança</td><td>Uma queda no meio da gravação deixa o arquivo pela metade</td><td>Uma alteração acontece inteira ou não acontece</td></tr><tr><td>Compartilhar</td><td>Dois programas gravando ao mesmo tempo se atropelam</td><td>O banco organiza quem lê e quem grava</td></tr></table>
+<h2>Três palavras</h2>
+<table class="t"><colgroup><col style="width:26%"><col style="width:74%"></colgroup><tr><th>Termo</th><th>Significado</th></tr><tr><td>Banco de dados</td><td>Um conjunto organizado de dados, guardado para durar mais que o programa que o usa.</td></tr><tr><td>Sistema de banco de dados</td><td>O programa que guarda os dados e responde às perguntas: SQLite, PostgreSQL, MySQL e outros.</td></tr><tr><td>SQL</td><td>A linguagem em que se fazem as perguntas e as alterações. É quase a mesma em todos esses sistemas.</td></tr></table>
+<h2>Relacional</h2>
+<p>Os bancos deste volume são relacionais: guardam os dados em tabelas e ligam uma tabela a outra por valores em comum. Há outros modelos. O relacional é o mais usado e o primeiro a aprender.</p>
+<div class="box"><div class="bt"><span>O que vem do volume anterior</span></div><p>O servidor do volume 11 guardava a agenda em um dicionário, e tudo se perdia quando o programa era encerrado. Um banco é o que falta àquele servidor. A parte V mostra a ligação.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref12">[12]</a></span><span class="pg" aria-hidden="true">07 / 65</span></footer></section><section class="page" id="b02"><header aria-hidden="true" class="rh"><span>Bancos de dados e SQL</span><b>Da lista à tabela</b></header><main><h1>Tabela, linha e coluna</h1>
+<p class="lead">Uma tabela guarda coisas do mesmo tipo. Cada linha é uma dessas coisas, e cada coluna é uma informação sobre ela.</p>
+<div class="fig"><div class="lab">Uma tabela</div><svg viewBox="0 0 508 96" style="width:100%;max-width:508pt;height:auto;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Figura: Uma tabela. Rótulos: atividades; id; hora; pavilhao; titulo; vagas; 1; 10h; Norte; Poesia; 30; 2; Sul; Troca; 50; 3; 14h; Autores; 40; uma coluna: o mesmo tipo de dado em todas as linhas; uma linha:; uma atividade; chave primária."><text x="120.0" y="25.0" class="b" text-anchor="start" >atividades</text><rect x="120.0" y="30.0" width="250.0" height="16.0" rx="2" fill="#1f5644" stroke="none" stroke-width="0.8" /><text x="125.0" y="41.0" class="w" text-anchor="start" style="font-size:7pt">id</text><text x="155.0" y="41.0" class="w" text-anchor="start" style="font-size:7pt">hora</text><text x="199.0" y="41.0" class="w" text-anchor="start" style="font-size:7pt">pavilhao</text><text x="261.0" y="41.0" class="w" text-anchor="start" style="font-size:7pt">titulo</text><text x="331.0" y="41.0" class="w" text-anchor="start" style="font-size:7pt">vagas</text><rect x="120.0" y="46.0" width="250.0" height="15.0" rx="0" fill="#fdfcf7" stroke="none" stroke-width="0.8" /><text x="125.0" y="56.5" class="" text-anchor="start" style="font-family:Mono;font-size:7.5pt;fill:#18382e">1</text><text x="155.0" y="56.5" class="" text-anchor="start" style="font-family:Mono;font-size:7.5pt;fill:#18382e">10h</text><text x="199.0" y="56.5" class="" text-anchor="start" style="font-family:Mono;font-size:7.5pt;fill:#18382e">Norte</text><text x="261.0" y="56.5" class="" text-anchor="start" style="font-family:Mono;font-size:7.5pt;fill:#18382e">Poesia</text><text x="331.0" y="56.5" class="" text-anchor="start" style="font-family:Mono;font-size:7.5pt;fill:#18382e">30</text><rect x="120.0" y="61.0" width="250.0" height="15.0" rx="0" fill="#f8e6d8" stroke="none" stroke-width="0.8" /><text x="125.0" y="71.5" class="" text-anchor="start" style="font-family:Mono;font-size:7.5pt;fill:#18382e">2</text><text x="155.0" y="71.5" class="" text-anchor="start" style="font-family:Mono;font-size:7.5pt;fill:#18382e">10h</text><text x="199.0" y="71.5" class="" text-anchor="start" style="font-family:Mono;font-size:7.5pt;fill:#18382e">Sul</text><text x="261.0" y="71.5" class="" text-anchor="start" style="font-family:Mono;font-size:7.5pt;fill:#18382e">Troca</text><text x="331.0" y="71.5" class="" text-anchor="start" style="font-family:Mono;font-size:7.5pt;fill:#18382e">50</text><rect x="120.0" y="76.0" width="250.0" height="15.0" rx="0" fill="#fdfcf7" stroke="none" stroke-width="0.8" /><text x="125.0" y="86.5" class="" text-anchor="start" style="font-family:Mono;font-size:7.5pt;fill:#18382e">3</text><text x="155.0" y="86.5" class="" text-anchor="start" style="font-family:Mono;font-size:7.5pt;fill:#18382e">14h</text><text x="199.0" y="86.5" class="" text-anchor="start" style="font-family:Mono;font-size:7.5pt;fill:#18382e">Norte</text><text x="261.0" y="86.5" class="" text-anchor="start" style="font-family:Mono;font-size:7.5pt;fill:#18382e">Autores</text><text x="331.0" y="86.5" class="" text-anchor="start" style="font-family:Mono;font-size:7.5pt;fill:#18382e">40</text><text x="245.0" y="12.0" class="s" text-anchor="middle" >uma coluna: o mesmo tipo de dado em todas as linhas</text><line x1="213.0" y1="16.0" x2="213.0" y2="23.0" stroke="#6d7a73" stroke-width="1.2" /><polygon points="213.0,28.0 210.5,23.0 215.5,23.0" fill="#6d7a73"/><text x="112.0" y="71.0" class="s" text-anchor="end" >uma linha:</text><text x="112.0" y="81.0" class="s" text-anchor="end" >uma atividade</text><text x="108.0" y="41.0" class="s" text-anchor="end" >chave primária</text><line x1="110.0" y1="38.0" x2="114.0" y2="38.0" stroke="#a9432a" stroke-width="1.2" /><polygon points="119.0,38.0 114.0,40.5 114.0,35.5" fill="#a9432a"/></svg><div class="cap">Colunas fixas, definidas antes. Linhas à vontade, acrescentadas depois.</div></div>
+<table class="t"><colgroup><col style="width:22%"><col style="width:78%"></colgroup><tr><th>Termo</th><th>Significado</th></tr><tr><td>Tabela</td><td>Um conjunto de linhas com as mesmas colunas. Tem um nome: atividades.</td></tr><tr><td>Coluna</td><td>Uma informação, com nome e tipo: hora, um texto. vagas, um número inteiro.</td></tr><tr><td>Linha</td><td>Um item: uma atividade. Também chamada de registro.</td></tr><tr><td>Chave primária</td><td>A coluna cujo valor identifica cada linha e não se repete. Aqui, id.</td></tr><tr><td>Esquema</td><td>A descrição das tabelas e colunas de um banco.</td></tr></table>
+<h2>A diferença para uma planilha</h2>
+<p>Uma planilha aceita qualquer coisa em qualquer célula. Em uma tabela, as colunas são decididas antes, e toda linha tem exatamente essas colunas. A rigidez é o que permite ao banco conferir os dados e responder a perguntas sobre milhões de linhas.</p>
+<h2>Uma linguagem de pedidos</h2>
+<p>Em Python, você escreve os passos: abrir, percorrer, comparar, guardar. Em SQL, você descreve o resultado: quero os títulos das atividades do pavilhão Sul. O banco escolhe os passos. Os comandos que este volume ensina são poucos.</p>
+<table class="t"><colgroup><col style="width:30%"><col style="width:70%"></colgroup><tr><th>Comando</th><th>Para quê</th></tr><tr><td>CREATE TABLE</td><td>Criar uma tabela.</td></tr><tr><td>INSERT, UPDATE, DELETE</td><td>Incluir, alterar e apagar linhas.</td></tr><tr><td>SELECT</td><td>Consultar. É o comando de quase todo este volume.</td></tr></table></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">08 / 65</span></footer></section><section class="page" id="b03"><header aria-hidden="true" class="rh"><span>Bancos de dados e SQL</span><b>Da lista à tabela</b></header><main><h1>SQLite: o banco em um arquivo</h1>
+<p class="lead">O SQLite guarda um banco inteiro em um arquivo comum e não precisa de servidor. Ele já vem dentro do Python.</p>
+<h2>Dois tipos de sistema</h2>
+<table class="t"><colgroup><col style="width:24%"><col style="width:38%"><col style="width:38%"></colgroup><tr><th>Item</th><th>SQLite</th><th>Banco com servidor</th></tr><tr><td>Onde fica</td><td>Em um arquivo, na pasta do programa</td><td>Em um programa servidor, em geral em outra máquina</td></tr><tr><td>Como se chega a ele</td><td>O próprio programa abre o arquivo</td><td>Pela rede, com endereço, porta e senha</td></tr><tr><td>Quem grava ao mesmo tempo</td><td>Um programa de cada vez [12]</td><td>Muitos</td></tr></table>
+<p>O SQL deste volume vale nos dois tipos, com poucas diferenças de detalhe. A página <a class="pr" href="#p07">49</a> volta à comparação.</p>
+<h2>O programa do anexo</h2>
+<p>O programa sql.py, do anexo, recebe um comando de SQL, roda no arquivo feira.db da pasta atual e mostra o resultado em colunas.</p>
+<div class="term"><div class="lab">Terminal · entre na pasta do anexo e faça uma conta</div><pre style="font-size:9.9pt">cd ~/Downloads/apoio-bancos
+python3 sql.py "SELECT 1 + 1 AS soma, 'feira' AS nome;"</pre></div>
+<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">soma  nome
+----  -----
+2     feira</pre></div>
+<h2>O que há no comando</h2>
+<table class="t"><colgroup><col style="width:30%"><col style="width:70%"></colgroup><tr><th>Trecho</th><th>Papel</th></tr><tr><td>As aspas duplas</td><td>São do shell: entregam o comando inteiro ao programa, como um argumento só.</td></tr><tr><td>SELECT … AS soma</td><td>Calcula, devolve uma linha e dá nome à coluna.</td></tr><tr><td>'feira'</td><td>Um texto. Em SQL, textos vão entre aspas simples [5].</td></tr><tr><td>O ponto e vírgula</td><td>Encerra o comando.</td></tr></table></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref12">[12]</a></span><span class="pg" aria-hidden="true">09 / 65</span></footer></section><section class="page" id="b04"><header aria-hidden="true" class="rh"><span>Bancos de dados e SQL</span><b>Da lista à tabela</b></header><main><h1>Criar a tabela</h1>
+<p class="lead">Antes de guardar qualquer dado, é preciso dizer ao banco que colunas a tabela tem e de que tipo é cada uma.</p>
+<div class="term"><div class="lab">Terminal · crie a tabela de atividades</div><pre style="font-size:9.9pt">python3 sql.py "CREATE TABLE atividades (
+    id       INTEGER PRIMARY KEY,
+    hora     TEXT NOT NULL,
+    pavilhao TEXT NOT NULL,
+    titulo   TEXT NOT NULL,
+    vagas    INTEGER
+);"
+python3 sql.py "SELECT name FROM sqlite_master WHERE type = 'table';"</pre></div>
+<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">name
+----------
+atividades</pre></div>
+<p>O primeiro comando não mostra nada. O segundo consulta a lista de tabelas, que o SQLite mantém.</p>
+<h2>O que cada parte diz</h2>
+<table class="t"><colgroup><col style="width:30%"><col style="width:70%"></colgroup><tr><th>Trecho</th><th>Significado</th></tr><tr><td>INTEGER, TEXT</td><td>O tipo da coluna: número inteiro, texto.</td></tr><tr><td>PRIMARY KEY</td><td>Esta coluna identifica a linha. Não se repete.</td></tr><tr><td>NOT NULL</td><td>A coluna não pode ficar sem valor [2].</td></tr><tr><td>vagas INTEGER, sem mais nada</td><td>A coluna pode ficar vazia.</td></tr></table>
+<h2>Os tipos do SQLite</h2>
+<table class="t"><colgroup><col style="width:20%"><col style="width:80%"></colgroup><tr><th>Tipo</th><th>Guarda</th></tr><tr><td>INTEGER</td><td>Números inteiros. Também verdadeiro e falso, como 1 e 0 [1].</td></tr><tr><td>REAL</td><td>Números com casas decimais.</td></tr><tr><td>TEXT</td><td>Texto. Datas costumam ir como texto, no formato ano-mês-dia.</td></tr></table>
+<p>No SQLite, o tipo declarado é uma recomendação: uma coluna INTEGER aceita um texto [1]. Quase todos os outros bancos recusam. Escreva como se o tipo fosse obrigatório.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref1">[1]</a> <a href="#ref2">[2]</a></span><span class="pg" aria-hidden="true">10 / 65</span></footer></section><section class="page" id="b05"><header aria-hidden="true" class="rh"><span>Bancos de dados e SQL</span><b>Da lista à tabela</b></header><main><h1>Inserir linhas</h1>
+<p class="lead">INSERT acrescenta linhas. Você diz as colunas e, na mesma ordem, os valores.</p>
+<div class="term"><div class="lab">Terminal · uma linha, depois duas de uma vez, e uma consulta</div><pre style="font-size:9.9pt">python3 sql.py "INSERT INTO atividades (hora, pavilhao, titulo, vagas)
+                VALUES ('10h', 'Norte', 'Poesia', 30);"
+python3 sql.py "INSERT INTO atividades (hora, pavilhao, titulo, vagas)
+                VALUES ('10h', 'Sul', 'Troca', 50),
+                       ('11h', 'Norte', 'Oficina de zines', NULL);"
+python3 sql.py "SELECT * FROM atividades;"</pre></div>
+<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">(1 linha afetada)
+(2 linhas afetadas)
+id  hora  pavilhao  titulo            vagas
+--  ----  --------  ----------------  -----
+1   10h   Norte     Poesia            30
+2   10h   Sul       Troca             50
+3   11h   Norte     Oficina de zines  NULL</pre></div>
+<h2>O que observar</h2>
+<table class="t"><colgroup><col style="width:30%"><col style="width:70%"></colgroup><tr><th>Fato</th><th>Explicação</th></tr><tr><td>A coluna id não foi informada</td><td>Em uma coluna INTEGER PRIMARY KEY, o SQLite escolhe o número: um a mais que o maior que existe na tabela [3].</td></tr><tr><td>NULL, sem aspas</td><td>É a marca de valor ausente. A oficina não tem limite de vagas definido.</td></tr><tr><td>SELECT *</td><td>O asterisco pede todas as colunas.</td></tr></table>
+<h2>O restante da agenda, de um arquivo</h2>
+<p>Um arquivo de SQL é um texto com comandos, um depois do outro. O anexo traz sql/agenda.sql, que apaga a tabela, cria de novo e insere as oito atividades.</p>
+<div class="term"><div class="lab">Terminal · rode o arquivo e conte as linhas</div><pre style="font-size:9.9pt">python3 sql.py -f sql/agenda.sql
+python3 sql.py "SELECT count(*) FROM atividades;"</pre></div>
+<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">(8 linhas afetadas)
+count(*)
+--------
+8</pre></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref3">[3]</a></span><span class="pg" aria-hidden="true">11 / 65</span></footer></section><section class="page" id="b06"><header aria-hidden="true" class="rh"><span>Bancos de dados e SQL</span><b>Da lista à tabela</b></header><main><h1>O programa sqlite3</h1>
+<p class="lead">O macOS traz o sqlite3, o programa de linha de comando do próprio SQLite. Ele abre um banco e espera comandos, como o Python interativo espera linhas de Python.</p>
+<div class="term"><div class="lab">Terminal · abra o banco, liste as tabelas, consulte e saia</div><pre style="font-size:9.9pt">sqlite3 feira.db
+.tables
+SELECT titulo FROM atividades WHERE hora = '10h';
+.quit</pre></div>
+<div class="term"><div class="lab">Respostas obtidas em um Mac, com o sqlite3 3.54, sem os prompts</div><pre style="font-size:9.9pt">atividades
+Poesia
+Troca</pre></div>
+<p>Antes de cada linha que você digita, o programa mostra um prompt, cujo texto muda com a versão. Em uma sessão digitada nesse Mac, ele trouxe a versão e o nome do arquivo, e o resultado veio em uma moldura.</p>
+<h2>Comandos iniciados por ponto</h2>
+<p>Dentro do sqlite3, uma linha iniciada por ponto é um comando do programa, e não SQL [13]. Não leva ponto e vírgula.</p>
+<table class="t"><colgroup><col style="width:26%"><col style="width:74%"></colgroup><tr><th>Comando</th><th>Efeito</th></tr><tr><td>.tables</td><td>Lista as tabelas.</td></tr><tr><td>.schema atividades</td><td>Mostra o CREATE TABLE da tabela.</td></tr><tr><td>.mode box</td><td>Muda a forma de mostrar os resultados. Há também column, csv e list.</td></tr><tr><td>.read arquivo.sql</td><td>Roda os comandos de um arquivo.</td></tr><tr><td>.quit</td><td>Sai. Control + D também.</td></tr></table>
+<p>Um comando de SQL só é executado quando chega o ponto e vírgula. Se você apertar Return antes, o programa mostra um prompt de continuação e espera o resto.</p>
+<h2>Por que o guia usa sql.py</h2>
+<p>O sqlite3 muda de aparência entre versões. Nas recentes, a sessão digitada mostra o resultado em moldura, e comandos enviados de uma vez saem no formato antigo [18]: é o caso das respostas desta página, obtidas em um Mac. A saída de sql.py é sempre a mesma, e por isso pôde ser conferida linha por linha. O sqlite3 também abre com as chaves estrangeiras desligadas [9], assunto da página <a class="pr" href="#j03">32</a>.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref9">[9]</a> <a href="#ref13">[13]</a> <a href="#ref18">[18]</a></span><span class="pg" aria-hidden="true">12 / 65</span></footer></section><section class="page part" id="pB"><main><div class="pn">Parte II</div>
+<h1>Consultar</h1>
+<p class="lead">SELECT, cláusula por cláusula: escolher colunas, filtrar linhas, ordenar, contar, agrupar, e o caso do valor ausente.</p>
+<div class="lst"><a href="#q01"><div>SELECT: escolher colunas<small></small></div><span>14</span></a><a href="#q02"><div>WHERE: escolher linhas<small></small></div><span>15</span></a><a href="#q03"><div>ORDER BY e LIMIT<small></small></div><span>16</span></a><a href="#q04"><div>Contar e somar<small></small></div><span>17</span></a><a href="#q04b"><div>Filtrar antes de resumir<small></small></div><span>18</span></a><a href="#q05"><div>GROUP BY: um resumo por grupo<small></small></div><span>19</span></a><a href="#q06"><div>HAVING, e a ordem das cláusulas<small></small></div><span>20</span></a><a href="#q07"><div>NULL: o valor ausente<small></small></div><span>21</span></a><a href="#q07b"><div>As regras do NULL<small></small></div><span>22</span></a></div>
+<div class="niv">Ao fim desta parte, você saberá escrever a consulta da capa e dizer em que ordem o banco a executa.</div>
+<div class="niv">Antes de seguir: que número o SQLite dá ao id de uma linha nova? Resposta na página <a class="pr" href="#passr">57</a>.</div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">13 / 65</span></footer></section><section class="page" id="q01"><header aria-hidden="true" class="rh"><span>Bancos de dados e SQL</span><b>Consultar</b></header><main><h1>SELECT: escolher colunas</h1>
+<p class="lead">A forma mínima de uma consulta: que colunas, de que tabela.</p>
+<div class="term"><div class="lab">Terminal · duas colunas</div><pre style="font-size:9.9pt">python3 sql.py "SELECT titulo, hora FROM atividades;"</pre></div>
+<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">titulo            hora
+----------------  ----
+Poesia            10h
+Troca             10h
+Autores           14h
+Capas             14h
+Cordel            16h
+Contos            16h
+Encerramento      19h
+Oficina de zines  11h</pre></div>
+<h2>Calcular na consulta</h2>
+<p>Uma coluna do resultado pode ser uma conta feita com as colunas da tabela. AS dá o nome.</p>
+<div class="term"><div class="lab">Terminal · um texto montado e uma conta</div><pre style="font-size:9.9pt">python3 sql.py "SELECT titulo || ' (' || pavilhao || ')' AS onde,
+                       vagas * 2 AS dobro
+                FROM atividades WHERE id &lt;= 3;"</pre></div>
+<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">onde             dobro
+---------------  -----
+Poesia (Norte)   60
+Troca (Sul)      100
+Autores (Norte)  80</pre></div>
+<table class="t"><colgroup><col style="width:24%"><col style="width:76%"></colgroup><tr><th>Trecho</th><th>Significado</th></tr><tr><td>||</td><td>Junta dois textos [5].</td></tr><tr><td>vagas * 2</td><td>Uma conta com o valor de cada linha. Há +, -, * e /.</td></tr></table>
+<h2>Maiúsculas e minúsculas</h2>
+<p>As palavras do SQL valem em qualquer caixa. O costume é escrevê-las em maiúsculas. Nos textos entre aspas, a caixa conta: 'Sul' e 'sul' são valores diferentes.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref4">[4]</a></span><span class="pg" aria-hidden="true">14 / 65</span></footer></section><section class="page" id="q02"><header aria-hidden="true" class="rh"><span>Bancos de dados e SQL</span><b>Consultar</b></header><main><h1>WHERE: escolher linhas</h1>
+<p class="lead">WHERE traz uma condição. Só as linhas em que ela é verdadeira entram no resultado.</p>
+<div class="term"><div class="lab">Terminal · no Sul, com pelo menos 25 vagas</div><pre style="font-size:9.9pt">python3 sql.py "SELECT titulo, vagas FROM atividades
+                WHERE pavilhao = 'Sul' AND vagas &gt;= 25;"</pre></div>
+<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">titulo        vagas
+------------  -----
+Troca         50
+Capas         25
+Encerramento  100</pre></div>
+<h2>Os operadores</h2>
+<table class="t"><colgroup><col style="width:34%"><col style="width:66%"></colgroup><tr><th>Operador</th><th>Verdadeiro quando</th></tr><tr><td>=, &lt;&gt;, &lt;, &lt;=, &gt;, &gt;=</td><td>Igual, diferente, menor e os demais. A igualdade usa um sinal só.</td></tr><tr><td>AND, OR, NOT</td><td>As duas condições valem, uma delas vale, a condição não vale.</td></tr><tr><td>hora IN ('10h', '11h')</td><td>O valor é um dos da lista.</td></tr><tr><td>vagas BETWEEN 20 AND 30</td><td>O valor está entre os dois, incluídos os extremos [5].</td></tr><tr><td>titulo LIKE 'C%'</td><td>O texto segue o molde. % vale por qualquer sequência, e _ por um caractere.</td></tr></table>
+<div class="term"><div class="lab">Terminal · de manhã, ou com título iniciado por C</div><pre style="font-size:9.9pt">python3 sql.py "SELECT hora, titulo FROM atividades
+                WHERE hora IN ('10h', '11h') OR titulo LIKE 'C%';"</pre></div>
+<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">hora  titulo
+----  ----------------
+10h   Poesia
+10h   Troca
+14h   Capas
+16h   Cordel
+16h   Contos
+11h   Oficina de zines</pre></div>
+<p>Ao misturar AND e OR, use parênteses: AND é avaliado antes. No SQLite, LIKE não distingue maiúsculas de minúsculas nas letras sem acento [5].</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref5">[5]</a></span><span class="pg" aria-hidden="true">15 / 65</span></footer></section><section class="page" id="q03"><header aria-hidden="true" class="rh"><span>Bancos de dados e SQL</span><b>Consultar</b></header><main><h1>ORDER BY e LIMIT</h1>
+<p class="lead">Sem ORDER BY, a ordem das linhas de um resultado não é garantida. Quem precisa de ordem pede.</p>
+<div class="term"><div class="lab">Terminal · por vagas, da maior para a menor, só as três primeiras</div><pre style="font-size:9.9pt">python3 sql.py "SELECT titulo, vagas FROM atividades
+                ORDER BY vagas DESC LIMIT 3;"</pre></div>
+<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">titulo        vagas
+------------  -----
+Encerramento  100
+Troca         50
+Autores       40</pre></div>
+<div class="term"><div class="lab">Terminal · por pavilhão e, dentro de cada um, por horário</div><pre style="font-size:9.9pt">python3 sql.py "SELECT pavilhao, hora, titulo FROM atividades
+                ORDER BY pavilhao, hora;"</pre></div>
+<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">pavilhao  hora  titulo
+--------  ----  ----------------
+Norte     10h   Poesia
+Norte     11h   Oficina de zines
+Norte     14h   Autores
+Norte     16h   Contos
+Sul       10h   Troca
+Sul       14h   Capas
+Sul       16h   Cordel
+Sul       19h   Encerramento</pre></div>
+<p>DESC inverte a ordem, que por padrão é crescente. A segunda coluna desempata. LIMIT corta [4].</p>
+<h2>A ordem não é garantida sem ORDER BY</h2>
+<p>Até aqui, as linhas vieram na ordem do id. Não é uma promessa: sem ORDER BY, a ordem é indefinida [4].</p>
+<div class="box"><div class="bt"><span>Texto se ordena como texto</span></div><p>A coluna hora é um texto, e '10h' vem antes de '9h', porque o caractere 1 vem antes do 9. A agenda escapa porque todos os horários têm dois dígitos. Guarde horários em formato de largura fixa, como 09:00.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref4">[4]</a></span><span class="pg" aria-hidden="true">16 / 65</span></footer></section><section class="page" id="q04"><header aria-hidden="true" class="rh"><span>Bancos de dados e SQL</span><b>Consultar</b></header><main><h1>Contar e somar</h1>
+<p class="lead">Cinco funções resumem muitas linhas em um valor. Com elas, o resultado deixa de ser uma lista e passa a ser uma resposta.</p>
+<div class="term"><div class="lab">Terminal · um resumo da agenda</div><pre style="font-size:9.9pt">python3 sql.py "SELECT count(*) AS atividades, sum(vagas) AS vagas,
+                       min(vagas) AS menor, max(vagas) AS maior
+                FROM atividades;"</pre></div>
+<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">atividades  vagas  menor  maior
+----------  -----  -----  -----
+8           295    20     100</pre></div>
+<table class="t"><colgroup><col style="width:22%"><col style="width:78%"></colgroup><tr><th>Função</th><th>Devolve</th></tr><tr><td>count(*)</td><td>O número de linhas.</td></tr><tr><td>count(coluna)</td><td>O número de linhas em que a coluna tem valor [6].</td></tr><tr><td>sum(coluna)</td><td>A soma dos valores.</td></tr><tr><td>avg(coluna)</td><td>A média. O resultado tem casas decimais, e round as limita.</td></tr><tr><td>min, max</td><td>O menor e o maior valor.</td></tr></table>
+<p>As funções ignoram as linhas em que a coluna está vazia. A soma acima é das sete atividades que têm vagas definidas. A página <a class="pr" href="#q07">21</a> trata disso.</p>
+<h2>Valores sem repetição</h2>
+<p>DISTINCT elimina as linhas repetidas do resultado.</p>
+<div class="term"><div class="lab">Terminal · que horários a agenda tem</div><pre style="font-size:9.9pt">python3 sql.py "SELECT DISTINCT hora FROM atividades ORDER BY hora;"</pre></div>
+<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">hora
+----
+10h
+11h
+14h
+16h
+19h</pre></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref6">[6]</a></span><span class="pg" aria-hidden="true">17 / 65</span></footer></section><section class="page" id="q04b"><header aria-hidden="true" class="rh"><span>Bancos de dados e SQL</span><b>Consultar</b></header><main><h1>Filtrar antes de resumir</h1>
+<p class="lead">As funções de resumo agem sobre o que o WHERE deixou passar. E DISTINCT elimina repetições, no resultado ou dentro de uma contagem.</p>
+<p>O filtro age antes: a função resume só as linhas que passaram.</p>
+<div class="term"><div class="lab">Terminal · só o pavilhão Norte</div><pre style="font-size:9.9pt">python3 sql.py "SELECT count(*) AS atividades, round(avg(vagas), 1) AS media
+                FROM atividades WHERE pavilhao = 'Norte';"</pre></div>
+<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">atividades  media
+----------  -----
+4           33.3</pre></div>
+<p>DISTINCT também vale dentro de uma contagem.</p>
+<div class="term"><div class="lab">Terminal · quantos horários diferentes</div><pre style="font-size:9.3pt">python3 sql.py "SELECT count(DISTINCT hora) AS horarios, count(*) AS atividades
+                FROM atividades;"</pre></div>
+<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">horarios  atividades
+--------  ----------
+5         8</pre></div>
+<div class="box"><div class="bt"><span>Resumo e lista não se misturam</span></div><p>Uma consulta com função de resumo e sem GROUP BY devolve uma linha só. A página seguinte mostra como resumir por grupo.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref6">[6]</a></span><span class="pg" aria-hidden="true">18 / 65</span></footer></section><section class="page" id="q05"><header aria-hidden="true" class="rh"><span>Bancos de dados e SQL</span><b>Consultar</b></header><main><h1>GROUP BY: um resumo por grupo</h1>
+<p class="lead">GROUP BY separa as linhas em grupos, pelo valor de uma coluna, e as funções de resumo passam a valer para cada grupo.</p>
+<div class="term"><div class="lab">Terminal · atividades e vagas por pavilhão</div><pre style="font-size:9.9pt">python3 sql.py "SELECT pavilhao, count(*) AS atividades, sum(vagas) AS vagas
+                FROM atividades GROUP BY pavilhao;"</pre></div>
+<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">pavilhao  atividades  vagas
+--------  ----------  -----
+Norte     4           100
+Sul       4           195</pre></div>
+<p>As oito linhas viraram dois grupos, e cada grupo, uma linha.</p>
+<div class="term"><div class="lab">Terminal · por horário, do mais cheio ao mais vazio</div><pre style="font-size:9.9pt">python3 sql.py "SELECT hora, count(*) AS atividades FROM atividades
+                GROUP BY hora ORDER BY atividades DESC, hora;"</pre></div>
+<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">hora  atividades
+----  ----------
+10h   2
+14h   2
+16h   2
+11h   1
+19h   1</pre></div>
+<h2>A regra das colunas</h2>
+<p>Em uma consulta com GROUP BY, cada coluna do resultado deve ser de um destes dois tipos.</p>
+<table class="t"><colgroup><col style="width:34%"><col style="width:66%"></colgroup><tr><th>Tipo</th><th>Exemplo</th></tr><tr><td>Uma coluna do agrupamento</td><td>pavilhao, em GROUP BY pavilhao</td></tr><tr><td>Uma função de resumo</td><td>count(*), sum(vagas)</td></tr></table>
+<p>Uma coluna fora desses dois tipos, como titulo em um agrupamento por pavilhão, não tem resposta certa. O SQLite devolve o título de uma linha qualquer do grupo, e os outros bancos costumam recusar [4].</p>
+<p>GROUP BY com count(*) faz dentro do banco a contagem com dicionário do volume 2.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref4">[4]</a></span><span class="pg" aria-hidden="true">19 / 65</span></footer></section><section class="page" id="q06"><header aria-hidden="true" class="rh"><span>Bancos de dados e SQL</span><b>Consultar</b></header><main><h1>HAVING, e a ordem das cláusulas</h1>
+<p class="lead">WHERE filtra linhas, antes de agrupar. HAVING filtra grupos, depois. As cláusulas são escritas em uma ordem e executadas em outra.</p>
+<div class="term"><div class="lab">Terminal · horários com mais de uma atividade, sem contar o encerramento</div><pre style="font-size:9.9pt">python3 sql.py "SELECT hora, count(*) AS atividades
+                FROM atividades
+                WHERE titulo &lt;&gt; 'Encerramento'
+                GROUP BY hora
+                HAVING count(*) &gt; 1
+                ORDER BY hora;"</pre></div>
+<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">hora  atividades
+----  ----------
+10h   2
+14h   2
+16h   2</pre></div>
+<div class="fig"><div class="lab">A ordem em que o banco trabalha</div><svg viewBox="0 0 508 50" style="width:100%;max-width:508pt;height:auto;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Figura: A ordem em que o banco trabalha. Rótulos: FROM; de que tabelas; WHERE; que linhas; GROUP BY; que grupos; HAVING; quais ficam; SELECT; que colunas; ORDER BY; em que ordem; LIMIT; quantas."><rect x="6.0" y="8.0" width="66.0" height="34.0" rx="3" fill="#ebefe4" stroke="none" stroke-width="0.8" /><text x="39.0" y="22.0" class="b" text-anchor="middle" style="font-size:7.5pt">FROM</text><text x="39.0" y="34.0" class="s" text-anchor="middle" style="font-size:6.5pt">de que tabelas</text><rect x="77.0" y="8.0" width="66.0" height="34.0" rx="3" fill="#d6e5d3" stroke="none" stroke-width="0.8" /><text x="110.0" y="22.0" class="b" text-anchor="middle" style="font-size:7.5pt">WHERE</text><text x="110.0" y="34.0" class="s" text-anchor="middle" style="font-size:6.5pt">que linhas</text><line x1="72.0" y1="25.0" x2="74.0" y2="25.0" stroke="#6d7a73" stroke-width="1" /><polygon points="77.0,25.0 74.0,26.5 74.0,23.5" fill="#6d7a73"/><rect x="148.0" y="8.0" width="66.0" height="34.0" rx="3" fill="#ebefe4" stroke="none" stroke-width="0.8" /><text x="181.0" y="22.0" class="b" text-anchor="middle" style="font-size:7.5pt">GROUP BY</text><text x="181.0" y="34.0" class="s" text-anchor="middle" style="font-size:6.5pt">que grupos</text><line x1="143.0" y1="25.0" x2="145.0" y2="25.0" stroke="#6d7a73" stroke-width="1" /><polygon points="148.0,25.0 145.0,26.5 145.0,23.5" fill="#6d7a73"/><rect x="219.0" y="8.0" width="66.0" height="34.0" rx="3" fill="#d6e5d3" stroke="none" stroke-width="0.8" /><text x="252.0" y="22.0" class="b" text-anchor="middle" style="font-size:7.5pt">HAVING</text><text x="252.0" y="34.0" class="s" text-anchor="middle" style="font-size:6.5pt">quais ficam</text><line x1="214.0" y1="25.0" x2="216.0" y2="25.0" stroke="#6d7a73" stroke-width="1" /><polygon points="219.0,25.0 216.0,26.5 216.0,23.5" fill="#6d7a73"/><rect x="290.0" y="8.0" width="66.0" height="34.0" rx="3" fill="#ebefe4" stroke="none" stroke-width="0.8" /><text x="323.0" y="22.0" class="b" text-anchor="middle" style="font-size:7.5pt">SELECT</text><text x="323.0" y="34.0" class="s" text-anchor="middle" style="font-size:6.5pt">que colunas</text><line x1="285.0" y1="25.0" x2="287.0" y2="25.0" stroke="#6d7a73" stroke-width="1" /><polygon points="290.0,25.0 287.0,26.5 287.0,23.5" fill="#6d7a73"/><rect x="361.0" y="8.0" width="66.0" height="34.0" rx="3" fill="#ebefe4" stroke="none" stroke-width="0.8" /><text x="394.0" y="22.0" class="b" text-anchor="middle" style="font-size:7.5pt">ORDER BY</text><text x="394.0" y="34.0" class="s" text-anchor="middle" style="font-size:6.5pt">em que ordem</text><line x1="356.0" y1="25.0" x2="358.0" y2="25.0" stroke="#6d7a73" stroke-width="1" /><polygon points="361.0,25.0 358.0,26.5 358.0,23.5" fill="#6d7a73"/><rect x="432.0" y="8.0" width="66.0" height="34.0" rx="3" fill="#ebefe4" stroke="none" stroke-width="0.8" /><text x="465.0" y="22.0" class="b" text-anchor="middle" style="font-size:7.5pt">LIMIT</text><text x="465.0" y="34.0" class="s" text-anchor="middle" style="font-size:6.5pt">quantas</text><line x1="427.0" y1="25.0" x2="429.0" y2="25.0" stroke="#6d7a73" stroke-width="1" /><polygon points="432.0,25.0 429.0,26.5 429.0,23.5" fill="#6d7a73"/></svg><div class="cap">A ordem de escrita começa por SELECT. A de execução, por FROM. WHERE filtra linhas antes de agrupar, e HAVING filtra grupos depois.</div></div>
+<h2>O que cada etapa fez nesta consulta</h2>
+<table class="t"><colgroup><col style="width:20%"><col style="width:80%"></colgroup><tr><th>Etapa</th><th>Efeito</th></tr><tr><td>FROM</td><td>Oito linhas da tabela atividades.</td></tr><tr><td>WHERE</td><td>Sai o encerramento. Ficam sete.</td></tr><tr><td>GROUP BY</td><td>Quatro grupos: 10h, 11h, 14h e 16h. O das 19h não se forma: sua única linha saiu no WHERE.</td></tr><tr><td>HAVING</td><td>Ficam os grupos com mais de uma linha: 10h, 14h e 16h.</td></tr><tr><td>SELECT</td><td>De cada grupo, a hora e a contagem.</td></tr><tr><td>ORDER BY</td><td>Em ordem de hora.</td></tr></table>
+<p>Uma condição sobre count(*) não pode ir em WHERE: quando ele age, os grupos ainda não existem.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref4">[4]</a></span><span class="pg" aria-hidden="true">20 / 65</span></footer></section><section class="page" id="q07"><header aria-hidden="true" class="rh"><span>Bancos de dados e SQL</span><b>Consultar</b></header><main><h1>NULL: o valor ausente</h1>
+<p class="lead">NULL não é zero nem texto vazio. É a marca de que não há valor, e toda comparação com ele dá um terceiro resultado: nem verdadeiro, nem falso.</p>
+<div class="term"><div class="lab">Terminal · quem tem mais de 30 vagas, e quem tem 30 ou menos</div><pre style="font-size:9.3pt">python3 sql.py "SELECT count(*) AS mais_de_30 FROM atividades WHERE vagas &gt; 30;
+                SELECT count(*) AS ate_30 FROM atividades WHERE vagas &lt;= 30;"</pre></div>
+<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">mais_de_30
+----------
+3
+
+ate_30
+------
+4</pre></div>
+<p>Três mais quatro são sete, e a tabela tem oito linhas. A oficina de zines não está em nenhum dos dois resultados. Com vagas ausente, as duas comparações dão NULL, e WHERE só deixa passar o que é verdadeiro [5].</p>
+<div class="term"><div class="lab">Terminal · procurar o valor ausente: o jeito errado e o certo</div><pre style="font-size:9.9pt">python3 sql.py "SELECT titulo FROM atividades WHERE vagas = NULL;
+                SELECT titulo FROM atividades WHERE vagas IS NULL;"</pre></div>
+<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">titulo
+------
+(nenhuma linha)
+
+titulo
+----------------
+Oficina de zines</pre></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref5">[5]</a> <a href="#ref6">[6]</a> <a href="#ref7">[7]</a></span><span class="pg" aria-hidden="true">21 / 65</span></footer></section><section class="page" id="q07b"><header aria-hidden="true" class="rh"><span>Bancos de dados e SQL</span><b>Consultar</b></header><main><h1>As regras do NULL</h1>
+<p class="lead">Seis situações em que o valor ausente se comporta de um jeito que não se adivinha.</p>
+<table class="t"><colgroup><col style="width:34%"><col style="width:66%"></colgroup><tr><th>Situação</th><th>Resultado</th></tr><tr><td>Comparar com NULL: =, &lt;&gt;, &lt;, &gt;</td><td>NULL. A linha não passa no WHERE.</td></tr><tr><td>vagas IS NULL, vagas IS NOT NULL</td><td>Verdadeiro ou falso. É o único jeito de testar [5].</td></tr><tr><td>Uma conta com NULL: vagas + 10</td><td>NULL [7].</td></tr><tr><td>count(vagas), sum(vagas), avg(vagas)</td><td>Ignoram as linhas com NULL [6].</td></tr><tr><td>count(*)</td><td>Conta todas as linhas.</td></tr><tr><td>ORDER BY vagas</td><td>No SQLite, os NULL vêm primeiro na ordem crescente [4].</td></tr></table>
+<h2>Trocar o ausente por um valor</h2>
+<p>A função coalesce devolve o primeiro argumento que não é NULL. Serve para mostrar um valor no lugar da ausência.</p>
+<div class="term"><div class="lab">Terminal · zero no lugar do ausente, só na apresentação</div><pre style="font-size:9.9pt">python3 sql.py "SELECT titulo, coalesce(vagas, 0) AS vagas FROM atividades
+                WHERE hora = '11h';"</pre></div>
+<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">titulo            vagas
+----------------  -----
+Oficina de zines  0</pre></div>
+<div class="box"><div class="bt"><span>Quando usar NULL</span></div><p>NULL diz que o valor não existe ou não se sabe. Não use zero nem texto vazio para isso: zero vagas é uma atividade lotada, e vagas ausentes é uma atividade sem limite. São fatos diferentes, e a tabela deve conseguir guardar os dois.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref4">[4]</a> <a href="#ref5">[5]</a> <a href="#ref6">[6]</a> <a href="#ref7">[7]</a></span><span class="pg" aria-hidden="true">22 / 65</span></footer></section><section class="page part" id="pC"><main><div class="pn">Parte III</div>
+<h1>Alterar</h1>
+<p class="lead">Mudar e apagar linhas, agrupar alterações que só fazem sentido juntas e deixar o banco recusar dados errados.</p>
+<div class="lst"><a href="#u01"><div>UPDATE: mudar linhas<small></small></div><span>24</span></a><a href="#u02"><div>DELETE: apagar linhas<small></small></div><span>25</span></a><a href="#u03"><div>Transações: tudo ou nada<small></small></div><span>26</span></a><a href="#u04"><div>Desistir: ROLLBACK<small></small></div><span>27</span></a><a href="#u05"><div>Restrições: o banco recusa<small></small></div><span>28</span></a></div>
+<div class="niv">Ao fim desta parte, você terá desfeito uma alteração grande sem perder nada.</div>
+<div class="niv">Antes de seguir: por que WHERE vagas = NULL não encontra linha nenhuma? Resposta na página <a class="pr" href="#passr">57</a>.</div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">23 / 65</span></footer></section><section class="page" id="u01"><header aria-hidden="true" class="rh"><span>Bancos de dados e SQL</span><b>Alterar</b></header><main><h1>UPDATE: mudar linhas</h1>
+<p class="lead">UPDATE muda valores nas linhas que passam em um WHERE. O WHERE é o mesmo das consultas.</p>
+<div class="term"><div class="lab">Terminal · o cordel ganha cinco vagas</div><pre style="font-size:9.3pt">python3 sql.py "UPDATE atividades SET vagas = vagas + 5 WHERE titulo = 'Cordel';"
+python3 sql.py "SELECT titulo, vagas FROM atividades WHERE titulo = 'Cordel';"</pre></div>
+<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">(1 linha afetada)
+titulo  vagas
+------  -----
+Cordel  25</pre></div>
+<table class="t"><colgroup><col style="width:30%"><col style="width:70%"></colgroup><tr><th>Trecho</th><th>Significado</th></tr><tr><td>SET vagas = vagas + 5</td><td>O valor novo, que pode usar o valor atual da linha.</td></tr><tr><td>WHERE titulo = 'Cordel'</td><td>Que linhas mudam.</td></tr><tr><td>(1 linha afetada)</td><td>Quantas linhas mudaram. Confira sempre.</td></tr></table>
+<h2>Várias colunas, várias linhas</h2>
+<div class="term"><div class="lab">Terminal · as atividades das 14h passam para as 15h, com 10 vagas a mais</div><pre style="font-size:9.3pt">python3 sql.py "UPDATE atividades SET hora = '15h', vagas = vagas + 10
+                WHERE hora = '14h';"
+python3 sql.py "SELECT hora, titulo, vagas FROM atividades WHERE hora = '15h';"</pre></div>
+<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">(2 linhas afetadas)
+hora  titulo   vagas
+----  -------  -----
+15h   Autores  50
+15h   Capas    35</pre></div>
+<h2>Um UPDATE sem WHERE muda todas as linhas</h2>
+<p>O comando UPDATE atividades SET vagas = 0; é válido e zera as vagas da agenda inteira.</p>
+<div class="box"><div class="bt"><span>Antes de alterar, consulte</span></div><p>Escreva primeiro um SELECT com o mesmo WHERE e veja quais linhas ele traz. Se forem as que você espera, troque SELECT … FROM por UPDATE … SET. O mesmo vale para DELETE.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref2">[2]</a></span><span class="pg" aria-hidden="true">24 / 65</span></footer></section><section class="page" id="u02"><header aria-hidden="true" class="rh"><span>Bancos de dados e SQL</span><b>Alterar</b></header><main><h1>DELETE: apagar linhas</h1>
+<p class="lead">DELETE remove as linhas que passam no WHERE. Sem WHERE, remove todas.</p>
+<div class="term"><div class="lab">Terminal · veja o que vai sair, e então apague</div><pre style="font-size:9.9pt">python3 sql.py "SELECT id, titulo FROM atividades WHERE id = 8;"
+python3 sql.py "DELETE FROM atividades WHERE id = 8;"
+python3 sql.py "SELECT count(*) AS restam FROM atividades;"</pre></div>
+<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">id  titulo
+--  ----------------
+8   Oficina de zines
+(1 linha afetada)
+restam
+------
+7</pre></div>
+<p>Apagar pela chave primária é o modo seguro: o id aponta para uma linha e só uma.</p>
+<h2>O número volta</h2>
+<div class="term"><div class="lab">Terminal · uma atividade nova, sem informar o id</div><pre style="font-size:9.9pt">python3 sql.py "INSERT INTO atividades (hora, pavilhao, titulo)
+                VALUES ('20h', 'Norte', 'Sarau');"
+python3 sql.py "SELECT id, titulo FROM atividades ORDER BY id DESC LIMIT 2;"</pre></div>
+<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">(1 linha afetada)
+id  titulo
+--  ------------
+8   Sarau
+7   Encerramento</pre></div>
+<p>O sarau recebeu o número 8, que era da oficina: o maior id voltou a ser 7 quando ela saiu [3]. Se um número antigo não pode voltar a ser usado, a coluna deve ser declarada com AUTOINCREMENT, recurso que a documentação recomenda só quando necessário [3].</p>
+<p>O que foi apagado não vai para o Lixo. DELETE sem WHERE esvazia a tabela, e DROP TABLE a remove. O que protege contra um engano é a transação, da página seguinte, e uma cópia do arquivo do banco.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref3">[3]</a></span><span class="pg" aria-hidden="true">25 / 65</span></footer></section><section class="page" id="u03"><header aria-hidden="true" class="rh"><span>Bancos de dados e SQL</span><b>Alterar</b></header><main><h1>Transações: tudo ou nada</h1>
+<p class="lead">Algumas alterações só fazem sentido juntas. Uma transação agrupa comandos de modo que todos valham, ou nenhum.</p>
+<p>A poesia e a troca, as duas das 10h, vão trocar de pavilhão. São dois UPDATE. Se o programa parar depois do primeiro, as duas ficam no Sul, e a agenda fica errada.</p>
+<div class="code"><div class="lab">sql/troca.sql · arquivo inteiro, 6 linhas</div><pre style="font-size:9.9pt">-- Duas atividades trocam de pavilhão. Ou as duas mudam, ou nenhuma.
+BEGIN;
+UPDATE atividades SET pavilhao = 'Sul' WHERE titulo = 'Poesia';
+UPDATE atividades SET pavilhao = 'Norte' WHERE titulo = 'Troca';
+COMMIT;
+SELECT titulo, pavilhao FROM atividades WHERE hora = '10h';</pre></div>
+<div class="term"><div class="lab">Terminal · rode a troca</div><pre style="font-size:9.9pt">python3 sql.py -f sql/troca.sql</pre></div>
+<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">(1 linha afetada)
+(1 linha afetada)
+
+titulo  pavilhao
+------  --------
+Poesia  Sul
+Troca   Norte</pre></div>
+<table class="t"><colgroup><col style="width:22%"><col style="width:78%"></colgroup><tr><th>Comando</th><th>Efeito</th></tr><tr><td>BEGIN</td><td>Abre a transação. As alterações seguintes ficam pendentes.</td></tr><tr><td>COMMIT</td><td>Grava todas de uma vez. A partir daqui elas são definitivas.</td></tr><tr><td>ROLLBACK</td><td>Desfaz todas e encerra a transação. Página <a class="pr" href="#u04">27</a>.</td></tr></table>
+<h2>O que a transação garante</h2>
+<p>Entre BEGIN e COMMIT, os outros programas continuam vendo os dados de antes. Se a conexão for fechada antes do COMMIT, a transação é desfeita [8]. Não existe o estado intermediário.</p>
+<h2>Sem BEGIN</h2>
+<p>Quando não há transação aberta, cada comando é gravado assim que termina [8]. Foi o que aconteceu em todos os comandos até aqui: cada INSERT, UPDATE e DELETE era uma transação de um comando só.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref8">[8]</a></span><span class="pg" aria-hidden="true">26 / 65</span></footer></section><section class="page" id="u04"><header aria-hidden="true" class="rh"><span>Bancos de dados e SQL</span><b>Alterar</b></header><main><h1>Desistir: ROLLBACK</h1>
+<p class="lead">Dentro de uma transação, dá para fazer uma alteração, olhar o resultado e voltar atrás.</p>
+<div class="code"><div class="lab">sql/desistir.sql · arquivo inteiro, 6 linhas</div><pre style="font-size:9.9pt">-- Uma alteração grande, vista por dentro e depois desfeita.
+BEGIN;
+DELETE FROM atividades WHERE pavilhao = 'Sul';
+SELECT count(*) AS restam FROM atividades;
+ROLLBACK;
+SELECT count(*) AS restam FROM atividades;</pre></div>
+<div class="term"><div class="lab">Terminal · apague metade da agenda, olhe e desista</div><pre style="font-size:9.9pt">python3 sql.py -f sql/desistir.sql</pre></div>
+<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">(4 linhas afetadas)
+
+restam
+------
+4
+
+restam
+------
+8</pre></div>
+<p>Dentro da transação, a consulta viu a tabela com quatro linhas. Depois do ROLLBACK, as oito estão de volta. Nenhum outro programa chegou a ver a tabela pela metade.</p>
+<h2>Um uso prático</h2>
+<table class="t"><colgroup><col style="width:12%"><col style="width:88%"></colgroup><tr><th>Passo</th><th>O que fazer</th></tr><tr><td>1</td><td>BEGIN;</td></tr><tr><td>2</td><td>O UPDATE ou o DELETE de que você não tem certeza.</td></tr><tr><td>3</td><td>Um SELECT que confira o resultado: quantas linhas ficaram, que valores mudaram.</td></tr><tr><td>4</td><td>COMMIT; se está certo. ROLLBACK; se não está.</td></tr></table>
+<p>No sqlite3, da página <a class="pr" href="#b06">12</a>, os passos são digitados um por vez, e o resultado do passo 3 decide o 4.</p>
+<h2>Depois do COMMIT não há volta</h2>
+<p>ROLLBACK só desfaz o que ainda está pendente. Uma alteração gravada só se corrige com outra alteração, ou com a cópia de segurança.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref8">[8]</a></span><span class="pg" aria-hidden="true">27 / 65</span></footer></section><section class="page" id="u05"><header aria-hidden="true" class="rh"><span>Bancos de dados e SQL</span><b>Alterar</b></header><main><h1>Restrições: o banco recusa</h1>
+<p class="lead">As regras declaradas no CREATE TABLE valem para todo programa que grava na tabela. Um dado errado não entra, venha de onde vier.</p>
+<div class="term"><div class="lab">Terminal · uma atividade sem pavilhão</div><pre style="font-size:9.3pt">python3 sql.py "INSERT INTO atividades (hora, titulo) VALUES ('21h', 'Baile');"</pre></div>
+<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Erro: NOT NULL constraint failed: atividades.pavilhao</pre></div>
+<p>A coluna pavilhao foi declarada NOT NULL. O INSERT não informou o pavilhão, o valor seria NULL, e o banco recusou a linha inteira.</p>
+<div class="term"><div class="lab">Terminal · um id que já existe</div><pre style="font-size:9.9pt">python3 sql.py "INSERT INTO atividades (id, hora, pavilhao, titulo)
+                VALUES (1, '21h', 'Sul', 'Baile');"</pre></div>
+<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Erro: UNIQUE constraint failed: atividades.id</pre></div>
+<h2>As restrições</h2>
+<table class="t"><colgroup><col style="width:26%"><col style="width:74%"></colgroup><tr><th>Restrição</th><th>Garante</th></tr><tr><td>PRIMARY KEY</td><td>O valor identifica a linha e não se repete. Uma tabela tem uma só chave primária [2].</td></tr><tr><td>NOT NULL</td><td>A coluna sempre tem valor.</td></tr><tr><td>UNIQUE</td><td>O valor não se repete na tabela: um e-mail, um nome de pavilhão.</td></tr><tr><td>CHECK (condição)</td><td>A condição vale em toda linha: CHECK (vagas &gt;= 0).</td></tr><tr><td>DEFAULT valor</td><td>Não recusa nada: dá um valor à coluna quando o INSERT não informa.</td></tr><tr><td>REFERENCES</td><td>O valor existe em outra tabela. É a chave estrangeira da página <a class="pr" href="#j03">32</a>.</td></tr></table>
+<h2>Por que no banco, e não no programa</h2>
+<p>Um programa pode conferir os dados antes de gravar, e deve. Mas haverá outros programas, e comandos digitados à mão. A regra que está no banco vale para todos. É a brecha do desafio 2 do volume 11: dois clientes criando a mesma atividade ao mesmo tempo só são barrados no banco.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref2">[2]</a></span><span class="pg" aria-hidden="true">28 / 65</span></footer></section><section class="page part" id="pD"><main><div class="pn">Parte IV</div>
+<h1>Várias tabelas</h1>
+<p class="lead">Cada assunto em sua tabela, ligadas por chaves, e as consultas que juntam tudo de novo.</p>
+<div class="lst dense"><a href="#j01"><div>Por que separar<small></small></div><span>30</span></a><a href="#j02"><div>O banco em quatro tabelas<small></small></div><span>31</span></a><a href="#j03"><div>Chave estrangeira<small></small></div><span>32</span></a><a href="#j04"><div>JOIN: juntar duas tabelas<small></small></div><span>33</span></a><a href="#j05"><div>LEFT JOIN: sem perder quem não tem par<small></small></div><span>34</span></a><a href="#j06"><div>Muitos para muitos<small></small></div><span>35</span></a><a href="#j06b"><div>Três tabelas em uma consulta<small></small></div><span>36</span></a><a href="#j07"><div>Juntar e contar<small></small></div><span>37</span></a><a href="#j08"><div>Subconsultas<small></small></div><span>38</span></a><a href="#j09"><div>Índices<small></small></div><span>39</span></a><a href="#j09b"><div>Quando criar um índice<small></small></div><span>40</span></a></div>
+<div class="niv">Ao fim desta parte, você saberá responder quem está inscrito em quê, com dados de três tabelas.</div>
+<div class="niv">Antes de seguir: o que acontece com as alterações pendentes quando se dá ROLLBACK? Resposta na página <a class="pr" href="#passr">57</a>.</div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">29 / 65</span></footer></section><section class="page" id="j01"><header aria-hidden="true" class="rh"><span>Bancos de dados e SQL</span><b>Várias tabelas</b></header><main><h1>Por que separar</h1>
+<p class="lead">A tabela única repete o nome do pavilhão em cada atividade. Enquanto o pavilhão for só um nome, funciona. Quando ele ganha dados próprios, a repetição vira problema.</p>
+<h2>Três problemas da repetição</h2>
+<p>A organização quer guardar a capacidade de cada pavilhão. Em uma tabela só, seria uma coluna a mais em atividades.</p>
+<table class="t"><colgroup><col style="width:30%"><col style="width:70%"></colgroup><tr><th>Problema</th><th>Na tabela única</th></tr><tr><td>Repetição</td><td>A capacidade do Sul aparece em quatro linhas.</td></tr><tr><td>Incoerência</td><td>Nada impede que uma linha diga 120 e outra, 100. Qual vale?</td></tr><tr><td>Dados que não cabem</td><td>Um pavilhão sem atividades, o Leste, não tem linha onde ficar. E apagar a última atividade de um pavilhão apaga o que se sabia dele.</td></tr></table>
+<h2>A saída: uma tabela por assunto</h2>
+<p>Cada tipo de coisa ganha a sua tabela, e cada fato fica guardado uma vez. Isso se chama normalizar. Onde havia o nome do pavilhão, a atividade passa a guardar o número dele.</p>
+<div class="fig"><div class="lab">Quatro tabelas ligadas por números</div><svg viewBox="0 0 508 164" style="width:100%;max-width:508pt;height:auto;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Figura: Quatro tabelas ligadas por números. Rótulos: pavilhoes; id; nome; capacidade; Norte; Sul; atividades; hora; pavilhao_id; titulo; 14h; Capas; 16h; Cordel; inscricoes; pessoa_id; atividade_id; pessoas; Ana Lima; Bia Souza; pavilhao_id aponta para; o id de pavilhoes; atividade_id aponta para; o id de atividades."><text x="8.0" y="17.0" class="b" text-anchor="start" >pavilhoes</text><rect x="8.0" y="22.0" width="128.0" height="16.0" rx="2" fill="#1f5644" stroke="none" stroke-width="0.8" /><text x="13.0" y="33.0" class="w" text-anchor="start" style="font-size:7pt">id</text><text x="37.0" y="33.0" class="w" text-anchor="start" style="font-size:7pt">nome</text><text x="83.0" y="33.0" class="w" text-anchor="start" style="font-size:7pt">capacidade</text><rect x="8.0" y="38.0" width="128.0" height="15.0" rx="0" fill="#fdfcf7" stroke="none" stroke-width="0.8" /><text x="13.0" y="48.5" class="" text-anchor="start" style="font-family:Mono;font-size:7.5pt;fill:#18382e">1</text><text x="37.0" y="48.5" class="" text-anchor="start" style="font-family:Mono;font-size:7.5pt;fill:#18382e">Norte</text><text x="83.0" y="48.5" class="" text-anchor="start" style="font-family:Mono;font-size:7.5pt;fill:#18382e">80</text><rect x="8.0" y="53.0" width="128.0" height="15.0" rx="0" fill="#ebefe4" stroke="none" stroke-width="0.8" /><text x="13.0" y="63.5" class="" text-anchor="start" style="font-family:Mono;font-size:7.5pt;fill:#18382e">2</text><text x="37.0" y="63.5" class="" text-anchor="start" style="font-family:Mono;font-size:7.5pt;fill:#18382e">Sul</text><text x="83.0" y="63.5" class="" text-anchor="start" style="font-family:Mono;font-size:7.5pt;fill:#18382e">120</text><text x="166.0" y="17.0" class="b" text-anchor="start" >atividades</text><rect x="166.0" y="22.0" width="170.0" height="16.0" rx="2" fill="#1f5644" stroke="none" stroke-width="0.8" /><text x="171.0" y="33.0" class="w" text-anchor="start" style="font-size:7pt">id</text><text x="195.0" y="33.0" class="w" text-anchor="start" style="font-size:7pt">hora</text><text x="229.0" y="33.0" class="w" text-anchor="start" style="font-size:7pt">pavilhao_id</text><text x="291.0" y="33.0" class="w" text-anchor="start" style="font-size:7pt">titulo</text><rect x="166.0" y="38.0" width="170.0" height="15.0" rx="0" fill="#fdfcf7" stroke="none" stroke-width="0.8" /><text x="171.0" y="48.5" class="" text-anchor="start" style="font-family:Mono;font-size:7.5pt;fill:#18382e">4</text><text x="195.0" y="48.5" class="" text-anchor="start" style="font-family:Mono;font-size:7.5pt;fill:#18382e">14h</text><text x="229.0" y="48.5" class="" text-anchor="start" style="font-family:Mono;font-size:7.5pt;fill:#18382e">2</text><text x="291.0" y="48.5" class="" text-anchor="start" style="font-family:Mono;font-size:7.5pt;fill:#18382e">Capas</text><rect x="166.0" y="53.0" width="170.0" height="15.0" rx="0" fill="#ebefe4" stroke="none" stroke-width="0.8" /><text x="171.0" y="63.5" class="" text-anchor="start" style="font-family:Mono;font-size:7.5pt;fill:#18382e">5</text><text x="195.0" y="63.5" class="" text-anchor="start" style="font-family:Mono;font-size:7.5pt;fill:#18382e">16h</text><text x="229.0" y="63.5" class="" text-anchor="start" style="font-family:Mono;font-size:7.5pt;fill:#18382e">2</text><text x="291.0" y="63.5" class="" text-anchor="start" style="font-family:Mono;font-size:7.5pt;fill:#18382e">Cordel</text><text x="372.0" y="17.0" class="b" text-anchor="start" >inscricoes</text><rect x="372.0" y="22.0" width="124.0" height="16.0" rx="2" fill="#1f5644" stroke="none" stroke-width="0.8" /><text x="377.0" y="33.0" class="w" text-anchor="start" style="font-size:7pt">pessoa_id</text><text x="435.0" y="33.0" class="w" text-anchor="start" style="font-size:7pt">atividade_id</text><rect x="372.0" y="38.0" width="124.0" height="15.0" rx="0" fill="#fdfcf7" stroke="none" stroke-width="0.8" /><text x="377.0" y="48.5" class="" text-anchor="start" style="font-family:Mono;font-size:7.5pt;fill:#18382e">1</text><text x="435.0" y="48.5" class="" text-anchor="start" style="font-family:Mono;font-size:7.5pt;fill:#18382e">5</text><rect x="372.0" y="53.0" width="124.0" height="15.0" rx="0" fill="#ebefe4" stroke="none" stroke-width="0.8" /><text x="377.0" y="63.5" class="" text-anchor="start" style="font-family:Mono;font-size:7.5pt;fill:#18382e">3</text><text x="435.0" y="63.5" class="" text-anchor="start" style="font-family:Mono;font-size:7.5pt;fill:#18382e">5</text><text x="372.0" y="107.0" class="b" text-anchor="start" >pessoas</text><rect x="372.0" y="112.0" width="124.0" height="16.0" rx="2" fill="#1f5644" stroke="none" stroke-width="0.8" /><text x="377.0" y="123.0" class="w" text-anchor="start" style="font-size:7pt">id</text><text x="401.0" y="123.0" class="w" text-anchor="start" style="font-size:7pt">nome</text><rect x="372.0" y="128.0" width="124.0" height="15.0" rx="0" fill="#fdfcf7" stroke="none" stroke-width="0.8" /><text x="377.0" y="138.5" class="" text-anchor="start" style="font-family:Mono;font-size:7.5pt;fill:#18382e">1</text><text x="401.0" y="138.5" class="" text-anchor="start" style="font-family:Mono;font-size:7.5pt;fill:#18382e">Ana Lima</text><rect x="372.0" y="143.0" width="124.0" height="15.0" rx="0" fill="#ebefe4" stroke="none" stroke-width="0.8" /><text x="377.0" y="153.5" class="" text-anchor="start" style="font-family:Mono;font-size:7.5pt;fill:#18382e">3</text><text x="401.0" y="153.5" class="" text-anchor="start" style="font-family:Mono;font-size:7.5pt;fill:#18382e">Bia Souza</text><line x1="164.0" y1="30.0" x2="143.0" y2="30.0" stroke="#a9432a" stroke-width="1.2" /><polygon points="138.0,30.0 143.0,27.5 143.0,32.5" fill="#a9432a"/><line x1="370.0" y1="30.0" x2="343.0" y2="30.0" stroke="#a9432a" stroke-width="1.2" /><polygon points="338.0,30.0 343.0,27.5 343.0,32.5" fill="#a9432a"/><line x1="480.0" y1="70.0" x2="480.0" y2="105.0" stroke="#a9432a" stroke-width="1.2" /><polygon points="480.0,110.0 477.5,105.0 482.5,105.0" fill="#a9432a"/><text x="151.0" y="82.0" class="s" text-anchor="middle" >pavilhao_id aponta para</text><text x="151.0" y="92.0" class="s" text-anchor="middle" >o id de pavilhoes</text><text x="354.0" y="82.0" class="s" text-anchor="middle" >atividade_id aponta para</text><text x="354.0" y="92.0" class="s" text-anchor="middle" >o id de atividades</text><text x="474.0" y="94.0" class="s" text-anchor="end" >pessoa_id</text></svg><div class="cap">Cada seta sai de uma chave estrangeira e chega à chave primária de outra tabela.</div></div>
+<table class="t"><colgroup><col style="width:24%"><col style="width:76%"></colgroup><tr><th>Tabela</th><th>Uma linha é</th></tr><tr><td>pavilhoes</td><td>Um pavilhão, com nome e capacidade.</td></tr><tr><td>atividades</td><td>Uma atividade, com o número do pavilhão em que acontece.</td></tr><tr><td>pessoas</td><td>Uma pessoa, com nome e e-mail.</td></tr><tr><td>inscricoes</td><td>Um par: esta pessoa está inscrita nesta atividade.</td></tr></table></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">30 / 65</span></footer></section><section class="page" id="j02"><header aria-hidden="true" class="rh"><span>Bancos de dados e SQL</span><b>Várias tabelas</b></header><main><h1>O banco em quatro tabelas</h1>
+<p class="lead">O arquivo sql/criar_feira.sql apaga o que houver e cria as quatro tabelas.</p>
+<div class="code"><div class="lab">sql/criar_feira.sql · linhas 7 a 20 de 58</div><pre style="font-size:9.9pt">CREATE TABLE pavilhoes (
+    id         INTEGER PRIMARY KEY,
+    nome       TEXT NOT NULL UNIQUE,
+    capacidade INTEGER NOT NULL CHECK (capacidade &gt; 0)
+);
+
+CREATE TABLE atividades (
+    id          INTEGER PRIMARY KEY,
+    hora        TEXT NOT NULL,
+    pavilhao_id INTEGER NOT NULL REFERENCES pavilhoes (id),
+    titulo      TEXT NOT NULL,
+    vagas       INTEGER CHECK (vagas &gt;= 0),
+    UNIQUE (hora, pavilhao_id, titulo)
+);</pre></div>
+<div class="term"><div class="lab">Terminal · crie o banco novo e veja os pavilhões</div><pre style="font-size:9.9pt">python3 sql.py -f sql/criar_feira.sql
+python3 sql.py "SELECT * FROM pavilhoes;"</pre></div>
+<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">(3 linhas afetadas)
+(8 linhas afetadas)
+(5 linhas afetadas)
+(9 linhas afetadas)
+id  nome   capacidade
+--  -----  ----------
+1   Norte  80
+2   Sul    120
+3   Leste  40</pre></div>
+<h2>O que há de novo no CREATE TABLE</h2>
+<table class="t"><colgroup><col style="width:40%"><col style="width:60%"></colgroup><tr><th>Trecho</th><th>Regra</th></tr><tr><td>nome TEXT NOT NULL UNIQUE</td><td>Não há dois pavilhões com o mesmo nome.</td></tr><tr><td>CHECK (capacidade &gt; 0)</td><td>A capacidade é um número positivo.</td></tr><tr><td>pavilhao_id … REFERENCES pavilhoes (id)</td><td>O número guardado aqui tem de existir na coluna id de pavilhoes.</td></tr><tr><td>UNIQUE (hora, pavilhao_id, titulo)</td><td>A combinação das três colunas não se repete.</td></tr></table></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref2">[2]</a></span><span class="pg" aria-hidden="true">31 / 65</span></footer></section><section class="page" id="j03"><header aria-hidden="true" class="rh"><span>Bancos de dados e SQL</span><b>Várias tabelas</b></header><main><h1>Chave estrangeira</h1>
+<p class="lead">Uma chave estrangeira é uma coluna cujo valor aponta para a chave primária de outra tabela. O banco garante que o alvo existe.</p>
+<div class="term"><div class="lab">Terminal · uma atividade em um pavilhão que não existe</div><pre style="font-size:9.9pt">python3 sql.py "INSERT INTO atividades (hora, pavilhao_id, titulo)
+                VALUES ('20h', 9, 'Sarau');"</pre></div>
+<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Erro: FOREIGN KEY constraint failed</pre></div>
+<div class="term"><div class="lab">Terminal · apagar um pavilhão que tem atividades</div><pre style="font-size:9.9pt">python3 sql.py "DELETE FROM pavilhoes WHERE id = 1;"</pre></div>
+<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Erro: FOREIGN KEY constraint failed</pre></div>
+<p>A regra vale nos dois sentidos. Não entra uma atividade que aponte para um pavilhão inexistente, e não sai um pavilhão para o qual alguma atividade aponta.</p>
+<h2>As outras regras, em ação</h2>
+<div class="term"><div class="lab">Terminal · vagas negativas, e um e-mail repetido</div><pre style="font-size:9.9pt">python3 sql.py "UPDATE atividades SET vagas = -5 WHERE id = 1;"
+python3 sql.py "INSERT INTO pessoas (nome, email)
+                VALUES ('Ana L.', 'ana@exemplo.com');"</pre></div>
+<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Erro: CHECK constraint failed: vagas &gt;= 0
+Erro: UNIQUE constraint failed: pessoas.email</pre></div>
+<div class="box"><div class="bt"><span>No SQLite, é preciso ligar</span></div><p>Por compatibilidade com versões antigas, o SQLite não confere chaves estrangeiras a menos que cada conexão peça, com o comando PRAGMA foreign_keys = ON; [9]. O programa sql.py faz isso ao abrir o banco. No sqlite3 e em um programa em Python, é você quem deve fazer. Outros bancos conferem sempre.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref9">[9]</a></span><span class="pg" aria-hidden="true">32 / 65</span></footer></section><section class="page" id="j04"><header aria-hidden="true" class="rh"><span>Bancos de dados e SQL</span><b>Várias tabelas</b></header><main><h1>JOIN: juntar duas tabelas</h1>
+<p class="lead">A atividade guarda o número do pavilhão. Para mostrar o nome, a consulta junta as duas tabelas, casando esse número com o id.</p>
+<div class="fig"><div class="lab">Juntar é casar linhas</div><svg viewBox="0 0 508 100" style="width:100%;max-width:508pt;height:auto;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Figura: Juntar é casar linhas. Rótulos: atividades; titulo; pavilhao_id; Poesia; 1; Troca; 2; Capas; pavilhoes; id; nome; Norte; Sul; 3; Leste; ON; pavilhao_id = id; resultado do JOIN; Leste não tem par e fica fora do JOIN. Com LEFT JOIN a partir de pavilhoes, ele apareceria.."><text x="8.0" y="17.0" class="b" text-anchor="start" >atividades</text><rect x="8.0" y="22.0" width="118.0" height="16.0" rx="2" fill="#1f5644" stroke="none" stroke-width="0.8" /><text x="13.0" y="33.0" class="w" text-anchor="start" style="font-size:7pt">titulo</text><text x="69.0" y="33.0" class="w" text-anchor="start" style="font-size:7pt">pavilhao_id</text><rect x="8.0" y="38.0" width="118.0" height="15.0" rx="0" fill="#fdfcf7" stroke="none" stroke-width="0.8" /><text x="13.0" y="48.5" class="" text-anchor="start" style="font-family:Mono;font-size:7.5pt;fill:#18382e">Poesia</text><text x="69.0" y="48.5" class="" text-anchor="start" style="font-family:Mono;font-size:7.5pt;fill:#18382e">1</text><rect x="8.0" y="53.0" width="118.0" height="15.0" rx="0" fill="#f8e6d8" stroke="none" stroke-width="0.8" /><text x="13.0" y="63.5" class="" text-anchor="start" style="font-family:Mono;font-size:7.5pt;fill:#18382e">Troca</text><text x="69.0" y="63.5" class="" text-anchor="start" style="font-family:Mono;font-size:7.5pt;fill:#18382e">2</text><rect x="8.0" y="68.0" width="118.0" height="15.0" rx="0" fill="#f8e6d8" stroke="none" stroke-width="0.8" /><text x="13.0" y="78.5" class="" text-anchor="start" style="font-family:Mono;font-size:7.5pt;fill:#18382e">Capas</text><text x="69.0" y="78.5" class="" text-anchor="start" style="font-family:Mono;font-size:7.5pt;fill:#18382e">2</text><text x="160.0" y="17.0" class="b" text-anchor="start" >pavilhoes</text><rect x="160.0" y="22.0" width="74.0" height="16.0" rx="2" fill="#1f5644" stroke="none" stroke-width="0.8" /><text x="165.0" y="33.0" class="w" text-anchor="start" style="font-size:7pt">id</text><text x="189.0" y="33.0" class="w" text-anchor="start" style="font-size:7pt">nome</text><rect x="160.0" y="38.0" width="74.0" height="15.0" rx="0" fill="#fdfcf7" stroke="none" stroke-width="0.8" /><text x="165.0" y="48.5" class="" text-anchor="start" style="font-family:Mono;font-size:7.5pt;fill:#18382e">1</text><text x="189.0" y="48.5" class="" text-anchor="start" style="font-family:Mono;font-size:7.5pt;fill:#18382e">Norte</text><rect x="160.0" y="53.0" width="74.0" height="15.0" rx="0" fill="#f8e6d8" stroke="none" stroke-width="0.8" /><text x="165.0" y="63.5" class="" text-anchor="start" style="font-family:Mono;font-size:7.5pt;fill:#18382e">2</text><text x="189.0" y="63.5" class="" text-anchor="start" style="font-family:Mono;font-size:7.5pt;fill:#18382e">Sul</text><rect x="160.0" y="68.0" width="74.0" height="15.0" rx="0" fill="#fdfcf7" stroke="none" stroke-width="0.8" /><text x="165.0" y="78.5" class="" text-anchor="start" style="font-family:Mono;font-size:7.5pt;fill:#18382e">3</text><text x="189.0" y="78.5" class="" text-anchor="start" style="font-family:Mono;font-size:7.5pt;fill:#18382e">Leste</text><text x="266.0" y="50.0" class="b" text-anchor="middle" >ON</text><text x="266.0" y="62.0" class="s" text-anchor="middle" >pavilhao_id = id</text><line x1="240.0" y1="68.0" x2="291.0" y2="68.0" stroke="#6d7a73" stroke-width="1.2" /><polygon points="296.0,68.0 291.0,70.5 291.0,65.5" fill="#6d7a73"/><text x="310.0" y="17.0" class="b" text-anchor="start" >resultado do JOIN</text><rect x="310.0" y="22.0" width="130.0" height="16.0" rx="2" fill="#1f5644" stroke="none" stroke-width="0.8" /><text x="315.0" y="33.0" class="w" text-anchor="start" style="font-size:7pt">titulo</text><text x="385.0" y="33.0" class="w" text-anchor="start" style="font-size:7pt">nome</text><rect x="310.0" y="38.0" width="130.0" height="15.0" rx="0" fill="#fdfcf7" stroke="none" stroke-width="0.8" /><text x="315.0" y="48.5" class="" text-anchor="start" style="font-family:Mono;font-size:7.5pt;fill:#18382e">Poesia</text><text x="385.0" y="48.5" class="" text-anchor="start" style="font-family:Mono;font-size:7.5pt;fill:#18382e">Norte</text><rect x="310.0" y="53.0" width="130.0" height="15.0" rx="0" fill="#f8e6d8" stroke="none" stroke-width="0.8" /><text x="315.0" y="63.5" class="" text-anchor="start" style="font-family:Mono;font-size:7.5pt;fill:#18382e">Troca</text><text x="385.0" y="63.5" class="" text-anchor="start" style="font-family:Mono;font-size:7.5pt;fill:#18382e">Sul</text><rect x="310.0" y="68.0" width="130.0" height="15.0" rx="0" fill="#f8e6d8" stroke="none" stroke-width="0.8" /><text x="315.0" y="78.5" class="" text-anchor="start" style="font-family:Mono;font-size:7.5pt;fill:#18382e">Capas</text><text x="385.0" y="78.5" class="" text-anchor="start" style="font-family:Mono;font-size:7.5pt;fill:#18382e">Sul</text><text x="254.0" y="94.0" class="s" text-anchor="middle" >Leste não tem par e fica fora do JOIN. Com LEFT JOIN a partir de pavilhoes, ele apareceria.</text></svg><div class="cap">Cada linha de uma tabela é combinada com as linhas da outra em que a condição ON é verdadeira.</div></div>
+<div class="term"><div class="lab">Terminal · cada atividade com o nome do seu pavilhão</div><pre style="font-size:9.9pt">python3 sql.py "SELECT a.hora, a.titulo, p.nome AS pavilhao
+                FROM atividades AS a
+                JOIN pavilhoes AS p ON p.id = a.pavilhao_id
+                WHERE a.hora &gt;= '14h'
+                ORDER BY a.hora, p.nome;"</pre></div>
+<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">hora  titulo        pavilhao
+----  ------------  --------
+14h   Autores       Norte
+14h   Capas         Sul
+16h   Contos        Norte
+16h   Cordel        Sul
+19h   Encerramento  Sul</pre></div>
+<table class="t"><colgroup><col style="width:36%"><col style="width:64%"></colgroup><tr><th>Trecho</th><th>Significado</th></tr><tr><td>FROM atividades AS a</td><td>A primeira tabela, com um alias (apelido) curto.</td></tr><tr><td>JOIN pavilhoes AS p</td><td>A segunda tabela.</td></tr><tr><td>ON p.id = a.pavilhao_id</td><td>A condição que casa as linhas: o id do pavilhão igual ao número guardado na atividade.</td></tr><tr><td>a.titulo, p.nome</td><td>O alias antes do ponto diz de que tabela vem a coluna.</td></tr></table>
+<p>Sem ON, o join (junção) devolve cada linha de uma tabela combinada com cada linha da outra [4]: 8 vezes 3 linhas, quase todas sem sentido.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref4">[4]</a></span><span class="pg" aria-hidden="true">33 / 65</span></footer></section><section class="page" id="j05"><header aria-hidden="true" class="rh"><span>Bancos de dados e SQL</span><b>Várias tabelas</b></header><main><h1 class=long>LEFT JOIN: sem perder quem não tem par</h1>
+<p class="lead">O JOIN comum só devolve as linhas que têm par. O pavilhão Leste, sem atividades, some. LEFT JOIN mantém todas as linhas da tabela da esquerda, a que vem em FROM.</p>
+<div class="term"><div class="lab">Terminal · os pavilhões menores e suas atividades da manhã</div><pre style="font-size:9.9pt">python3 sql.py "SELECT p.nome, a.titulo
+                FROM pavilhoes AS p
+                LEFT JOIN atividades AS a
+                       ON a.pavilhao_id = p.id AND a.hora &lt; '12h'
+                WHERE p.capacidade &lt; 100
+                ORDER BY p.id, a.hora;"</pre></div>
+<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">nome   titulo
+-----  ----------------
+Norte  Poesia
+Norte  Oficina de zines
+Leste  NULL</pre></div>
+<p>O Leste aparece, com NULL no título: a linha da esquerda sem par ganha NULL nas colunas da direita [4].</p>
+<h2>Contar com LEFT JOIN</h2>
+<div class="term"><div class="lab">Terminal · quantas atividades há em cada pavilhão</div><pre style="font-size:9.9pt">python3 sql.py "SELECT p.nome, count(a.id) AS atividades
+                FROM pavilhoes AS p
+                LEFT JOIN atividades AS a ON a.pavilhao_id = p.id
+                GROUP BY p.id ORDER BY p.nome;"</pre></div>
+<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">nome   atividades
+-----  ----------
+Leste  0
+Norte  4
+Sul    4</pre></div>
+<table class="t"><colgroup><col style="width:34%"><col style="width:66%"></colgroup><tr><th>Detalhe</th><th>Motivo</th></tr><tr><td>count(a.id), e não count(*)</td><td>count(*) contaria a linha de NULL e diria 1.</td></tr><tr><td>A condição da hora está no ON</td><td>No WHERE, ela seria aplicada depois das linhas de NULL e as eliminaria [4].</td></tr></table></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref4">[4]</a></span><span class="pg" aria-hidden="true">34 / 65</span></footer></section><section class="page" id="j06"><header aria-hidden="true" class="rh"><span>Bancos de dados e SQL</span><b>Várias tabelas</b></header><main><h1>Muitos para muitos</h1>
+<p class="lead">Uma pessoa se inscreve em várias atividades, e uma atividade recebe várias pessoas. Nenhuma das duas tabelas tem onde guardar isso. Quem guarda é uma terceira, com um par em cada linha.</p>
+<div class="code"><div class="lab">sql/criar_feira.sql · linhas 28 a 32 de 58</div><pre style="font-size:9.9pt">CREATE TABLE inscricoes (
+    pessoa_id    INTEGER NOT NULL REFERENCES pessoas (id),
+    atividade_id INTEGER NOT NULL REFERENCES atividades (id),
+    PRIMARY KEY (pessoa_id, atividade_id)
+);</pre></div>
+<table class="t"><colgroup><col style="width:40%"><col style="width:60%"></colgroup><tr><th>Trecho</th><th>Regra</th></tr><tr><td>Duas colunas REFERENCES</td><td>A pessoa e a atividade do par têm de existir.</td></tr><tr><td>PRIMARY KEY (pessoa_id, atividade_id)</td><td>A chave é o par. A mesma pessoa não se inscreve duas vezes na mesma atividade.</td></tr></table>
+<div class="term"><div class="lab">Terminal · quem está inscrito no cordel</div><pre style="font-size:9.9pt">python3 sql.py "SELECT p.nome, p.email
+                FROM inscricoes AS i
+                JOIN pessoas AS p ON p.id = i.pessoa_id
+                JOIN atividades AS a ON a.id = i.atividade_id
+                WHERE a.titulo = 'Cordel'
+                ORDER BY p.nome;"</pre></div>
+<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">nome       email
+---------  ---------------
+Ana Lima   ana@exemplo.com
+Bia Souza  bia@exemplo.com
+Léo Dias   leo@exemplo.com</pre></div>
+<p>A consulta parte de inscricoes e junta uma tabela de cada lado.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref4">[4]</a></span><span class="pg" aria-hidden="true">35 / 65</span></footer></section><section class="page" id="j06b"><header aria-hidden="true" class="rh"><span>Bancos de dados e SQL</span><b>Várias tabelas</b></header><main><h1>Três tabelas em uma consulta</h1>
+<p class="lead">A tabela de pares é a ponte. Atravessada em um sentido, responde quem está em uma atividade. No outro, em que atividades está uma pessoa.</p>
+<div class="term"><div class="lab">Terminal · o caminho inverso: as atividades da Ana</div><pre style="font-size:9.9pt">python3 sql.py "SELECT a.hora, a.titulo
+                FROM inscricoes AS i
+                JOIN pessoas AS p ON p.id = i.pessoa_id
+                JOIN atividades AS a ON a.id = i.atividade_id
+                WHERE p.email = 'ana@exemplo.com'
+                ORDER BY a.hora;"</pre></div>
+<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">hora  titulo
+----  ------
+10h   Poesia
+14h   Capas
+16h   Cordel</pre></div>
+<p>As duas consultas têm o mesmo FROM e os mesmos JOIN. Só o WHERE muda: a primeira filtra pela atividade, e esta, pela pessoa.</p>
+<h2>Como ler uma consulta com vários JOIN</h2>
+<table class="t"><colgroup><col style="width:12%"><col style="width:88%"></colgroup><tr><th>Passo</th><th>O que ler</th></tr><tr><td>1</td><td>Comece pelo FROM: que tabela dá as linhas de partida. Aqui, uma linha por inscrição.</td></tr><tr><td>2</td><td>Cada JOIN acrescenta colunas a essas linhas: os dados da pessoa, depois os da atividade.</td></tr><tr><td>3</td><td>O WHERE escolhe as linhas, já com todas as colunas à disposição.</td></tr><tr><td>4</td><td>O SELECT fica com as colunas que interessam.</td></tr></table>
+<h2>Os tipos de ligação</h2>
+<table class="t"><colgroup><col style="width:26%"><col style="width:74%"></colgroup><tr><th>Ligação</th><th>Como se guarda</th></tr><tr><td>Um para muitos</td><td>Um pavilhão, muitas atividades. A chave estrangeira fica na tabela do lado dos muitos.</td></tr><tr><td>Muitos para muitos</td><td>Pessoas e atividades. Pede uma tabela de pares.</td></tr><tr><td>Um para um</td><td>Raro. Em geral, as duas coisas cabem na mesma tabela.</td></tr></table></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref4">[4]</a></span><span class="pg" aria-hidden="true">36 / 65</span></footer></section><section class="page" id="j07"><header aria-hidden="true" class="rh"><span>Bancos de dados e SQL</span><b>Várias tabelas</b></header><main><h1>Juntar e contar</h1>
+<p class="lead">As perguntas que interessam a quem organiza a feira juntam tabelas e resumem: quantos inscritos em cada atividade, quais estão cheias.</p>
+<div class="term"><div class="lab">Terminal · inscritos por atividade, das mais procuradas às menos</div><pre style="font-size:9.9pt">python3 sql.py "SELECT a.titulo, count(i.pessoa_id) AS inscritos
+                FROM atividades AS a
+                LEFT JOIN inscricoes AS i ON i.atividade_id = a.id
+                GROUP BY a.id
+                ORDER BY inscritos DESC, a.titulo;"</pre></div>
+<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">titulo            inscritos
+----------------  ---------
+Cordel            3
+Poesia            3
+Autores           1
+Capas             1
+Encerramento      1
+Contos            0
+Oficina de zines  0
+Troca             0</pre></div>
+<p>É o LEFT JOIN da página <a class="pr" href="#j05">34</a>, para que as atividades sem inscritos apareçam com zero.</p>
+<h2>Agrupar pela chave</h2>
+<p>O agrupamento é por a.id, e não por a.titulo. Dois títulos iguais em horários diferentes são atividades diferentes, e só a chave primária as separa com certeza. Como o id determina a linha, mostrar a.titulo ao lado é seguro.</p>
+<h2>Três tabelas e um filtro de grupo</h2>
+<div class="term"><div class="lab">Terminal · pessoas com mais de duas inscrições</div><pre style="font-size:9.9pt">python3 sql.py "SELECT p.nome, count(*) AS inscricoes
+                FROM pessoas AS p
+                JOIN inscricoes AS i ON i.pessoa_id = p.id
+                GROUP BY p.id
+                HAVING count(*) &gt; 2;"</pre></div>
+<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">nome      inscricoes
+--------  ----------
+Ana Lima  3</pre></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref4">[4]</a></span><span class="pg" aria-hidden="true">37 / 65</span></footer></section><section class="page" id="j08"><header aria-hidden="true" class="rh"><span>Bancos de dados e SQL</span><b>Várias tabelas</b></header><main><h1>Subconsultas</h1>
+<p class="lead">O resultado de um SELECT pode ser usado dentro de outro: como uma lista, em IN, ou como um valor.</p>
+<div class="term"><div class="lab">Terminal · quem não se inscreveu em nada</div><pre style="font-size:9.9pt">python3 sql.py "SELECT nome FROM pessoas
+                WHERE id NOT IN (SELECT pessoa_id FROM inscricoes);"</pre></div>
+<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">nome
+---------
+Caio Melo</pre></div>
+<p>A consulta de dentro devolve a lista dos números de quem tem inscrição. A de fora fica com as pessoas cujo id não está nela.</p>
+<div class="term"><div class="lab">Terminal · atividades com mais vagas que a média</div><pre style="font-size:9.9pt">python3 sql.py "SELECT titulo, vagas FROM atividades
+                WHERE vagas &gt; (SELECT avg(vagas) FROM atividades)
+                ORDER BY vagas;"</pre></div>
+<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">titulo        vagas
+------------  -----
+Autores       40
+Troca         50
+Encerramento  100</pre></div>
+<p>Aqui a consulta de dentro devolve um valor só, a média, e a de fora compara cada linha com ele. Uma função de resumo não pode aparecer direto no WHERE, como mostrou a página <a class="pr" href="#q06">20</a>. Dentro de uma subconsulta, pode.</p>
+<div class="box"><div class="bt"><span>NOT IN e NULL</span></div><p>Se a lista da subconsulta tiver um NULL, NOT IN não devolve linha nenhuma: a comparação com o ausente nunca é verdadeira [5]. Aqui não há risco, porque pessoa_id é NOT NULL. Em outra tabela, acrescente WHERE coluna IS NOT NULL à subconsulta.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref5">[5]</a></span><span class="pg" aria-hidden="true">38 / 65</span></footer></section><section class="page" id="j09"><header aria-hidden="true" class="rh"><span>Bancos de dados e SQL</span><b>Várias tabelas</b></header><main><h1>Índices</h1>
+<p class="lead">Um índice é uma estrutura à parte que deixa o banco achar linhas sem ler a tabela inteira. Não muda o resultado de nenhuma consulta. Muda o tempo.</p>
+<div class="fig"><div class="lab">Um índice é uma lista ordenada com o endereço de cada linha</div><svg viewBox="0 0 508 118" style="width:100%;max-width:508pt;height:auto;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Figura: Um índice é uma lista ordenada com o endereço de cada linha. Rótulos: índice por_titulo; titulo; id; Autores; 3; Capas; 4; Contos; 6; Cordel; 5; atividades; hora; 14h; 16h; id = 5; em ordem alfabética: a busca pode cortar a lista ao meio a cada passo."><text x="8.0" y="17.0" class="b" text-anchor="start" >índice por_titulo</text><rect x="8.0" y="22.0" width="90.0" height="16.0" rx="2" fill="#1f5644" stroke="none" stroke-width="0.8" /><text x="13.0" y="33.0" class="w" text-anchor="start" style="font-size:7pt">titulo</text><text x="73.0" y="33.0" class="w" text-anchor="start" style="font-size:7pt">id</text><rect x="8.0" y="38.0" width="90.0" height="15.0" rx="0" fill="#fdfcf7" stroke="none" stroke-width="0.8" /><text x="13.0" y="48.5" class="" text-anchor="start" style="font-family:Mono;font-size:7.5pt;fill:#18382e">Autores</text><text x="73.0" y="48.5" class="" text-anchor="start" style="font-family:Mono;font-size:7.5pt;fill:#18382e">3</text><rect x="8.0" y="53.0" width="90.0" height="15.0" rx="0" fill="#ebefe4" stroke="none" stroke-width="0.8" /><text x="13.0" y="63.5" class="" text-anchor="start" style="font-family:Mono;font-size:7.5pt;fill:#18382e">Capas</text><text x="73.0" y="63.5" class="" text-anchor="start" style="font-family:Mono;font-size:7.5pt;fill:#18382e">4</text><rect x="8.0" y="68.0" width="90.0" height="15.0" rx="0" fill="#fdfcf7" stroke="none" stroke-width="0.8" /><text x="13.0" y="78.5" class="" text-anchor="start" style="font-family:Mono;font-size:7.5pt;fill:#18382e">Contos</text><text x="73.0" y="78.5" class="" text-anchor="start" style="font-family:Mono;font-size:7.5pt;fill:#18382e">6</text><rect x="8.0" y="83.0" width="90.0" height="15.0" rx="0" fill="#f8e6d8" stroke="none" stroke-width="0.8" /><text x="13.0" y="93.5" class="" text-anchor="start" style="font-family:Mono;font-size:7.5pt;fill:#18382e">Cordel</text><text x="73.0" y="93.5" class="" text-anchor="start" style="font-family:Mono;font-size:7.5pt;fill:#18382e">5</text><text x="250.0" y="17.0" class="b" text-anchor="start" >atividades</text><rect x="250.0" y="22.0" width="140.0" height="16.0" rx="2" fill="#1f5644" stroke="none" stroke-width="0.8" /><text x="255.0" y="33.0" class="w" text-anchor="start" style="font-size:7pt">id</text><text x="285.0" y="33.0" class="w" text-anchor="start" style="font-size:7pt">hora</text><text x="325.0" y="33.0" class="w" text-anchor="start" style="font-size:7pt">titulo</text><rect x="250.0" y="38.0" width="140.0" height="15.0" rx="0" fill="#fdfcf7" stroke="none" stroke-width="0.8" /><text x="255.0" y="48.5" class="" text-anchor="start" style="font-family:Mono;font-size:7.5pt;fill:#18382e">3</text><text x="285.0" y="48.5" class="" text-anchor="start" style="font-family:Mono;font-size:7.5pt;fill:#18382e">14h</text><text x="325.0" y="48.5" class="" text-anchor="start" style="font-family:Mono;font-size:7.5pt;fill:#18382e">Autores</text><rect x="250.0" y="53.0" width="140.0" height="15.0" rx="0" fill="#ebefe4" stroke="none" stroke-width="0.8" /><text x="255.0" y="63.5" class="" text-anchor="start" style="font-family:Mono;font-size:7.5pt;fill:#18382e">4</text><text x="285.0" y="63.5" class="" text-anchor="start" style="font-family:Mono;font-size:7.5pt;fill:#18382e">14h</text><text x="325.0" y="63.5" class="" text-anchor="start" style="font-family:Mono;font-size:7.5pt;fill:#18382e">Capas</text><rect x="250.0" y="68.0" width="140.0" height="15.0" rx="0" fill="#f8e6d8" stroke="none" stroke-width="0.8" /><text x="255.0" y="78.5" class="" text-anchor="start" style="font-family:Mono;font-size:7.5pt;fill:#18382e">5</text><text x="285.0" y="78.5" class="" text-anchor="start" style="font-family:Mono;font-size:7.5pt;fill:#18382e">16h</text><text x="325.0" y="78.5" class="" text-anchor="start" style="font-family:Mono;font-size:7.5pt;fill:#18382e">Cordel</text><rect x="250.0" y="83.0" width="140.0" height="15.0" rx="0" fill="#ebefe4" stroke="none" stroke-width="0.8" /><text x="255.0" y="93.5" class="" text-anchor="start" style="font-family:Mono;font-size:7.5pt;fill:#18382e">6</text><text x="285.0" y="93.5" class="" text-anchor="start" style="font-family:Mono;font-size:7.5pt;fill:#18382e">16h</text><text x="325.0" y="93.5" class="" text-anchor="start" style="font-family:Mono;font-size:7.5pt;fill:#18382e">Contos</text><line x1="100.0" y1="90.0" x2="243.0" y2="76.5" stroke="#a9432a" stroke-width="1.2" /><polygon points="248.0,76.0 243.3,79.0 242.8,74.0" fill="#a9432a"/><text x="174.0" y="70.0" class="s" text-anchor="middle" >id = 5</text><text x="8.0" y="112.0" class="s" text-anchor="start" >em ordem alfabética: a busca pode cortar a lista ao meio a cada passo</text></svg><div class="cap">Sem índice, o banco lê todas as linhas. Com índice, acha o título na lista ordenada e vai direto à linha.</div></div>
+<div class="term"><div class="lab">Terminal · o plano da consulta, antes e depois de criar um índice</div><pre style="font-size:9.9pt">python3 sql.py "EXPLAIN QUERY PLAN
+                SELECT * FROM atividades WHERE titulo = 'Cordel';"
+python3 sql.py "CREATE INDEX por_titulo ON atividades (titulo);"
+python3 sql.py "EXPLAIN QUERY PLAN
+                SELECT * FROM atividades WHERE titulo = 'Cordel';"</pre></div>
+<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">plano
+---------------
+SCAN atividades
+plano
+---------------------------------------------------
+SEARCH atividades USING INDEX por_titulo (titulo=?)</pre></div>
+<table class="t"><colgroup><col style="width:20%"><col style="width:80%"></colgroup><tr><th>Palavra</th><th>O banco vai</th></tr><tr><td>SCAN</td><td>Ler todas as linhas da tabela e testar cada uma.</td></tr><tr><td>SEARCH</td><td>Visitar só uma parte das linhas, com a ajuda de um índice [10].</td></tr></table>
+<p>Com oito linhas, não há diferença que se note. Com dez milhões, a busca pelo índice chega a ser da ordem de um milhão de vezes mais rápida que a leitura completa [11].</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref10">[10]</a> <a href="#ref11">[11]</a></span><span class="pg" aria-hidden="true">39 / 65</span></footer></section><section class="page" id="j09b"><header aria-hidden="true" class="rh"><span>Bancos de dados e SQL</span><b>Várias tabelas</b></header><main><h1>Quando criar um índice</h1>
+<p class="lead">Um índice acelera as buscas por uma coluna e custa espaço e trabalho a cada gravação. Vale onde a tabela é grande e a busca é frequente.</p>
+<h2>O que já tem índice</h2>
+<p>A chave primária e as colunas UNIQUE já são buscadas sem leitura completa. A procura por id é sempre rápida.</p>
+<h2>Quando criar</h2>
+<table class="t"><colgroup><col style="width:40%"><col style="width:60%"></colgroup><tr><th>Situação</th><th>Índice</th></tr><tr><td>Coluna usada em WHERE ou em JOIN, em tabela grande</td><td>Sim. A documentação do SQLite recomenda índice nas colunas de chave estrangeira [9].</td></tr><tr><td>Tabela pequena</td><td>Não faz diferença.</td></tr><tr><td>Tabela que recebe muitas gravações e poucas consultas</td><td>Com cuidado: cada índice ocupa espaço e é mais uma estrutura a atualizar a cada INSERT, UPDATE e DELETE [17].</td></tr></table>
+<h2>Como a busca funciona</h2>
+<p>Em uma lista ordenada, o banco olha o item do meio e descarta a metade em que o valor não pode estar. Repete com a metade que sobrou. Em dez milhões de linhas, bastam cerca de vinte e quatro passos. O índice guarda, ao lado de cada valor, o número da linha, e com ele o banco vai direto à tabela [11].</p>
+<div class="box"><div class="bt"><span>O formato do plano muda</span></div><p>O texto de EXPLAIN QUERY PLAN serve para uma pessoa ler e muda entre versões do SQLite [10]. O programa sql.py mostra só a coluna com a descrição.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref9">[9]</a> <a href="#ref11">[11]</a> <a href="#ref17">[17]</a></span><span class="pg" aria-hidden="true">40 / 65</span></footer></section><section class="page part" id="pE"><main><div class="pn">Parte V</div>
+<h1>SQL em Python</h1>
+<p class="lead">O mesmo banco, usado de dentro de um programa: consultar, passar valores com segurança, gravar e devolver os dados em dicionários.</p>
+<div class="lst"><a href="#p01"><div>O módulo sqlite3<small></small></div><span>42</span></a><a href="#p02"><div>Parâmetros, e a injeção de SQL<small></small></div><span>43</span></a><a href="#p03"><div>Gravar: commit e rollback<small></small></div><span>44</span></a><a href="#p03b"><div>O que o bloco with fez<small></small></div><span>45</span></a><a href="#p04"><div>Linhas como dicionários<small></small></div><span>46</span></a><a href="#p05"><div>A agenda em três funções<small></small></div><span>47</span></a><a href="#p06"><div>Do CSV ao banco, e de volta<small></small></div><span>48</span></a><a href="#p07"><div>Do SQLite a um servidor de banco<small></small></div><span>49</span></a></div>
+<div class="niv">Ao fim desta parte, a agenda terá três funções em Python, com o SQL escondido atrás delas.</div>
+<div class="niv">Antes de seguir: por que contar com count(a.id), e não count(*), depois de um LEFT JOIN? Resposta na página <a class="pr" href="#passr">57</a>.</div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">41 / 65</span></footer></section><section class="page" id="p01"><header aria-hidden="true" class="rh"><span>Bancos de dados e SQL</span><b>SQL em Python</b></header><main><h1>O módulo sqlite3</h1>
+<p class="lead">O Python traz o SQLite na biblioteca padrão. Três passos: abrir uma conexão, executar um comando, ler as linhas.</p>
+<div class="code"><div class="lab">exemplos/primeiro.py · arquivo inteiro, 16 linhas</div><pre style="font-size:9.9pt">import sqlite3
+
+con = sqlite3.connect("feira.db")
+cursor = con.execute(
+    "SELECT hora, titulo FROM atividades WHERE vagas &gt;= 40 ORDER BY id"
+)
+print(cursor.fetchall())
+
+for hora, titulo in con.execute(
+    "SELECT hora, titulo FROM atividades ORDER BY id LIMIT 2"
+):
+    print(hora, titulo)
+
+total = con.execute("SELECT count(*) FROM atividades").fetchone()[0]
+print(total, "atividades")
+con.close()</pre></div>
+<div class="term"><div class="lab">Terminal · rode o programa</div><pre style="font-size:9.9pt">python3 exemplos/primeiro.py</pre></div>
+<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">[('10h', 'Troca'), ('14h', 'Autores'), ('19h', 'Encerramento')]
+10h Poesia
+10h Troca
+8 atividades</pre></div>
+<table class="t"><colgroup><col style="width:34%"><col style="width:66%"></colgroup><tr><th>Trecho</th><th>Papel</th></tr><tr><td>sqlite3.connect("feira.db")</td><td>Abre o arquivo do banco e devolve uma conexão.</td></tr><tr><td>con.execute(sql)</td><td>Roda o comando e devolve um cursor, por onde vêm as linhas.</td></tr><tr><td>cursor.fetchall()</td><td>Todas as linhas, em uma lista. Cada linha é uma tupla.</td></tr><tr><td>for … in con.execute(sql)</td><td>O cursor pode ser percorrido direto, linha por linha.</td></tr><tr><td>fetchone()[0]</td><td>Uma linha só, e dela a primeira coluna. Serve para resultados de um valor [14].</td></tr></table>
+<p>Para o Python, o comando é uma string. Um erro de SQL só aparece quando execute é chamado.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref14">[14]</a></span><span class="pg" aria-hidden="true">42 / 65</span></footer></section><section class="page" id="p02"><header aria-hidden="true" class="rh"><span>Bancos de dados e SQL</span><b>SQL em Python</b></header><main><h1>Parâmetros, e a injeção de SQL</h1>
+<p class="lead">Um valor que vem de fora do programa nunca é colado no texto do comando.</p>
+<div class="code"><div class="lab">exemplos/parametros.py · arquivo inteiro, 16 linhas</div><pre style="font-size:9.9pt">import sqlite3
+
+con = sqlite3.connect("feira.db")
+digitado = "nada' OR '1'='1"
+
+# ERRADO: o texto digitado é colado dentro do comando
+sql = f"SELECT nome, email FROM pessoas WHERE nome = '{digitado}'"
+print(sql)
+print("colado:   ", len(con.execute(sql).fetchall()), "linhas")
+
+# CERTO: o comando tem um marcador, e o valor vai à parte
+sql = "SELECT nome, email FROM pessoas WHERE nome = ?"
+print(sql)
+print("parâmetro:", len(con.execute(sql, (digitado,)).fetchall()), "linhas")
+print(con.execute(sql, ("Ana Lima",)).fetchall())
+con.close()</pre></div>
+<div class="term"><div class="lab">Terminal · o mesmo valor, dos dois jeitos</div><pre style="font-size:9.9pt">python3 exemplos/parametros.py</pre></div>
+<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">SELECT nome, email FROM pessoas WHERE nome = 'nada' OR '1'='1'
+colado:    5 linhas
+SELECT nome, email FROM pessoas WHERE nome = ?
+parâmetro: 0 linhas
+[('Ana Lima', 'ana@exemplo.com')]</pre></div>
+<h2>O que aconteceu</h2>
+<p>Colado no comando, o texto digitado fechou a aspa do valor e acrescentou OR '1'='1', uma condição sempre verdadeira. A consulta devolveu todas as pessoas. Isso é injeção de SQL: um dado que passa a fazer parte do comando e muda o que ele faz [16].</p>
+<p>Com o marcador ?, o comando tem forma fixa, e o valor vai ao lado, em uma tupla. O texto inteiro foi procurado como nome: zero linhas [14].</p>
+<div class="box"><div class="bt"><span>Sem exceção</span></div><p>Nunca monte SQL com f-string, com + ou com format a partir de um valor que veio de fora. Consultas com parâmetros são a primeira defesa contra injeção [16]. O volume 13 mostra o ataque inteiro e outras seis falhas da web.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref14">[14]</a> <a href="#ref16">[16]</a></span><span class="pg" aria-hidden="true">43 / 65</span></footer></section><section class="page" id="p03"><header aria-hidden="true" class="rh"><span>Bancos de dados e SQL</span><b>SQL em Python</b></header><main><h1>Gravar: commit e rollback</h1>
+<p class="lead">Em Python, uma alteração fica pendente até que o programa confirme. O bloco with con faz a confirmação, ou desfaz tudo se algo der errado.</p>
+<div class="code"><div class="lab">exemplos/gravar.py · arquivo inteiro, 25 linhas</div><pre style="font-size:8.7pt">import sqlite3
+
+con = sqlite3.connect("feira.db")
+
+
+def quantas():
+    return con.execute("SELECT count(*) FROM pessoas").fetchone()[0]
+
+
+print("antes:", quantas())
+novas = [("Duda Reis", "duda@exemplo.com"), ("Ana L.", "ana@exemplo.com")]
+try:
+    with con:
+        for nome, email in novas:
+            con.execute(
+                "INSERT INTO pessoas (nome, email) VALUES (?, ?)", (nome, email)
+            )
+except sqlite3.IntegrityError as erro:
+    print("recusado:", erro)
+print("depois do bloco recusado:", quantas())
+
+with con:
+    cursor = con.execute("INSERT INTO pessoas (nome, email) VALUES (?, ?)", novas[0])
+print("id criado:", cursor.lastrowid, "| agora:", quantas())
+con.close()</pre></div>
+<div class="term"><div class="lab">Terminal · duas pessoas, a segunda com e-mail repetido</div><pre style="font-size:9.9pt">python3 exemplos/gravar.py</pre></div>
+<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">antes: 5
+recusado: UNIQUE constraint failed: pessoas.email
+depois do bloco recusado: 5
+id criado: 6 | agora: 6</pre></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref14">[14]</a></span><span class="pg" aria-hidden="true">44 / 65</span></footer></section><section class="page" id="p03b"><header aria-hidden="true" class="rh"><span>Bancos de dados e SQL</span><b>SQL em Python</b></header><main><h1>O que o bloco with fez</h1>
+<p class="lead">O programa da página anterior tentou gravar duas pessoas em um lote. O banco recusou a segunda, e o bloco desfez a primeira.</p>
+<table class="t"><colgroup><col style="width:30%"><col style="width:70%"></colgroup><tr><th>Momento</th><th>Efeito</th></tr><tr><td>Primeiro INSERT, da Duda</td><td>Aceito, e pendente. O módulo abriu uma transação sozinho [14].</td></tr><tr><td>Segundo INSERT</td><td>Recusado pela regra UNIQUE do e-mail: sqlite3.IntegrityError.</td></tr><tr><td>Saída do with, com exceção</td><td>Rollback. A Duda também não entrou: continuam cinco pessoas.</td></tr><tr><td>Segundo with, sem erro</td><td>Commit. Agora são seis.</td></tr></table>
+<p>É a transação da página <a class="pr" href="#u03">26</a>. As duas inclusões formavam um lote, e o lote entrou inteiro ou não entrou.</p>
+<h2>Três cuidados</h2>
+<table class="t"><colgroup><col style="width:34%"><col style="width:66%"></colgroup><tr><th>Cuidado</th><th>Motivo</th></tr><tr><td>Gravar dentro de with con</td><td>Sem commit, as alterações se perdem quando a conexão fecha [14].</td></tr><tr><td>with con não fecha a conexão</td><td>Ele só confirma ou desfaz. Fechar é com con.close().</td></tr><tr><td>cursor.lastrowid</td><td>Depois de um INSERT, traz o id que o banco escolheu.</td></tr></table>
+<h2>O padrão vai mudar</h2>
+<p>O módulo abre a transação sozinho antes de um INSERT, UPDATE ou DELETE, e espera o commit. Esse é o comportamento atual. Desde o Python 3.12 há um atributo, autocommit, que deixa o controle explícito, e a documentação avisa que o valor padrão mudará em uma versão futura [14]. Gravar sempre dentro de with con funciona nos dois modos.</p>
+<div class="box"><div class="bt"><span>Chaves estrangeiras em Python</span></div><p>Uma conexão aberta com sqlite3.connect não confere chaves estrangeiras. Rode con.execute("PRAGMA foreign_keys = ON") logo depois de conectar, como faz a função conectar da página <a class="pr" href="#p05">47</a>.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref14">[14]</a></span><span class="pg" aria-hidden="true">45 / 65</span></footer></section><section class="page" id="p04"><header aria-hidden="true" class="rh"><span>Bancos de dados e SQL</span><b>SQL em Python</b></header><main><h1>Linhas como dicionários</h1>
+<p class="lead">Uma tupla obriga a lembrar a posição de cada coluna. Com sqlite3.Row, a linha responde pelo nome da coluna e vira dicionário, e dali JSON, em um passo.</p>
+<div class="code"><div class="lab">exemplos/linhas.py · arquivo inteiro, 17 linhas</div><pre style="font-size:8.7pt">import json
+import sqlite3
+
+con = sqlite3.connect("feira.db")
+con.row_factory = sqlite3.Row
+
+linha = con.execute("SELECT id, hora, titulo FROM atividades WHERE id = 5").fetchone()
+print(linha["titulo"], linha["hora"], linha.keys())
+
+sql = """
+    SELECT a.id, a.hora, p.nome AS pavilhao, a.titulo
+    FROM atividades AS a JOIN pavilhoes AS p ON p.id = a.pavilhao_id
+    WHERE p.nome = ? ORDER BY a.hora
+"""
+atividades = [dict(linha) for linha in con.execute(sql, ("Norte",))]
+print(json.dumps(atividades[:1], ensure_ascii=False, indent=2))
+con.close()</pre></div>
+<div class="term"><div class="lab">Terminal · rode o programa</div><pre style="font-size:9.9pt">python3 exemplos/linhas.py</pre></div>
+<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Cordel 16h ['id', 'hora', 'titulo']
+[
+  {
+    "id": 1,
+    "hora": "10h",
+    "pavilhao": "Norte",
+    "titulo": "Poesia"
+  }
+]</pre></div>
+<table class="t"><colgroup><col style="width:34%"><col style="width:66%"></colgroup><tr><th>Trecho</th><th>Papel</th></tr><tr><td>con.row_factory = sqlite3.Row</td><td>Daqui em diante, cada linha é um objeto Row [14].</td></tr><tr><td>linha["titulo"]</td><td>Acesso pelo nome da coluna.</td></tr><tr><td>dict(linha)</td><td>A linha como dicionário.</td></tr></table>
+<p>É o formato que o servidor do volume 11 devolvia em GET /atividades. Lá, a lista vinha de um dicionário na memória. Aqui vem de um JOIN.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref14">[14]</a></span><span class="pg" aria-hidden="true">46 / 65</span></footer></section><section class="page" id="p05"><header aria-hidden="true" class="rh"><span>Bancos de dados e SQL</span><b>SQL em Python</b></header><main><h1>A agenda em três funções</h1>
+<p class="lead">O arquivo agenda_bd.py esconde o SQL atrás de três funções. O restante do programa pede uma lista, cria e apaga, sem escrever um comando.</p>
+<div class="code"><div class="lab">agenda_bd.py · linhas 33 a 49 de 57</div><pre style="font-size:8.7pt">def criar(con, hora, pavilhao, titulo):
+    achado = con.execute(
+        "SELECT id FROM pavilhoes WHERE nome = ?", (pavilhao,)
+    ).fetchone()
+    if achado is None:
+        raise Recusa(f"Não há pavilhão chamado {pavilhao}.")
+    try:
+        with con:
+            cursor = con.execute(
+                "INSERT INTO atividades (hora, pavilhao_id, titulo) VALUES (?, ?, ?)",
+                (hora, achado["id"], titulo),
+            )
+    except sqlite3.IntegrityError:
+        frase = f"Já existe {titulo} às {hora} no pavilhão {pavilhao}."
+        raise Recusa(frase) from None
+    return cursor.lastrowid</pre></div>
+<div class="term"><div class="lab">Terminal · um programa que usa as funções</div><pre style="font-size:9.9pt">python3 exemplos/usar_agenda.py</pre></div>
+<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">8 atividades, 4 no Sul
+criada a atividade 9
+recusa: Já existe Sarau às 17h no pavilhão Leste.
+recusa: Não há pavilhão chamado Oeste.
+recusa: A atividade 1 tem inscrições.
+apagou a 9 ? True</pre></div>
+<h2>Quem recusou o quê</h2>
+<table class="t"><colgroup><col style="width:40%"><col style="width:60%"></colgroup><tr><th>Recusa</th><th>De onde veio</th></tr><tr><td>Já existe Sarau às 17h no pavilhão Leste</td><td>Da regra UNIQUE das três colunas. O programa tentou, e o banco recusou.</td></tr><tr><td>Não há pavilhão chamado Oeste</td><td>De uma consulta da própria função, que procura o pavilhão pelo nome.</td></tr><tr><td>A atividade 1 tem inscrições</td><td>Da chave estrangeira de inscricoes.</td></tr></table>
+<p>A função traduz a exceção do banco em uma frase, como pedir fazia com as falhas de rede no volume 11.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref14">[14]</a></span><span class="pg" aria-hidden="true">47 / 65</span></footer></section><section class="page" id="p06"><header aria-hidden="true" class="rh"><span>Bancos de dados e SQL</span><b>SQL em Python</b></header><main><h1>Do CSV ao banco, e de volta</h1>
+<p class="lead">Dados costumam chegar e sair em arquivos CSV. O banco confere na entrada e resume na saída. É a rotina do volume 17.</p>
+<div class="code"><div class="lab">exemplos/csv_banco.py · arquivo inteiro, 22 linhas</div><pre style="font-size:9.3pt">import csv
+import sqlite3
+
+con = sqlite3.connect("feira.db")
+
+with open("pessoas_novas.csv", newline="", encoding="utf-8") as arquivo:
+    pessoas = [(p["nome"], p["email"]) for p in csv.DictReader(arquivo)]
+with con:
+    con.executemany("INSERT INTO pessoas (nome, email) VALUES (?, ?)", pessoas)
+print("importadas:", len(pessoas))
+
+sql = """
+    SELECT p.nome, count(i.atividade_id) AS inscricoes
+    FROM pessoas AS p LEFT JOIN inscricoes AS i ON i.pessoa_id = p.id
+    GROUP BY p.id ORDER BY inscricoes DESC, p.nome
+"""
+cursor = con.execute(sql)
+with open("relatorio.csv", "w", newline="", encoding="utf-8") as arquivo:
+    escritor = csv.writer(arquivo)
+    escritor.writerow([coluna[0] for coluna in cursor.description])
+    escritor.writerows(cursor)
+con.close()</pre></div>
+<div class="term"><div class="lab">Terminal · importe três pessoas e veja o começo do relatório</div><pre style="font-size:9.9pt">python3 exemplos/csv_banco.py
+head -4 relatorio.csv</pre></div>
+<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">importadas: 3
+nome,inscricoes
+Ana Lima,3
+Bia Souza,2
+Léo Dias,2</pre></div>
+<table class="t"><colgroup><col style="width:34%"><col style="width:66%"></colgroup><tr><th>Trecho</th><th>Papel</th></tr><tr><td>csv.DictReader</td><td>Lê cada linha do CSV como dicionário, usando a primeira linha como nomes [15].</td></tr><tr><td>con.executemany(sql, pessoas)</td><td>Roda o mesmo INSERT para cada item da lista.</td></tr><tr><td>newline=""</td><td>A forma de abrir arquivos CSV que a documentação pede [15].</td></tr></table></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref15">[15]</a></span><span class="pg" aria-hidden="true">48 / 65</span></footer></section><section class="page" id="p07"><header aria-hidden="true" class="rh"><span>Bancos de dados e SQL</span><b>SQL em Python</b></header><main><h1 class=long>Do SQLite a um servidor de banco</h1>
+<p class="lead">O que você aprendeu vale em qualquer banco relacional. Muda a forma de chegar aos dados e alguns detalhes da linguagem.</p>
+<table class="t"><colgroup><col style="width:26%"><col style="width:37%"><col style="width:37%"></colgroup><tr><th>Item</th><th>Neste guia</th><th>Com um servidor de banco</th></tr><tr><td>Conexão</td><td>sqlite3.connect com o nome de um arquivo</td><td>Uma biblioteca do banco, com endereço, porta, usuário e senha</td></tr><tr><td>Quem grava</td><td>Um de cada vez. Leitores, quantos houver [12]</td><td>Muitos ao mesmo tempo</td></tr><tr><td>Tipos</td><td>Recomendação</td><td>Obrigação. Há tipos próprios para datas e valores em dinheiro</td></tr><tr><td>Chaves estrangeiras</td><td>Ligadas por conexão</td><td>Sempre conferidas</td></tr><tr><td>Número automático do id</td><td>INTEGER PRIMARY KEY basta</td><td>No PostgreSQL, pede IDENTITY</td></tr><tr><td>Comandos próprios</td><td>PRAGMA, EXPLAIN QUERY PLAN</td><td>Cada banco tem os seus</td></tr><tr><td>Marcador de parâmetro</td><td>?</td><td>Varia: ? em uns, %s em outros</td></tr><tr><td>SELECT, JOIN e demais</td><td>Iguais</td><td>Iguais</td></tr></table>
+<h2>Quando o SQLite basta</h2>
+<p>A documentação do SQLite diz que ele não concorre com os bancos com servidor: concorre com o arquivo aberto direto pelo programa [12]. Serve bem como formato de arquivo de aplicativos, em aparelhos embarcados, na análise de dados e em sites de tráfego baixo ou médio. Um servidor de banco é a escolha quando muitos programas gravam ao mesmo tempo ou quando o banco precisa ser acessado pela rede.</p>
+<h2>A senha é uma chave</h2>
+<p>A senha de um banco com servidor merece o tratamento das chaves do volume 11: fica em variável de ambiente, fora do código e fora do repositório.</p>
+<h2>O que os próximos volumes fazem com isto</h2>
+<table class="t"><colgroup><col style="width:16%"><col style="width:84%"></colgroup><tr><th>Volume</th><th>Uso</th></tr><tr><td>17</td><td>Usa SQL para conhecer, limpar e dividir os dados antes de treinar um modelo.</td></tr><tr><td>25</td><td>Guarda trechos de documentos e os busca por semelhança de sentido, em um banco feito para isso.</td></tr><tr><td>27</td><td>Dá a um agente ferramentas que consultam um banco, com os parâmetros desta parte.</td></tr></table></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref12">[12]</a></span><span class="pg" aria-hidden="true">49 / 65</span></footer></section><section class="page part" id="pF"><main><div class="pn">Parte VI</div>
+<h1>Prática</h1>
+<p class="lead">Dois desafios no banco da feira, com solução executada, e sete exercícios de leitura.</p>
+<div class="lst"><a href="#d1"><div>Desafio 1: a ocupação da feira<small></small></div><span>51</span></a><a href="#d2"><div>Desafio 2: inscrever com segurança<small></small></div><span>53</span></a><a href="#ex1"><div>Exercícios de leitura<small></small></div><span>55</span></a></div>
+<div class="niv">Tente antes de virar a página. As soluções usam só o que as partes I a V mostraram.</div>
+<div class="niv">Antes de seguir: por que um valor digitado nunca é colado no texto de um comando SQL? Resposta na página <a class="pr" href="#passr">57</a>.</div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">50 / 65</span></footer></section><section class="page" id="d1"><header aria-hidden="true" class="rh"><span>Bancos de dados e SQL</span><b>Desafio 1</b></header><main><h1>Desafio 1: a ocupação da feira</h1>
+<p class="lead">A organização quer saber, para cada atividade com limite de vagas, quantas pessoas se inscreveram e quantas vagas restam. As mais cheias vêm primeiro.</p>
+<h2>O pedido</h2>
+<p>Escreva uma consulta, em um arquivo ocupacao.sql, que devolva quatro colunas: titulo, inscritos, vagas e livres.</p>
+<h2>O que entregar</h2>
+<div class="steps"><div class="s"><span class="n">1</span><div><b>Todas as atividades com limite</b><br>Inclusive as que não têm nenhum inscrito, com zero.</div></div><div class="s"><span class="n">2</span><div><b>Sem a oficina de zines</b><br>Ela não tem limite de vagas, e a conta não faz sentido para ela.</div></div><div class="s"><span class="n">3</span><div><b>A coluna livres</b><br>As vagas menos os inscritos.</div></div><div class="s"><span class="n">4</span><div><b>A ordem</b><br>Da que tem menos vagas livres para a que tem mais. No empate, por título.</div></div></div>
+<h2>Como conferir</h2>
+<table class="t"><colgroup><col style="width:44%"><col style="width:56%"></colgroup><tr><th>O que olhar</th><th>O que deve aparecer</th></tr><tr><td>O número de linhas</td><td>Sete.</td></tr><tr><td>A primeira linha</td><td>Cordel, com 3 inscritos, 3 vagas e 0 livres.</td></tr><tr><td>A linha de Troca</td><td>0 inscritos, 50 vagas, 50 livres.</td></tr></table>
+<div class="box"><div class="bt"><span>Dica</span></div><p>É a consulta da página <a class="pr" href="#j07">37</a>, com um WHERE, uma conta entre uma coluna e um count, e outro ORDER BY. Um nome dado com AS pode ser usado no ORDER BY.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">51 / 65</span></footer></section><section class="page" id="d1s"><header aria-hidden="true" class="rh"><span>Bancos de dados e SQL</span><b>Desafio 1</b></header><main><h1>Desafio 1: solução</h1>
+<p class="lead">Um LEFT JOIN, um filtro de linhas, um agrupamento e uma conta.</p>
+<div class="code"><div class="lab">sql/ocupacao.sql · arquivo inteiro, 10 linhas</div><pre style="font-size:9.9pt">-- Desafio 1: inscritos, vagas e vagas livres de cada atividade com limite.
+SELECT a.titulo,
+       count(i.pessoa_id) AS inscritos,
+       a.vagas,
+       a.vagas - count(i.pessoa_id) AS livres
+FROM atividades AS a
+LEFT JOIN inscricoes AS i ON i.atividade_id = a.id
+WHERE a.vagas IS NOT NULL
+GROUP BY a.id
+ORDER BY livres, a.titulo;</pre></div>
+<div class="term"><div class="lab">Terminal · rode a solução do anexo</div><pre style="font-size:9.9pt">python3 sql.py -f sql/ocupacao.sql</pre></div>
+<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">titulo        inscritos  vagas  livres
+------------  ---------  -----  ------
+Cordel        3          3      0
+Capas         1          25     24
+Poesia        3          30     27
+Contos        0          30     30
+Autores       1          40     39
+Troca         0          50     50
+Encerramento  1          100    99</pre></div>
+<h2>O que observar</h2>
+<table class="t"><colgroup><col style="width:36%"><col style="width:64%"></colgroup><tr><th>Trecho</th><th>Comentário</th></tr><tr><td>LEFT JOIN</td><td>Mantém Contos e Troca, que não têm inscritos.</td></tr><tr><td>count(i.pessoa_id)</td><td>Conta os pares que existem. Para quem não tem par, a coluna é NULL e a contagem dá 0.</td></tr><tr><td>WHERE a.vagas IS NOT NULL</td><td>Tira a oficina antes de agrupar. É um filtro de linhas, e por isso WHERE, e não HAVING.</td></tr><tr><td>a.vagas - count(i.pessoa_id)</td><td>Uma conta entre uma coluna do grupo e uma função de resumo.</td></tr><tr><td>ORDER BY livres, a.titulo</td><td>O nome dado com AS vale na ordenação.</td></tr></table>
+<p>O cordel está lotado. O desafio 2 usa essa informação.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">52 / 65</span></footer></section><section class="page" id="d2"><header aria-hidden="true" class="rh"><span>Bancos de dados e SQL</span><b>Desafio 2</b></header><main><h1 class=long>Desafio 2: inscrever com segurança</h1>
+<p class="lead">Um programa que inscreve uma pessoa em uma atividade, e recusa quando não há vaga ou quando a inscrição já existe.</p>
+<h2>O pedido</h2>
+<p>Escreva inscrever.py, que receba na linha de comando um e-mail e o título de uma atividade, e mostre uma frase com o resultado.</p>
+<h2>O que entregar</h2>
+<div class="steps"><div class="s"><span class="n">1</span><div><b>A busca</b><br>Achar a pessoa pelo e-mail e a atividade pelo título, com parâmetros.</div></div><div class="s"><span class="n">2</span><div><b>A inscrição</b><br>Um INSERT em inscricoes.</div></div><div class="s"><span class="n">3</span><div><b>A conferência de vagas</b><br>Depois do INSERT, contar os inscritos. Se passou do limite, desfazer.</div></div><div class="s"><span class="n">4</span><div><b>As recusas</b><br>Uma frase para cada caso: não encontrada, lotada, já inscrita.</div></div></div>
+<h2>Como conferir</h2>
+<table class="t"><colgroup><col style="width:50%"><col style="width:50%"></colgroup><tr><th>Comando</th><th>Resposta</th></tr><tr><td>inscrever.py caio@exemplo.com Cordel</td><td>Atividade lotada.</td></tr><tr><td>inscrever.py caio@exemplo.com Poesia</td><td>Inscrição feita, 4 no total.</td></tr><tr><td>O mesmo comando, de novo</td><td>Já estava inscrita.</td></tr></table>
+<div class="box"><div class="bt"><span>Dica</span></div><p>Inserir e contar dentro do mesmo with con. Se a contagem passar do limite, levantar uma exceção dentro do bloco: o with desfaz o INSERT, como na página <a class="pr" href="#p03">44</a>. A inscrição repetida, quem recusa é a chave primária da tabela.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">53 / 65</span></footer></section><section class="page" id="d2s"><header aria-hidden="true" class="rh"><span>Bancos de dados e SQL</span><b>Desafio 2</b></header><main><h1>Desafio 2: solução</h1>
+<p class="lead">Inserir primeiro e conferir depois, dentro de uma transação.</p>
+<div class="code"><div class="lab">solucoes/inscrever.py · linhas 6 a 28 de 36</div><pre style="font-size:8.7pt">
+def inscrever(con, email, titulo):
+    pessoa = con.execute("SELECT id FROM pessoas WHERE email = ?", (email,)).fetchone()
+    atividade = con.execute(
+        "SELECT id, vagas FROM atividades WHERE titulo = ?", (titulo,)
+    ).fetchone()
+    if pessoa is None or atividade is None:
+        return "pessoa ou atividade não encontrada"
+    try:
+        with con:
+            con.execute(
+                "INSERT INTO inscricoes VALUES (?, ?)", (pessoa[0], atividade[0])
+            )
+            feitas = con.execute(
+                "SELECT count(*) FROM inscricoes WHERE atividade_id = ?",
+                (atividade[0],),
+            ).fetchone()[0]
+            if atividade[1] is not None and feitas &gt; atividade[1]:
+                raise ValueError("atividade lotada")
+    except sqlite3.IntegrityError:
+        return "já estava inscrita"
+    except ValueError as erro:
+        return str(erro)</pre></div>
+<div class="term"><div class="lab">Terminal · lotada, feita e repetida</div><pre style="font-size:9.9pt">python3 solucoes/inscrever.py caio@exemplo.com Cordel
+python3 solucoes/inscrever.py caio@exemplo.com Poesia
+python3 solucoes/inscrever.py caio@exemplo.com Poesia</pre></div>
+<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">atividade lotada
+inscrição feita, 4 no total
+já estava inscrita</pre></div>
+<h2>Por que inserir antes de contar</h2>
+<p>Contar primeiro e inserir depois parece mais natural. Entre a contagem e o INSERT, porém, outro programa pode inscrever alguém, e os dois passam do limite. Dentro de uma transação, o INSERT já reserva o direito de gravar, e a contagem que vem depois é a que vale. Se passou, o bloco desfaz.</p>
+<p>A inscrição repetida não precisa de consulta nenhuma: a chave primária do par recusa, e o programa traduz o IntegrityError.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">54 / 65</span></footer></section><section class="page" id="ex1"><header aria-hidden="true" class="rh"><span>Bancos de dados e SQL</span><b>Exercícios</b></header><main><h1>Exercícios de leitura</h1>
+<p class="lead">Sete perguntas para responder sem o computador. As respostas estão na página seguinte.</p>
+<div class="ex"><div class="bt"><span>1 · A ordem</span><span class="lk"><a class="pr" href="#q06">20</a></span></div><p>Em que ordem o banco executa as cláusulas de SELECT hora, count(*) FROM atividades WHERE vagas &gt; 20 GROUP BY hora HAVING count(*) &gt; 1 ORDER BY hora?</p></div>
+<div class="ex"><div class="bt"><span>2 · Contagens</span><span class="lk"><a class="pr" href="#q07">21</a></span></div><p>Uma tabela tem dez linhas, e em três delas a coluna nota está vazia. Quanto dão count(*), count(nota) e, se as sete notas somam 56, avg(nota)?</p></div>
+<div class="ex"><div class="bt"><span>3 · Que join</span><span class="lk"><a class="pr" href="#j05">34</a></span></div><p>Você quer a lista de todas as pessoas, com o número de inscrições de cada uma, inclusive zero. Que tabela vem em FROM, e que tipo de JOIN se usa?</p></div>
+<div class="ex"><div class="bt"><span>4 · O defeito</span><span class="lk"><a class="pr" href="#p02">43</a></span></div><p>Um programa tem a linha con.execute(f"DELETE FROM pessoas WHERE email = '{email}'"). Qual é o risco, e como a linha deve ser escrita?</p></div>
+<div class="ex"><div class="bt"><span>5 · Que regra</span><span class="lk"><a class="pr" href="#u05">28</a></span></div><p>Que restrição impede cada caso: duas pessoas com o mesmo e-mail, uma atividade sem título, uma capacidade negativa, uma inscrição de uma pessoa que não existe?</p></div>
+<div class="ex"><div class="bt"><span>6 · O que ficou gravado</span><span class="lk"><a class="pr" href="#u03">26</a></span></div><p>Um arquivo de SQL tem BEGIN, dois INSERT e um ROLLBACK, e depois um terceiro INSERT, fora de transação. Quantas linhas novas a tabela tem no fim?</p></div>
+<div class="ex"><div class="bt"><span>7 · O id que ninguém escreveu</span><span class="lk"><a class="pr" href="#b05">11</a></span></div><p>A tabela atividades tem linhas com id 1, 2 e 3. Você insere uma atividade sem informar o id, e depois outra com vagas NULL. Que id recebe a primeira? A segunda é recusada?</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">55 / 65</span></footer></section><section class="page" id="ex2"><header aria-hidden="true" class="rh"><span>Bancos de dados e SQL</span><b>Exercícios</b></header><main><h1 class=long>Exercícios de leitura: respostas</h1>
+<p class="lead">Compare com o que você respondeu. A página ao lado de cada título é a que trata do assunto.</p>
+<div class="ex"><div class="bt"><span>1 · A ordem</span><span class="lk"><a class="pr" href="#q06">20</a></span></div><p>FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY. O filtro de vagas age nas linhas, antes dos grupos. O de count(*) age nos grupos.</p></div>
+<div class="ex"><div class="bt"><span>2 · Contagens</span><span class="lk"><a class="pr" href="#q07">21</a></span></div><p>count(*) dá 10 e count(nota) dá 7. avg(nota) dá 8: a média ignora as linhas vazias e divide 56 por 7, e não por 10.</p></div>
+<div class="ex"><div class="bt"><span>3 · Que join</span><span class="lk"><a class="pr" href="#j05">34</a></span></div><p>FROM pessoas, com LEFT JOIN inscricoes. A tabela da esquerda é a que não pode perder linhas. A contagem é count de uma coluna de inscricoes, para que dê zero em quem não tem par.</p></div>
+<div class="ex"><div class="bt"><span>4 · O defeito</span><span class="lk"><a class="pr" href="#p02">43</a></span></div><p>Injeção de SQL: um e-mail digitado com aspas e OR pode fazer o comando apagar todas as pessoas. A forma certa é con.execute("DELETE FROM pessoas WHERE email = ?", (email,)).</p></div>
+<div class="ex"><div class="bt"><span>5 · Que regra</span><span class="lk"><a class="pr" href="#u05">28</a></span></div><p>UNIQUE no e-mail. NOT NULL no título. CHECK na capacidade. REFERENCES, a chave estrangeira, na inscrição.</p></div>
+<div class="ex"><div class="bt"><span>6 · O que ficou gravado</span><span class="lk"><a class="pr" href="#u03">26</a></span></div><p>Uma. Os dois INSERT de dentro da transação foram desfeitos pelo ROLLBACK. O terceiro, sem transação aberta, foi gravado ao terminar.</p></div>
+<div class="ex"><div class="bt"><span>7 · O id que ninguém escreveu</span><span class="lk"><a class="pr" href="#b05">11</a></span></div><p>4: em uma coluna INTEGER PRIMARY KEY, o SQLite escolhe um a mais que o maior id da tabela. A segunda não é recusada: vagas foi criada sem NOT NULL, como mostra a página <a class="pr" href="#b04">10</a>, e pode ficar vazia.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">56 / 65</span></footer></section><section class="page" id="passr"><header aria-hidden="true" class="rh"><span>Bancos de dados e SQL</span><b>Exercícios</b></header><main><h1 class=long>Perguntas de passagem: respostas</h1>
+<p class="lead">Cada abertura de parte traz uma pergunta sobre a parte anterior. Se a resposta não vier de imediato, volte à página indicada antes de seguir.</p>
+<div class="ex"><div class="bt"><span>Parte I</span><span class="lk"><a class="pr" href="#b05">11</a></span></div><p>Que número o SQLite dá ao id de uma linha nova? Um a mais que o maior id existente na tabela. Em uma tabela vazia, 1.</p></div>
+<div class="ex"><div class="bt"><span>Parte II</span><span class="lk"><a class="pr" href="#q07">21</a></span></div><p>Por que WHERE vagas = NULL não encontra linha nenhuma? Porque toda comparação com NULL dá NULL, e WHERE só aceita o que é verdadeiro. O teste certo é vagas IS NULL.</p></div>
+<div class="ex"><div class="bt"><span>Parte III</span><span class="lk"><a class="pr" href="#u04">27</a></span></div><p>O que acontece com as alterações pendentes quando se dá ROLLBACK? Todas as feitas desde o BEGIN são desfeitas, e a transação se encerra. O que já tinha sido gravado antes não muda.</p></div>
+<div class="ex"><div class="bt"><span>Parte IV</span><span class="lk"><a class="pr" href="#j05">34</a></span></div><p>Por que count(a.id), e não count(*), depois de um LEFT JOIN? Porque a linha acrescentada para quem não tem par é uma linha, e count(*) a conta. count(a.id) ignora o NULL e dá zero.</p></div>
+<div class="ex"><div class="bt"><span>Parte V</span><span class="lk"><a class="pr" href="#p02">43</a></span></div><p>Por que um valor digitado nunca é colado no texto de um comando SQL? Porque ele pode conter aspas e palavras de SQL que mudam o comando. Com um marcador, o valor é sempre tratado como dado.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">57 / 65</span></footer></section><section class="page part" id="pG"><main><div class="pn">Parte VII</div>
+<h1>Consulta</h1>
+<p class="lead">As mensagens de erro, o SQL em uma página, o Python em outra, o glossário e as fontes.</p>
+<div class="lst"><a href="#diag"><div>O que o erro quer dizer<small></small></div><span>59</span></a><a href="#sqlf"><div>A folha do SQL<small></small></div><span>60</span></a><a href="#pyf"><div>A folha do Python com SQLite<small></small></div><span>61</span></a><a href="#gl1"><div>Glossário<small></small></div><span>62–63</span></a><a href="#refs"><div>Fontes e leitura adicional<small></small></div><span>64–65</span></a></div>
+<div class="niv">Páginas para voltar depois da primeira leitura.</div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">58 / 65</span></footer></section><section class="page" id="diag"><header aria-hidden="true" class="rh"><span>Bancos de dados e SQL</span><b>Consulta · diagnóstico</b></header><main><h1>O que o erro quer dizer</h1>
+<p class="lead">As mensagens do SQLite são curtas, em inglês, e quase sempre dizem a tabela e a coluna.</p>
+<h2>O comando está errado</h2>
+<table class="t"><colgroup><col style="width:40%"><col style="width:60%"></colgroup><tr><th>Mensagem</th><th>O que houve e o que fazer</th></tr><tr><td>near "…": syntax error</td><td>Erro de escrita perto da palavra citada. Confira vírgulas, parênteses e a ordem das cláusulas.</td></tr><tr><td>no such table: …</td><td>O nome da tabela está errado, ou você está em outra pasta e abriu outro feira.db.</td></tr><tr><td>no such column: …</td><td>O nome da coluna está errado, ou um texto ficou sem aspas simples e foi lido como coluna.</td></tr><tr><td>misuse of aggregate</td><td>Uma função de resumo em WHERE. O lugar é HAVING. Página <a class="pr" href="#q06">20</a>.</td></tr><tr><td>ambiguous column name</td><td>Duas tabelas do JOIN têm coluna com esse nome. Use o alias: a.id.</td></tr></table>
+<h2>O dado foi recusado</h2>
+<table class="t"><colgroup><col style="width:40%"><col style="width:60%"></colgroup><tr><th>Mensagem</th><th>Regra violada</th></tr><tr><td>NOT NULL constraint failed: tabela.coluna</td><td>A coluna ficou sem valor. Página <a class="pr" href="#u05">28</a>.</td></tr><tr><td>UNIQUE constraint failed: tabela.coluna</td><td>O valor já existe, na chave primária ou em uma coluna UNIQUE.</td></tr><tr><td>CHECK constraint failed</td><td>A condição do CHECK não vale para a linha.</td></tr><tr><td>FOREIGN KEY constraint failed</td><td>O alvo não existe, ou você tentou apagar um alvo em uso. Página <a class="pr" href="#j03">32</a>.</td></tr></table>
+<h2>Não deu erro, e o resultado está errado</h2>
+<table class="t"><colgroup><col style="width:40%"><col style="width:60%"></colgroup><tr><th>Sintoma</th><th>Causa provável</th></tr><tr><td>Faltam linhas em uma comparação</td><td>NULL na coluna. Página <a class="pr" href="#q07">21</a>.</td></tr><tr><td>Sumiu quem não tem par</td><td>JOIN no lugar de LEFT JOIN, ou condição no WHERE em vez de no ON. Página <a class="pr" href="#j05">34</a>.</td></tr><tr><td>Contagem com 1 onde deveria ser 0</td><td>count(*) depois de LEFT JOIN.</td></tr><tr><td>A alteração feita em Python não ficou</td><td>Faltou o commit. Página <a class="pr" href="#p03">44</a>.</td></tr></table></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref2">[2]</a> <a href="#ref9">[9]</a></span><span class="pg" aria-hidden="true">59 / 65</span></footer></section><section class="page" id="sqlf"><header aria-hidden="true" class="rh"><span>Bancos de dados e SQL</span><b>Consulta rápida · SQL</b></header><main><h1>A folha do SQL</h1>
+<p class="lead">Os comandos deste volume, na ordem em que as cláusulas são escritas.</p>
+<div class="term"><div class="lab">A forma de uma consulta</div><pre style="font-size:9.9pt">SELECT colunas, funções AS nome
+FROM tabela AS a
+JOIN outra AS b ON b.id = a.outra_id
+WHERE condição sobre linhas
+GROUP BY colunas
+HAVING condição sobre grupos
+ORDER BY colunas DESC
+LIMIT n;</pre></div>
+<table class="t"><colgroup><col style="width:42%"><col style="width:44%"><col style="width:14%"></colgroup><tr><th>Comando ou cláusula</th><th>Efeito</th><th>Página</th></tr><tr><td>CREATE TABLE nome (colunas)</td><td>Cria uma tabela</td><td><a class="pr" href="#b04">10</a></td></tr><tr><td>INSERT INTO t (colunas) VALUES (…)</td><td>Inclui linhas</td><td><a class="pr" href="#b05">11</a></td></tr><tr><td>SELECT … FROM t</td><td>Consulta</td><td><a class="pr" href="#q01">14</a></td></tr><tr><td>WHERE, com AND, OR, IN, LIKE, BETWEEN</td><td>Filtra linhas</td><td><a class="pr" href="#q02">15</a></td></tr><tr><td>ORDER BY, LIMIT</td><td>Ordena e corta</td><td><a class="pr" href="#q03">16</a></td></tr><tr><td>count, sum, avg, min, max, DISTINCT</td><td>Resume</td><td><a class="pr" href="#q04">17</a></td></tr><tr><td>GROUP BY, HAVING</td><td>Resume por grupo e filtra grupos</td><td><a class="pr" href="#q05">19</a></td></tr><tr><td>IS NULL, coalesce</td><td>Trata o valor ausente</td><td><a class="pr" href="#q07">21</a></td></tr><tr><td>UPDATE t SET coluna = valor WHERE …</td><td>Altera linhas</td><td><a class="pr" href="#u01">24</a></td></tr><tr><td>DELETE FROM t WHERE …</td><td>Apaga linhas</td><td><a class="pr" href="#u02">25</a></td></tr><tr><td>BEGIN, COMMIT, ROLLBACK</td><td>Agrupa alterações</td><td><a class="pr" href="#u03">26</a></td></tr><tr><td>JOIN … ON, LEFT JOIN … ON</td><td>Junta tabelas</td><td><a class="pr" href="#j04">33</a></td></tr><tr><td>IN (SELECT …)</td><td>Usa uma consulta dentro de outra</td><td><a class="pr" href="#j08">38</a></td></tr><tr><td>CREATE INDEX nome ON t (coluna)</td><td>Cria um índice</td><td><a class="pr" href="#j09">39</a></td></tr><tr><td>DROP TABLE t</td><td>Remove uma tabela</td><td><a class="pr" href="#u02">25</a></td></tr></table>
+<p>Ficaram fora deste volume: ALTER TABLE, que muda uma tabela existente, as visões, as funções de janela e a cláusula WITH.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref4">[4]</a></span><span class="pg" aria-hidden="true">60 / 65</span></footer></section><section class="page" id="pyf"><header aria-hidden="true" class="rh"><span>Bancos de dados e SQL</span><b>Consulta rápida · Python</b></header><main><h1>A folha do Python com SQLite</h1>
+<p class="lead">O que a parte V usou, em uma página.</p>
+<div class="code"><div class="lab">Consultar e gravar, com a biblioteca padrão</div><pre style="font-size:8.7pt">import sqlite3
+
+con = sqlite3.connect("feira.db")
+con.row_factory = sqlite3.Row                # linhas com acesso por nome
+con.execute("PRAGMA foreign_keys = ON")      # chaves estrangeiras conferidas
+
+linhas = con.execute(
+    "SELECT id, titulo FROM atividades WHERE hora = ?", ("10h",)
+).fetchall()
+
+try:
+    with con:                                # commit, ou rollback se der erro
+        con.execute("INSERT INTO pessoas (nome, email) VALUES (?, ?)", (nome, email))
+except sqlite3.IntegrityError as erro:       # uma regra do banco recusou
+    print("recusado:", erro)
+con.close()</pre></div>
+<p>Este quadro é um resumo e não foi executado como está. Cada trecho dele foi executado nas páginas <a class="pr" href="#p01">42</a> a <a class="pr" href="#p05">47</a>.</p>
+<table class="t"><colgroup><col style="width:40%"><col style="width:46%"><col style="width:14%"></colgroup><tr><th>Nome</th><th>Uso</th><th>Página</th></tr><tr><td>sqlite3.connect(arquivo)</td><td>Abre o banco</td><td><a class="pr" href="#p01">42</a></td></tr><tr><td>con.execute(sql, valores)</td><td>Roda um comando, com parâmetros</td><td><a class="pr" href="#p02">43</a></td></tr><tr><td>con.executemany(sql, lista)</td><td>Roda o comando para cada item</td><td><a class="pr" href="#p06">48</a></td></tr><tr><td>fetchall(), fetchone()</td><td>Todas as linhas, ou uma</td><td><a class="pr" href="#p01">42</a></td></tr><tr><td>with con:</td><td>Confirma ou desfaz</td><td><a class="pr" href="#p03">44</a></td></tr><tr><td>cursor.lastrowid</td><td>O id criado por um INSERT</td><td><a class="pr" href="#p03">44</a></td></tr><tr><td>sqlite3.Row, dict(linha)</td><td>Linha com nomes de coluna</td><td><a class="pr" href="#p04">46</a></td></tr><tr><td>sqlite3.IntegrityError</td><td>Uma restrição recusou o dado</td><td><a class="pr" href="#p03">44</a></td></tr></table>
+<h2>O programa sql.py</h2>
+<table class="t"><colgroup><col style="width:44%"><col style="width:56%"></colgroup><tr><th>Uso</th><th>Efeito</th></tr><tr><td>python3 sql.py "comandos;"</td><td>Roda os comandos em feira.db, na pasta atual.</td></tr><tr><td>python3 sql.py -f arquivo.sql</td><td>Roda os comandos de um arquivo.</td></tr><tr><td>python3 sql.py -b outro.db "comandos;"</td><td>Usa outro arquivo de banco.</td></tr></table></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref14">[14]</a></span><span class="pg" aria-hidden="true">61 / 65</span></footer></section><section class="page" id="gl1"><header aria-hidden="true" class="rh"><span>Bancos de dados e SQL</span><b>Consulta · glossário</b></header><main><h1>Glossário</h1>
+<p class="lead">Vinte e dois termos, com a página em que cada um é usado pela primeira vez.</p>
+<div class="gl"><div class="h"><span>Banco de dados</span><a href="#b01">p. 7</a></div><p>Conjunto organizado de dados, guardado para durar mais que o programa que o usa.</p></div>
+<div class="gl"><div class="h"><span>Chave estrangeira</span><a href="#j03">p. 32</a></div><p>Coluna cujo valor aponta para a chave primária de outra tabela. Em inglês, foreign key.</p></div>
+<div class="gl"><div class="h"><span>Chave primária</span><a href="#b02">p. 8</a></div><p>Coluna, ou conjunto de colunas, cujo valor identifica cada linha e não se repete. Em inglês, primary key.</p></div>
+<div class="gl"><div class="h"><span>Coluna</span><a href="#b02">p. 8</a></div><p>Uma informação sobre cada linha, com nome e tipo.</p></div>
+<div class="gl"><div class="h"><span>Commit</span><a href="#u03">p. 26</a></div><p>A gravação definitiva das alterações de uma transação.</p></div>
+<div class="gl"><div class="h"><span>Conexão</span><a href="#p01">p. 42</a></div><p>A ligação aberta entre um programa e um banco.</p></div>
+<div class="gl"><div class="h"><span>Consulta</span><a href="#q01">p. 14</a></div><p>Um comando SELECT: uma pergunta feita aos dados. Em inglês, query. No volume 11, a mesma palavra nomeia o trecho da URL depois do ponto de interrogação.</p></div>
+<div class="gl"><div class="h"><span>Cursor</span><a href="#p01">p. 42</a></div><p>O objeto por onde um programa recebe as linhas de um resultado.</p></div>
+<div class="gl"><div class="h"><span>Esquema</span><a href="#b02">p. 8</a></div><p>A descrição das tabelas, colunas e regras de um banco.</p></div>
+<div class="gl"><div class="h"><span>Função de resumo</span><a href="#q04">p. 17</a></div><p>Função que transforma muitas linhas em um valor: count, sum, avg, min, max. Também chamada de função de agregação.</p></div>
+<div class="gl"><div class="h"><span>Índice</span><a href="#j09">p. 39</a></div><p>Estrutura ordenada, à parte da tabela, que permite achar linhas sem ler todas.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">62 / 65</span></footer></section><section class="page" id="gl2"><header aria-hidden="true" class="rh"><span>Bancos de dados e SQL</span><b>Consulta · glossário</b></header><main><h1>Glossário, continuação</h1>
+<p class="lead">De injeção a transação.</p>
+<div class="gl"><div class="h"><span>Injeção de SQL</span><a href="#p02">p. 43</a></div><p>Falha em que um dado vindo de fora passa a fazer parte do comando e muda o que ele faz.</p></div>
+<div class="gl"><div class="h"><span>Join</span><a href="#j04">p. 33</a></div><p>A combinação das linhas de duas tabelas segundo uma condição. Em português, junção.</p></div>
+<div class="gl"><div class="h"><span>Linha</span><a href="#b02">p. 8</a></div><p>Um item de uma tabela. Também chamada de registro.</p></div>
+<div class="gl"><div class="h"><span>Normalizar</span><a href="#j01">p. 30</a></div><p>Organizar as tabelas de modo que cada fato fique guardado em um lugar só.</p></div>
+<div class="gl"><div class="h"><span>NULL</span><a href="#b05">p. 11</a></div><p>A marca de valor ausente. Não é zero nem texto vazio.</p></div>
+<div class="gl"><div class="h"><span>Parâmetro</span><a href="#p02">p. 43</a></div><p>Valor entregue ao banco separado do texto do comando, no lugar de um marcador.</p></div>
+<div class="gl"><div class="h"><span>Restrição</span><a href="#u05">p. 28</a></div><p>Regra declarada na tabela, que o banco confere a cada gravação. Em inglês, constraint.</p></div>
+<div class="gl"><div class="h"><span>Rollback</span><a href="#u04">p. 27</a></div><p>O desfazer das alterações pendentes de uma transação.</p></div>
+<div class="gl"><div class="h"><span>SQL</span><a href="#b01">p. 7</a></div><p>A linguagem de consulta e alteração dos bancos relacionais.</p></div>
+<div class="gl"><div class="h"><span>Subconsulta</span><a href="#j08">p. 38</a></div><p>Um SELECT usado dentro de outro comando.</p></div>
+<div class="gl"><div class="h"><span>Transação</span><a href="#u03">p. 26</a></div><p>Um grupo de alterações que vale inteiro ou não vale.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">63 / 65</span></footer></section><section class="page" id="refs"><header aria-hidden="true" class="rh"><span>Bancos de dados e SQL</span><b>Consulta · fontes</b></header><main><h1>Fontes e leitura adicional</h1>
+<p class="lead">Dezoito páginas abertas e conferidas em dezembro de 2026. As treze primeiras são da documentação do SQLite.</p>
+<div class="rf2" id="ref1"><span class="n">[1]</span><div><a href="https://www.sqlite.org/datatype3.html">Datatypes In SQLite</a><div>SQLite · As cinco classes de armazenamento, a afinidade de tipo das colunas e como booleanos e datas são guardados. Em inglês.</div></div></div><div class="rf2" id="ref2"><span class="n">[2]</span><div><a href="https://www.sqlite.org/lang_createtable.html">CREATE TABLE</a><div>SQLite · As restrições de coluna e de tabela: PRIMARY KEY, NOT NULL, UNIQUE, CHECK e DEFAULT. Em inglês.</div></div></div><div class="rf2" id="ref3"><span class="n">[3]</span><div><a href="https://www.sqlite.org/autoinc.html">SQLite Autoincrement</a><div>SQLite · O rowid, INTEGER PRIMARY KEY como apelido dele e por que AUTOINCREMENT raramente é necessário. Em inglês.</div></div></div><div class="rf2" id="ref4"><span class="n">[4]</span><div><a href="https://www.sqlite.org/lang_select.html">SELECT</a><div>SQLite · As cláusulas de uma consulta, os joins, ORDER BY, LIMIT e a regra das colunas soltas em consultas agrupadas. Em inglês.</div></div></div><div class="rf2" id="ref5"><span class="n">[5]</span><div><a href="https://www.sqlite.org/lang_expr.html">SQL Language Expressions</a><div>SQLite · Operadores, LIKE, IN, BETWEEN, IS e o comportamento de NULL nas comparações. Em inglês.</div></div></div><div class="rf2" id="ref6"><span class="n">[6]</span><div><a href="https://www.sqlite.org/lang_aggfunc.html">Built-in Aggregate Functions</a><div>SQLite · count, sum, avg, min e max, e o que cada uma faz com NULL. Em inglês.</div></div></div><div class="rf2" id="ref7"><span class="n">[7]</span><div><a href="https://www.sqlite.org/nulls.html">NULL Handling in SQLite</a><div>SQLite · NULL em contas, em DISTINCT e em colunas UNIQUE, comparado a outros bancos. Em inglês.</div></div></div><div class="rf2" id="ref8"><span class="n">[8]</span><div><a href="https://www.sqlite.org/lang_transaction.html">Transaction</a><div>SQLite · BEGIN, COMMIT e ROLLBACK, e o que acontece quando não há transação aberta. Em inglês.</div></div></div><div class="rf2" id="ref9"><span class="n">[9]</span><div><a href="https://www.sqlite.org/foreignkeys.html">SQLite Foreign Key Support</a><div>SQLite · Chaves estrangeiras, o PRAGMA que as liga em cada conexão e as ações de ON DELETE. Em inglês.</div></div></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">64 / 65</span></footer></section><section class="page" id="refs2"><header aria-hidden="true" class="rh"><span>Bancos de dados e SQL</span><b>Consulta · fontes</b></header><main><h1>Fontes, continuação</h1>
+<p class="lead">O restante da documentação do SQLite, a do Python, um guia de segurança, um livro e a página dos modos de saída do sqlite3.</p>
+<div class="rf2" id="ref10"><span class="n">[10]</span><div><a href="https://www.sqlite.org/eqp.html">EXPLAIN QUERY PLAN</a><div>SQLite · Como ler SCAN e SEARCH, com o aviso de que o formato muda entre versões. Em inglês.</div></div></div><div class="rf2" id="ref11"><span class="n">[11]</span><div><a href="https://www.sqlite.org/queryplanner.html">Query Planning</a><div>SQLite · Como um índice transforma uma leitura da tabela inteira em uma busca binária. Em inglês.</div></div></div><div class="rf2" id="ref12"><span class="n">[12]</span><div><a href="https://www.sqlite.org/whentouse.html">Appropriate Uses For SQLite</a><div>SQLite · Onde um banco em arquivo serve bem e onde um servidor de banco é a escolha certa. Em inglês.</div></div></div><div class="rf2" id="ref13"><span class="n">[13]</span><div><a href="https://www.sqlite.org/cli.html">Command Line Shell For SQLite</a><div>SQLite · O programa sqlite3, seus comandos iniciados por ponto e os modos de saída. Em inglês.</div></div></div><div class="rf2" id="ref14"><span class="n">[14]</span><div><a href="https://docs.python.org/3/library/sqlite3.html">sqlite3</a><div>Documentação do Python · Conexões, marcadores de parâmetro, controle de transações, Row e as exceções. Em inglês.</div></div></div><div class="rf2" id="ref15"><span class="n">[15]</span><div><a href="https://docs.python.org/3/library/csv.html">csv</a><div>Documentação do Python · reader, writer, DictReader e a regra de abrir os arquivos com newline=''. Em inglês.</div></div></div><div class="rf2" id="ref16"><span class="n">[16]</span><div><a href="https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html">SQL Injection Prevention Cheat Sheet</a><div>OWASP · O que é injeção de SQL e por que consultas com parâmetros são a primeira defesa. Em inglês.</div></div></div><div class="rf2" id="ref17"><span class="n">[17]</span><div><a href="https://www.oreilly.com/library/view/using-sqlite/9781449394592/ch06s04.html">Using SQLite, capítulo 6, seção 4</a><div>Jay A. Kreibich, O'Reilly, 2010 · O custo de um índice: mais trabalho em cada INSERT, UPDATE e DELETE, e espaço em disco e na memória. Em inglês.</div></div></div><div class="rf2" id="ref18"><span class="n">[18]</span><div><a href="https://sqlite.org/climode.html">Query Result Formatting In The CLI</a><div>SQLite · Os modos de saída do sqlite3 e o padrão de cada tipo de sessão: em moldura na digitada, em lista na enviada de uma vez. Em inglês.</div></div></div>
+<div class="box"><div class="bt"><span>O que foi e o que não foi conferido</span></div><p>As saídas marcadas como conferidas foram obtidas em bash, no Linux, com Python 3.13 e o SQLite 3.53 embutido nele, pelo programa sql.py do anexo. O verificador do anexo foi executado em um Mac, em zsh, com Python 3.15.2 e SQLite 3.53.4, em dezembro de 2026: 50 de 50 quadros iguais. As respostas da página <a class="pr" href="#b06">12</a> vêm do sqlite3 3.54 desse Mac, com os comandos enviados de uma vez. A sessão digitada foi observada depois, no mesmo Mac: prompt com a versão e o nome do arquivo, e resultado em moldura. A documentação do SQLite foi lida nos trechos citados, e não por inteiro. As diferenças para outros bancos foram testadas em um PostgreSQL 16, no Linux: tipo obrigatório, coluna solta recusada em GROUP BY, chave estrangeira sempre conferida, id que não se numera sozinho, e o mesmo resultado em onze consultas das partes II e IV. O marcador %s e os demais bancos não foram testados.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">65 / 65</span></footer></section><footer class="web"><p>1ª edição · dezembro de 2026. Texto e figuras sob <a href="https://creativecommons.org/licenses/by/4.0/deed.pt">CC BY 4.0</a>; código dos laboratórios sob licença MIT. <a href="https://github.com/JQCJr/serie-como-funciona">Repositório da série</a>.</p></footer><script>function capa(){var w=Math.min(1,(document.documentElement.clientWidth-8)/800);document.querySelectorAll("section.cover").forEach(function(c){c.style.zoom=w});}capa();addEventListener("resize",capa);</script></body></html>
