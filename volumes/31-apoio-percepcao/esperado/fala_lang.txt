@@ -1,0 +1,10 @@
+leitura       | inteira    | 2 s        | 1 s        | 0,5 s
+leitura1.wav  | pt 0.996   | pt 0.828   | en 0.410   | en 0.805
+leitura2.wav  | pt 0.999   | pt 0.771   | es 0.274   | en 0.682
+leitura3.wav  | pt 0.993   | pt 0.960   | zh 0.387   | en 0.549
+leitura4.wav  | pt 0.998   | pt 0.999   | en 0.189   | en 0.726
+leitura5.wav  | pt 0.995   | ar 0.246   | en 0.314   | en 0.691
+leitura6.wav  | pt 0.985   | fr 0.514   | el 0.214   | en 0.676
+leitura7.wav  | pt 0.999   | pt 0.988   | es 0.300   | en 0.589
+leitura8.wav  | pt 0.991   | ru 0.195   | en 0.318   | en 0.719
+taxa de erro sem dizer o idioma: 66 / 199 = 0.332

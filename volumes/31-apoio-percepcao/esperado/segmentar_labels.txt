@@ -1,0 +1,10 @@
+classes: 150, as do ADE20K, um conjunto de fotos de cenas
+book       -> 67 book
+bookcase   -> 62 bookcase
+shelf      -> 24 shelf
+cat        -> não existe
+dog        -> não existe
+animal     -> 126 animal
+person     -> 12 person
+computer   -> 74 computer
+blackboard -> não existe

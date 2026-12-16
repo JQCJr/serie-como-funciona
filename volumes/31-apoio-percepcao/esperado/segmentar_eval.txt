@@ -1,0 +1,8 @@
+foto          | livro marcado | livro previsto | interseção | IoU
+quarto        |         16033 |          20181 |      15296 | 0.73
+gato-mesa     |          9134 |          11824 |       7563 | 0.56
+sala          |          2148 |           6905 |       1814 | 0.25
+sala-de-aula  |          7852 |           4253 |       4212 | 0.53
+escritorio    |          7956 |           4004 |       3330 | 0.39
+gato-livros   |          9015 |           3235 |        970 | 0.09
+todas         |               |                |            | 0.48

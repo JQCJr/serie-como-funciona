@@ -1,0 +1,4 @@
+janela: 30 s; um quadro a cada 160 amostras (10 ms)
+espectrograma: 80 faixas de frequência x 3000 quadros
+leitura1.wav: 10.58 s ocupam 1058 quadros; os outros 1942 são silêncio de enchimento
+valores de -0.64 a 1.36, em escala logarítmica

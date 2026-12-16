@@ -1,0 +1,7 @@
+foto quarto.jpg: 640 x 639
+detector: tensor (1, 3, 512, 512), valores de -2.12 a 2.64
+   média subtraída (0.485, 0.456, 0.406); dividido por (0.229, 0.224, 0.225)
+   o vermelho 119 do centro vira (119 / 255 - 0.485) / 0.229 = -0.080
+segmentador: tensor (1, 3, 512, 512), valores de -2.12 a 2.64
+   média subtraída (0.485, 0.456, 0.406); dividido por (0.229, 0.224, 0.225)
+   o vermelho 119 do centro vira (119 / 255 - 0.485) / 0.229 = -0.080

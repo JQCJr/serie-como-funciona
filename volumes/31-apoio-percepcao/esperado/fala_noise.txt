@@ -1,0 +1,8 @@
+mistura               | SNR dB | erros | taxa
+sem ruído             |      - |    66 | 0.332
+ruído branco          |     20 |    72 | 0.362
+ruído branco          |     10 |    89 | 0.447
+ruído branco          |      0 |   626 | 3.146
+outra leitura         |     20 |    72 | 0.362
+outra leitura         |     10 |   125 | 0.628
+outra leitura         |      0 |   240 | 1.206

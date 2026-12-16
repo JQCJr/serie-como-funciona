@@ -1,0 +1,3 @@
+com acentos: 66 / 199 = 0.332
+sem acentos: 65 / 199 = 0.327
+erros que eram só de acento: 1

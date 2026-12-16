@@ -13,13 +13,15 @@ body:
       label: Volume
       options:
         - "4 · Algoritmos e estruturas de dados"
-        - "26 · Como funciona um LLM?"
-        - "28 · Embeddings e recuperação"
-        - "29 · Do laboratório ao framework: Hugging Face"
-        - "30 · Aplicações com modelos de linguagem"
-        - "31 · Agentes de IA na prática"
-        - "32 · Segurança de sistemas de IA"
-        - "33 · Modelos em produção"
+        - "20 · Séries temporais e previsão"
+        - "27 · Como funciona um LLM?"
+        - "29 · Embeddings e recuperação"
+        - "30 · Do laboratório ao framework: Hugging Face"
+        - "31 · Percepção aplicada: imagem e som"
+        - "32 · Aplicações com modelos de linguagem"
+        - "33 · Agentes de IA na prática"
+        - "34 · Segurança de sistemas de IA"
+        - "35 · Modelos em produção"
     validations:
       required: true
   - type: input

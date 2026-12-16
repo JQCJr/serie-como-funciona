@@ -1,6 +1,6 @@
 # Licença do conteúdo
 
-Os textos, as figuras e os PDFs da **Série Como funciona**, os 35 volumes e o Volume 0, estão sob a licença **Creative Commons Atribuição 4.0 Internacional (CC BY 4.0)**.
+Os textos, as figuras e os PDFs da **Série Como funciona**, os 37 volumes e o Volume 0, estão sob a licença **Creative Commons Atribuição 4.0 Internacional (CC BY 4.0)**.
 
 - Resumo: https://creativecommons.org/licenses/by/4.0/deed.pt
 - Texto legal em português: https://creativecommons.org/licenses/by/4.0/legalcode.pt

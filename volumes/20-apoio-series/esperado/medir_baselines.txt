@@ -1,0 +1,5 @@
+12 semanas de teste, 84 dias; escala do MASE: 34.9
+modelo                   |   MAE |  RMSE |   MAPE | MASE |   viés
+ingênuo                  |  58.2 |  92.0 |  25.5% | 1.67 |  -45.5
+ingênuo sazonal          |  37.9 |  76.7 |  18.2% | 1.08 |   -8.5
+média de 4 semanas       |  30.9 |  66.0 |  14.5% | 0.88 |   -6.5

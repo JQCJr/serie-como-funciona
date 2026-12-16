@@ -2,7 +2,7 @@
 
 1ª edição, dezembro de 2026.
 
-Os laboratórios foram executados na montagem dos PDFs, no Linux, com Python 3.13. Depois, foram repetidos em um Mac, com macOS 27.2.1, Python 3.15.2 e git 2.54.0, em dezembro de 2026. O volume 27 foi repetido com torch 2.15.0 e NumPy 2.5.5; a página 50 dele compara os resultados das duas máquinas. No volume 29, a linha diferente é a fusão do LoRA: um resíduo de arredondamento de 3,8e-06 no Mac contra 4,8e-06 na montagem; a página 47 dele explica. O volume 4 e os nove comandos das partes VII a X do volume 33 foram acrescentados depois e ainda não foram repetidos no Mac.
+Os laboratórios foram executados na montagem dos PDFs, no Linux, com Python 3.13. Depois, foram repetidos em um Mac, com macOS 27.2.1, Python 3.15.2 e git 2.54.0, em dezembro de 2026. O volume 28 foi repetido com torch 2.15.0 e NumPy 2.5.5; a página 50 dele compara os resultados das duas máquinas. No volume 30, a linha diferente é a fusão do LoRA: um resíduo de arredondamento de 3,8e-06 no Mac contra 4,8e-06 na montagem; a página 47 dele explica. Os volumes 4, 20 e 31, os seis comandos da parte VIII do volume 29 e os nove comandos das partes VII a X do volume 35 foram acrescentados depois e ainda não foram repetidos no Mac.
 
 | Nº | Volume | Python testado | Saídas iguais no Mac |
 |---|---|---|---|
@@ -25,21 +25,23 @@ Os laboratórios foram executados na montagem dos PDFs, no Linux, com Python 3.1
 | 17 | Matrizes e vetores para machine learning | 3.15 no Mac | 15 |
 | 18 | Dados para machine learning | 3.8 a 3.12 e 3.15 | 46 |
 | 19 | Machine learning clássico | 3.8 a 3.12 e 3.15 | 47 |
-| 20 | Como funciona um sistema de recomendação? | 3.13 na montagem; 3.15 no Mac | 16 |
-| 21 | Como funciona uma rede neural? | 3.8 a 3.12 e 3.15 | 7 |
-| 22 | Redes para imagem e sequência | 3.8 a 3.12 e 3.15 | 27 |
-| 23 | Como funciona o reinforcement learning? | 3.8 a 3.12 e 3.15 | 30 |
-| 24 | Como funciona a geração de imagens? | 3.8 a 3.12 e 3.15 | 22 |
-| 25 | Do laboratório ao framework: PyTorch e MPS | 3.13 na montagem; 3.15 no Mac | 23 de 24; 1 na tolerância |
-| 26 | Como funciona um LLM? | 3.8 a 3.12 e 3.15 | laboratório inteiro |
-| 27 | Um modelo de linguagem do zero | 3.13 na montagem; 3.15 no Mac | 12 de 24; 1 na tolerância; 11 diferentes |
-| 28 | Embeddings e recuperação | 3.8 a 3.12 e 3.15 | 34 |
-| 29 | Do laboratório ao framework: Hugging Face | 3.13 na montagem; 3.15 no Mac | 23 de 26; 2 na tolerância; 1 diferente |
-| 30 | Aplicações com modelos de linguagem | 3.13 na montagem; 3.15 no Mac | 23 |
-| 31 | Agentes de IA na prática | 3.8 a 3.12 e 3.15 | 27 |
-| 32 | Segurança de sistemas de IA | 3.8 a 3.12 e 3.15 | 33 |
-| 33 | Modelos em produção | 3.13 na montagem; 3.15 no Mac | 11; partes VII a X não repetidas |
-| 34 | Projeto integrador: a feira de ponta a ponta | 3.8 a 3.12 e 3.15 | 24 |
-| 35 | Como funciona um computador quântico? | 3.8 a 3.12 e 3.15 | 29 |
+| 20 | Séries temporais e previsão | 3.13 na montagem | ainda não repetido |
+| 21 | Como funciona um sistema de recomendação? | 3.13 na montagem; 3.15 no Mac | 16 |
+| 22 | Como funciona uma rede neural? | 3.8 a 3.12 e 3.15 | 7 |
+| 23 | Redes para imagem e sequência | 3.8 a 3.12 e 3.15 | 27 |
+| 24 | Como funciona o reinforcement learning? | 3.8 a 3.12 e 3.15 | 30 |
+| 25 | Como funciona a geração de imagens? | 3.8 a 3.12 e 3.15 | 22 |
+| 26 | Do laboratório ao framework: PyTorch e MPS | 3.13 na montagem; 3.15 no Mac | 23 de 24; 1 na tolerância |
+| 27 | Como funciona um LLM? | 3.8 a 3.12 e 3.15 | laboratório inteiro |
+| 28 | Um modelo de linguagem do zero | 3.13 na montagem; 3.15 no Mac | 12 de 24; 1 na tolerância; 11 diferentes |
+| 29 | Embeddings e recuperação | 3.8 a 3.12 e 3.15 | 34; parte VIII não repetida |
+| 30 | Do laboratório ao framework: Hugging Face | 3.13 na montagem; 3.15 no Mac | 23 de 26; 2 na tolerância; 1 diferente |
+| 31 | Percepção aplicada: imagem e som | 3.13 na montagem | ainda não repetido |
+| 32 | Aplicações com modelos de linguagem | 3.13 na montagem; 3.15 no Mac | 23 |
+| 33 | Agentes de IA na prática | 3.8 a 3.12 e 3.15 | 27 |
+| 34 | Segurança de sistemas de IA | 3.8 a 3.12 e 3.15 | 33 |
+| 35 | Modelos em produção | 3.13 na montagem; 3.15 no Mac | 11; partes VII a X não repetidas |
+| 36 | Projeto integrador: a feira de ponta a ponta | 3.8 a 3.12 e 3.15 | 24 |
+| 37 | Como funciona um computador quântico? | 3.8 a 3.12 e 3.15 | 29 |
 
 Na última coluna, um número é a quantidade de comandos ou quadros com saída igual.

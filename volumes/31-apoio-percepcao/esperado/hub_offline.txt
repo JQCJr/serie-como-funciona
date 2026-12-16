@@ -1,0 +1,4 @@
+hustvl/yolos-tiny                    6.5 milhões de parâmetros, sem rede
+openmmlab/upernet-convnext-tiny     60.2 milhões de parâmetros, sem rede
+openai/whisper-tiny                 37.8 milhões de parâmetros, sem rede
+openai/whisper-base                 72.6 milhões de parâmetros, sem rede

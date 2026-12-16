@@ -1,6 +1,6 @@
 # Revisão técnica externa
 
-Os volumes 26 e 28 a 33 tratam de modelos de linguagem, busca, aplicações, agentes, segurança e produção, os assuntos da série que mais mudam. O volume 4 entra pelas páginas que dependem da versão do Python. Esta pasta organiza uma revisão por especialistas de fora: um roteiro por volume, com o que conferir, as afirmações datadas, as fontes e um formulário de achados.
+Os volumes 27 e 29 a 35 tratam de modelos de linguagem, busca, percepção, aplicações, agentes, segurança e produção, os assuntos da série que mais mudam. O volume 4 entra pelas páginas que dependem da versão do Python, e o 20, pelas que dependem do calendário de feriados. Esta pasta organiza uma revisão por especialistas de fora: um roteiro por volume, com o que conferir, as afirmações datadas, as fontes e um formulário de achados.
 
 ## Como revisar
 
@@ -16,13 +16,15 @@ Não é preciso revisar as saídas do laboratório: `python3 conferir.py` as com
 | Volume | Título | Roteiro | Páginas datadas | Itens | Fontes |
 |---|---|---|---|---|---|
 | 4 | Algoritmos e estruturas de dados | [`volume-4.md`](volume-4.md) | 4, 19, 25 | 8 | 3 |
-| 26 | Como funciona um LLM? | [`volume-26.md`](volume-26.md) | 4, 38, 45, 62, 64, 65 | 22 | 14 |
-| 28 | Embeddings e recuperação | [`volume-28.md`](volume-28.md) | 4, 31, 33, 63, 64 | 23 | 9 |
-| 29 | Do laboratório ao framework: Hugging Face | [`volume-29.md`](volume-29.md) | 4, 7, 47 | 13 | 1 |
-| 30 | Aplicações com modelos de linguagem | [`volume-30.md`](volume-30.md) | 4, 18, 36, 37, 38 | 14 | 5 |
-| 31 | Agentes de IA na prática | [`volume-31.md`](volume-31.md) | 4, 36, 41, 46, 75, 79, 80, 81 | 20 | 4 |
-| 32 | Segurança de sistemas de IA | [`volume-32.md`](volume-32.md) | 4, 8, 9, 16, 42, 64, 66 | 28 | 8 |
-| 33 | Modelos em produção | [`volume-33.md`](volume-33.md) | 4, 36, 46, 68 | 11 | 2 |
+| 20 | Séries temporais e previsão | [`volume-20.md`](volume-20.md) | 4, 11 | 3 | 3 |
+| 27 | Como funciona um LLM? | [`volume-27.md`](volume-27.md) | 4, 38, 45, 62, 64, 65 | 22 | 14 |
+| 29 | Embeddings e recuperação | [`volume-29.md`](volume-29.md) | 4, 31, 33, 63, 64 | 23 | 9 |
+| 30 | Do laboratório ao framework: Hugging Face | [`volume-30.md`](volume-30.md) | 4, 7, 47 | 13 | 1 |
+| 31 | Percepção aplicada: imagem e som | [`volume-31.md`](volume-31.md) | 4, 11, 43 | 7 | 5 |
+| 32 | Aplicações com modelos de linguagem | [`volume-32.md`](volume-32.md) | 4, 18, 36, 37, 38 | 14 | 5 |
+| 33 | Agentes de IA na prática | [`volume-33.md`](volume-33.md) | 4, 36, 41, 46, 75, 79, 80, 81 | 20 | 4 |
+| 34 | Segurança de sistemas de IA | [`volume-34.md`](volume-34.md) | 4, 8, 9, 16, 42, 64, 66 | 28 | 8 |
+| 35 | Modelos em produção | [`volume-35.md`](volume-35.md) | 4, 36, 46, 68 | 11 | 2 |
 
 ## O que acontece com um achado
 

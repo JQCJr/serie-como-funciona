@@ -1,0 +1,6 @@
+modelo                              weights                                MB
+hustvl/yolos-tiny                   model.safetensors                      26
+openmmlab/upernet-convnext-tiny     model.safetensors                     241
+openai/whisper-tiny                 model.safetensors                     151
+openai/whisper-base                 model.safetensors                     290
+total no disco: 717 MB

@@ -1,0 +1,18 @@
+treino: 980 dias; 23 coeficientes; o fator é e elevado ao coeficiente
+atributo                        | coeficiente | fator
+constante                       |      +4.758 | 116.47
+anos desde o início             |      +0.136 |  1.15
+dia: ter                        |      +0.050 |  1.05
+dia: qua                        |      +0.115 |  1.12
+dia: qui                        |      +0.158 |  1.17
+dia: sex                        |      +0.316 |  1.37
+dia: sáb                        |      +0.475 |  1.61
+dia: dom                        |      -0.060 |  0.94
+mês: 2                          |      +0.145 |  1.16
+mês: 6                          |      -0.142 |  0.87
+mês: 12                         |      +0.040 |  1.04
+feriado                         |      -0.614 |  0.54
+Black Friday                    |      +1.082 |  2.95
+fim de semana da Black Friday   |      +0.547 |  1.73
+semana da feira                 |      +0.899 |  2.46
+os outros oito meses: fatores de 0.86 a 0.93; a base é segunda-feira, em janeiro

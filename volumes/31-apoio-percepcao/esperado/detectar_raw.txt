@@ -1,0 +1,6 @@
+consultas: 100; cada uma dá 92 números: 91 classes do COCO e "nenhum objeto"
+consultas que escolhem "nenhum objeto": 49; com algum objeto: 51
+consultas com alguma classe acima de 0.9: 8
+consultas com alguma classe acima de 0.5: 47
+consultas com alguma classe acima de 0.1: 79
+caixa: 4 números por consulta, centro x, centro y, largura e altura, de 0 a 1

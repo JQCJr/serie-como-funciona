@@ -1,0 +1,7 @@
+seis fotos, 63 livros marcados um a um
+limiar | acertos | falsas | ignoradas | perdidos | precisão | recall
+   0.9 |       6 |      8 |         4 |       57 |     0.43 |   0.10
+   0.7 |      25 |     37 |        51 |       38 |     0.40 |   0.40
+   0.5 |      32 |     47 |        92 |       31 |     0.41 |   0.51
+   0.3 |      33 |     67 |       124 |       30 |     0.33 |   0.52
+   0.1 |      34 |     87 |       138 |       29 |     0.28 |   0.54

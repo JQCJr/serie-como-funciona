@@ -1,0 +1,9 @@
+dia | índice estimado | o que o gerador usou
+seg |            0.84 | 0.85
+ter |            0.90 | 0.90
+qua |            0.93 | 0.95
+qui |            1.00 | 1.00
+sex |            1.18 | 1.15
+sáb |            1.36 | 1.35
+dom |            0.80 | 0.80
+dias usados: 346, sem feriados nem a semana da feira

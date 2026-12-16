@@ -1,0 +1,4 @@
+holt-winters com alfa 0.05, beta 0.01, gama 0.05, escolhidos na validação
+modelo                   |   MAE |  RMSE |   MAPE | MASE |   viés
+média de 4 semanas       |  30.9 |  66.0 |  14.5% | 0.88 |   -6.5
+holt-winters             |  29.9 |  63.6 |  14.4% | 0.86 |   -3.5

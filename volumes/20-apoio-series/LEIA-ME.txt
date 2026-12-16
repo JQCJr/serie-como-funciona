@@ -1,0 +1,16 @@
+SÉRIES TEMPORAIS E PREVISÃO — APOIO DO LABORATÓRIO
+Série Como funciona, volume 20
+
+Só a biblioteca padrão do Python 3. As vendas são geradas pelo vendas.py, com semente fixa;
+nenhum programa lê ou grava arquivos de dados.
+
+Os comandos, na ordem do volume
+  python3 calendario.py 2026                       página 11
+  python3 vendas.py show, week, month e events      páginas 7 a 11
+  python3 medir.py example e baselines              páginas 13 a 16
+  python3 decompor.py ma, weekday e month           páginas 18 a 20
+  python3 suavizar.py steps, grid e eval            páginas 22 a 25
+  python3 regressao.py fit, eval e worst            páginas 27 a 29
+  python3 validar.py backtest e interval            páginas 32 e 33
+  python3 feira.py june, stock e channel            páginas 36 a 38
+  python3 conferir.py                               página 41

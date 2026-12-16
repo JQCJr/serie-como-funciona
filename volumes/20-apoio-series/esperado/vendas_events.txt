@@ -1,0 +1,9 @@
+data        dia  vendas | o que é
+04/06/2024  ter    1995 | semana da feira; a semana anterior vendeu 713
+29/11/2024  sex     467 | Black Friday; a sexta anterior vendeu 142
+10/06/2025  ter    2138 | semana da feira; a semana anterior vendeu 853
+28/11/2025  sex     536 | Black Friday; a sexta anterior vendeu 151
+08/06/2026  seg    2482 | semana da feira; a semana anterior vendeu 969
+27/11/2026  sex     698 | Black Friday; a sexta anterior vendeu 126
+03/04/2026  sex     113 | Sexta-feira Santa; a sexta anterior vendeu 179
+03/08/2026  seg     182 | canal novo; 28 dias antes: 4690, 28 dias depois: 5742

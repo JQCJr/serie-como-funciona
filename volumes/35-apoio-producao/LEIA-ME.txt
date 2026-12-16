@@ -1,0 +1,77 @@
+MODELOS EM PRODUÇÃO — LABORATÓRIO
+Série Como funciona, volume 35
+
+O que é
+O classificador de mensagens da feira do volume 30, posto
+como serviço HTTP, medido sob carga, encolhido, versionado, observado,
+empacotado, testado, monitorado e implantado.
+Usa os dois modelos do volume 30, que precisam estar no
+cache. Nada aqui usa a internet.
+
+Antes de começar
+   source ~/ml-guia/bin/activate
+   python3 -m pip install --upgrade torch transformers
+Se os modelos não estiverem no cache, rode antes, na pasta do
+laboratório do volume 30: python3 hub.py download
+
+Para começar
+1. Extraia o ZIP e abra o Terminal na pasta apoio-producao.
+2. Rode primeiro python3 modelo.py train: os outros programas usam a
+   pasta modelo-feira que ele cria.
+3. Execute, um comando por vez. O número à direita é a página do volume.
+
+O modelo e o serviço
+   python3 modelo.py train                          8
+   python3 modelo.py card                           9
+   python3 modelo.py predict "Tem estacionamento?"  9
+   python3 servir.py demo                           11
+   python3 servir.py run                            12
+   (em outro Terminal: curl http://127.0.0.1:8030/saude)
+
+Carga e fila
+   python3 fila.py                                  15
+   python3 carga.py compare                         17
+   python3 lote.py                                  18
+   python3 lote.py --device mps                     18
+
+Encolher e guardar respostas
+   python3 quantizar.py                             22
+   python3 cache.py                                 23
+
+Modelo de linguagem
+   python3 llm.py ttft                              25
+   python3 llm.py cache                             26
+
+Versões e observação
+   python3 observar.py                              28
+   python3 versao.py train                          30
+   python3 versao.py compare                        31
+
+Empacotar e reproduzir
+   python3 ambiente.py check                        33
+   python3 ambiente.py diff manifestos/montagem.json manifestos/exemplo-colega.json
+                                                    34
+   python3 empacotar.py check                       35
+   python3 empacotar.py build                       35
+   (Dockerfile: a imagem do contêiner, página 36; não é construída aqui)
+
+Testes e esteira
+   python3 testar.py                                44
+   python3 ci.py                                    45
+   python3 ci.py --change corte                     48
+
+Monitorar
+   python3 monitor.py weeks                         50
+   python3 monitor.py sample 7                      54
+   python3 monitor.py weeks --strip                 56
+
+Implantar
+   python3 implantar.py demo                        62
+   python3 implantar.py deploy modelo-feira         63
+   python3 implantar.py history                     63
+
+Conferência
+   python3 conferir.py                              67
+Compara 20 saídas com a pasta esperado e depois mostra, sem comparar,
+a conferência do ambiente e as medidas de tempo. Num Mac com chip da
+Apple, roda também as medidas da GPU.

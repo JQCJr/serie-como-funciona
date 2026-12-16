@@ -1,0 +1,8 @@
+dia | média 2025 | relação com a média da semana
+seg |      134.2 | 0.84
+ter |      145.6 | 0.91
+qua |      148.7 | 0.93
+qui |      155.8 | 0.97
+sex |      190.7 | 1.19
+sáb |      217.9 | 1.36
+dom |      127.2 | 0.79

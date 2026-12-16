@@ -1,0 +1,7 @@
+foto quarto.jpg: 640 x 639 pixels, 3 canais (vermelho, verde, azul)
+números na foto: 640 x 639 x 3 = 1.226.880
+pixel (x, y)   R    G    B
+(  0,   0)   168  130  141
+(320, 319)   119  117  130
+(639, 638)    14   15   35
+brilho: mínimo 0, mediana 145, máximo 255, de 0 a 255

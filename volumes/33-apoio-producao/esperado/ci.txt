@@ -1,6 +1,0 @@
-passo 1 | requisitos fixados | ok     | 6 bibliotecas com versão exata
-passo 2 | testes do serviço  | ok     | testes: 7 | passaram 7 | falharam 0
-passo 3 | testes do modelo   | ok     | testes: 3 | passaram 3 | falharam 0
-passo 4 | testes do pacote   | ok     | testes: 2 | passaram 2 | falharam 0
-passo 5 | pacote montado     | ok     | sha256 75a642d672b3…
-esteira completa: o pacote pode ser implantado

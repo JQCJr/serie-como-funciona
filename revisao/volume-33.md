@@ -1,74 +1,90 @@
-# Revisão do volume 33 · Modelos em produção
+# Revisão do volume 33 · Agentes de IA na prática
 
-PDF: `33 - Modelos em producao.pdf`, 83 páginas. Laboratório: `volumes/33-apoio-producao`, conferência com `python3 conferir.py 33`.
+PDF: `33 - Agentes de IA na pratica.pdf`, 121 páginas. Laboratório: `volumes/33-laboratorio-agentes`, conferência com `python3 conferir.py 33`.
 
 ## O que conferir
 
-1. As 4 páginas abaixo levam no alto a marca "Conferido em dezembro de 2026". Para cada afirmação listada, diga se ela continua certa na data da revisão e qual fonte o mostra.
+1. As 8 páginas abaixo levam no alto a marca "Conferido em dezembro de 2026". Para cada afirmação listada, diga se ela continua certa na data da revisão e qual fonte o mostra.
 2. As fontes citadas em cada página: o link funciona, a fonte diz o que o volume atribui a ela, e há uma versão mais nova.
 3. O que o volume diz como regra geral e não tem marca, mas que um especialista sabe ter mudado. Esses achados são os mais valiosos.
 4. As saídas do laboratório não precisam de revisão de conteúdo: `conferir.py` já as compara. Uma diferença que ele aponte é um achado.
 
 As afirmações foram extraídas do texto-fonte por um programa: são as frases com números, datas ou versões. Uma frase sem número também pode ter envelhecido.
 
-## Página 4 · O que este volume é, e o que não é
+## Página 4 · O que foi executado, e com quê
 
-- [ ] Tabela: O quê · Por que é preciso dizer
-    - O serviço · É escrito com o http.server, da biblioteca padrão. A documentação do Python não o recomenda para produção [1]. Serve para ver as peças; um serviço de verdade usa um servidor feito para isso, com as mesmas peças.
-    - As medidas · Tempos, percentis e vazão dependem da máquina e do momento. As tabelas de tempo trazem a máquina da montagem, com 2 núcleos, e o Mac da edição. As proporções tendem a se repetir; os números, não.
-    - A escala · Um classificador pequeno, em uma máquina. Serviços grandes repetem as mesmas questões em muitas máquinas ao mesmo tempo, e acrescentam outras.
-- [ ] Tabela: Condição · Valor
-    - Montagem · Python 3.13, torch 2.15 e transformers 5.27, no Linux, com 2 núcleos e sem GPU.
-    - Repetição em um Mac · Repetido em um Mac com chip da Apple, com macOS 27, Python 3.15 e torch 2.15, em 15 de dezembro de 2026: os 11 comandos comparados das partes I a VI deram saídas iguais, e as medidas de tempo da CPU e da GPU estão na página indicada no volume. Os 9 comandos das partes VII a X, acrescentados depois, ainda não foram repetidos no Mac.
-    - Sorteios · Semente 7, salvo indicação.
+- [ ] Tabela: Seletor · O que é · Executado aqui?
+    - Regras · A função por_regras, com condicionais escritas à mão. Determinística. · Sim. Todas as trilhas das partes II, III, V e VI.
+    - Serviço de ensaio · Um programa do laboratório que imita a API do Ollama e responde com personas programadas. Não é um modelo de linguagem. · Sim. As trilhas e a medição da parte IV.
+    - Modelo de linguagem · Um modelo local servido pelo Ollama, como qwen2.5:3b. · Em um Mac, com qwen2.5:3b, e repetido em outro. Só a tabela da página indicada no volume.
+- [ ] Tabela: Afirmação do guia · Sustentação
+    - O executor recusa propostas fora da tarefa, repetidas ou cedo demais · Executado, com regras e com o serviço de ensaio.
+    - Os adaptadores montam pedidos no formato da documentação do Ollama · Conferido contra a documentação, o serviço de ensaio e o Ollama 0.40.22, que aceitou os dois modos.
+    - Um modelo real varia a ordem das ações e às vezes erra · Medido com um modelo, em dois Macs: página indicada no volume. Para medir o seu: página indicada no volume.
+- [ ] As trilhas com regras e com o serviço de ensaio foram obtidas no Linux, com Python 3.13, e repetidas com Python 3.8 a 3.12 e 3.15. Os 27 comandos conferidos foram repetidos em um Mac, com macOS 27 e Python 3.15, em dezembro de 2026, com saídas iguais, já com os comandos em inglês.
+
+## Página 36 · Rode com um modelo local
+
+- [ ] Se desejar usar o modelo de exemplo abaixo e ele ainda não estiver instalado, ollama pull qwen2.5:3b faz um download e requer espaço em disco.
+- [ ] O adaptador envia um POST para 127.0.0.1:11434/api/chat, solicita uma resposta completa e usa temperatura zero.
+- [ ] O adaptador usa espera de rede de 60 segundos.
+
+## Página 41 · Qual dos dois modos usar?
+
+- [ ] Um nome que o serviço não reconhece recebe HTTP 404, como um modelo não instalado, e o agente termina em erro_motor.
+
+## Página 46 · O que um modelo real fez
+
+- [ ] A medição da página anterior foi feita para este guia em dezembro de 2026: qwen2.5:3b, Ollama 0.40.22, em um Mac com macOS 27.
+- [ ] Tabela: Caso · format, sem a frase final · format, como está · tools
+    - demanda maior · 0/5 · 5/5 · 5/5
+    - no limiar · 0/5 · 5/5 · 5/5
+    - histórico ausente · 5/5 · 0/5 · 5/5
+    - ID ausente · 5/5 · 5/5 · 5/5
+    - estoque zero · 0/5 · 5/5 · 5/5
+    - quantidade exata · 0/5 · 5/5 · 5/5
+    - zero observado · 0/5 · 0/5 · 0/5
+    - Total · 10/35 · 25/35 · 30/35
+- [ ] Com modelo carregado, cada execução levou de 0,3 a 1,6 segundo.
+- [ ] Todas as 40 execuções sem acerto terminaram em sem_progresso.
+
+## Página 75 · Por que equipes de agentes falham
+
+- [ ] Pesquisadores descreveram 14 modos de falha, em três grupos, e publicaram mais de 1.600 execuções anotadas de sete sistemas de vários agentes [13]:
+- [ ] A taxonomia nasceu da leitura de cerca de 150 execuções.
 
 Fontes citadas nesta página:
 
-- [1] http.server: HTTP servers. https://docs.python.org/3/library/http.server.html
+- [2] Building effective agents. https://www.anthropic.com/research/building-effective-agents
+- [13] Why Do Multi-Agent LLM Systems Fail?. https://arxiv.org/abs/2503.13657
 
-## Página 36 · O contêiner
+## Página 79 · ReAct, ferramentas e MCP
 
-- [ ] Tabela: Trecho · O que faz
-    - FROM python:3.13-slim · A imagem base: um Linux pequeno com Python. A etiqueta 3.13-slim pode apontar para outra imagem amanhã; o resumo, @sha256:…, não [10].
-    - pip install -r · As bibliotecas com as versões de requisitos.txt.
-    - comum.pasta(…, rede=True) · O MiniLM entra na imagem na construção. Ao servir, HF_HUB_OFFLINE=1 proíbe a rede.
-    - COPY dist/servico-feira.zip · O mesmo pacote da página indicada no volume, conferido pelo resumo.
-    - USER 1000 · O serviço não roda como administrador do contêiner.
-    - --host 0.0.0.0 · Dentro do contêiner, o serviço precisa aceitar pedidos de fora dele. Fora do contêiner, o padrão continua 127.0.0.1.
+- [ ] O artigo da referência 3, de 2022, propôs intercalar raciocínio e ação em um modelo de linguagem: o modelo escreve o que pensa, propõe uma ação, recebe a observação e repete.
+
+## Página 80 · Harness: o programa em volta do modelo
+
+- [ ] Um texto de engenharia da Anthropic, de 2026, separa um agente em três componentes [11].
 
 Fontes citadas nesta página:
 
-- [10] Building best practices. https://docs.docker.com/build/building/best-practices/
+- [11] Scaling Managed Agents: Decoupling the brain from the hands. https://www.anthropic.com/engineering/managed-agents
 
-## Página 46 · O arquivo da esteira
+## Página 81 · O mesmo modelo, outro harness
 
-- [ ] Tabela: Trecho · O que faz
-    - on: [push, pull_request] · Roda a cada envio e a cada pedido de incorporação de mudanças.
-    - runs-on: ubuntu-latest · Uma máquina Linux limpa, criada para a esteira e apagada depois.
-    - setup-python · O Python 3.13 da montagem.
-    - --extra-index-url · O torch sem CUDA: a esteira roda na CPU, e a versão com CUDA ocupa gigabytes.
-    - modelo.py train e ci.py · Treina a cabeça, como o leitor faz na página indicada no volume, e roda os cinco passos.
+- [ ] Tabela: Harness · Modelo · Casos certos
+    - Structured output, sem a frase final · qwen2.5:3b · 10 de 35
+    - Structured output, com a frase final · qwen2.5:3b · 25 de 35
+    - Tool calling · qwen2.5:3b · 30 de 35
+- [ ] Uma frase na instrução e a troca do modo de pedir levaram o mesmo modelo de 10 para 30 acertos.
+- [ ] Um projeto público de avaliação de modelos de linguagem leva a palavra no nome, e reúne mais de 60 conjuntos de teste acadêmicos [12].
+- [ ] Com o modelo seguinte, o comportamento sumiu, e os reinícios viraram peso morto [11].
+- [ ] Existe porque o qwen2.5:3b não concluía sem ela.
 
-## Página 68 · A conferência no Mac
+Fontes citadas nesta página:
 
-- [ ] Num MacBook Pro com chip da Apple, Python 3.15 e torch 2.15, em 15 de dezembro de 2026: os 11 comandos comparados das partes I a VI deram saídas iguais às da montagem.
-- [ ] Os 9 das partes VII a X ainda não foram repetidos no Mac.
-- [ ] Tabela: Clientes, forma · p50 · p95 · p99 · Vazão · Batch médio
-    - 1, um por vez · 4,6 · 4,9 · 5,0 · 218 · 1,0
-    - 1, em batches · 12,6 · 13,5 · 13,9 · 80 · 1,0
-    - 4, um por vez · 17,2 · 17,7 · 18,3 · 232 · 1,0
-    - 4, em batches · 12,8 · 14,2 · 15,5 · 309 · 4,0
-    - 16, um por vez · 68,9 · 70,6 · 71,2 · 231 · 1,0
-    - 16, em batches · 16,7 · 18,2 · 19,0 · 966 · 16,0
-- [ ] O padrão da página indicada no volume se repete com mais folga: com 16 clientes, os batches dão um p99 de 19 ms contra 71 ms e quatro vezes a vazão.
-- [ ] Tabela: Medida · CPU do Mac · GPU, mps
-    - Textos por segundo, batch de 1 · 246 · 202
-    - Textos por segundo, batch de 256 · 1.622 · 6.358
-    - Qwen: até o primeiro pedaço · 59 ms · 23 ms
-    - Qwen: tokens por segundo depois dele · 59,2 · 152,2
-    - Qwen: 48 tokens, KV cache ligado e desligado · não medido · 327 e 967 ms
-- [ ] Com um texto por chamada, a GPU perde para a CPU; com 256, faz quase quatro vezes mais.
-- [ ] É a varredura do volume 25: a GPU só compensa quando há trabalho para dividir.
+- [11] Scaling Managed Agents: Decoupling the brain from the hands. https://www.anthropic.com/engineering/managed-agents
+- [12] Language Model Evaluation Harness. https://github.com/EleutherAI/lm-evaluation-harness
 
 ## Formulário de achados
 

@@ -1,0 +1,22 @@
+CRÉDITOS DAS FOTOS E DAS GRAVAÇÕES
+
+Fotos: seis fotos do conjunto de validação do COCO 2017, cocodataset.org, publicadas no Flickr
+sob a licença Creative Commons Atribuição 2.0 (CC BY 2.0), creativecommons.org/licenses/by/2.0/.
+A licença de cada uma foi conferida na página do Flickr em dezembro de 2026. Os arquivos foram
+renomeados; o conteúdo é o do COCO, sem alteração.
+
+quarto.jpg        "Harley", de goblinbox_(queen_of_ad_hoc_bento). COCO 134882. https://www.flickr.com/photo.gne?id=8643440732
+gato-mesa.jpg     "Kitty on Desk (2)", de Kara Babcock. COCO 520531. https://www.flickr.com/photo.gne?id=4340091694
+sala.jpg          "View of the "Living Room" from the Kitchen", de Cherry Ride. COCO 124659. https://www.flickr.com/photo.gne?id=5653997626
+sala-de-aula.jpg  "Frontier Classroom", de Corey Leopold. COCO 17182. https://www.flickr.com/photo.gne?id=2906486794
+escritorio.jpg    "Daddy's Desk", de Glenn Fleishman. COCO 255165. https://www.flickr.com/photo.gne?id=3267385733
+gato-livros.jpg   "On ur desk 2", de AKX_. COCO 58111. https://www.flickr.com/photo.gne?id=1432440864
+
+Anotações (anotacoes.json): extraídas do arquivo instances_val2017.json do COCO 2017,
+licença CC BY 4.0, creativecommons.org/licenses/by/4.0/. Só as seis fotos; caixas e polígonos arredondados a uma casa decimal.
+
+Gravações (pasta fala): oito trechos do Multilingual LibriSpeech (MLS), português, conjunto dev,
+falante 13069, licença CC BY 4.0. O MLS vem de audiolivros do LibriVox, em domínio público. O texto lido
+é o conto "As águias do norte (Conto polaco)", de Contos phantasticos, de Teófilo Braga (1843-1924).
+Os arquivos FLAC do MLS foram convertidos para WAV de 16 bits, sem outra mudança. As referências
+(referencias.tsv) são as transcrições do MLS, sem correção: a grafia do nome Hedwige varia entre elas.

@@ -1,0 +1,11 @@
+gato-livros.jpg: 500 x 490 pixels, 22 classes usadas
+seat          33.4%
+wall          21.7%
+person        19.6%
+flower         5.3%
+windowpane     3.9%
+table          2.6%
+cabinet        2.6%
+bag            2.0%
+o que a pessoa marcou no COCO: book, cat
+tempo do modelo nesta foto: 3.75 s

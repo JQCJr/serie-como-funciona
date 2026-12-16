@@ -1,0 +1,5 @@
+semana de 23/11/2026, com a Black Friday
+previsão da regressão: 2184 livros
+em 52 semanas de validação, o real passou da previsão em mais de 23% em 10% das semanas
+estoque para atender 90% das semanas: 2184 x 1.23 = 2683 livros
+vendas reais da semana: 2162

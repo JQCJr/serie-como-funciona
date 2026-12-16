@@ -1,0 +1,10 @@
+leitura       | erros | palavras | média log-prob | tokens abaixo de 0,5 | decisão
+leitura1.wav  |     9 |       23 |         -0.513 |                   17 | revisar
+leitura2.wav  |    14 |       27 |         -0.558 |                   17 | revisar
+leitura3.wav  |     3 |       30 |         -0.193 |                    3 | aceitar
+leitura4.wav  |    12 |       22 |         -0.602 |                   17 | revisar
+leitura5.wav  |     6 |       27 |         -0.312 |                    6 | aceitar
+leitura6.wav  |    10 |       21 |         -0.537 |                   16 | revisar
+leitura7.wav  |     9 |       29 |         -0.369 |                   11 | aceitar
+leitura8.wav  |     3 |       20 |         -0.326 |                    6 | aceitar
+erros nas leituras para revisar: 45; nas aceitas: 21

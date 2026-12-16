@@ -1,0 +1,9 @@
+foto          | aceitos: acerto falsa ignorada | revisão: acerto falsa ignorada
+quarto        |                6     1       18 |               1     5       32
+gato-mesa     |               11     1       22 |               0     2       29
+sala          |                2    29        0 |               0     9        0
+sala-de-aula  |                1     0        0 |               4     2        0
+escritorio    |                4     6       11 |               2     5       12
+gato-livros   |                1     0        0 |               1     7        0
+todas         |               25    37       51 |               8    30       73
+caixas para uma pessoa olhar: 111; aceitas sem olhar: 113
