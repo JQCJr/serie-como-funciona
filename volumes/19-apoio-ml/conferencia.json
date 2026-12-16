@@ -1264,7 +1264,10 @@
      "10 vizinhos | 1.0960",
      "10 vizinhos | 1.0952"
     ]
-   }
+   },
+   "requer": [
+    "sklearn"
+   ]
   }
  ]
 }

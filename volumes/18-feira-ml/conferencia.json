@@ -708,6 +708,9 @@
     "exemplares observados | 150",
     "zeros observados | 17",
     "igual a referencia/painel.csv | True"
+   ],
+   "requer": [
+    "pandas"
    ]
   },
   {
@@ -727,6 +730,9 @@
     "linhas de treino e de teste | 96 | 24",
     "colunas depois do preparo | 11",
     "MAE no teste | regressão linear 2.0233 | média do treino 2.0208"
+   ],
+   "requer": [
+    "sklearn"
    ]
   },
   {

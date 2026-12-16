@@ -979,6 +979,9 @@
     "REG-4 | scikit-learn 0.4960 | busca.py 0.4960",
     "REG-6 | scikit-learn 0.3474 | busca.py 0.3474",
     "maior diferença nas 36 perguntas e 46 trechos | 0.000000"
+   ],
+   "requer": [
+    "sklearn"
    ]
   }
  ]
