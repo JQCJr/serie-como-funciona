@@ -29,7 +29,7 @@ A conferência tem três modos:
 O que varia de uma máquina para outra é tratado como nos próprios volumes:
 
 - os comandos que só descrevem a máquina, como as versões do Python e do torch, não são comparados, e a linha final diz quantos foram deixados de lado;
-- nos volumes 24, 26, 28 e 32, um número que difere só no arredondamento conta como igual dentro da tolerância, com a mesma regra dos programas de conferência desses volumes;
+- nos volumes 24, 26, 28 e 32, um número decimal que difere só no arredondamento conta como igual dentro da tolerância; números inteiros, como contagens, precisam ser iguais;
 - no volume 18, a página do scikit-learn explica um empate entre vizinhos, e os três valores que ele pode dar são aceitos.
 
 Os laboratórios usam só a biblioteca padrão do Python, menos os dos volumes 24, 26, 28 e 32, que pedem o `torch` e, no 28 e no 32, também o `transformers`. A conferência desses quatro leva mais tempo e depende do que cada volume pede para instalar e baixar. O comando do volume 20 que usa o PyTorch é pulado se o `torch` não estiver instalado. O volume 29 confere a aplicação contra um simulador local; nenhum comando da conferência chama uma API paga.
@@ -90,7 +90,7 @@ Os laboratórios usam só a biblioteca padrão do Python, menos os dos volumes 2
 | Nº | Volume | Pasta | Conferência | O que o laboratório pede |
 |---|---|---|---|---|
 | 25 | Como funciona um LLM? | [`volumes/25-apoio-llm`](volumes/25-apoio-llm) | `python3 conferir.py 25` · comandos | Python 3 |
-| 26 | Um modelo de linguagem do zero | [`volumes/26-apoio-gpt`](volumes/26-apoio-gpt) | `python3 conferir.py 26` · comandos | Python 3 e torch |
+| 26 | Um modelo de linguagem do zero | [`volumes/26-apoio-gpt`](volumes/26-apoio-gpt) | `python3 conferir.py 26` · comandos | Python 3, torch e NumPy |
 | 27 | Embeddings e recuperação | [`volumes/27-apoio-busca`](volumes/27-apoio-busca) | `python3 conferir.py 27` · comandos | Python 3. Os extras, scikit-learn, sentence-transformers e Ollama |
 | 28 | Do laboratório ao framework: Hugging Face | [`volumes/28-apoio-huggingface`](volumes/28-apoio-huggingface) | `python3 conferir.py 28` · comandos | Python 3, torch e transformers; peft em um comando. Um download de 1,5 GB, uma vez |
 | 29 | Aplicações com modelos de linguagem | [`volumes/29-apoio-aplicacoes`](volumes/29-apoio-aplicacoes) | `python3 conferir.py 29` · comandos | Python 3. A parte VII, uma chave de API da Anthropic |

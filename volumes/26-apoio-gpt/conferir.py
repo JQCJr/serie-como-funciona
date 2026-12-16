@@ -3,8 +3,8 @@ esperado.
 
 Uso: python3 conferir.py
 Os comandos dependem uns dos outros: cada etapa usa o que a anterior gravou. Na CPU
-da montagem, o conjunto leva uns quatro minutos. Números que diferem só no
-arredondamento contam como iguais dentro da tolerância.
+da montagem, o conjunto leva uns quatro minutos. Números decimais que diferem só
+no arredondamento contam como iguais dentro da tolerância; inteiros, só se iguais.
 """
 
 import re
@@ -64,14 +64,16 @@ def rodar(cmd):
 
 def compara(a, b):
     """'igual', 'tolerância' ou 'diferente'. Tolerância: o mesmo texto, com números
-    a até duas unidades na última casa impressa."""
+    decimais a até duas unidades na última casa impressa; os inteiros, iguais."""
     if a == b:
         return 'igual'
     if NUM.sub('#', a) != NUM.sub('#', b):
         return 'diferente'
     for x, y in zip(NUM.findall(a), NUM.findall(b)):
+        if '.' not in x and x != y:
+            return 'diferente'  # inteiros: contagens e números de título, exatos
         casas = len(x.split('.')[1]) if '.' in x else 0
-        if abs(float(x) - float(y)) > 2 * 10**-casas:
+        if abs(float(x) - float(y)) > 2 * 10**-casas + 1e-9:
             return 'diferente'
     return 'tolerância'
 
@@ -88,12 +90,12 @@ def main():
     print('torch', torch.__version__, '| Python', sys.version.split()[0])
     conta = {'igual': 0, 'tolerância': 0, 'diferente': 0}
     for cmd in COMANDOS:
-        esperado = (
-            (AQUI / 'esperado' / f'{nome(cmd)}.txt')
-            .read_text(encoding='utf-8')
-            .rstrip('\n')
-            .split('\n')
-        )
+        arquivo = AQUI / 'esperado' / f'{nome(cmd)}.txt'
+        if not arquivo.exists():
+            conta['diferente'] += 1
+            print(f'falta      esperado/{arquivo.name}')
+            continue
+        esperado = arquivo.read_text(encoding='utf-8').rstrip('\n').split('\n')
         obtido = rodar(cmd)
         estados = [compara(a, b) for a, b in zip(esperado, obtido)] + (
             ['diferente'] if len(esperado) != len(obtido) else []

@@ -2,7 +2,7 @@
 
 1ª edição, dezembro de 2026.
 
-Os laboratórios foram executados na montagem dos PDFs, no Linux, com Python 3.13. Depois, os de 31 volumes foram repetidos em um Mac, com macOS 27.2.1, Python 3.15.2 e git 2.54.0, em dezembro de 2026. Os volumes 19, 26 e 29, acrescentados depois, rodaram só na montagem; a repetição em um Mac entra nesta tabela quando for feita.
+Os laboratórios foram executados na montagem dos PDFs, no Linux, com Python 3.13. Depois, foram repetidos em um Mac, com macOS 27.2.1, Python 3.15.2 e git 2.54.0, em dezembro de 2026. O volume 26 foi repetido com torch 2.15.0 e NumPy 2.5.5; a página 50 dele compara os resultados das duas máquinas.
 
 | Nº | Volume | Python testado | Saídas iguais no Mac |
 |---|---|---|---|
@@ -24,17 +24,17 @@ Os laboratórios foram executados na montagem dos PDFs, no Linux, com Python 3.1
 | 16 | Matrizes e vetores para machine learning | 3.15 no Mac | 15 |
 | 17 | Dados para machine learning | 3.8 a 3.12 e 3.15 | 46 |
 | 18 | Machine learning clássico | 3.8 a 3.12 e 3.15 | 47 |
-| 19 | Como funciona um sistema de recomendação? | 3.13 na montagem | ainda não repetido |
+| 19 | Como funciona um sistema de recomendação? | 3.13 na montagem; 3.15 no Mac | 16 |
 | 20 | Como funciona uma rede neural? | 3.8 a 3.12 e 3.15 | 7 |
 | 21 | Redes para imagem e sequência | 3.8 a 3.12 e 3.15 | 27 |
 | 22 | Como funciona o reinforcement learning? | 3.8 a 3.12 e 3.15 | 30 |
 | 23 | Como funciona a geração de imagens? | 3.8 a 3.12 e 3.15 | 22 |
 | 24 | Do laboratório ao framework: PyTorch e MPS | 3.13 na montagem; 3.15 no Mac | 23 de 24; 1 na tolerância |
 | 25 | Como funciona um LLM? | 3.8 a 3.12 e 3.15 | laboratório inteiro |
-| 26 | Um modelo de linguagem do zero | 3.13 na montagem | ainda não repetido |
+| 26 | Um modelo de linguagem do zero | 3.13 na montagem; 3.15 no Mac | 12 de 24; 1 na tolerância; 11 diferentes |
 | 27 | Embeddings e recuperação | 3.8 a 3.12 e 3.15 | 34 |
 | 28 | Do laboratório ao framework: Hugging Face | 3.13 na montagem; 3.15 no Mac | 23 de 26; 3 na tolerância |
-| 29 | Aplicações com modelos de linguagem | 3.13 na montagem | ainda não repetido |
+| 29 | Aplicações com modelos de linguagem | 3.13 na montagem; 3.15 no Mac | 23 |
 | 30 | Agentes de IA na prática | 3.8 a 3.12 e 3.15 | 27 |
 | 31 | Segurança de sistemas de IA | 3.8 a 3.12 e 3.15 | 33 |
 | 32 | Modelos em produção | 3.13 na montagem; 3.15 no Mac | 11 |

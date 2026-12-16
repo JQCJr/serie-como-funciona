@@ -18,7 +18,7 @@ Não é preciso revisar as saídas do laboratório: `python3 conferir.py` as com
 | 25 | Como funciona um LLM? | [`volume-25.md`](volume-25.md) | 4, 38, 45, 62, 64, 65 | 22 | 14 |
 | 27 | Embeddings e recuperação | [`volume-27.md`](volume-27.md) | 4, 31, 33, 63, 64 | 23 | 9 |
 | 28 | Do laboratório ao framework: Hugging Face | [`volume-28.md`](volume-28.md) | 4, 7, 47 | 11 | 1 |
-| 29 | Aplicações com modelos de linguagem | [`volume-29.md`](volume-29.md) | 4, 18, 36, 37, 38 | 13 | 5 |
+| 29 | Aplicações com modelos de linguagem | [`volume-29.md`](volume-29.md) | 4, 18, 36, 37, 38 | 14 | 5 |
 | 30 | Agentes de IA na prática | [`volume-30.md`](volume-30.md) | 4, 36, 41, 46, 75, 79, 80, 81 | 20 | 4 |
 | 31 | Segurança de sistemas de IA | [`volume-31.md`](volume-31.md) | 4, 8, 9, 16, 42, 64, 66 | 28 | 8 |
 | 32 | Modelos em produção | [`volume-32.md`](volume-32.md) | 4, 34 | 9 | 1 |

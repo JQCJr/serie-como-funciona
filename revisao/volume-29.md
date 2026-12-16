@@ -19,7 +19,7 @@ As afirmações foram extraídas do texto-fonte por um programa: são as frases 
     - A API · O formato do pedido segue a Messages API da Anthropic [1]. Outros fornecedores usam formatos parecidos; o cliente.py é o único arquivo que mudaria.
 - [ ] Tabela: Condição · Valor
     - Montagem · Python 3.13, no Linux, com o simulador. Nenhum pedido a uma API real.
-    - Repetição em um Mac · A repetição em um Mac ainda não foi feita, nem com o simulador nem com a API real: os comandos rodaram só na máquina da montagem, com o simulador. O resultado entra no arquivo VERSOES.md do repositório.
+    - Repetição em um Mac · Repetido em 16 de dezembro de 2026, num Mac com Python 3.15.2, com o simulador: os 23 comandos comparados deram as mesmas saídas. Os pedidos à API real não foram feitos.
     - Sorteios · O simulador sorteia com uma semente tirada do próprio pedido: o mesmo pedido dá a mesma resposta.
 - [ ] Agentes e ferramentas, que são o volume 30; ataques ao prompt, que são o volume 31; servir um modelo próprio, que é o volume 32; e streaming, cache de prompt e processamento em lote.
 
@@ -75,6 +75,7 @@ Fontes citadas nesta página:
     - 3 · Os 48 casos de desenvolvimento, com o esquema.
     - 4 · O simulador contra o modelo real, caso a caso. Pede antes o avaliar.py --prompt v4 --schema, sem --real.
     - 5 · A medida final, uma vez.
+- [ ] Repetido em 16 de dezembro de 2026, num Mac com Python 3.15.2, com o simulador: os 23 comandos comparados deram as mesmas saídas. Os pedidos à API real não foram feitos.
 
 ## Formulário de achados
 

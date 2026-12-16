@@ -51,7 +51,8 @@ NUM = re.compile(r"[-+]?\d+(?:\.\d+)?(?:e[-+]?\d+)?%?")
 
 
 def _perto(a, b):
-    """Duas linhas iguais a menos de arredondamento: a mesma regra dos programas de conferência dos volumes 24, 26, 28 e 32."""
+    """Duas linhas iguais a menos de arredondamento: o mesmo texto, com números decimais a até duas
+    unidades na última casa impressa, ou 0,1% do valor. Números inteiros precisam ser iguais."""
     if a == b or (TEMPO.search(a) and TEMPO.search(b)):
         return True
     if NUM.sub("#", a) != NUM.sub("#", b):
@@ -63,7 +64,9 @@ def _perto(a, b):
         casas = len(x.split(".")[1].rstrip("%")) if "." in x and "e" not in x else 0
         if abs(vx) < 1e-6 and abs(vy) < 1e-6:
             continue
-        if abs(vx - vy) <= max(2 * 10 ** -casas, 1e-3 * abs(vx)):
+        if "." not in x and "e" not in x:
+            return False  # inteiros: contagens, números de título e de passo, exatos
+        if abs(vx - vy) <= max(2 * 10 ** -casas, 1e-3 * abs(vx)) + 1e-9:
             continue
         return False
     return True
