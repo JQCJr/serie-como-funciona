@@ -35,7 +35,7 @@ Os laboratórios foram executados na montagem dos PDFs, no Linux, com Python 3.1
 | 27 | Agentes de IA na prática | 3.8 a 3.12 e 3.15 | 27 |
 | 28 | Segurança de sistemas de IA | 3.8 a 3.12 e 3.15 | 33 |
 | 29 | Modelos em produção | 3.13 na montagem; 3.15 no Mac | 11 |
-| 30 | Projeto integrador: a feira de ponta a ponta | 3.8 a 3.12 e 3.15 | ainda não repetido |
+| 30 | Projeto integrador: a feira de ponta a ponta | 3.8 a 3.12 e 3.15 | 24 |
 | 31 | Como funciona um computador quântico? | 3.8 a 3.12 e 3.15 | 29 |
 
 Na última coluna, um número é a quantidade de comandos ou quadros com saída igual.
