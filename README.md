@@ -29,7 +29,7 @@ A conferência tem três modos:
 O que varia de uma máquina para outra é tratado como nos próprios volumes:
 
 - os comandos que só descrevem a máquina, como as versões do Python e do torch, não são comparados, e a linha final diz quantos foram deixados de lado;
-- nos volumes 24, 26, 28 e 32, um número decimal que difere só no arredondamento conta como igual dentro da tolerância; números inteiros, como contagens, precisam ser iguais;
+- nos volumes 24, 26, 28 e 32, um número decimal que difere até 2 unidades na última casa impressa, ou 0,1% do valor, conta como igual dentro da tolerância; em notação científica, a última casa é a da mantissa (1e-07 em 4.8e-06); números abaixo de 0,000001 nos dois lados contam como zero; números inteiros, como contagens, precisam ser iguais;
 - no volume 18, a página do scikit-learn explica um empate entre vizinhos, e os três valores que ele pode dar são aceitos.
 
 Os laboratórios usam só a biblioteca padrão do Python, menos os dos volumes 24, 26, 28 e 32, que pedem o `torch` e, no 28 e no 32, também o `transformers`. A conferência desses quatro leva mais tempo e depende do que cada volume pede para instalar e baixar. O comando do volume 20 que usa o PyTorch é pulado se o `torch` não estiver instalado. O volume 29 confere a aplicação contra um simulador local; nenhum comando da conferência chama uma API paga.

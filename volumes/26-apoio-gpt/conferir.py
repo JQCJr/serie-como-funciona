@@ -42,7 +42,7 @@ preferencia.py train --pure
 preferencia.py ask "Quantas páginas tem o título 777?"
 preferencia.py ask "Quantas páginas tem o título 507?"
 """.strip().split('\n')]
-NUM = re.compile(r'[-+]?\d+(?:\.\d+)?')
+NUM = re.compile(r'[-+]?\d+(?:\.\d+)?(?:e[-+]?\d+)?%?')
 
 
 def nome(cmd):
@@ -62,21 +62,33 @@ def rodar(cmd):
     return (r.stdout + r.stderr).rstrip('\n').split('\n')
 
 
+def unidade(t):
+    """Valor de uma unidade na última casa impressa: 0.01 em 1.25; 1e-07 em 4.8e-06."""
+    m, _, e = t.rstrip('%').partition('e')
+    casas = len(m.split('.')[1]) if '.' in m else 0
+    return 10.0 ** ((int(e) if e else 0) - casas)
+
+
 def compara(a, b):
-    """'igual', 'tolerância' ou 'diferente'. Tolerância: o mesmo texto, com números
-    decimais a até duas unidades na última casa impressa; os inteiros, iguais."""
+    """'igual', 'tolerância' ou 'diferente'. Tolerância: o mesmo texto; números inteiros iguais;
+    números decimais a até 2 unidades na última casa impressa, ou 0,1% do valor; números abaixo
+    de 0,000001 nos dois lados contam como zero (resíduo de arredondamento)."""
     if a == b:
         return 'igual'
     if NUM.sub('#', a) != NUM.sub('#', b):
         return 'diferente'
     for x, y in zip(NUM.findall(a), NUM.findall(b)):
-        if '.' not in x and x != y:
-            return 'diferente'  # inteiros: contagens e números de título, exatos
-        casas = len(x.split('.')[1]) if '.' in x else 0
-        if abs(float(x) - float(y)) > 2 * 10**-casas + 1e-9:
-            return 'diferente'
+        if x == y:
+            continue
+        if '.' not in x + y and 'e' not in x + y:
+            return 'diferente'  # inteiros: contagens, números de título e de passo
+        vx, vy = float(x.rstrip('%')), float(y.rstrip('%'))
+        if abs(vx) < 1e-6 and abs(vy) < 1e-6:
+            continue
+        if abs(vx - vy) <= max(2 * unidade(x), 1e-3 * abs(vx)) * (1 + 1e-9):
+            continue
+        return 'diferente'
     return 'tolerância'
-
 
 def main():
     if len(sys.argv) > 1 and sys.argv[1] == '--write':

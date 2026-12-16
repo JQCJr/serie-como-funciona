@@ -19,7 +19,7 @@ As afirmações foram extraídas do texto-fonte por um programa: são as frases 
     - As medidas · Os números de qualidade valem para estes modelos, nestes dados. As medidas de tempo dependem da máquina. As tabelas de tempo trazem uma medida no Mac da edição.
 - [ ] Tabela: Condição · Valor
     - Montagem · Python 3.13, torch 2.15 e transformers 5.27, no Linux, só com a CPU.
-    - Repetição em um Mac · Repetido em um Mac com chip da Apple, com macOS 27, Python 3.15, torch 2.15, transformers 5.27 e peft 0.22, em dezembro de 2026: dos 26 comandos da CPU, 23 deram saídas iguais e 3 ficaram dentro da tolerância. Os 8 comandos da GPU rodaram nesse Mac, e as saídas estão nas partes IV, VI e VII.
+    - Repetição em um Mac · Repetido em um Mac com chip da Apple, com macOS 27, Python 3.15, torch 2.15, transformers 5.27 e peft 0.22, em dezembro de 2026: dos 26 comandos da CPU, 23 deram saídas iguais, 2 ficaram dentro da tolerância e 1 ficou fora: a fusão do LoRA, com um resíduo de arredondamento de outro tamanho. Os 8 comandos da GPU rodaram nesse Mac, e as saídas estão nas partes IV, VI e VII.
     - Sorteios · torch.manual_seed(7), salvo indicação. A geração com sorteio usa as sementes 1, 2 e 3.
 
 ## Página 7 · O que é o Hugging Face
@@ -44,9 +44,11 @@ Fontes citadas nesta página:
 ## Página 47 · A conferência no Mac
 
 - [ ] No Mac, o conferir.py roda também os 8 comandos da GPU e imprime as saídas inteiras.
-- [ ] Os 26 comandos da CPU passaram:
-- [ ] 23 iguais e 3 dentro da tolerância.
-- [ ] As três diferenças são de arredondamento: o texto sozinho e em batch, a soma antes ou depois na fusão do LoRA, e a 4ª casa da loss na primeira epoch do Qwen.
+- [ ] Dos 26 comandos da CPU, 23 iguais, 2 dentro da tolerância e 1 diferente.
+- [ ] Na tolerância: o texto sozinho e em batch, e a 4ª casa da loss na primeira epoch do Qwen.
+- [ ] Diferente: na fusão do LoRA, a maior diferença entre os logits deu 3,8e-06 no Mac e 4,8e-06 na montagem.
+- [ ] A regra aceita 2 unidades na última casa impressa, 0,2e-06 aqui.
+- [ ] As duas medidas são resíduo de arredondamento do float32, e as classes previstas são as mesmas.
 - [ ] Os 8 comandos da GPU rodaram, e as saídas estão nas páginas indicada no volume.
 
 ## Formulário de achados

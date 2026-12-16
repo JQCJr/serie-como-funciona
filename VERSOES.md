@@ -2,7 +2,7 @@
 
 1ª edição, dezembro de 2026.
 
-Os laboratórios foram executados na montagem dos PDFs, no Linux, com Python 3.13. Depois, foram repetidos em um Mac, com macOS 27.2.1, Python 3.15.2 e git 2.54.0, em dezembro de 2026. O volume 26 foi repetido com torch 2.15.0 e NumPy 2.5.5; a página 50 dele compara os resultados das duas máquinas.
+Os laboratórios foram executados na montagem dos PDFs, no Linux, com Python 3.13. Depois, foram repetidos em um Mac, com macOS 27.2.1, Python 3.15.2 e git 2.54.0, em dezembro de 2026. O volume 26 foi repetido com torch 2.15.0 e NumPy 2.5.5; a página 50 dele compara os resultados das duas máquinas. No volume 28, a linha diferente é a fusão do LoRA: um resíduo de arredondamento de 3,8e-06 no Mac contra 4,8e-06 na montagem; a página 47 dele explica.
 
 | Nº | Volume | Python testado | Saídas iguais no Mac |
 |---|---|---|---|
@@ -33,7 +33,7 @@ Os laboratórios foram executados na montagem dos PDFs, no Linux, com Python 3.1
 | 25 | Como funciona um LLM? | 3.8 a 3.12 e 3.15 | laboratório inteiro |
 | 26 | Um modelo de linguagem do zero | 3.13 na montagem; 3.15 no Mac | 12 de 24; 1 na tolerância; 11 diferentes |
 | 27 | Embeddings e recuperação | 3.8 a 3.12 e 3.15 | 34 |
-| 28 | Do laboratório ao framework: Hugging Face | 3.13 na montagem; 3.15 no Mac | 23 de 26; 3 na tolerância |
+| 28 | Do laboratório ao framework: Hugging Face | 3.13 na montagem; 3.15 no Mac | 23 de 26; 2 na tolerância; 1 diferente |
 | 29 | Aplicações com modelos de linguagem | 3.13 na montagem; 3.15 no Mac | 23 |
 | 30 | Agentes de IA na prática | 3.8 a 3.12 e 3.15 | 27 |
 | 31 | Segurança de sistemas de IA | 3.8 a 3.12 e 3.15 | 33 |
