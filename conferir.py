@@ -220,7 +220,7 @@ def conferir(n, pasta, verboso):
     dados = json.loads((pasta / "conferencia.json").read_text(encoding="utf-8"))
     f = {"comandos": por_comandos, "script": por_script, "integridade": por_integridade}[modo(dados)]
     texto, ruins = f(pasta, dados, verboso)
-    print(f"volume {n}: {texto}")
+    print(f"{'Comece aqui' if n == -1 else f'volume {n}'}: {texto}")
     return ruins
 
 

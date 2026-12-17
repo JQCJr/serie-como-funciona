@@ -1,6 +1,6 @@
 # Série Como funciona
 
-Laboratórios, conferência e histórico de versões da **Série Como funciona**: 39 volumes ilustrados, do Terminal do Mac à computação quântica, e um Volume 0 que guia a leitura.
+Laboratórios, conferência e histórico de versões da **Série Como funciona**: 39 volumes ilustrados, do Terminal do Mac à computação quântica, um Volume 0 que guia a leitura e um guia de entrada, **IA no seu Mac em uma tarde**, que roda dois modelos de linguagem no Mac antes do primeiro volume. O laboratório dele está em [`volumes/apoio-comece-aqui`](volumes/apoio-comece-aqui).
 
 ## Começo rápido
 

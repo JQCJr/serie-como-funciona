@@ -85,6 +85,13 @@ Quando um volume entra no meio da série, os números dos seguintes mudam, mas a
 - Volume 35: os quatro exercícios de leitura e as respostas passam a dividir uma página.
 - Volume 36: a página Como usar este guia cita o 37, que fica entre ele e o projeto integrador.
 - Volume 37: a lista da parte Por dentro do laboratório invadia o rodapé; passa a agrupar as páginas de cada programa. A montagem agora acusa lista de parte que passa do rodapé, em todos os volumes.
+- Caminho principal: os volumes 7 e 10 passam a aprofundamento. Nenhum volume depende deles; as tabelas da série, as capas e o site os marcam.
+- Volume 8: deixa de pressupor o 7. O complemento de dois é explicado na própria página dos bits.
+- Volume 9: deixa de pressupor o 7; as células são explicadas no próprio volume.
+- Volume 0: a trilha A série inteira dá lugar ao Caminho principal, sem os dois aprofundamentos; a página Como usar este guia abre com ele.
+- Novo guia de entrada, sem número: Comece aqui, IA no seu Mac em uma tarde. O comando fm do macOS 27, o Ollama com o qwen2.5:7b, uma pergunta sobre um documento, a resposta em JSON e a velocidade em tokens por segundo, com o laboratório apoio-comece-aqui.
+- Volume 1: três páginas novas no fim da parte VII, Estudar com um assistente de IA, com o estudo de Shen e Tamkin (2026), quatro modelos de pedido e o que nunca mandar.
+- Volume 0 e site: o guia Comece aqui aparece antes do volume 1.
 
 ### 16 de dezembro de 2026
 

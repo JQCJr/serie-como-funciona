@@ -406,7 +406,7 @@ pwd
 head -n 1 dados/agenda.txt
 } > "$base/obtido" 2>&1
 __st=$?
-confere 'p. 65 · Terminal · comece na pasta principal da oficina' 0 <<'FIM_DO_QUADRO'
+confere 'p. 68 · Terminal · comece na pasta principal da oficina' 0 <<'FIM_DO_QUADRO'
 /Users/ana/oficina-terminal
 10h Norte Poesia
 FIM_DO_QUADRO
@@ -418,7 +418,7 @@ pwd
 head -n 1 ../dados/agenda.txt
 } > "$base/obtido" 2>&1
 __st=$?
-confere 'p. 65 · Terminal · mude o ponto de partida e leia novamente' 0 <<'FIM_DO_QUADRO'
+confere 'p. 68 · Terminal · mude o ponto de partida e leia novamente' 0 <<'FIM_DO_QUADRO'
 /Users/ana/oficina-terminal/rascunhos
 10h Norte Poesia
 FIM_DO_QUADRO
@@ -439,7 +439,7 @@ __st=$?
 printf '%s\n' rascunhos/avisos/*.txt
 } > "$base/obtido" 2>&1
 __st=$?
-confere 'p. 66 · Terminal · veja os nomes que o zsh entrega a printf' 0 <<'FIM_DO_QUADRO'
+confere 'p. 69 · Terminal · veja os nomes que o zsh entrega a printf' 0 <<'FIM_DO_QUADRO'
 rascunhos/avisos/aviso Sul.txt
 FIM_DO_QUADRO
 
@@ -448,7 +448,7 @@ FIM_DO_QUADRO
 find rascunhos/avisos -type f -name '*.txt' | sort
 } > "$base/obtido" 2>&1
 __st=$?
-confere 'p. 66 · Terminal · inclua as subpastas e ordene o resultado' 0 <<'FIM_DO_QUADRO'
+confere 'p. 69 · Terminal · inclua as subpastas e ordene o resultado' 0 <<'FIM_DO_QUADRO'
 rascunhos/avisos/arquivo/aviso-antigo.txt
 rascunhos/avisos/aviso Sul.txt
 FIM_DO_QUADRO
@@ -458,7 +458,7 @@ FIM_DO_QUADRO
 grep '^14h ' dados/agenda.txt
 } > "$base/obtido" 2>&1
 __st=$?
-confere 'p. 67 · Terminal · comece lendo somente as linhas das 14h' 0 <<'FIM_DO_QUADRO'
+confere 'p. 70 · Terminal · comece lendo somente as linhas das 14h' 0 <<'FIM_DO_QUADRO'
 14h Norte Autores
 14h Sul Capas
 FIM_DO_QUADRO
@@ -468,7 +468,7 @@ FIM_DO_QUADRO
 grep '^14h ' dados/agenda.txt | cut -d ' ' -f 2
 } > "$base/obtido" 2>&1
 __st=$?
-confere 'p. 67 · Terminal · acrescente uma etapa e observe o que restou' 0 <<'FIM_DO_QUADRO'
+confere 'p. 70 · Terminal · acrescente uma etapa e observe o que restou' 0 <<'FIM_DO_QUADRO'
 Norte
 Sul
 FIM_DO_QUADRO
@@ -478,7 +478,7 @@ FIM_DO_QUADRO
 grep '^14h ' dados/agenda.txt | cut -d ' ' -f 2 | sort | uniq -c
 } > "$base/obtido" 2>&1
 __st=$?
-confere 'p. 67 · Terminal · agrupe e conte os nomes que restaram' 0 <<'FIM_DO_QUADRO'
+confere 'p. 70 · Terminal · agrupe e conte os nomes que restaram' 0 <<'FIM_DO_QUADRO'
    1 Norte
    1 Sul
 FIM_DO_QUADRO
@@ -490,7 +490,7 @@ cat dados/agenda.txt dados/faltante.txt > relatorios/lidas.txt \
 echo $?
 } > "$base/obtido" 2>&1
 __st=$?
-confere 'p. 68 · Terminal · peça a cat os dois arquivos e direcione cada saída' 0 <<'FIM_DO_QUADRO'
+confere 'p. 71 · Terminal · peça a cat os dois arquivos e direcione cada saída' 0 <<'FIM_DO_QUADRO'
 1
 FIM_DO_QUADRO
 
@@ -500,7 +500,7 @@ wc -l < relatorios/lidas.txt
 cat relatorios/avisos.txt
 } > "$base/obtido" 2>&1
 __st=$?
-confere 'p. 68 · Terminal · confira o texto lido e a mensagem capturada' 0 <<'FIM_DO_QUADRO'
+confere 'p. 71 · Terminal · confira o texto lido e a mensagem capturada' 0 <<'FIM_DO_QUADRO'
 4
 cat: dados/faltante.txt: No such file or directory
 FIM_DO_QUADRO
@@ -518,7 +518,7 @@ diff dados/agenda.txt rascunhos/agenda-proposta.txt
 echo $?
 } > "$base/obtido" 2>&1
 __st=$?
-confere 'p. 69 · Terminal · compare original e proposta, nessa ordem' 0 <<'FIM_DO_QUADRO'
+confere 'p. 72 · Terminal · compare original e proposta, nessa ordem' 0 <<'FIM_DO_QUADRO'
 4c4
 < 14h Sul Capas
 ---
@@ -532,7 +532,7 @@ diff dados/agenda.txt dados/agenda.txt
 echo $?
 } > "$base/obtido" 2>&1
 __st=$?
-confere 'p. 69 · Terminal · compare a agenda com ela mesma' 0 <<'FIM_DO_QUADRO'
+confere 'p. 72 · Terminal · compare a agenda com ela mesma' 0 <<'FIM_DO_QUADRO'
 0
 FIM_DO_QUADRO
 
@@ -542,7 +542,7 @@ zsh ~/Downloads/apoio-terminal/reiniciar.zsh
 wc -l < dados/agenda.txt
 } > "$base/obtido" 2>&1
 __st=$?
-confere 'p. 71 · Terminal · entre na oficina e reconstrua o ponto de partida' 0 <<'FIM_DO_QUADRO'
+confere 'p. 74 · Terminal · entre na oficina e reconstrua o ponto de partida' 0 <<'FIM_DO_QUADRO'
 Oficina: /Users/ana/oficina-terminal
 dados/agenda.txt reconstruída com 4 linhas.
 Nenhum arquivo precisou ser guardado.
@@ -565,7 +565,7 @@ wc -l < relatorios/boletim.txt
 cat relatorios/boletim.txt
 } > "$base/obtido" 2>&1
 __st=$?
-confere 'p. 72 · Terminal · confira o original, a cópia e o boletim, nessa ordem' 0 <<'FIM_DO_QUADRO'
+confere 'p. 75 · Terminal · confira o original, a cópia e o boletim, nessa ordem' 0 <<'FIM_DO_QUADRO'
 4
 5
 3
@@ -579,7 +579,7 @@ FIM_DO_QUADRO
 zsh ~/Downloads/apoio-terminal/conferir.zsh
 } > "$base/obtido" 2>&1
 __st=$?
-confere 'p. 72 · Terminal · peça a conferência ao programa do anexo' 0 <<'FIM_DO_QUADRO'
+confere 'p. 75 · Terminal · peça a conferência ao programa do anexo' 0 <<'FIM_DO_QUADRO'
 certo      dados/agenda.txt
 certo      rascunhos/programa.txt
 certo      relatorios/boletim.txt
@@ -597,7 +597,7 @@ __st=$?
 cat dados/agenda.txt rascunhos/extras.txt
 } > "$base/obtido" 2>&1
 __st=$?
-confere 'p. 74 · Terminal · primeiro, veja o que chega ao filtro' 0 <<'FIM_DO_QUADRO'
+confere 'p. 77 · Terminal · primeiro, veja o que chega ao filtro' 0 <<'FIM_DO_QUADRO'
 10h Norte Poesia
 10h Sul Troca
 14h Norte Autores
@@ -614,7 +614,7 @@ wc -l < relatorios/sessao-14h.txt
 cat relatorios/sessao-14h.txt
 } > "$base/obtido" 2>&1
 __st=$?
-confere 'p. 74 · Terminal · monte a lista e conte as sessões' 0 <<'FIM_DO_QUADRO'
+confere 'p. 77 · Terminal · monte a lista e conte as sessões' 0 <<'FIM_DO_QUADRO'
 3
 14h Norte Autores
 14h Sul Capas
@@ -626,7 +626,7 @@ FIM_DO_QUADRO
 zsh ~/Downloads/apoio-terminal/conferir.zsh
 } > "$base/obtido" 2>&1
 __st=$?
-confere 'p. 74 · Terminal · peça a conferência das quatro entregas' 0 <<'FIM_DO_QUADRO'
+confere 'p. 77 · Terminal · peça a conferência das quatro entregas' 0 <<'FIM_DO_QUADRO'
 certo      dados/agenda.txt
 certo      rascunhos/programa.txt
 certo      relatorios/boletim.txt
@@ -640,7 +640,7 @@ cat relatorios/ultima.txt
 cut -d ' ' -f 1 dados/agenda.txt | sort | uniq -c
 } > "$base/obtido" 2>&1
 __st=$?
-confere 'p. 76 · 1 e 2 · última linha gravada, e contagem por horário' 0 <<'FIM_DO_QUADRO'
+confere 'p. 79 · 1 e 2 · última linha gravada, e contagem por horário' 0 <<'FIM_DO_QUADRO'
 16h Sul Cordel
    2 10h
    2 14h
@@ -651,7 +651,7 @@ FIM_DO_QUADRO
 grep ' Norte ' dados/agenda.txt | cut -d ' ' -f 3 | sort
 } > "$base/obtido" 2>&1
 __st=$?
-confere 'p. 76 · 3 · nomes das atividades do Norte' 0 <<'FIM_DO_QUADRO'
+confere 'p. 79 · 3 · nomes das atividades do Norte' 0 <<'FIM_DO_QUADRO'
 Autores
 Poesia
 FIM_DO_QUADRO
@@ -662,7 +662,7 @@ printf '%s\n' relatorios/*.txt | wc -l
 find relatorios -type f -name '*.txt' | wc -l
 } > "$base/obtido" 2>&1
 __st=$?
-confere 'p. 76 · 4 · padrão do zsh e find' 0 <<'FIM_DO_QUADRO'
+confere 'p. 79 · 4 · padrão do zsh e find' 0 <<'FIM_DO_QUADRO'
 9
 9
 FIM_DO_QUADRO
@@ -673,7 +673,7 @@ diff -q relatorios/sul.txt relatorios/boletim.txt > /dev/null
 echo $?
 } > "$base/obtido" 2>&1
 __st=$?
-confere 'p. 77 · 5 · comparação silenciosa' 0 <<'FIM_DO_QUADRO'
+confere 'p. 80 · 5 · comparação silenciosa' 0 <<'FIM_DO_QUADRO'
 1
 FIM_DO_QUADRO
 
@@ -685,7 +685,7 @@ grep -n 'horario' sessao.zsh
 zsh sessao.zsh 14h
 } > "$base/obtido" 2>&1
 __st=$?
-confere 'p. 77 · 6 · veja as linhas que usam o horário em sessao.zsh e teste' 0 <<'FIM_DO_QUADRO'
+confere 'p. 80 · 6 · veja as linhas que usam o horário em sessao.zsh e teste' 0 <<'FIM_DO_QUADRO'
 5:horario="$1"
 6:if [ -z "$horario" ]; then
 11:destino="relatorios/horario-$horario.txt"
@@ -699,7 +699,7 @@ cat agenda.txt
 ls -1 dados
 } > "$base/obtido" 2>&1
 __st=$?
-confere 'p. 81 · Terminal · partindo da oficina' 0 <<'FIM_DO_QUADRO'
+confere 'p. 84 · Terminal · partindo da oficina' 0 <<'FIM_DO_QUADRO'
 cat: agenda.txt: No such file or directory
 agenda.txt
 FIM_DO_QUADRO

@@ -1,0 +1,14 @@
+A feira de livros abre de segunda a sábado, pois sua informação anterior
+foi cortada. Algumas feiras de livros podem ter horários ou dias específicos,
+então é sempre bom verificar o horário exato no site oficial ou nas redes
+sociais do evento. Algumas podem fechar aos domingos ou ter horários
+diferentes nesse dia.
+
+total duration:       2.837795583s
+load duration:        1.7856765s
+prompt eval count:    39 token(s)
+prompt eval duration: 143.226ms
+prompt eval rate:     272.30 tokens/s
+eval count:           76 token(s)
+eval duration:        902.006ms
+eval rate:            84.26 tokens/s

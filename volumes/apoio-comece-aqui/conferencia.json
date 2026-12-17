@@ -1,0 +1,26 @@
+{
+ "volume": -1,
+ "checks": [
+  {
+   "pagina": "c03",
+   "cmd": "sh velocidade.sh velocidade-exemplo.log",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "carga do modelo      1.7856765s",
+    "tokens do pedido     39, a 272.30 tokens/s",
+    "tokens gerados       76, em 902.006ms",
+    "velocidade           84 tokens/s",
+    "uma página de texto  cerca de 6 s"
+   ]
+  }
+ ]
+}

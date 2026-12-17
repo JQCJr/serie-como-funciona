@@ -1,5 +1,17 @@
 [
  {
+  "num": -1,
+  "titulo": "IA no seu Mac em uma tarde",
+  "arquivo": "comece-aqui.html",
+  "pdf": "comece-aqui.pdf",
+  "bloco": "Guia",
+  "paginas": 36,
+  "mb": 0.5,
+  "lab": "apoio-comece-aqui",
+  "zip": "apoio-comece-aqui.zip",
+  "href": "pdf/comece-aqui.pdf"
+ },
+ {
   "num": 0,
   "titulo": "Guia da série",
   "arquivo": "v00.html",
@@ -17,8 +29,8 @@
   "arquivo": "v01.html",
   "pdf": "01-terminal.pdf",
   "bloco": "A",
-  "paginas": 92,
-  "mb": 1.6,
+  "paginas": 95,
+  "mb": 1.7,
   "lab": "apoio-terminal",
   "zip": "apoio-terminal.zip",
   "href": "pdf/01-terminal.pdf"
