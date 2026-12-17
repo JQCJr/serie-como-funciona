@@ -60,6 +60,7 @@ Quando um volume entra no meio da série, os números dos seguintes mudam, e a v
 - Volumes 33, 35 e 38: os mesmos conjuntos e medições com um modelo servido no próprio Mac (--local e --base), medidos na montagem com o Qwen de 494 milhões de parâmetros. Volume 38: etapa 6, Governar, com a ficha do sistema.
 - Volume 34: a trilha de um agente de programação real. Volume 36: um modelo de linguagem servido no Mac e o que o Docker Desktop pede. Volume 37: e se a regra fosse um assistente. Volume 32: a câmera e o microfone do Mac. Volume 39: o par de Bell no Qiskit.
 - Volume 0: trilha nova, IA na prática no Mac; a trilha dos modelos de linguagem passa a incluir o PyTorch, o Hugging Face e Modelos em produção; página O seu Mac.
+- Volume 31: o llama.cpp compilado e medido na montagem, com o Qwen convertido para GGUF em F16, Q8_0, Q4_K_M e Q2_K: tamanho, perplexidade e velocidade; o gguf.py lê o cabeçalho de um GGUF. Volume 33: a resposta aos pedaços, com stream.
 
 ### 16 de dezembro de 2026
 
