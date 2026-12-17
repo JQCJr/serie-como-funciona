@@ -3,480 +3,480 @@
   "num": 0,
   "titulo": "Guia da série",
   "arquivo": "v00.html",
-  "pdf": "00-guia.pdf",
+  "pdf": "00.-.Guia.da.serie.pdf",
   "bloco": "Guia",
   "paginas": 69,
   "mb": 1.9,
   "lab": null,
   "zip": null,
-  "href": "pdf/00-guia.pdf"
+  "href": "https://github.com/JQCJr/serie-como-funciona/releases/download/pdfs-2026-12-17/00.-.Guia.da.serie.pdf"
  },
  {
   "num": 1,
   "titulo": "Terminal no Mac",
   "arquivo": "v01.html",
-  "pdf": "01-terminal.pdf",
+  "pdf": "01.-.Terminal.no.Mac.pdf",
   "bloco": "A",
   "paginas": 92,
   "mb": 1.6,
   "lab": "apoio-terminal",
   "zip": "apoio-terminal.zip",
-  "href": "pdf/01-terminal.pdf"
+  "href": "https://github.com/JQCJr/serie-como-funciona/releases/download/pdfs-2026-12-17/01.-.Terminal.no.Mac.pdf"
  },
  {
   "num": 2,
   "titulo": "Python do zero",
   "arquivo": "v02.html",
-  "pdf": "02-pyzero.pdf",
+  "pdf": "02.-.Python.do.zero.pdf",
   "bloco": "A",
   "paginas": 96,
   "mb": 1.5,
   "lab": "apoio-python-zero",
   "zip": "apoio-python-zero.zip",
-  "href": "pdf/02-pyzero.pdf"
+  "href": "https://github.com/JQCJr/serie-como-funciona/releases/download/pdfs-2026-12-17/02.-.Python.do.zero.pdf"
  },
  {
   "num": 3,
   "titulo": "Python intermediário",
   "arquivo": "v03.html",
-  "pdf": "03-pyint.pdf",
+  "pdf": "03.-.Python.intermediario.pdf",
   "bloco": "A",
   "paginas": 108,
   "mb": 1.6,
   "lab": "apoio-python-intermediario",
   "zip": "apoio-python-intermediario.zip",
-  "href": "pdf/03-pyint.pdf"
+  "href": "https://github.com/JQCJr/serie-como-funciona/releases/download/pdfs-2026-12-17/03.-.Python.intermediario.pdf"
  },
  {
   "num": 4,
   "titulo": "Algoritmos e estruturas de dados",
   "arquivo": "v04.html",
-  "pdf": "04-algoritmos.pdf",
+  "pdf": "04.-.Algoritmos.e.estruturas.de.dados.pdf",
   "bloco": "A",
   "paginas": 101,
   "mb": 1.1,
   "lab": "apoio-algoritmos",
   "zip": "apoio-algoritmos.zip",
-  "href": "pdf/04-algoritmos.pdf"
+  "href": "https://github.com/JQCJr/serie-como-funciona/releases/download/pdfs-2026-12-17/04.-.Algoritmos.e.estruturas.de.dados.pdf"
  },
  {
   "num": 5,
   "titulo": "Git",
   "arquivo": "v05.html",
-  "pdf": "05-git.pdf",
+  "pdf": "05.-.Git.pdf",
   "bloco": "A",
   "paginas": 83,
   "mb": 1.4,
   "lab": "apoio-git",
   "zip": "apoio-git.zip",
-  "href": "pdf/05-git.pdf"
+  "href": "https://github.com/JQCJr/serie-como-funciona/releases/download/pdfs-2026-12-17/05.-.Git.pdf"
  },
  {
   "num": 6,
   "titulo": "Como funciona um computador?",
   "arquivo": "v06.html",
-  "pdf": "06-computador.pdf",
+  "pdf": "06.-.Como.funciona.um.computador.pdf",
   "bloco": "B",
   "paginas": 75,
   "mb": 1.5,
   "lab": "apoio-computador",
   "zip": "apoio-computador.zip",
-  "href": "pdf/06-computador.pdf"
+  "href": "https://github.com/JQCJr/serie-como-funciona/releases/download/pdfs-2026-12-17/06.-.Como.funciona.um.computador.pdf"
  },
  {
   "num": 7,
   "titulo": "Eletrônica básica para IA",
   "arquivo": "v07.html",
-  "pdf": "07-eletronica.pdf",
+  "pdf": "07.-.Eletronica.basica.para.IA.pdf",
   "bloco": "B",
   "paginas": 91,
   "mb": 1.4,
   "lab": "apoio-eletronica",
   "zip": "apoio-eletronica.zip",
-  "href": "pdf/07-eletronica.pdf"
+  "href": "https://github.com/JQCJr/serie-como-funciona/releases/download/pdfs-2026-12-17/07.-.Eletronica.basica.para.IA.pdf"
  },
  {
   "num": 8,
   "titulo": "Como funcionam a CPU e a GPU?",
   "arquivo": "v08.html",
-  "pdf": "08-cpugpu.pdf",
+  "pdf": "08.-.Como.funcionam.a.CPU.e.a.GPU.pdf",
   "bloco": "B",
   "paginas": 99,
   "mb": 2.1,
   "lab": "apoio-cpu-gpu",
   "zip": "apoio-cpu-gpu.zip",
-  "href": "pdf/08-cpugpu.pdf"
+  "href": "https://github.com/JQCJr/serie-como-funciona/releases/download/pdfs-2026-12-17/08.-.Como.funcionam.a.CPU.e.a.GPU.pdf"
  },
  {
   "num": 9,
   "titulo": "Como funciona a memória de um computador?",
   "arquivo": "v09.html",
-  "pdf": "09-memoria.pdf",
+  "pdf": "09.-.Como.funciona.a.memoria.de.um.computador.pdf",
   "bloco": "B",
   "paginas": 96,
   "mb": 1.5,
   "lab": "apoio-memoria",
   "zip": "apoio-memoria.zip",
-  "href": "pdf/09-memoria.pdf"
+  "href": "https://github.com/JQCJr/serie-como-funciona/releases/download/pdfs-2026-12-17/09.-.Como.funciona.a.memoria.de.um.computador.pdf"
  },
  {
   "num": 10,
   "titulo": "Do silício ao rack",
   "arquivo": "v10.html",
-  "pdf": "10-silicio.pdf",
+  "pdf": "10.-.Do.silicio.ao.rack.pdf",
   "bloco": "B",
   "paginas": 125,
   "mb": 1.9,
   "lab": "apoio-silicio",
   "zip": "apoio-silicio.zip",
-  "href": "pdf/10-silicio.pdf"
+  "href": "https://github.com/JQCJr/serie-como-funciona/releases/download/pdfs-2026-12-17/10.-.Do.silicio.ao.rack.pdf"
  },
  {
   "num": 11,
   "titulo": "HTML do zero",
   "arquivo": "v11.html",
-  "pdf": "11-html.pdf",
+  "pdf": "11.-.HTML.do.zero.pdf",
   "bloco": "C",
   "paginas": 92,
   "mb": 2.2,
   "lab": "apoio-html",
   "zip": "apoio-html.zip",
-  "href": "pdf/11-html.pdf"
+  "href": "https://github.com/JQCJr/serie-como-funciona/releases/download/pdfs-2026-12-17/11.-.HTML.do.zero.pdf"
  },
  {
   "num": 12,
   "titulo": "Redes, HTTP e APIs",
   "arquivo": "v12.html",
-  "pdf": "12-redes.pdf",
+  "pdf": "12.-.Redes.HTTP.e.APIs.pdf",
   "bloco": "C",
   "paginas": 79,
   "mb": 1.4,
   "lab": "apoio-redes",
   "zip": "apoio-redes.zip",
-  "href": "pdf/12-redes.pdf"
+  "href": "https://github.com/JQCJr/serie-como-funciona/releases/download/pdfs-2026-12-17/12.-.Redes.HTTP.e.APIs.pdf"
  },
  {
   "num": 13,
   "titulo": "Bancos de dados e SQL",
   "arquivo": "v13.html",
-  "pdf": "13-bancos.pdf",
+  "pdf": "13.-.Bancos.de.dados.e.SQL.pdf",
   "bloco": "C",
   "paginas": 66,
   "mb": 1.1,
   "lab": "apoio-bancos",
   "zip": "apoio-bancos.zip",
-  "href": "pdf/13-bancos.pdf"
+  "href": "https://github.com/JQCJr/serie-como-funciona/releases/download/pdfs-2026-12-17/13.-.Bancos.de.dados.e.SQL.pdf"
  },
  {
   "num": 14,
   "titulo": "Como funciona a cibersegurança?",
   "arquivo": "v14.html",
-  "pdf": "14-seguranca.pdf",
+  "pdf": "14.-.Como.funciona.a.ciberseguranca.pdf",
   "bloco": "C",
   "paginas": 91,
   "mb": 1.6,
   "lab": "apoio-seguranca",
   "zip": "apoio-seguranca.zip",
-  "href": "pdf/14-seguranca.pdf"
+  "href": "https://github.com/JQCJr/serie-como-funciona/releases/download/pdfs-2026-12-17/14.-.Como.funciona.a.ciberseguranca.pdf"
  },
  {
   "num": 15,
   "titulo": "Cálculo para machine learning",
   "arquivo": "v15.html",
-  "pdf": "15-calculo.pdf",
+  "pdf": "15.-.Calculo.para.machine.learning.pdf",
   "bloco": "D",
   "paginas": 155,
   "mb": 2.2,
   "lab": "apoio-calculo",
   "zip": "apoio-calculo.zip",
-  "href": "pdf/15-calculo.pdf"
+  "href": "https://github.com/JQCJr/serie-como-funciona/releases/download/pdfs-2026-12-17/15.-.Calculo.para.machine.learning.pdf"
  },
  {
   "num": 16,
   "titulo": "Estatística para machine learning",
   "arquivo": "v16.html",
-  "pdf": "16-estatistica.pdf",
+  "pdf": "16.-.Estatistica.para.machine.learning.pdf",
   "bloco": "D",
   "paginas": 127,
   "mb": 2.0,
   "lab": "apoio-estatistica",
   "zip": "apoio-estatistica.zip",
-  "href": "pdf/16-estatistica.pdf"
+  "href": "https://github.com/JQCJr/serie-como-funciona/releases/download/pdfs-2026-12-17/16.-.Estatistica.para.machine.learning.pdf"
  },
  {
   "num": 17,
   "titulo": "Matrizes e vetores para machine learning",
   "arquivo": "v17.html",
-  "pdf": "17-matrizes.pdf",
+  "pdf": "17.-.Matrizes.e.vetores.para.machine.learning.pdf",
   "bloco": "D",
   "paginas": 154,
   "mb": 2.3,
   "lab": "apoio-matrizes",
   "zip": "apoio-matrizes.zip",
-  "href": "pdf/17-matrizes.pdf"
+  "href": "https://github.com/JQCJr/serie-como-funciona/releases/download/pdfs-2026-12-17/17.-.Matrizes.e.vetores.para.machine.learning.pdf"
  },
  {
   "num": 18,
   "titulo": "Dados para machine learning",
   "arquivo": "v18.html",
-  "pdf": "18-dados.pdf",
+  "pdf": "18.-.Dados.para.machine.learning.pdf",
   "bloco": "E",
   "paginas": 113,
   "mb": 1.8,
   "lab": "apoio-dados",
   "zip": "apoio-dados.zip",
-  "href": "pdf/18-dados.pdf"
+  "href": "https://github.com/JQCJr/serie-como-funciona/releases/download/pdfs-2026-12-17/18.-.Dados.para.machine.learning.pdf"
  },
  {
   "num": 19,
   "titulo": "Machine learning clássico",
   "arquivo": "v19.html",
-  "pdf": "19-mlclassico.pdf",
+  "pdf": "19.-.Machine.learning.classico.pdf",
   "bloco": "E",
   "paginas": 121,
   "mb": 2.1,
   "lab": "apoio-ml",
   "zip": "apoio-ml.zip",
-  "href": "pdf/19-mlclassico.pdf"
+  "href": "https://github.com/JQCJr/serie-como-funciona/releases/download/pdfs-2026-12-17/19.-.Machine.learning.classico.pdf"
  },
  {
   "num": 20,
   "titulo": "Séries temporais e previsão",
   "arquivo": "v20.html",
-  "pdf": "20-series.pdf",
+  "pdf": "20.-.Series.temporais.e.previsao.pdf",
   "bloco": "E",
   "paginas": 88,
   "mb": 1.0,
   "lab": "apoio-series",
   "zip": "apoio-series.zip",
-  "href": "pdf/20-series.pdf"
+  "href": "https://github.com/JQCJr/serie-como-funciona/releases/download/pdfs-2026-12-17/20.-.Series.temporais.e.previsao.pdf"
  },
  {
   "num": 21,
   "titulo": "Como funciona um sistema de recomendação?",
   "arquivo": "v21.html",
-  "pdf": "21-recomendacao.pdf",
+  "pdf": "21.-.Como.funciona.um.sistema.de.recomendacao.pdf",
   "bloco": "E",
   "paginas": 55,
   "mb": 0.9,
   "lab": "apoio-recomendacao",
   "zip": "apoio-recomendacao.zip",
-  "href": "pdf/21-recomendacao.pdf"
+  "href": "https://github.com/JQCJr/serie-como-funciona/releases/download/pdfs-2026-12-17/21.-.Como.funciona.um.sistema.de.recomendacao.pdf"
  },
  {
   "num": 22,
   "titulo": "Como funciona uma rede neural?",
   "arquivo": "v22.html",
-  "pdf": "22-rede.pdf",
+  "pdf": "22.-.Como.funciona.uma.rede.neural.pdf",
   "bloco": "E",
   "paginas": 100,
   "mb": 2.0,
   "lab": "apoio-rede-neural",
   "zip": "apoio-rede-neural.zip",
-  "href": "pdf/22-rede.pdf"
+  "href": "https://github.com/JQCJr/serie-como-funciona/releases/download/pdfs-2026-12-17/22.-.Como.funciona.uma.rede.neural.pdf"
  },
  {
   "num": 23,
   "titulo": "Do laboratório ao framework: PyTorch e MPS",
   "arquivo": "v23.html",
-  "pdf": "23-pytorch.pdf",
+  "pdf": "23.-.Do.laboratorio.ao.framework.PyTorch.e.MPS.pdf",
   "bloco": "E",
   "paginas": 64,
   "mb": 1.0,
   "lab": "apoio-pytorch",
   "zip": "apoio-pytorch.zip",
-  "href": "pdf/23-pytorch.pdf"
+  "href": "https://github.com/JQCJr/serie-como-funciona/releases/download/pdfs-2026-12-17/23.-.Do.laboratorio.ao.framework.PyTorch.e.MPS.pdf"
  },
  {
   "num": 24,
   "titulo": "Redes para imagem e sequência",
   "arquivo": "v24.html",
-  "pdf": "24-convseq.pdf",
+  "pdf": "24.-.Redes.para.imagem.e.sequencia.pdf",
   "bloco": "E",
   "paginas": 77,
   "mb": 1.3,
   "lab": "apoio-imagem-sequencia",
   "zip": "apoio-imagem-sequencia.zip",
-  "href": "pdf/24-convseq.pdf"
+  "href": "https://github.com/JQCJr/serie-como-funciona/releases/download/pdfs-2026-12-17/24.-.Redes.para.imagem.e.sequencia.pdf"
  },
  {
   "num": 25,
   "titulo": "Como funciona o reinforcement learning?",
   "arquivo": "v25.html",
-  "pdf": "25-reforco.pdf",
+  "pdf": "25.-.Como.funciona.o.reinforcement.learning.pdf",
   "bloco": "E",
   "paginas": 69,
   "mb": 1.3,
   "lab": "apoio-reforco",
   "zip": "apoio-reforco.zip",
-  "href": "pdf/25-reforco.pdf"
+  "href": "https://github.com/JQCJr/serie-como-funciona/releases/download/pdfs-2026-12-17/25.-.Como.funciona.o.reinforcement.learning.pdf"
  },
  {
   "num": 26,
   "titulo": "Como funciona a geração de imagens?",
   "arquivo": "v26.html",
-  "pdf": "26-imagens.pdf",
+  "pdf": "26.-.Como.funciona.a.geracao.de.imagens.pdf",
   "bloco": "E",
   "paginas": 58,
   "mb": 2.3,
   "lab": "apoio-geracao",
   "zip": "apoio-geracao.zip",
-  "href": "pdf/26-imagens.pdf"
+  "href": "https://github.com/JQCJr/serie-como-funciona/releases/download/pdfs-2026-12-17/26.-.Como.funciona.a.geracao.de.imagens.pdf"
  },
  {
   "num": 27,
   "titulo": "Como funciona um LLM?",
   "arquivo": "v27.html",
-  "pdf": "27-llm.pdf",
+  "pdf": "27.-.Como.funciona.um.LLM.pdf",
   "bloco": "F",
   "paginas": 118,
   "mb": 2.9,
   "lab": "apoio-llm",
   "zip": "apoio-llm.zip",
-  "href": "pdf/27-llm.pdf"
+  "href": "https://github.com/JQCJr/serie-como-funciona/releases/download/pdfs-2026-12-17/27.-.Como.funciona.um.LLM.pdf"
  },
  {
   "num": 28,
   "titulo": "Um modelo de linguagem do zero",
   "arquivo": "v28.html",
-  "pdf": "28-llmzero.pdf",
+  "pdf": "28.-.Um.modelo.de.linguagem.do.zero.pdf",
   "bloco": "F",
   "paginas": 70,
   "mb": 1.0,
   "lab": "apoio-gpt",
   "zip": "apoio-gpt.zip",
-  "href": "pdf/28-llmzero.pdf"
+  "href": "https://github.com/JQCJr/serie-como-funciona/releases/download/pdfs-2026-12-17/28.-.Um.modelo.de.linguagem.do.zero.pdf"
  },
  {
   "num": 29,
   "titulo": "Embeddings e recuperação",
   "arquivo": "v29.html",
-  "pdf": "29-rag.pdf",
+  "pdf": "29.-.Embeddings.e.recuperacao.pdf",
   "bloco": "F",
   "paginas": 90,
   "mb": 1.4,
   "lab": "apoio-busca",
   "zip": "apoio-busca.zip",
-  "href": "pdf/29-rag.pdf"
+  "href": "https://github.com/JQCJr/serie-como-funciona/releases/download/pdfs-2026-12-17/29.-.Embeddings.e.recuperacao.pdf"
  },
  {
   "num": 30,
   "titulo": "Do laboratório ao framework: Hugging Face",
   "arquivo": "v30.html",
-  "pdf": "30-huggingface.pdf",
+  "pdf": "30.-.Do.laboratorio.ao.framework.Hugging.Face.pdf",
   "bloco": "F",
   "paginas": 62,
   "mb": 1.0,
   "lab": "apoio-huggingface",
   "zip": "apoio-huggingface.zip",
-  "href": "pdf/30-huggingface.pdf"
+  "href": "https://github.com/JQCJr/serie-como-funciona/releases/download/pdfs-2026-12-17/30.-.Do.laboratorio.ao.framework.Hugging.Face.pdf"
  },
  {
   "num": 31,
   "titulo": "Modelos de linguagem no seu Mac",
   "arquivo": "v31.html",
-  "pdf": "31-locais.pdf",
+  "pdf": "31.-.Modelos.de.linguagem.no.seu.Mac.pdf",
   "bloco": "F",
   "paginas": 43,
   "mb": 0.7,
   "lab": "apoio-modelos-locais",
   "zip": "apoio-modelos-locais.zip",
-  "href": "pdf/31-locais.pdf"
+  "href": "https://github.com/JQCJr/serie-como-funciona/releases/download/pdfs-2026-12-17/31.-.Modelos.de.linguagem.no.seu.Mac.pdf"
  },
  {
   "num": 32,
   "titulo": "Percepção aplicada: imagem e som",
   "arquivo": "v32.html",
-  "pdf": "32-percepcao.pdf",
+  "pdf": "32.-.Percepcao.aplicada.pdf",
   "bloco": "F",
   "paginas": 54,
   "mb": 4.1,
   "lab": "apoio-percepcao",
   "zip": "apoio-percepcao.zip",
-  "href": "pdf/32-percepcao.pdf"
+  "href": "https://github.com/JQCJr/serie-como-funciona/releases/download/pdfs-2026-12-17/32.-.Percepcao.aplicada.pdf"
  },
  {
   "num": 33,
   "titulo": "Aplicações com modelos de linguagem",
   "arquivo": "v33.html",
-  "pdf": "33-aplicacoes.pdf",
+  "pdf": "33.-.Aplicacoes.com.modelos.de.linguagem.pdf",
   "bloco": "F",
   "paginas": 60,
   "mb": 0.8,
   "lab": "apoio-aplicacoes",
   "zip": "apoio-aplicacoes.zip",
-  "href": "pdf/33-aplicacoes.pdf"
+  "href": "https://github.com/JQCJr/serie-como-funciona/releases/download/pdfs-2026-12-17/33.-.Aplicacoes.com.modelos.de.linguagem.pdf"
  },
  {
   "num": 34,
   "titulo": "Agentes de IA na prática",
   "arquivo": "v34.html",
-  "pdf": "34-agentes.pdf",
+  "pdf": "34.-.Agentes.de.IA.na.pratica.pdf",
   "bloco": "F",
   "paginas": 126,
   "mb": 1.9,
   "lab": "apoio-agentes",
   "zip": "apoio-agentes.zip",
-  "href": "pdf/34-agentes.pdf"
+  "href": "https://github.com/JQCJr/serie-como-funciona/releases/download/pdfs-2026-12-17/34.-.Agentes.de.IA.na.pratica.pdf"
  },
  {
   "num": 35,
   "titulo": "Segurança de sistemas de IA",
   "arquivo": "v35.html",
-  "pdf": "35-segia.pdf",
+  "pdf": "35.-.Seguranca.de.sistemas.de.IA.pdf",
   "bloco": "F",
   "paginas": 80,
   "mb": 1.5,
   "lab": "apoio-seguranca-ia",
   "zip": "apoio-seguranca-ia.zip",
-  "href": "pdf/35-segia.pdf"
+  "href": "https://github.com/JQCJr/serie-como-funciona/releases/download/pdfs-2026-12-17/35.-.Seguranca.de.sistemas.de.IA.pdf"
  },
  {
   "num": 36,
   "titulo": "Modelos em produção",
   "arquivo": "v36.html",
-  "pdf": "36-producao.pdf",
+  "pdf": "36.-.Modelos.em.producao.pdf",
   "bloco": "F",
   "paginas": 86,
   "mb": 1.2,
   "lab": "apoio-producao",
   "zip": "apoio-producao.zip",
-  "href": "pdf/36-producao.pdf"
+  "href": "https://github.com/JQCJr/serie-como-funciona/releases/download/pdfs-2026-12-17/36.-.Modelos.em.producao.pdf"
  },
  {
   "num": 37,
   "titulo": "Governança de sistemas de IA em operação",
   "arquivo": "v37.html",
-  "pdf": "37-governanca.pdf",
+  "pdf": "37.-.Governanca.de.sistemas.de.IA.pdf",
   "bloco": "F",
   "paginas": 87,
   "mb": 1.1,
   "lab": "apoio-governanca",
   "zip": "apoio-governanca.zip",
-  "href": "pdf/37-governanca.pdf"
+  "href": "https://github.com/JQCJr/serie-como-funciona/releases/download/pdfs-2026-12-17/37.-.Governanca.de.sistemas.de.IA.pdf"
  },
  {
   "num": 38,
   "titulo": "Projeto integrador: a feira de ponta a ponta",
   "arquivo": "v38.html",
-  "pdf": "38-integrador.pdf",
+  "pdf": "38.-.Projeto.integrador.pdf",
   "bloco": "F",
   "paginas": 52,
   "mb": 0.7,
   "lab": "apoio-integrador",
   "zip": "apoio-integrador.zip",
-  "href": "pdf/38-integrador.pdf"
+  "href": "https://github.com/JQCJr/serie-como-funciona/releases/download/pdfs-2026-12-17/38.-.Projeto.integrador.pdf"
  },
  {
   "num": 39,
   "titulo": "Como funciona um computador quântico?",
   "arquivo": "v39.html",
-  "pdf": "39-quantica.pdf",
+  "pdf": "39.-.Como.funciona.um.computador.quantico.pdf",
   "bloco": "G",
   "paginas": 77,
   "mb": 1.4,
   "lab": "apoio-quantica",
   "zip": "apoio-quantica.zip",
-  "href": "pdf/39-quantica.pdf"
+  "href": "https://github.com/JQCJr/serie-como-funciona/releases/download/pdfs-2026-12-17/39.-.Como.funciona.um.computador.quantico.pdf"
  }
 ]
