@@ -15,7 +15,10 @@ Os comandos, na ordem do volume
   python3 feira.py june, stock e channel            páginas 37 a 39
   python3 causal.py yoy, before, model e placebo    páginas 42 a 44
   python3 causal.py control, did, truth e seeds     páginas 45 a 47
-  python3 conferir.py                               página 49
+  python3 conferir.py                               página 53
 
 Fora da conferência, com internet
   python3 extras/m4.py m4 --baixar                  página 17
+
+Fora da conferência, com statsmodels e scikit-learn
+  python3 extras/com_statsmodels.py same e fit      páginas 49 a 51

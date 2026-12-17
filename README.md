@@ -86,13 +86,13 @@ O que cada laboratório pede está na última coluna da tabela abaixo. A maior p
 |---|---|---|---|---|
 | 18 | Dados para machine learning | [`volumes/apoio-dados`](volumes/apoio-dados) | `python3 conferir.py 18` · comandos | Python 3. Os extras, pandas, scikit-learn e matplotlib |
 | 19 | Machine learning clássico | [`volumes/apoio-ml`](volumes/apoio-ml) | `python3 conferir.py 19` · comandos | Python 3. Os programas extras, scikit-learn |
-| 20 | Séries temporais e previsão | [`volumes/apoio-series`](volumes/apoio-series) | `python3 conferir.py 20` · comandos | Python 3 |
-| 21 | Como funciona um sistema de recomendação? | [`volumes/apoio-recomendacao`](volumes/apoio-recomendacao) | `python3 conferir.py 21` · comandos | Python 3. O extra, NumPy e SciPy |
-| 22 | Como funciona uma rede neural? | [`volumes/apoio-rede-neural`](volumes/apoio-rede-neural) | `python3 conferir.py 22` · comandos | Python 3. O programa extra, torch |
+| 20 | Séries temporais e previsão | [`volumes/apoio-series`](volumes/apoio-series) | `python3 conferir.py 20` · comandos | Python 3. A parte IX, statsmodels e scikit-learn |
+| 21 | Como funciona um sistema de recomendação? | [`volumes/apoio-recomendacao`](volumes/apoio-recomendacao) | `python3 conferir.py 21` · comandos | Python 3. Os extras, NumPy e SciPy; torch |
+| 22 | Como funciona uma rede neural? | [`volumes/apoio-rede-neural`](volumes/apoio-rede-neural) | `python3 conferir.py 22` · comandos | Python 3. Os programas extras, torch |
 | 23 | Do laboratório ao framework: PyTorch e MPS | [`volumes/apoio-pytorch`](volumes/apoio-pytorch) | `python3 conferir.py 23` · comandos | Python 3 e torch. A parte V, um Mac com chip da Apple |
 | 24 | Redes para imagem e sequência | [`volumes/apoio-imagem-sequencia`](volumes/apoio-imagem-sequencia) | `python3 conferir.py 24` · comandos | Python 3. A parte IX, torch |
-| 25 | Como funciona o reinforcement learning? | [`volumes/apoio-reforco`](volumes/apoio-reforco) | `python3 conferir.py 25` · comandos | Python 3 |
-| 26 | Como funciona a geração de imagens? | [`volumes/apoio-geracao`](volumes/apoio-geracao) | `python3 conferir.py 26` · comandos | Python 3. O extra, torch e diffusers |
+| 25 | Como funciona o reinforcement learning? | [`volumes/apoio-reforco`](volumes/apoio-reforco) | `python3 conferir.py 25` · comandos | Python 3. O extra, torch |
+| 26 | Como funciona a geração de imagens? | [`volumes/apoio-geracao`](volumes/apoio-geracao) | `python3 conferir.py 26` · comandos | Python 3. Os extras, torch; um deles, também diffusers |
 
 ### Bloco F · Linguagem, agentes e segurança
 

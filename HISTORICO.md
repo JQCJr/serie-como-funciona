@@ -106,6 +106,8 @@ Quando um volume entra no meio da série, os números dos seguintes mudam, mas a
 - Volume 34: um servidor MCP de 114 linhas, na revisão 2026-07-28 do protocolo, e o cliente que o testa, com duas páginas novas; uma página sobre três placares públicos de agentes, SWE-bench, τ-bench e OSWorld.
 - Volume 32: página nova, Perguntar a um modelo que vê, com o fm --image medido num Mac na foto do escritório.
 - Volume 31: o fm medido num M5 Max, 0,65 s.
+- Volumes 20, 21, 22, 25 e 26: o modelo do volume refeito com a ferramenta dos projetos (statsmodels, scikit-learn e PyTorch), primeiro com a mesma conta e os mesmos números, depois em lotes, com o que muda medido. Volume 0: a página Do zero à ferramenta, com os oito pares.
+- Guia Comece aqui: a parte Medir o caminho e o progresso.py, com um teste de dez questões por bloco, antes e depois, uma tarefa sem consulta corrigida pelo programa e o registro local do que foi lido. Volume 0: as páginas Medir o caminho e Leitores-piloto.
 
 ### 16 de dezembro de 2026
 

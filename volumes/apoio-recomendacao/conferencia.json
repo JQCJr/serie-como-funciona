@@ -466,6 +466,88 @@
    ]
   },
   {
+   "pagina": "to1",
+   "cmd": "python3 extras/bpr_torch.py same",
+   "novo": false,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": "1-9",
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "época | recall@10 na validação | NDCG@10 na validação",
+    "1 | 0.112 | 0.047",
+    "5 | 0.207 | 0.105",
+    "10 | 0.349 | 0.205",
+    "20 | 0.431 | 0.246",
+    "30 | 0.431 | 0.242",
+    "modelo | recall@10 | NDCG@10 | cobertura do catálogo",
+    "BPR no torch, teste | 0.478 | 0.257 | 102 de 120",
+    "maior diferença entre os vetores dos títulos e os de bpr.py: 1.1e-15"
+   ],
+   "requer": [
+    "torch"
+   ]
+  },
+  {
+   "pagina": "to2",
+   "cmd": "python3 extras/bpr_torch.py batch",
+   "novo": false,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": "1-9",
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "dispositivo: cpu | lotes de 256 | Adam, taxa 0.01 | float32",
+    "época | recall@10 na validação | NDCG@10 na validação",
+    "1 | 0.056 | 0.025",
+    "5 | 0.237 | 0.111",
+    "10 | 0.401 | 0.211",
+    "20 | 0.427 | 0.247",
+    "30 | 0.444 | 0.253",
+    "modelo | recall@10 | NDCG@10 | cobertura do catálogo",
+    "BPR em lotes, teste | 0.414 | 0.212 | 102 de 120"
+   ],
+   "requer": [
+    "torch"
+   ]
+  },
+  {
+   "pagina": "to3",
+   "cmd": "python3 extras/bpr_torch.py seeds",
+   "novo": false,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "recall@10 no teste, 232 clientes",
+    "semente | bpr.py, compra a compra | torch, em lotes",
+    "1 | 0.453 | 0.461",
+    "2 | 0.466 | 0.427",
+    "3 | 0.500 | 0.435",
+    "4 | 0.461 | 0.457",
+    "5 | 0.478 | 0.414"
+   ],
+   "requer": [
+    "torch"
+   ]
+  },
+  {
    "pagina": "l01",
    "cmd": "python3 conferir.py",
    "novo": false,

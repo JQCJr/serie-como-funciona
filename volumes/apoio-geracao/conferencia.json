@@ -417,6 +417,59 @@
    ]
   },
   {
+   "pagina": "dto1",
+   "cmd": "python3 extras/difusao_torch.py same",
+   "novo": false,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": "1-4",
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "60000 iterações | semente 7 | um ponto por passo, no torch",
+    "600 pontos gerados, sem pedir grupo",
+    "plausíveis 77.3% | esquerda 27% direita 21% cima 29% | grupos cobertos 3 de 3",
+    "maior diferença entre os weights e os de difusao.py: 7.5e-15"
+   ],
+   "requer": [
+    "torch"
+   ]
+  },
+  {
+   "pagina": "dto2",
+   "cmd": "python3 extras/difusao_torch.py batch",
+   "novo": false,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": "1-11",
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "dispositivo: cpu | 3000 passos de 256 pontos | Adam, taxa 0.003 | 64 unidades, tanh | float32",
+    "semente | plausíveis | fração em cada grupo | grupos cobertos",
+    "0 | 73.5% | 22% 25% 27% | 3 de 3",
+    "1 | 72.5% | 25% 24% 24% | 3 de 3",
+    "2 | 75.5% | 25% 27% 24% | 3 de 3",
+    "3 | 73.0% | 25% 25% 23% | 3 de 3",
+    "4 | 78.2% | 24% 26% 28% | 3 de 3",
+    "5 | 74.8% | 26% 24% 25% | 3 de 3",
+    "6 | 75.5% | 26% 26% 24% | 3 de 3",
+    "7 | 75.8% | 24% 26% 25% | 3 de 3",
+    "sementes que cobriram 3, 2, 1 e 0 grupos | 8 0 0 0"
+   ],
+   "requer": [
+    "torch"
+   ]
+  },
+  {
    "pagina": "dmac",
    "cmd": "python3 extras/difusao_pronta.py --device cpu",
    "novo": false,

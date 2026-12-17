@@ -35,15 +35,21 @@ Difusão
    python3 difusao.py seeds --hidden 7           33
    python3 gan.py seeds --hidden 64              33
 
+A difusão no PyTorch (python3 -m pip install torch)
+   python3 extras/difusao_torch.py same             36
+   python3 extras/difusao_torch.py batch            37
+   python3 extras/difusao_pronta.py                 38
+                     pede também: python3 -m pip install diffusers
+
 O pedido como condição
-   python3 difusao.py guide                          39
+   python3 difusao.py guide                          41
 
 Prática
-   python3 conferir.py                               47
-   python3 gan.py draw --seed 4               48
-   python3 difusao.py generate --iterations 10000        48
-   python3 gan.py seeds --groups 2                49
-   python3 difusao.py exaggerate                       49
+   python3 conferir.py                               49
+   python3 gan.py draw --seed 4               50
+   python3 difusao.py generate --iterations 10000        50
+   python3 gan.py seeds --groups 2                51
+   python3 difusao.py exaggerate                       51
 
 Quanto tempo leva
 Os comandos de difusao.py treinam a rede a cada execução: cerca de

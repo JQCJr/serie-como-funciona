@@ -5,6 +5,7 @@ Série Como funciona, volume 25
 O que é
 Um mundo em grade, um caça-níqueis e os agentes do volume. Tudo roda
 em um computador comum, em poucos segundos, sem rede e sem instalar nada.
+Só o programa da pasta extras pede o PyTorch.
 
 Para começar
 1. Extraia o ZIP e abra o Terminal na pasta apoio-reforco.
@@ -37,22 +38,27 @@ Política direta
    python3 politica.py compare                              39
 
 Reforço e modelos de linguagem
-   python3 preferencia.py compare                           48
-   python3 preferencia.py reward                            49
-   python3 preferencia.py policy                            50
-   python3 preferencia.py policy --seed 8                   50
-   python3 preferencia.py reward --bias 0.8                 51
-   python3 preferencia.py policy --bias 0.8                 51
+   python3 preferencia.py compare                           51
+   python3 preferencia.py reward                            52
+   python3 preferencia.py policy                            53
+   python3 preferencia.py policy --seed 8                   53
+   python3 preferencia.py reward --bias 0.8                 54
+   python3 preferencia.py policy --bias 0.8                 54
+
+A rede no lugar da tabela, com o PyTorch (python3 -m pip install torch)
+   python3 extras/q_torch.py same                           46
+   python3 extras/q_torch.py dqn                            47
+   python3 extras/q_torch.py seeds                          48
 
 Quando a recompensa engana
-   python3 recompensa.py right                              54
-   python3 recompensa.py skewed                             54
-   python3 recompensa.py fix                                56
+   python3 recompensa.py right                              57
+   python3 recompensa.py skewed                             57
+   python3 recompensa.py fix                                59
 
 Prática
-   python3 conferir.py                                      59
-   python3 corredor.py --cells 5                            60
-   python3 qlearning.py learn --epsilon 0 --episodes 100    60
+   python3 conferir.py                                      62
+   python3 corredor.py --cells 5                            63
+   python3 qlearning.py learn --epsilon 0 --episodes 100    63
 
 Convenções
 O estado é um par (linha, coluna), com (0, 0) no canto de cima à

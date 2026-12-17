@@ -16,9 +16,11 @@ O que é
    efeito.py      Parte VIII. Quanto das compras da lista teria acontecido sem a lista.
    conferir.py    Roda os 21 comandos e compara com a pasta esperado.
    extras/goodbooks.py  Parte III. Os vizinhos num acervo real, o goodbooks-10k.
+   extras/bpr_torch.py  Parte IX. O BPR no PyTorch, compra a compra e em lotes.
 
 Antes de começar
-   Python 3. O programa da pasta extras pede NumPy e SciPy: python3 -m pip install numpy scipy.
+   Python 3. O goodbooks.py pede NumPy e SciPy: python3 -m pip install numpy scipy.
+   O bpr_torch.py pede o PyTorch: python3 -m pip install torch.
 
 Comandos, um por vez. O número à direita é a página do volume.
    python3 gerar.py                                     8
@@ -44,6 +46,9 @@ Comandos, um por vez. O número à direita é a página do volume.
    python3 texto.py cold                                38
    python3 ciclo.py                                     41
    python3 efeito.py                                    43
-   python3 conferir.py                                  45
+   python3 extras/bpr_torch.py same                     45
+   python3 extras/bpr_torch.py batch                    46
+   python3 extras/bpr_torch.py seeds                    47
+   python3 conferir.py                                  49
 
 Para conferir tudo de uma vez: python3 conferir.py

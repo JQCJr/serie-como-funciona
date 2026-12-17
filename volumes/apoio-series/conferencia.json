@@ -705,6 +705,55 @@
    ]
   },
   {
+   "pagina": "sm1",
+   "cmd": "python3 extras/com_statsmodels.py same",
+   "novo": false,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "teste: de 07/09/2026 ao fim da série, semana a semana",
+    "modelo                   |   MAE |  RMSE |   MAPE | MASE |   viés",
+    "holt-winters, volume     |  29.9 |  63.6 |  14.4% | 0.86 |   -3.5",
+    "holt-winters, statsm.    |  29.9 |  63.7 |  14.4% | 0.86 |   -3.6",
+    "regressão 365, volume    |  20.2 |  25.3 |  10.1% | 0.58 |   -1.5",
+    "regressão 365, sklearn   |  20.2 |  25.3 |  10.1% | 0.58 |   -1.5",
+    "primeira semana, holt-winters, volume  :  178.4  184.3  199.9  200.7  241.8  283.5  161.5",
+    "primeira semana, holt-winters, statsm. :  178.6  184.6  200.2  200.8  241.8  282.9  160.2"
+   ],
+   "requer": [
+    "statsmodels"
+   ]
+  },
+  {
+   "pagina": "sm2",
+   "cmd": "python3 extras/com_statsmodels.py fit",
+   "novo": false,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": "1-3",
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "modelo                   |   MAE |  RMSE |   MAPE | MASE |   viés",
+    "holt-winters, statsm.    |  34.3 |  64.9 |  16.4% | 0.98 |   -6.2",
+    "parâmetros na última semana: alfa 0.508, beta 0.000, gama 0.000"
+   ],
+   "requer": [
+    "statsmodels"
+   ]
+  },
+  {
    "pagina": "l01",
    "cmd": "python3 conferir.py",
    "novo": false,
