@@ -163,7 +163,10 @@ if (( LLAMACPP )); then
       python3 ~/llama.cpp/convert_hf_to_gguf.py "$SNAP" --outtype f16 --outfile qwen-f16.gguf --model-name Qwen2.5-0.5B-Instruct 2>&1 | tail -1
       for q in Q8_0 Q4_K_M Q2_K; do $B/llama-quantize qwen-f16.gguf qwen-$q.gguf $q > q_$q.log 2>&1; done
       $B/llama-bench -m qwen-f16.gguf,qwen-Q8_0.gguf,qwen-Q4_K_M.gguf,qwen-Q2_K.gguf -p 128 -n 32 -r 3 2>/dev/null
-      cat $BASE/*-apoio-huggingface/acervo/*.txt 2>/dev/null | head -c 6504 > texto.txt
+      # o texto da montagem: os cinco arquivos do acervo, nesta ordem, até 6.504 bytes
+      for a in avisos catalogo perguntas_frequentes regulamento regulamento_2025; do
+        cat $BASE/*-apoio-huggingface/acervo/$a.txt
+      done | head -c 6504 > texto.txt
       for q in f16 Q8_0 Q4_K_M Q2_K; do printf "%-7s " $q; $B/llama-perplexity -m qwen-$q.gguf -f texto.txt -c 256 2>&1 | grep -o "Final estimate.*"; done
       passo "llama.cpp · llama-server -hf"
       $B/llama-server -hf Qwen/Qwen2.5-7B-Instruct-GGUF:Q4_K_M -c 8192 --port 8080 > /tmp/llama-server-hf.log 2>&1 &
