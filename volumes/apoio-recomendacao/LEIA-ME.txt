@@ -1,0 +1,46 @@
+COMO FUNCIONA UM SISTEMA DE RECOMENDAÇÃO? — LABORATÓRIO
+Série Como funciona, volume 21
+
+O que é
+   gerar.py       Gera o catálogo de 120 títulos, as compras e as notas de 300 clientes, e o arquivo escondido.
+   comum.py       Leitura, a divisão no tempo e as medidas: recall, NDCG e cobertura.
+   explorar.py    Parte II. A matriz, a cauda longa e a divisão.
+   popular.py     Parte II. O sorteio e os mais vendidos.
+   vizinhos.py    Parte III. Semelhança entre títulos e a lista por vizinhos.
+   notas.py       Parte IV. Média, vieses e fatoração para prever notas.
+   bpr.py         Parte V. Fatoração treinada com pares de comprado e não comprado.
+   frio.py        Parte VI. Clientes com pouca história e títulos sem compra.
+   sinopses.py    Parte VII. Uma sinopse curta por título, a partir do gênero, sem as compras.
+   texto.py       Parte VII. Cada título como vetor de palavras, e cada cliente como a soma do que comprou.
+   ciclo.py       Parte VIII. Dez rodadas de recomendação e compra.
+   efeito.py      Parte VIII. Quanto das compras da lista teria acontecido sem a lista.
+   conferir.py    Roda os 21 comandos e compara com a pasta esperado.
+
+Antes de começar
+   Python 3. O programa da pasta extras pede NumPy e SciPy: python3 -m pip install numpy scipy.
+
+Comandos, um por vez. O número à direita é a página do volume.
+   python3 gerar.py                                     8
+   python3 explorar.py matrix                           10
+   python3 explorar.py tail                             11
+   python3 explorar.py split                            12
+   python3 popular.py                                   14
+   python3 vizinhos.py similar T021                     16
+   python3 vizinhos.py similar T064                     17
+   python3 vizinhos.py eval                             18
+   python3 notas.py baseline                            21
+   python3 notas.py factor                              24
+   python3 notas.py factor --k 1                        25
+   python3 bpr.py train                                 28
+   python3 bpr.py neighbors T064                        30
+   python3 frio.py clients                              32
+   python3 frio.py titles                               33
+   python3 sinopses.py                                  35
+   python3 texto.py show                                36
+   python3 texto.py eval                                37
+   python3 texto.py cold                                38
+   python3 ciclo.py                                     41
+   python3 efeito.py                                    43
+   python3 conferir.py                                  45
+
+Para conferir tudo de uma vez: python3 conferir.py

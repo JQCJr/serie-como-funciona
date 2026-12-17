@@ -1,6 +1,6 @@
 """Solução do problema aberto do bloco E: uma rede em PyTorch contra a árvore do volume 19.
 Usa os dados e o preparo do apoio-ml (volume 19) e o PyTorch do volume 23, só na CPU.
-Uso: python3 mlp.py   (procura ../../volumes/19-apoio-ml; ou python3 mlp.py CAMINHO-DO-APOIO-ML)"""
+Uso: python3 mlp.py   (procura ../../volumes/apoio-ml; ou python3 mlp.py CAMINHO-DO-APOIO-ML)"""
 import sys
 from pathlib import Path
 from statistics import mean, pstdev
@@ -8,7 +8,7 @@ from statistics import mean, pstdev
 import torch
 from torch import nn
 
-APOIO = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parents[2] / 'volumes' / '19-apoio-ml'
+APOIO = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parents[2] / 'volumes' / 'apoio-ml'
 sys.path.insert(0, str(APOIO))
 from base import dividir, ler, mae, montar  # noqa: E402
 from arvore import crescer, prever  # noqa: E402

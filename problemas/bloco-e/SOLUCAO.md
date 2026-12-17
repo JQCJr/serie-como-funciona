@@ -1,6 +1,6 @@
 # Bloco E · Uma rede contra a árvore
 
-Solução comentada do problema aberto do volume 23. O script `mlp.py` usa os dados e o preparo de `volumes/19-apoio-ml` e o PyTorch do volume 23, só na CPU. Leva cerca de 15 segundos. A saída está em `saida.txt`.
+Solução comentada do problema aberto do volume 23. O script `mlp.py` usa os dados e o preparo de `volumes/apoio-ml` e o PyTorch do volume 23, só na CPU. Leva cerca de 15 segundos. A saída está em `saida.txt`.
 
 ```
 python3 mlp.py

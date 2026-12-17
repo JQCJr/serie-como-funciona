@@ -3,6 +3,8 @@
 Uso, na pasta do repositório:
     python3 conferir.py 18          um volume
     python3 conferir.py 18 -v       mostra as diferenças
+    python3 conferir.py apoio-dados o mesmo volume, pelo nome da pasta (o número muda
+                                    quando um volume entra no meio da série; a pasta, não)
     python3 conferir.py todos       os 39 volumes, um depois do outro
     python3 conferir.py todos --leves   só os que usam a biblioteca padrão (a conferência do GitHub Actions)
     python3 conferir.py lista       os volumes e o modo de conferência de cada um
@@ -31,8 +33,8 @@ def volumes():
     v = {}
     for p in sorted((RAIZ / "volumes").iterdir()):
         if (p / "conferencia.json").exists():
-            v[int(p.name[:2])] = p
-    return v
+            v[json.loads((p / "conferencia.json").read_text(encoding="utf-8"))["volume"]] = p
+    return dict(sorted(v.items()))
 
 
 def modo(dados):
@@ -240,7 +242,9 @@ def main():
         ruins = [n for n, p in v.items() if conferir(n, p, "-v" in sys.argv)]
         print("volumes com diferença:", " ".join(map(str, ruins)) if ruins else "nenhum")
         sys.exit(1 if ruins else 0)
-    n = int(sys.argv[1])
+    alvo = sys.argv[1]
+    nomes = {p.name: n for n, p in v.items()}
+    n = int(alvo) if alvo.isdigit() else nomes.get(alvo.rstrip("/").split("/")[-1], -1)
     if n not in v:
         sys.exit(f"O volume {n} não tem conferencia.json.")
     sys.exit(1 if conferir(n, v[n], "-v" in sys.argv) else 0)

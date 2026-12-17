@@ -26,6 +26,8 @@ O servidor, para outros programas usarem (Ctrl-C encerra):
    python3 servidor.py --port 8080
    python3 cliente.py ask "A feira abre no domingo?"
    python3 cliente.py load --requests 4     (quatro pedidos ao mesmo tempo)
+   python3 cliente.py long --base URL --model NOME   (o pedido de 536 tokens a
+                                            outro servidor, página 21)
 
 O cabeçalho de um arquivo GGUF, por exemplo um do Ollama:
    python3 gguf.py ~/.ollama/models/blobs/sha256-...     10

@@ -9,7 +9,7 @@ As ferramentas leem um catálogo fictício e um regulamento, e aplicam uma
 acima disso, 3.
 
 Para começar
-1. Extraia o ZIP e abra o Terminal na pasta laboratorio-agentes.
+1. Extraia o ZIP e abra o Terminal na pasta apoio-agentes.
    Nada precisa ser instalado. Nenhum comando abaixo usa a internet.
 2. Execute, um comando por vez:
    python3 agente.py 001

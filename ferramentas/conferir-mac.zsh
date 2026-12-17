@@ -14,9 +14,11 @@
 #   --llamacpp     compila o llama.cpp do código, com o cmake do pip e o HTTPS da
 #                  BoringSSL, mede o 7B do Ollama e o 0,5B em quatro tipos, e baixa o
 #                  Q4_K_M do Hugging Face com -hf (cerca de 4,7 GB). Pede --modelos antes.
+# Dentro do repositório, roda antes o conferir.py todos: os comandos de todas as
+# páginas, comparados com o que saiu na montagem.
 # O resultado vai para conferir-mac.log, ao lado da pasta dos volumes. Nenhum passo apaga
 # arquivos; os programas gravam dentro das pastas dos volumes, em ~/serie-venv,
-# ~/llama.cpp e ~/qwen05.
+# ~/serie-modelos, ~/llama.cpp e ~/qwen05.
 
 AQUI=${0:A:h}
 BASE=${AQUI:h}/volumes
@@ -48,7 +50,7 @@ echo "== memória: $(( $(sysctl -n hw.memsize) / 1073741824 )) GB | pasta: $BASE
 passo() { echo; echo "######## $1"; }
 em() {  # em PASTA comando: roda dentro da pasta do volume, sem parar o script se falhar
   local nome=$1; shift
-  local d=( $BASE/*-$nome(N) )
+  local d=( $BASE/$nome(N) $BASE/[0-9][0-9]-$nome(N) )
   if (( ${#d} == 0 )); then echo "pasta não encontrada: $nome"; return; fi
   ( cd $d[1] && echo "\$ $*" && eval "$@" ) || echo "FALHOU: $*"
 }
@@ -61,6 +63,11 @@ parar_ollama() { for m in $(ollama ps 2>/dev/null | awk 'NR>1 {print $1}'); do o
 python3 -m pip install -q --upgrade numpy pandas scikit-learn matplotlib torch transformers \
   sentence-transformers diffusers peft mlx "mlx-lm[train]" qiskit
 
+if [[ -f ${BASE:h}/conferir.py ]]; then
+  passo "todos os volumes · conferir.py todos"
+  ( cd ${BASE:h} && python3 conferir.py todos 2>&1 | grep -E "^(volume|volumes com|pulados)" )
+fi
+
 passo "Python do zero · oficinas";     em apoio-python-zero 'python3 oficinas/vendas_por_dia.py; python3 oficinas/eventos_repetidos.py'
 passo "memória · teto";                em apoio-memoria 'python3 lab_memoria.py ceiling --bandwidth 6; python3 lab_memoria.py ceiling --bandwidth 614'
 passo "redes · verificar";             em apoio-redes 'zsh verificar-guia.zsh | tail -3'
@@ -68,7 +75,7 @@ passo "bancos · verificar";            em apoio-bancos 'zsh verificar-guia.zsh 
 passo "cálculo · PyTorch";             em apoio-calculo 'python3 extras/com_pytorch.py'
 passo "estatística · casos";           em apoio-estatistica 'python3 lab_estatistica.py cases'
 passo "matrizes · NumPy";              em apoio-matrizes 'for f in extras/numpy_*.py; do python3 $f; done'
-passo "dados · pandas";                em feira-ml 'for s in 1 2 3 4 5 6; do python3 extras/painel_pandas.py $s; done; python3 extras/painel_pandas.py'
+passo "dados · pandas";                em apoio-dados 'for s in 1 2 3 4 5 6; do python3 extras/painel_pandas.py $s; done; python3 extras/painel_pandas.py'
 passo "ML clássico · scikit-learn";    em apoio-ml 'for f in pipeline dobras grade teste; do python3 extras/skl_$f.py; done'
 passo "séries · conferir";             em apoio-series 'python3 conferir.py | tail -1'
 passo "recomendação · conferir";       em apoio-recomendacao 'python3 conferir.py | tail -1'
@@ -119,13 +126,17 @@ FIM
     passo "integrador · agente com o 7B";    em apoio-integrador 'python3 ponta.py >/dev/null; python3 agente.py eval --local '$OLL' --model qwen2.5:7b'
     parar_ollama
   fi
-  passo "Hugging Face · o 7B no MLX"
-  em apoio-huggingface '[ -d qwen7b-4bit ] || mlx_lm.convert --hf-path Qwen/Qwen2.5-7B-Instruct --mlx-path qwen7b-4bit -q; for k in 1 2 3; do mlx_lm.generate --model qwen7b-4bit --max-tokens 128 --ignore-chat-template --prompt "A feira de livros abre de segunda a" 2>&1 | grep -E "^(Generation|Peak)"; done'
+  passo "Hugging Face · o 7B no MLX, em ~/serie-modelos"
+  mkdir -p ~/serie-modelos
+  for d in $BASE/*apoio-huggingface/qwen7b-4bit(N); do
+    [[ -d ~/serie-modelos/qwen7b-4bit ]] || { mv "$d" ~/serie-modelos/ && echo "o 7B convertido passou para ~/serie-modelos"; }
+  done
+  em apoio-huggingface '[ -d ~/serie-modelos/qwen7b-4bit ] || mlx_lm.convert --hf-path Qwen/Qwen2.5-7B-Instruct --mlx-path ~/serie-modelos/qwen7b-4bit -q; for k in 1 2 3; do mlx_lm.generate --model ~/serie-modelos/qwen7b-4bit --max-tokens 128 --ignore-chat-template --prompt "A feira de livros abre de segunda a" 2>&1 | grep -E "^(Generation|Peak)"; done'
   passo "modelos locais · mlx_lm.server"
-  ( cd $BASE/*-apoio-huggingface && mlx_lm.server --model qwen7b-4bit --port 8080 > /tmp/mlx-server.log 2>&1 ) &
+  mlx_lm.server --model ~/serie-modelos/qwen7b-4bit --port 8080 > /tmp/mlx-server.log 2>&1 &
   PID=$!
   servidor http://127.0.0.1:8080/v1/models && em apoio-modelos-locais 'python3 cliente.py ask "A feira abre no domingo?" --base http://127.0.0.1:8080/v1 --model default_model; python3 cliente.py load --base http://127.0.0.1:8080/v1 --model default_model'
-  pkill -f "mlx_lm.server --model qwen7b-4bit"; wait $PID 2>/dev/null
+  kill $PID; wait $PID 2>/dev/null
 fi
 
 if (( LLAMACPP )); then
@@ -144,7 +155,7 @@ if (( LLAMACPP )); then
       BLOB=$(ls -S ~/.ollama/models/blobs/sha256-* 2>/dev/null | head -1)
       if [ -n "$BLOB" ]; then
         passo "llama.cpp · o 7B do Ollama"
-        python3 $BASE/*-apoio-modelos-locais/gguf.py "$BLOB" | sed "s#$BLOB#ARQUIVO#"
+        python3 $BASE/*apoio-modelos-locais/gguf.py "$BLOB" | sed "s#$BLOB#ARQUIVO#"
         $B/llama-bench -m "$BLOB" -p 512 -n 128 -r 3 2>/dev/null
         for np in 1 4; do
           $B/llama-server -m "$BLOB" -c 8192 -np $np --port 8080 > /tmp/llama-server.log 2>&1 &
@@ -159,13 +170,13 @@ if (( LLAMACPP )); then
       fi
       passo "llama.cpp · o 0,5B em quatro tipos"
       mkdir -p ~/qwen05 && cd ~/qwen05
-      SNAP="$(cd $BASE/*-apoio-huggingface && python3 extras/com_mlx.py pasta)"
+      SNAP="$(cd $BASE/*apoio-huggingface && python3 extras/com_mlx.py pasta)"
       python3 ~/llama.cpp/convert_hf_to_gguf.py "$SNAP" --outtype f16 --outfile qwen-f16.gguf --model-name Qwen2.5-0.5B-Instruct 2>&1 | tail -1
       for q in Q8_0 Q4_K_M Q2_K; do $B/llama-quantize qwen-f16.gguf qwen-$q.gguf $q > q_$q.log 2>&1; done
       $B/llama-bench -m qwen-f16.gguf,qwen-Q8_0.gguf,qwen-Q4_K_M.gguf,qwen-Q2_K.gguf -p 128 -n 32 -r 3 2>/dev/null
       # o texto da montagem: os cinco arquivos do acervo, nesta ordem, até 6.504 bytes
       for a in avisos catalogo perguntas_frequentes regulamento regulamento_2025; do
-        cat $BASE/*-apoio-huggingface/acervo/$a.txt
+        cat $BASE/*apoio-huggingface/acervo/$a.txt
       done | head -c 6504 > texto.txt
       for q in f16 Q8_0 Q4_K_M Q2_K; do printf "%-7s " $q; $B/llama-perplexity -m qwen-$q.gguf -f texto.txt -c 256 2>&1 | grep -o "Final estimate.*"; done
       passo "llama.cpp · llama-server -hf"

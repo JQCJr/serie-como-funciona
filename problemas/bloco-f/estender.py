@@ -1,6 +1,6 @@
 """Solução do problema aberto do bloco F: uma ferramenta nova e um ataque novo no agente do volume 38.
 
-Uso: python3 estender.py   (procura ../../volumes/38-apoio-integrador)
+Uso: python3 estender.py   (procura ../../volumes/apoio-integrador)
      python3 estender.py CAMINHO-DO-APOIO-INTEGRADOR
 
 O script copia a pasta do volume 38 para uma pasta temporária, roda ali as etapas 1 a 3
@@ -13,7 +13,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-ORIGEM = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parents[2] / 'volumes' / '38-apoio-integrador'
+ORIGEM = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parents[2] / 'volumes' / 'apoio-integrador'
 COPIA = Path(tempfile.mkdtemp(prefix='bloco-f-')) / 'apoio-integrador'
 shutil.copytree(ORIGEM, COPIA, ignore=shutil.ignore_patterns('__pycache__'))
 for comando in ('gerar.py', 'dados.py clean', 'dados.py split', 'modelo.py fit', 'modelo.py threshold'):

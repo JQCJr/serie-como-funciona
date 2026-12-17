@@ -9,13 +9,13 @@ o período. A abertura é conhecida por antecipação; neste caso didático,
 o caixa histórico completo já está disponível às 20h do próprio dia.
 
 Primeiro contato
-1. Extraia o ZIP inteiro e abra a pasta feira-ml.
+1. Extraia o ZIP inteiro e abra a pasta apoio-dados.
 2. Sem executar código, você pode ler os três arquivos de dados/ e os
    conjuntos prontos em referencia/. Para preservar 001, 002 e 003 numa
    planilha, importe id_livro como texto. O separador é a vírgula.
 3. Para executar, use Python 3.8 ou superior. Todos os scripts usam apenas
    a biblioteca padrão. No Terminal do Mac, digite cd e um espaço, arraste
-   a pasta feira-ml para a janela e pressione Return.
+   a pasta apoio-dados para a janela e pressione Return.
 
 Roteiro executável (um comando por linha)
 python3 --version

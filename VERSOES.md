@@ -1,6 +1,6 @@
 # Versões em que a série foi conferida
 
-Os laboratórios foram executados na montagem dos PDFs, no Linux, com Python 3.13. Depois, foram repetidos em um Mac, com macOS 27.2.1, Python 3.15.2 e git 2.54.0, em dezembro de 2026. O volume 28 foi repetido com torch 2.15.0 e NumPy 2.5.5; a página 50 dele compara os resultados das duas máquinas. No volume 30, a linha diferente é a fusão do LoRA: um resíduo de arredondamento de 3,8e-06 no Mac contra 4,8e-06 na montagem; a página 47 dele explica. Os volumes 4, 20 e 32, os seis comandos da parte VIII do volume 29 e os nove comandos das partes VII a X do volume 36 foram acrescentados depois e ainda não foram repetidos no Mac.
+Os laboratórios foram executados na montagem dos PDFs, no Linux, com Python 3.13. Depois, foram repetidos em um Mac, com macOS 27.2.1, Python 3.15.2 e git 2.54.0, em dezembro de 2026. O volume 28 foi repetido com torch 2.15.0 e NumPy 2.5.5; a página "O mesmo laboratório num Mac" dele compara as duas máquinas. No volume 30, a linha diferente é a fusão do LoRA: um resíduo de arredondamento de 3,8e-06 no Mac contra 4,8e-06 na montagem; a página "A conferência no Mac" dele explica. A última coluna diz o que ainda não foi repetido no Mac. Para repetir tudo de uma vez, num Mac com o repositório: zsh ferramentas/conferir-mac.zsh.
 
 | Nº | Volume | Versão | Python testado | Saídas iguais no Mac |
 |---|---|---|---|---|

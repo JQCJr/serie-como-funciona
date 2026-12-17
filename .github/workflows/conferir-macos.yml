@@ -1,0 +1,38 @@
+name: Conferência completa no macOS
+
+# Uma vez por semana, e quando alguém pedir, num Mac com chip da Apple do GitHub:
+# os 39 volumes, inclusive os que pedem torch e transformers. A GPU do executor
+# não é a de um MacBook Pro: as medidas de tempo não se comparam, e os comandos
+# da GPU podem ficar de fora.
+
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+jobs:
+  conferir:
+    runs-on: macos-15
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Pacotes dos laboratórios
+        run: python3 -m pip install torch transformers numpy scipy pandas scikit-learn matplotlib sentence-transformers diffusers peft qiskit pyarrow
+      - name: git com identidade, para o volume de Git
+        run: |
+          git config --global user.name "Conferência"
+          git config --global user.email "conferencia@example.invalid"
+          git config --global init.defaultBranch main
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-${{ hashFiles('volumes/apoio-huggingface/comum.py', 'volumes/apoio-percepcao/comum.py') }}
+      - name: Modelos dos volumes 30 e 32, uma vez
+        run: |
+          (cd volumes/apoio-huggingface && python3 hub.py download)
+          (cd volumes/apoio-percepcao && python3 hub.py download)
+      - name: Conferir os 39 volumes
+        run: python3 conferir.py todos

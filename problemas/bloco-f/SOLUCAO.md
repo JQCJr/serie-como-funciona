@@ -1,6 +1,6 @@
 # Bloco F · Uma ferramenta nova, um ataque novo
 
-Solução comentada do problema aberto do volume 38. O script `estender.py` copia `volumes/38-apoio-integrador` para uma pasta temporária, roda ali as etapas de dados e modelo, acrescenta a ferramenta e os ataques, imprime as tabelas e apaga a cópia. A pasta do volume não muda. Só a biblioteca padrão. A saída está em `saida.txt`.
+Solução comentada do problema aberto do volume 38. O script `estender.py` copia `volumes/apoio-integrador` para uma pasta temporária, roda ali as etapas de dados e modelo, acrescenta a ferramenta e os ataques, imprime as tabelas e apaga a cópia. A pasta do volume não muda. Só a biblioteca padrão. A saída está em `saida.txt`.
 
 ```
 python3 estender.py

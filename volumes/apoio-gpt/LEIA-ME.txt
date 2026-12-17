@@ -1,0 +1,57 @@
+UM MODELO DE LINGUAGEM DO ZERO — LABORATÓRIO
+Série Como funciona, volume 28
+
+O que é
+   comum.py       Pastas, sementes, uma thread e a escolha entre CPU e GPU do Mac.
+   corpus.py      Parte II. Monta 540 documentos da feira, tira repetições e separa treino e validação.
+   bpe.py         Parte III. Aprende as junções do BPE, codifica e decodifica.
+   gpt.py         Parte IV. A atenção com máscara, o bloco e o GPT.
+   treinar.py     Parte V. O pré-treino, a validação e o melhor ponto.
+   gerar.py       Parte V. Um token por vez, com temperatura e top-k.
+   memoria.py     Parte VI. Os dois modelos completam o regulamento.
+   instrucao.py   Parte VII. Pares de pergunta e resposta, a perda só na resposta e a medida.
+   preferencia.py Parte VIII. Pares de preferência e a loss do DPO.
+   escala.py      Parte IX. Operações, memória, paralelismo e energia, por conta; não usa o torch.
+   conferir.py    Roda os 29 comandos e compara com a pasta esperado.
+
+Antes de começar
+   Python 3, torch e NumPy, no ~/serie-venv: python3 -m pip install torch numpy. No Mac, os comandos com --device mps usam a GPU.
+
+Comandos, um por vez. O número à direita é a página do volume.
+   python3 treinar.py                                   8
+   python3 corpus.py build                              10
+   python3 corpus.py dedup                              11
+   python3 corpus.py split                              13
+   python3 bpe.py train                                 16
+   python3 bpe.py encode "A feira abre aos domingos?"   17
+   python3 bpe.py stats                                 18
+   python3 gpt.py describe                              20
+   python3 gpt.py mask                                  22
+   python3 gpt.py start                                 25
+   python3 gerar.py "Título 401,"                       30
+   python3 gerar.py "Título 401," --temp 1.5            31
+   python3 gerar.py "A feira abre aos domingos?" --n 2  32
+   python3 treinar.py --data treino-com-repeticoes.txt --out modelo-repeticoes.pt
+                                                        34
+   python3 memoria.py                                   35
+   python3 instrucao.py data                            38
+   python3 instrucao.py train                           40
+   python3 instrucao.py ask "Posso ir à feira no domingo?"
+                                                        41
+   python3 instrucao.py ask "Quantas páginas tem o título 777?"
+                                                        41
+   python3 preferencia.py pairs                         43
+   python3 preferencia.py train                         45
+   python3 preferencia.py train --pure                  46
+   python3 preferencia.py ask "Quantas páginas tem o título 777?"
+                                                        47
+   python3 preferencia.py ask "Quantas páginas tem o título 507?"
+                                                        47
+   python3 escala.py flops                              49
+   python3 escala.py chinchilla                         50
+   python3 escala.py memory                             51
+   python3 escala.py parallel                           53
+   python3 escala.py split                              54
+   python3 conferir.py                                  57
+
+Para conferir tudo de uma vez: python3 conferir.py

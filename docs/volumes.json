@@ -8,7 +8,8 @@
   "paginas": 70,
   "mb": 1.8,
   "lab": null,
-  "zip": null
+  "zip": null,
+  "href": "pdf/00-guia.pdf"
  },
  {
   "num": 1,
@@ -18,8 +19,9 @@
   "bloco": "A",
   "paginas": 93,
   "mb": 1.6,
-  "lab": "01-apoio-terminal",
-  "zip": "apoio-terminal.zip"
+  "lab": "apoio-terminal",
+  "zip": "apoio-terminal.zip",
+  "href": "pdf/01-terminal.pdf"
  },
  {
   "num": 2,
@@ -29,8 +31,9 @@
   "bloco": "A",
   "paginas": 97,
   "mb": 1.5,
-  "lab": "02-apoio-python-zero",
-  "zip": "apoio-python-zero.zip"
+  "lab": "apoio-python-zero",
+  "zip": "apoio-python-zero.zip",
+  "href": "pdf/02-pyzero.pdf"
  },
  {
   "num": 3,
@@ -40,8 +43,9 @@
   "bloco": "A",
   "paginas": 109,
   "mb": 1.6,
-  "lab": "03-apoio-python-intermediario",
-  "zip": "apoio-python-intermediario.zip"
+  "lab": "apoio-python-intermediario",
+  "zip": "apoio-python-intermediario.zip",
+  "href": "pdf/03-pyint.pdf"
  },
  {
   "num": 4,
@@ -51,8 +55,9 @@
   "bloco": "A",
   "paginas": 101,
   "mb": 1.1,
-  "lab": "04-apoio-algoritmos",
-  "zip": "apoio-algoritmos.zip"
+  "lab": "apoio-algoritmos",
+  "zip": "apoio-algoritmos.zip",
+  "href": "pdf/04-algoritmos.pdf"
  },
  {
   "num": 5,
@@ -62,8 +67,9 @@
   "bloco": "A",
   "paginas": 84,
   "mb": 1.4,
-  "lab": "05-apoio-git",
-  "zip": "apoio-git.zip"
+  "lab": "apoio-git",
+  "zip": "apoio-git.zip",
+  "href": "pdf/05-git.pdf"
  },
  {
   "num": 6,
@@ -73,8 +79,9 @@
   "bloco": "B",
   "paginas": 75,
   "mb": 1.5,
-  "lab": "06-apoio-computador",
-  "zip": "apoio-computador.zip"
+  "lab": "apoio-computador",
+  "zip": "apoio-computador.zip",
+  "href": "pdf/06-computador.pdf"
  },
  {
   "num": 7,
@@ -84,8 +91,9 @@
   "bloco": "B",
   "paginas": 91,
   "mb": 1.4,
-  "lab": "07-apoio-eletronica",
-  "zip": "apoio-eletronica.zip"
+  "lab": "apoio-eletronica",
+  "zip": "apoio-eletronica.zip",
+  "href": "pdf/07-eletronica.pdf"
  },
  {
   "num": 8,
@@ -95,8 +103,9 @@
   "bloco": "B",
   "paginas": 99,
   "mb": 2.1,
-  "lab": "08-apoio-cpu-gpu",
-  "zip": "apoio-cpu-gpu.zip"
+  "lab": "apoio-cpu-gpu",
+  "zip": "apoio-cpu-gpu.zip",
+  "href": "pdf/08-cpugpu.pdf"
  },
  {
   "num": 9,
@@ -106,8 +115,9 @@
   "bloco": "B",
   "paginas": 100,
   "mb": 1.6,
-  "lab": "09-apoio-memoria",
-  "zip": "apoio-memoria.zip"
+  "lab": "apoio-memoria",
+  "zip": "apoio-memoria.zip",
+  "href": "pdf/09-memoria.pdf"
  },
  {
   "num": 10,
@@ -117,8 +127,9 @@
   "bloco": "B",
   "paginas": 125,
   "mb": 1.9,
-  "lab": "10-apoio-silicio",
-  "zip": "apoio-silicio.zip"
+  "lab": "apoio-silicio",
+  "zip": "apoio-silicio.zip",
+  "href": "pdf/10-silicio.pdf"
  },
  {
   "num": 11,
@@ -128,8 +139,9 @@
   "bloco": "C",
   "paginas": 93,
   "mb": 2.2,
-  "lab": "11-apoio-html",
-  "zip": "apoio-html.zip"
+  "lab": "apoio-html",
+  "zip": "apoio-html.zip",
+  "href": "pdf/11-html.pdf"
  },
  {
   "num": 12,
@@ -139,8 +151,9 @@
   "bloco": "C",
   "paginas": 79,
   "mb": 1.4,
-  "lab": "12-apoio-redes",
-  "zip": "apoio-redes.zip"
+  "lab": "apoio-redes",
+  "zip": "apoio-redes.zip",
+  "href": "pdf/12-redes.pdf"
  },
  {
   "num": 13,
@@ -150,8 +163,9 @@
   "bloco": "C",
   "paginas": 66,
   "mb": 1.1,
-  "lab": "13-apoio-bancos",
-  "zip": "apoio-bancos.zip"
+  "lab": "apoio-bancos",
+  "zip": "apoio-bancos.zip",
+  "href": "pdf/13-bancos.pdf"
  },
  {
   "num": 14,
@@ -161,8 +175,9 @@
   "bloco": "C",
   "paginas": 92,
   "mb": 1.6,
-  "lab": "14-apoio-seguranca",
-  "zip": "apoio-seguranca.zip"
+  "lab": "apoio-seguranca",
+  "zip": "apoio-seguranca.zip",
+  "href": "pdf/14-seguranca.pdf"
  },
  {
   "num": 15,
@@ -172,8 +187,9 @@
   "bloco": "D",
   "paginas": 155,
   "mb": 2.2,
-  "lab": "15-apoio-calculo",
-  "zip": "apoio-calculo.zip"
+  "lab": "apoio-calculo",
+  "zip": "apoio-calculo.zip",
+  "href": "pdf/15-calculo.pdf"
  },
  {
   "num": 16,
@@ -183,8 +199,9 @@
   "bloco": "D",
   "paginas": 127,
   "mb": 2.0,
-  "lab": "16-apoio-estatistica",
-  "zip": "apoio-estatistica.zip"
+  "lab": "apoio-estatistica",
+  "zip": "apoio-estatistica.zip",
+  "href": "pdf/16-estatistica.pdf"
  },
  {
   "num": 17,
@@ -194,8 +211,9 @@
   "bloco": "D",
   "paginas": 154,
   "mb": 2.3,
-  "lab": "17-apoio-matrizes",
-  "zip": "apoio-matrizes.zip"
+  "lab": "apoio-matrizes",
+  "zip": "apoio-matrizes.zip",
+  "href": "pdf/17-matrizes.pdf"
  },
  {
   "num": 18,
@@ -205,8 +223,9 @@
   "bloco": "E",
   "paginas": 113,
   "mb": 1.8,
-  "lab": "18-feira-ml",
-  "zip": "feira-ml.zip"
+  "lab": "apoio-dados",
+  "zip": "apoio-dados.zip",
+  "href": "pdf/18-dados.pdf"
  },
  {
   "num": 19,
@@ -214,10 +233,11 @@
   "arquivo": "v19.html",
   "pdf": "19-mlclassico.pdf",
   "bloco": "E",
-  "paginas": 120,
+  "paginas": 121,
   "mb": 2.1,
-  "lab": "19-apoio-ml",
-  "zip": "apoio-ml.zip"
+  "lab": "apoio-ml",
+  "zip": "apoio-ml.zip",
+  "href": "pdf/19-mlclassico.pdf"
  },
  {
   "num": 20,
@@ -227,8 +247,9 @@
   "bloco": "E",
   "paginas": 88,
   "mb": 1.0,
-  "lab": "20-apoio-series",
-  "zip": "apoio-series.zip"
+  "lab": "apoio-series",
+  "zip": "apoio-series.zip",
+  "href": "pdf/20-series.pdf"
  },
  {
   "num": 21,
@@ -238,8 +259,9 @@
   "bloco": "E",
   "paginas": 55,
   "mb": 0.9,
-  "lab": "21-apoio-recomendacao",
-  "zip": "apoio-recomendacao.zip"
+  "lab": "apoio-recomendacao",
+  "zip": "apoio-recomendacao.zip",
+  "href": "pdf/21-recomendacao.pdf"
  },
  {
   "num": 22,
@@ -249,8 +271,9 @@
   "bloco": "E",
   "paginas": 100,
   "mb": 2.0,
-  "lab": "22-apoio-rede-neural",
-  "zip": "apoio-rede-neural.zip"
+  "lab": "apoio-rede-neural",
+  "zip": "apoio-rede-neural.zip",
+  "href": "pdf/22-rede.pdf"
  },
  {
   "num": 23,
@@ -260,8 +283,9 @@
   "bloco": "E",
   "paginas": 64,
   "mb": 1.0,
-  "lab": "23-apoio-pytorch",
-  "zip": "apoio-pytorch.zip"
+  "lab": "apoio-pytorch",
+  "zip": "apoio-pytorch.zip",
+  "href": "pdf/23-pytorch.pdf"
  },
  {
   "num": 24,
@@ -271,8 +295,9 @@
   "bloco": "E",
   "paginas": 77,
   "mb": 1.3,
-  "lab": "24-apoio-imagem-sequencia",
-  "zip": "apoio-imagem-sequencia.zip"
+  "lab": "apoio-imagem-sequencia",
+  "zip": "apoio-imagem-sequencia.zip",
+  "href": "pdf/24-convseq.pdf"
  },
  {
   "num": 25,
@@ -282,8 +307,9 @@
   "bloco": "E",
   "paginas": 69,
   "mb": 1.3,
-  "lab": "25-apoio-reforco",
-  "zip": "apoio-reforco.zip"
+  "lab": "apoio-reforco",
+  "zip": "apoio-reforco.zip",
+  "href": "pdf/25-reforco.pdf"
  },
  {
   "num": 26,
@@ -293,8 +319,9 @@
   "bloco": "E",
   "paginas": 58,
   "mb": 2.3,
-  "lab": "26-apoio-geracao",
-  "zip": "apoio-geracao.zip"
+  "lab": "apoio-geracao",
+  "zip": "apoio-geracao.zip",
+  "href": "pdf/26-imagens.pdf"
  },
  {
   "num": 27,
@@ -304,8 +331,9 @@
   "bloco": "F",
   "paginas": 118,
   "mb": 2.9,
-  "lab": "27-apoio-llm",
-  "zip": "apoio-llm.zip"
+  "lab": "apoio-llm",
+  "zip": "apoio-llm.zip",
+  "href": "pdf/27-llm.pdf"
  },
  {
   "num": 28,
@@ -315,8 +343,9 @@
   "bloco": "F",
   "paginas": 70,
   "mb": 1.0,
-  "lab": "28-apoio-gpt",
-  "zip": "apoio-gpt.zip"
+  "lab": "apoio-gpt",
+  "zip": "apoio-gpt.zip",
+  "href": "pdf/28-llmzero.pdf"
  },
  {
   "num": 29,
@@ -326,8 +355,9 @@
   "bloco": "F",
   "paginas": 91,
   "mb": 1.4,
-  "lab": "29-apoio-busca",
-  "zip": "apoio-busca.zip"
+  "lab": "apoio-busca",
+  "zip": "apoio-busca.zip",
+  "href": "pdf/29-rag.pdf"
  },
  {
   "num": 30,
@@ -337,8 +367,9 @@
   "bloco": "F",
   "paginas": 63,
   "mb": 1.0,
-  "lab": "30-apoio-huggingface",
-  "zip": "apoio-huggingface.zip"
+  "lab": "apoio-huggingface",
+  "zip": "apoio-huggingface.zip",
+  "href": "pdf/30-huggingface.pdf"
  },
  {
   "num": 31,
@@ -348,8 +379,9 @@
   "bloco": "F",
   "paginas": 43,
   "mb": 0.7,
-  "lab": "31-apoio-modelos-locais",
-  "zip": "apoio-modelos-locais.zip"
+  "lab": "apoio-modelos-locais",
+  "zip": "apoio-modelos-locais.zip",
+  "href": "pdf/31-locais.pdf"
  },
  {
   "num": 32,
@@ -359,8 +391,9 @@
   "bloco": "F",
   "paginas": 54,
   "mb": 4.1,
-  "lab": "32-apoio-percepcao",
-  "zip": "apoio-percepcao.zip"
+  "lab": "apoio-percepcao",
+  "zip": "apoio-percepcao.zip",
+  "href": "pdf/32-percepcao.pdf"
  },
  {
   "num": 33,
@@ -370,8 +403,9 @@
   "bloco": "F",
   "paginas": 60,
   "mb": 0.8,
-  "lab": "33-apoio-aplicacoes",
-  "zip": "apoio-aplicacoes.zip"
+  "lab": "apoio-aplicacoes",
+  "zip": "apoio-aplicacoes.zip",
+  "href": "pdf/33-aplicacoes.pdf"
  },
  {
   "num": 34,
@@ -381,8 +415,9 @@
   "bloco": "F",
   "paginas": 126,
   "mb": 1.9,
-  "lab": "34-laboratorio-agentes",
-  "zip": "laboratorio-agentes.zip"
+  "lab": "apoio-agentes",
+  "zip": "apoio-agentes.zip",
+  "href": "pdf/34-agentes.pdf"
  },
  {
   "num": 35,
@@ -392,8 +427,9 @@
   "bloco": "F",
   "paginas": 81,
   "mb": 1.5,
-  "lab": "35-apoio-seguranca-ia",
-  "zip": "apoio-seguranca-ia.zip"
+  "lab": "apoio-seguranca-ia",
+  "zip": "apoio-seguranca-ia.zip",
+  "href": "pdf/35-segia.pdf"
  },
  {
   "num": 36,
@@ -403,8 +439,9 @@
   "bloco": "F",
   "paginas": 86,
   "mb": 1.2,
-  "lab": "36-apoio-producao",
-  "zip": "apoio-producao.zip"
+  "lab": "apoio-producao",
+  "zip": "apoio-producao.zip",
+  "href": "pdf/36-producao.pdf"
  },
  {
   "num": 37,
@@ -414,8 +451,9 @@
   "bloco": "F",
   "paginas": 87,
   "mb": 1.2,
-  "lab": "37-apoio-governanca",
-  "zip": "apoio-governanca.zip"
+  "lab": "apoio-governanca",
+  "zip": "apoio-governanca.zip",
+  "href": "pdf/37-governanca.pdf"
  },
  {
   "num": 38,
@@ -425,8 +463,9 @@
   "bloco": "F",
   "paginas": 52,
   "mb": 0.7,
-  "lab": "38-apoio-integrador",
-  "zip": "apoio-integrador.zip"
+  "lab": "apoio-integrador",
+  "zip": "apoio-integrador.zip",
+  "href": "pdf/38-integrador.pdf"
  },
  {
   "num": 39,
@@ -436,7 +475,8 @@
   "bloco": "G",
   "paginas": 77,
   "mb": 1.4,
-  "lab": "39-apoio-quantica",
-  "zip": "apoio-quantica.zip"
+  "lab": "apoio-quantica",
+  "zip": "apoio-quantica.zip",
+  "href": "pdf/39-quantica.pdf"
  }
 ]

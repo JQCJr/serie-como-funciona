@@ -1,6 +1,6 @@
 # A série fora do Mac
 
-Os laboratórios foram executados primeiro no Linux, em bash, com Python 3.13, e depois repetidos em um Mac. Quatro volumes falam do Mac nos comandos: 1, 5, 12 e 13. Quatro usam a GPU do Mac quando ela existe: 23, 28, 30 e 36. Nos outros, os comandos são os mesmos; o 32 usa o torch só na CPU e ainda não foi repetido no Mac. O Volume 0 resume este arquivo na página "Fora do Mac".
+Os laboratórios foram executados primeiro no Linux, em bash, com Python 3.13, e depois repetidos em um Mac. Quatro volumes falam do Mac nos comandos: 1, 5, 12 e 13. Sete usam a GPU do Mac quando ela existe, e no Linux rodam na CPU: 23, 26, 28, 29, 30, 31 e 36. Algumas partes só existem no Mac: o MLX, nos volumes 23, 30 e 31, e a câmera e o microfone do 32. O Ollama e o llama.cpp existem para Linux, com os mesmos comandos. Nos outros volumes, os comandos são os mesmos. O Volume 0 resume este arquivo na página "Fora do Mac".
 
 ## Instalar o que os quatro volumes pedem
 

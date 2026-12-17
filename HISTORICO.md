@@ -2,7 +2,7 @@
 
 A série não tem edições. Cada volume tem a sua versão, datada pelo dia em que o texto, as figuras ou o laboratório mudaram pela última vez; a data está no alto da capa. Uma correção confirmada entra no volume na hora, e aqui.
 
-Quando um volume entra no meio da série, os números dos seguintes mudam, e a versão de todos eles também. Para citar, use o título do volume e a data da versão.
+Quando um volume entra no meio da série, os números dos seguintes mudam, mas a versão não: ela só muda com o texto, as figuras ou o laboratório. As trocas de número ficam em "O que mudou". Para citar, use o título do volume e a data da versão.
 
 ## Versão atual de cada volume
 
@@ -63,6 +63,7 @@ Quando um volume entra no meio da série, os números dos seguintes mudam, e a v
 - Volume 31: o llama.cpp compilado e medido na montagem, com o Qwen convertido para GGUF em F16, Q8_0, Q4_K_M e Q2_K: tamanho, perplexidade e velocidade; o gguf.py lê o cabeçalho de um GGUF. Volume 33: a resposta aos pedaços, com stream.
 - Medidas num MacBook Pro com M5 Max e 36 GB: o qwen2.5:7b no Ollama e no MLX (volume 31), o RAG com o 7B (volume 29), a avaliação do volume 33, em que o portão bloqueou o 7B, e o agente do volume 38. Os programas acrescentados aos volumes 2, 9, 12, 13, 15, 16, 17, 18, 19, 20, 21 e 22 deram no Mac as mesmas saídas da montagem.
 - Revisão dos volumes novos com medidas num Mac, sem o Homebrew. Volume 31: ler o pedido e gerar a resposta, o corte do contexto no Ollama e no llama-server, o llama.cpp compilado e medido na GPU, o teto refeito com o arquivo real, o Modelfile, o mlx_lm.server e seis desafios. Volume 33: o prompt v5. Volume 30: o LoRA do MLX igual ao do volume e a variação da semente. Volume 29: o RAG com --base. Volume 32: câmera e microfone pelo pip. No repositório, ferramentas/conferir-mac.zsh.
+- Repositório: as pastas dos laboratórios passam a ter nome fixo, sem número (por exemplo volumes/apoio-modelos-locais), e o conferir.py aceita o número ou o nome da pasta; feira-ml passa a apoio-dados, e laboratorio-agentes, a apoio-agentes. A versão de um volume passa a mudar só com o conteúdo, e não com a troca de número. LEIA-ME novos nos volumes 4, 21, 28 e 33; fontes que faltavam nas páginas de fontes dos volumes 19 e 28; mapas de laboratório completados nos volumes 21, 30, 28 e 38. O 7B convertido pelo MLX passa a ficar em ~/serie-modelos. Conferência semanal completa num Mac do GitHub.
 
 ### 16 de dezembro de 2026
 

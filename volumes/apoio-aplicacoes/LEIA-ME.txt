@@ -1,0 +1,58 @@
+APLICAÇÕES COM MODELOS DE LINGUAGEM — LABORATÓRIO
+Série Como funciona, volume 33
+
+O que é
+   feira.py       Regulamento, perguntas frequentes, catálogo de 80 títulos e a busca que monta o contexto.
+   simulador.py   Imita a Messages API com regras escritas à mão; três modelos simulados.
+   cliente.py     Manda o pedido ao simulador ou, com --real, à API da Anthropic.
+   app.py         Monta o pedido, chama o modelo e lê a resposta, em prosa ou em JSON.
+   casos.py       Escreve os 96 casos de avaliação em casos.jsonl.
+   avaliar.py     Roda um conjunto de casos e mede acerto, formato, tokens, custo e tempo.
+   comparar.py    Compara dois resultados caso a caso e aplica o portão.
+   custo.py       Custo por mês, tamanho do contexto e limite de tokens de saída.
+   externo.py     A margem de uma taxa, um modelo que decorou a prova e um juiz por regra.
+   conferir.py    Roda os 32 comandos e compara com a pasta esperado.
+
+Antes de começar
+   Python 3, só a biblioteca padrão: o simulador imita a API. A parte VII, com --real, pede uma chave da Anthropic; o modelo no Mac, com --local, pede o Ollama do volume 31.
+
+Comandos, um por vez. O número à direita é a página do volume.
+   python3 cliente.py show                              9
+   python3 simulador.py models                          10
+   python3 feira.py search "Posso ir à feira no domingo?"
+                                                        12
+   python3 feira.py search "Posso levar meu cachorro?"  12
+   python3 app.py ask "Quanto custa o título 912?" --prompt v1
+                                                        14
+   python3 app.py ask "Quanto custa o título 912?" --prompt v2
+                                                        14
+   python3 app.py ask "Tem estacionamento?" --prompt v3 15
+   python3 app.py ask "Tem estacionamento?" --prompt v4 15
+   python3 avaliar.py --prompt v4 --schema              19
+   python3 avaliar.py --prompt v2 --schema              19
+   python3 casos.py build                               21
+   python3 avaliar.py --prompt v4                       23
+   python3 avaliar.py --prompt v4 --reps 5 --temp 1     24
+   sh -c "python3 avaliar.py --prompt v2 >/dev/null && python3 comparar.py sim-pequeno-v2-dev sim-pequeno-v4-dev"
+                                                        25
+   python3 avaliar.py --prompt v4 --model sim-pequeno-2 27
+   python3 comparar.py sim-pequeno-v4-dev sim-pequeno-2-v4-dev
+                                                        28
+   python3 avaliar.py --prompt v4 --model sim-pequeno-2 --tolerant
+                                                        29
+   sh -c "python3 avaliar.py --prompt v4 --tolerant >/dev/null && python3 comparar.py sim-pequeno-v4-dev-tol sim-pequeno-2-v4-dev-tol"
+                                                        29
+   sh -c "python3 avaliar.py --prompt v4 --model sim-grande >/dev/null && python3 custo.py table sim-pequeno-v2-dev sim-pequeno-v4-dev sim-grande-v4-dev"
+                                                        31
+   python3 custo.py context                             33
+   python3 custo.py truncate                            33
+   python3 avaliar.py --set teste --prompt v4 --tolerant
+                                                        34
+   python3 avaliar.py --set teste --prompt v4 --model sim-grande --tolerant
+                                                        34
+   python3 externo.py margin                            45
+   python3 externo.py contamination                     46
+   python3 externo.py judge                             47
+   python3 conferir.py                                  50
+
+Para conferir tudo de uma vez: python3 conferir.py

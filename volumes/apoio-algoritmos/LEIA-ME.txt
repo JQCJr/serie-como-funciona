@@ -1,0 +1,55 @@
+ALGORITMOS E ESTRUTURAS DE DADOS — LABORATÓRIO
+Série Como funciona, volume 4
+
+O que é
+   catalogo.py    Gera os 20.000 títulos do distribuidor, sempre iguais. Nada é gravado em disco.
+   custo.py       Parte II. Formas de crescimento, custo amortizado e os mesmos passos em segundos.
+   recursao.py    Parte III. A soma recursiva, a pilha de chamadas e o limite do Python.
+   busca.py       Parte III. Busca linear, binária e por faixa de preço.
+   ordenar.py     Parte III. Inserção, intercalação, o limite log2(n!) e o sorted.
+   dispersao.py   Parte IV. Tabela de dispersão, carga, uma função ruim, o set e o filtro de Bloom.
+   filas.py       Parte V. Pilha, fila, heap dos mais vendidos e fila por prazo.
+   arvores.py     Parte VI. Árvore de busca, trie, índice invertido e distância de edição.
+   grafos.py      Parte VII. Busca em largura e Dijkstra no mapa da feira.
+   dinamica.py    Parte VIII. Subproblemas repetidos, a tabela da vitrine e o guloso.
+   escala.py      Parte IX. A conta da atenção e a busca por vizinhos com grupos.
+   conferir.py    Roda os 32 comandos comparados e mostra os 2 que não se comparam.
+
+Antes de começar
+   Só a biblioteca padrão do Python 3. Nenhum programa grava em disco.
+
+Comandos, um por vez. O número à direita é a página do volume.
+   python3 catalogo.py                                  7
+   python3 custo.py grow                                11
+   python3 custo.py append                              13
+   python3 busca.py linear L71630                       15
+   python3 busca.py binary L71630                       16
+   python3 busca.py missing                             17
+   python3 recursao.py trace                            18
+   python3 recursao.py depth                            19
+   python3 ordenar.py compare                           20
+   python3 ordenar.py bound                             21
+   python3 ordenar.py keys                              22
+   python3 busca.py range 30 35                         23
+   python3 dispersao.py table                           25
+   python3 dispersao.py load                            26
+   python3 dispersao.py bad                             27
+   python3 dispersao.py set                             28
+   python3 dispersao.py bloom                           29
+   python3 filas.py stack                               31
+   python3 filas.py queue                               32
+   python3 filas.py top                                 33
+   python3 filas.py priority                            34
+   python3 arvores.py bst                               36
+   python3 arvores.py trie "Chuva, v"                   37
+   python3 arvores.py index chuva farol                 38
+   python3 arvores.py edit "Chuva, vneto e farol"       39
+   python3 grafos.py bfs                                41
+   python3 grafos.py dijkstra                           42
+   python3 dinamica.py ways                             44
+   python3 dinamica.py shelf                            46
+   python3 escala.py attention                          48
+   python3 escala.py knn                                49
+   python3 conferir.py                                  52
+
+Para conferir tudo de uma vez: python3 conferir.py

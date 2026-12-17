@@ -61,7 +61,7 @@ body:
     attributes:
       label: Página ou arquivo
       description: O número impresso no rodapé da página, ou o caminho do arquivo no repositório.
-      placeholder: "página 42, ou volumes/19-apoio-ml/arvore.py"
+      placeholder: "página 42, ou volumes/apoio-ml/arvore.py"
     validations:
       required: true
   - type: input
