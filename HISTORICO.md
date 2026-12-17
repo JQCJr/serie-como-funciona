@@ -110,6 +110,7 @@ Quando um volume entra no meio da série, os números dos seguintes mudam, mas a
 - Guia Comece aqui: a parte Medir o caminho e o progresso.py, com um teste de dez questões por bloco, antes e depois, uma tarefa sem consulta corrigida pelo programa e o registro local do que foi lido. Volume 0: as páginas Medir o caminho e Leitores-piloto.
 - Caderno Estado da arte 2026-2, a camada datada da série: os modelos fechados e abertos de dezembro de 2026, a pilha da Apple, as versões dos laboratórios, o MCP, os placares, as listas de risco, as leis e os casos de direitos autorais, com fonte e data. As páginas datadas dos volumes passam a apontar para ele.
 - Volumes 7, 10, 15, 16 e 17: leitura contínua. Os tópicos curtos passam a dividir a página, sem texto novo; o volume 15 vai de 154 para 119 páginas, o 16 de 126 para 100, o 17 de 153 para 127, o 7 de 90 para 76 e o 10 de 124 para 109. As remissões e os glossários apontam para a página onde cada tópico começa.
+- Volume 31 e caderno Estado da arte: a causa medida da falha do apple_fm_sdk no Mac da série. O pacote pede o Xcode completo; só com as Command Line Tools, a compilação da parte em Swift para.
 
 ### 16 de dezembro de 2026
 
