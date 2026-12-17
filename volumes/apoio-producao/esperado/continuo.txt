@@ -1,0 +1,8 @@
+16 pedidos, 4 vagas, 25 ms por passo
+tokens de resposta: 40 30 60 120 20 20 400 80 20 40 80 20 80 30 20 20
+batch | espera média, s | p95, s | tudo pronto, s | vagas ocupadas
+fixo | 9.44 | 15.75 | 17.00 | 40%
+contínuo | 3.56 | 5.50 | 11.25 | 60%
+cache de 4 pedidos, em tokens | usado | reservado inteiro | em páginas de 16
+total | 1050 | 32768 | 1072
+parte desperdiçada | | 97% | 2%

@@ -31,7 +31,7 @@ Os laboratórios foram executados na montagem dos PDFs, no Linux, com Python 3.1
 | 25 | Como funciona o reinforcement learning? | 17 de dezembro de 2026 | 3.8 a 3.12 e 3.15 | 30 |
 | 26 | Como funciona a geração de imagens? | 17 de dezembro de 2026 | 3.8 a 3.12 e 3.15 | 22 de 23; o extra, não repetido |
 | 27 | Como funciona um LLM? | 17 de dezembro de 2026 | 3.8 a 3.12 e 3.15 | 1 de 2; o extra, não repetido |
-| 28 | Um modelo de linguagem do zero | 17 de dezembro de 2026 | 3.13 na montagem; 3.15 no Mac | 17 de 29; 1 na tolerância; 11 diferentes; parte IX, 5 de 6 |
+| 28 | Um modelo de linguagem do zero | 17 de dezembro de 2026 | 3.13 na montagem; 3.15 no Mac | 17 de 29; 1 na tolerância; 11 diferentes; parte IX, 5 de 6; GRPO, 0 de 2 |
 | 29 | Embeddings e recuperação | 17 de dezembro de 2026 | 3.8 a 3.12 e 3.15 | 41 |
 | 30 | Do laboratório ao framework: Hugging Face | 17 de dezembro de 2026 | 3.13 na montagem; 3.15 no Mac | 23 de 26; 2 na tolerância; 1 diferente; LoRA do MLX medido |
 | 31 | Modelos de linguagem no seu Mac | 17 de dezembro de 2026 | 3.13 na montagem; 3.15 no Mac | iguais; Ollama, MLX e llama.cpp medidos |
@@ -39,7 +39,7 @@ Os laboratórios foram executados na montagem dos PDFs, no Linux, com Python 3.1
 | 33 | Aplicações com modelos de linguagem | 17 de dezembro de 2026 | 3.13 na montagem; 3.15 no Mac | 26 |
 | 34 | Agentes de IA na prática | 17 de dezembro de 2026 | 3.8 a 3.12 e 3.15 | 27 de 30; os 3 novos, não repetidos |
 | 35 | Segurança de sistemas de IA | 17 de dezembro de 2026 | 3.8 a 3.12 e 3.15 | 33 |
-| 36 | Modelos em produção | 17 de dezembro de 2026 | 3.13 na montagem; 3.15 no Mac | 11 de 11; partes VII a X não repetidas |
+| 36 | Modelos em produção | 17 de dezembro de 2026 | 3.13 na montagem; 3.15 no Mac | 11 de 11; partes VII a X e o continuo.py não repetidos |
 | 37 | Governança de sistemas de IA em operação | 17 de dezembro de 2026 | 3.8 a 3.12 e 3.15 | não repetido no Mac |
 | 38 | Projeto integrador: a feira de ponta a ponta | 17 de dezembro de 2026 | 3.8 a 3.12 e 3.15 | 24 de 26; o --local, com o 7B; a etapa 6, não comparada |
 | 39 | Como funciona um computador quântico? | 17 de dezembro de 2026 | 3.8 a 3.12 e 3.15 | 29, e o extra com o Qiskit |

@@ -41,38 +41,39 @@ Encolher e guardar respostas
 Modelo de linguagem
    python3 llm.py ttft                              25
    python3 llm.py cache                             26
+   python3 continuo.py                              28
 
 Versões e observação
-   python3 observar.py                              29
-   python3 versao.py train                          31
-   python3 versao.py compare                        32
+   python3 observar.py                              32
+   python3 versao.py train                          34
+   python3 versao.py compare                        35
 
 Empacotar e reproduzir
-   python3 ambiente.py check                        34
+   python3 ambiente.py check                        37
    python3 ambiente.py diff manifestos/montagem.json manifestos/exemplo-colega.json
-                                                    35
-   python3 empacotar.py check                       36
-   python3 empacotar.py build                       36
-   (Dockerfile: a imagem do contêiner, página 37; não é construída aqui)
+                                                    38
+   python3 empacotar.py check                       39
+   python3 empacotar.py build                       39
+   (Dockerfile: a imagem do contêiner, página 40; não é construída aqui)
 
 Testes e esteira
-   python3 testar.py                                46
-   python3 ci.py                                    47
-   python3 ci.py --change corte                     50
+   python3 testar.py                                49
+   python3 ci.py                                    50
+   python3 ci.py --change corte                     53
 
 Monitorar
-   python3 monitor.py weeks                         52
-   python3 monitor.py sample 7                      56
-   python3 monitor.py weeks --strip                 58
+   python3 monitor.py weeks                         55
+   python3 monitor.py sample 7                      59
+   python3 monitor.py weeks --strip                 61
 
 Implantar
-   python3 implantar.py demo                        64
-   python3 implantar.py deploy modelo-feira         65
-   python3 implantar.py history                     65
-   python3 implantar.py pairs                       66
+   python3 implantar.py demo                        67
+   python3 implantar.py deploy modelo-feira         68
+   python3 implantar.py history                     68
+   python3 implantar.py pairs                       69
 
 Conferência
-   python3 conferir.py                              70
+   python3 conferir.py                              73
 Compara 21 saídas com a pasta esperado e depois mostra, sem comparar,
 a conferência do ambiente e as medidas de tempo. Num Mac com chip da
 Apple, roda também as medidas da GPU.

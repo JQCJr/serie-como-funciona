@@ -1,0 +1,49 @@
+id	regra	pergunta
+R01	REG-1	A feira abre às 9h?
+R02	REG-1	A que horas a feira fecha?
+R03	REG-2	Posso reservar quatro cópias do mesmo livro?
+R04	REG-2	Dá para reservar pelo site?
+R05	REG-3	Posso buscar a reserva no sábado?
+R06	REG-3	Preciso do comprovante para pegar o livro?
+R07	REG-4	Mudei de ideia sobre a reserva. Recebo o valor?
+R08	REG-4	O dinheiro da reserva volta?
+R09	REG-5	Como posso pagar os livros?
+R10	REG-5	Na banca, pago na hora da retirada?
+R11	REG-6	Posso desistir de um livro que já levei?
+R12	REG-6	Levei o livro ontem. Posso desfazer a compra?
+R13	REG-7	O livro chegou rasgado. Vocês trocam?
+R14	REG-7	As páginas do livro vieram fora de ordem. Vocês trocam?
+R15	REG-8	Professores ganham desconto?
+R16	REG-8	Universitário tem algum abatimento?
+R17	REG-9	Os autores autografam livros na feira?
+R18	REG-9	Onde acontecem os autógrafos?
+R19	REG-10	Até que idade a criança precisa de acompanhante?
+R20	REG-10	O espaço infantil abre de manhã?
+R21	REG-11	Vocês despacham livros?
+R22	REG-11	Vocês fazem entregas?
+R23	REG-12	Posso levar meu passarinho?
+R24	REG-12	Bichos de estimação são permitidos?
+R25	REG-13	Quais dados meus ficam no cadastro?
+R26	REG-13	Meu telefone fica com vocês para quê?
+R27	REG-14	O que acontece quando um título se esgota?
+R28	REG-14	Como sei quando o livro esgotado voltar?
+R29	FAQ-1	Posso ir de carro?
+R30	FAQ-1	Tem lugar para prender a bicicleta?
+R31	FAQ-2	Quem usa muletas consegue subir ao segundo piso?
+R32	FAQ-2	Existe rampa na entrada?
+R33	FAQ-3	Vende café na feira?
+R34	FAQ-3	A praça de alimentação abre a que horas?
+R35	FAQ-4	Crianças pagam para entrar?
+R36	FAQ-4	A visita à feira é gratuita?
+R37	FAQ-5	Qual metrô desce perto da feira?
+R38	FAQ-5	Quais linhas de ônibus param na feira?
+R39	FAQ-6	Achei uma carteira. Onde entrego?
+R40	FAQ-6	Onde procuro algo que perdi?
+R41	FAQ-7	Posso pedir nota fiscal?
+R42	FAQ-7	A nota sai na hora da compra?
+R43	FAQ-8	Vocês embrulham para presente?
+R44	FAQ-8	Dá para levar o livro embrulhado?
+R45	FAQ-9	Como me conecto à rede da feira?
+R46	FAQ-9	A internet da feira tem senha?
+R47	FAQ-10	Onde fica o banheiro?
+R48	FAQ-10	O fraldário fica em que piso?

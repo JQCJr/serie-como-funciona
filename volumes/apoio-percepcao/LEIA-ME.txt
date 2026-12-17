@@ -19,7 +19,7 @@ Os comandos, na ordem do volume
   python3 feira.py photos e speech                      páginas 37 e 38
   python3 meu_mac.py photo e voice (no Mac; pip install opencv-python sounddevice)  página 41
   python3 meu_mac.py audio fala/leitura1.wav            página 41
-  python3 conferir.py                                   página 43
+  python3 conferir.py                                   página 44
 
 As fotos (--photo): quarto, gato-mesa, sala, sala-de-aula, escritorio, gato-livros.
 As leituras (--clip): 1 a 8. Os modelos de fala (--model): tiny e base.

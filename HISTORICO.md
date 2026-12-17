@@ -92,6 +92,20 @@ Quando um volume entra no meio da série, os números dos seguintes mudam, mas a
 - Novo guia de entrada, sem número: Comece aqui, IA no seu Mac em uma tarde. O comando fm do macOS 27, o Ollama com o qwen2.5:7b, uma pergunta sobre um documento, a resposta em JSON e a velocidade em tokens por segundo, com o laboratório apoio-comece-aqui.
 - Volume 1: três páginas novas no fim da parte VII, Estudar com um assistente de IA, com o estudo de Shen e Tamkin (2026), quatro modelos de pedido e o que nunca mandar.
 - Volume 0 e site: o guia Comece aqui aparece antes do volume 1.
+- Volume 28: quatro páginas novas na parte VIII, o ajuste por recompensa verificável. O grpo.py treina o modelo com o GRPO e uma recompensa que um programa confere; as respostas certas sem sorteio vão de 6 para 14 nas perguntas do ajuste, e o teste não melhora. Dois comandos novos no conferir.py.
+- Volume 27: a página dos modelos treinados para raciocinar dá o nome RLVR e aponta o GRPO do 28.
+- Volume 25: a página da série aponta o DPO e o GRPO do 28.
+- Volume 8: página nova, Os três aceleradores do seu Mac: a GPU com os Neural Accelerators do M5, o Neural Engine e a CPU.
+- Volume 23: um quadro diz que o torch com mps usa a GPU, e não o Neural Engine.
+- Volume 31: duas páginas novas sobre o modelo da Apple: o fm e o SDK em Python, e o AFM 3 Core Advanced, com os especialistas guardados no SSD.
+- Volume 33: página nova, O esquema no Mac, com o fm schema medido e a geração guiada do SDK.
+- Volume 36: três páginas novas: batch contínuo e cache em páginas, com o continuo.py, e o Core AI.
+- Volume 35: página nova sobre interpretabilidade; a tabela do que fica de fora deixa de dizer que a série não trata de governança.
+- Volume 37: página nova sobre os dados que treinaram o modelo: o regulamento europeu, os casos americanos e o PL 2338/2023.
+- Guia Comece aqui: as respostas do fm e do Ollama passam a ser as medidas num Mac; o aceite com sudo fm license; a página Quando a regra atrapalha; o programa perguntas.sh.
+- Volume 34: um servidor MCP de 114 linhas, na revisão 2026-07-28 do protocolo, e o cliente que o testa, com duas páginas novas; uma página sobre três placares públicos de agentes, SWE-bench, τ-bench e OSWorld.
+- Volume 32: página nova, Perguntar a um modelo que vê, com o fm --image medido num Mac na foto do escritório.
+- Volume 31: o fm medido num M5 Max, 0,65 s.
 
 ### 16 de dezembro de 2026
 

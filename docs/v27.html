@@ -844,13 +844,13 @@ section.part .lst.xdense+.niv{margin-top:16pt}
 <p>O texto do raciocínio é gerado como qualquer outro. Nada obriga que descreva com fidelidade o cálculo interno que levou à resposta. Use-o como pista para conferir a resposta, sem tratá-lo como prova.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref41">[41]</a></span><span class="pg" aria-hidden="true">37 / 118</span></footer></section><section class="page" id="raciocinar"><header aria-hidden="true" class="rh"><span>Como funciona um LLM?</span><b>Como surge um assistente</b></header><div class="dt">Conferido em dezembro de 2026</div><main><!--b-->
 <h1>Modelos treinados para raciocinar</h1>
 <!--b-->
-<p class="lead">A página anterior tratou o raciocínio escrito como hábito pedido ao modelo. Desde o fim de 2024, há modelos treinados nisso: aprendem, por tentativa e reward (recompensa), a calcular mais antes de responder. Mostrar e cobrar esses tokens depende do serviço e do plano.</p>
+<p class="lead">A página anterior tratou o raciocínio escrito como hábito pedido ao modelo. Desde o fim de 2024, há modelos treinados nisso: aprendem, por tentativa e reward (recompensa), a calcular mais antes de responder.</p>
 <!--b-->
 <h2>Como se treina</h2>
 <!--b-->
 <table class="t"><colgroup><col style="width:30%"><col style="width:70%"></colgroup><tr><th>Etapa</th><th>O que acontece</th></tr><tr><td>Tarefas com resposta conferível</td><td>Problemas de matemática e de programação, em que um programa diz se a resposta final está certa.</td></tr><tr><td>Tentativa</td><td>O modelo escreve um raciocínio e uma resposta.</td></tr><tr><td>Reward</td><td>Só a resposta final é conferida. Raciocínios que levam a acertos ficam mais prováveis.</td></tr></table>
 <!--b-->
-<p>É o reinforcement learning do volume 25, com o texto gerado no lugar das jogadas. Um trabalho de 2025 relata que a capacidade de raciocinar pode ser incentivada só com esse treino, sem exemplos de raciocínio escritos por pessoas, e que surgem hábitos como rever o passo e conferir o resultado [51].</p>
+<p>É o reinforcement learning do volume 25, com o texto gerado no lugar das jogadas. Chama-se RLVR; o algoritmo GRPO, que o volume 28 aplica, é o mais usado. Um trabalho de 2025 relata que a capacidade de raciocinar pode ser incentivada só com esse treino, sem exemplos de raciocínio escritos por pessoas, e que surgem hábitos como rever o passo e conferir o resultado [51].</p>
 <!--b-->
 <h2>Cálculo na hora da resposta</h2>
 <!--b-->
@@ -858,7 +858,7 @@ section.part .lst.xdense+.niv{margin-top:16pt}
 <!--b-->
 <h2>O que muda para quem usa</h2>
 <!--b-->
-<table class="t"><colgroup><col style="width:30%"><col style="width:70%"></colgroup><tr><th>Aspecto</th><th>Efeito</th></tr><tr><td>Custo</td><td>Os tokens do raciocínio são cobrados, mesmo quando não aparecem na resposta. Em tarefas longas, podem ser a maior parte da conta.</td></tr><tr><td>Espera</td><td>O primeiro token da resposta demora mais.</td></tr><tr><td>Onde ajuda</td><td>Lógica, contas em vários passos, programação, planejamento.</td></tr><tr><td>Onde não compensa</td><td>Perguntas diretas, extração de campos, classificação.</td></tr></table>
+<table class="t"><colgroup><col style="width:30%"><col style="width:70%"></colgroup><tr><th>Aspecto</th><th>Efeito</th></tr><tr><td>Custo</td><td>Os tokens do raciocínio são cobrados, mesmo ocultos. Em tarefas longas, podem ser a maior parte da conta.</td></tr><tr><td>Espera</td><td>O primeiro token da resposta demora mais.</td></tr><tr><td>Onde ajuda</td><td>Lógica, contas em vários passos, programação, planejamento.</td></tr><tr><td>Onde não compensa</td><td>Perguntas diretas, extração de campos, classificação.</td></tr></table>
 <!--b-->
 <div class="box"><div class="bt">O limite continua o mesmo</div><p>O raciocínio é texto gerado. Vale o aviso da página <a class="pr" href="#pensar">37</a>: ele ajuda a chegar à resposta e a conferi-la, e não é um registro do que o modelo calculou. O volume 34 mostra duas medições sobre isso.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref51">[51]</a> <a href="#ref52">[52]</a></span><span class="pg" aria-hidden="true">38 / 118</span></footer></section><section class="page" id="contexto"><header aria-hidden="true" class="rh"><span>Como funciona um LLM?</span><b>O modelo em uso</b></header><main><!--b-->
 <h1>O que cabe no contexto?</h1>

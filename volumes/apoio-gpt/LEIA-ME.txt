@@ -11,8 +11,10 @@ O que é
    memoria.py     Parte VI. Os dois modelos completam o regulamento.
    instrucao.py   Parte VII. Pares de pergunta e resposta, a perda só na resposta e a medida.
    preferencia.py Parte VIII. Pares de preferência e a loss do DPO.
+   grpo.py        Parte VIII. O GRPO, com uma recompensa que um programa confere.
+   recompensa.tsv Parte VIII. As 48 perguntas do ajuste por recompensa.
    escala.py      Parte IX. Operações, memória, paralelismo e energia, por conta; não usa o torch.
-   conferir.py    Roda os 29 comandos e compara com a pasta esperado.
+   conferir.py    Roda os 31 comandos e compara com a pasta esperado.
 
 Antes de começar
    Python 3, torch e NumPy, no ~/serie-venv: python3 -m pip install torch numpy. No Mac, os comandos com --device mps usam a GPU.
@@ -47,11 +49,13 @@ Comandos, um por vez. O número à direita é a página do volume.
                                                         47
    python3 preferencia.py ask "Quantas páginas tem o título 507?"
                                                         47
-   python3 escala.py flops                              49
-   python3 escala.py chinchilla                         50
-   python3 escala.py memory                             51
-   python3 escala.py parallel                           53
-   python3 escala.py split                              54
-   python3 conferir.py                                  57
+   python3 grpo.py probe                                49
+   python3 grpo.py train                                51
+   python3 escala.py flops                              53
+   python3 escala.py chinchilla                         54
+   python3 escala.py memory                             55
+   python3 escala.py parallel                           57
+   python3 escala.py split                              58
+   python3 conferir.py                                  61
 
 Para conferir tudo de uma vez: python3 conferir.py

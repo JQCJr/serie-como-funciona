@@ -1,0 +1,11 @@
+pergunta | Posso desistir de um livro que já levei? | regra certa (REG-6)
+recompensa | vantagem | fim da resposta
+1 | +1.62 | …o. Não há devolução de livros retirados (REG-6).
+0 | -0.54 | … retirados na banca até sexta-feira, às 18h, com
+0 | -0.54 | … ao lado6).
+0 | -0.54 | …Eme são hábanirados (FAQ-9).
+0 | -0.54 | …ue, a reserva é cancelada e o valor é restituído
+0 | -0.54 | … um bô ficletários. Aces, Pimcepa em doispa mer?
+0 | -0.54 | … pago, com duzentas vagas, e um bicicletário gra
+1 | +1.62 | …o. Não há devolução de livros retirados (REG-6).
+média do grupo | 0.25 | acima dela, a resposta sobe

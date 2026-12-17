@@ -187,6 +187,31 @@
    "tolerancia": true
   },
   {
+   "pagina": "e04",
+   "cmd": "python3 continuo.py",
+   "novo": false,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "16 pedidos, 4 vagas, 25 ms por passo",
+    "tokens de resposta: 40 30 60 120 20 20 400 80 20 40 80 20 80 30 20 20",
+    "batch | espera média, s | p95, s | tudo pronto, s | vagas ocupadas",
+    "fixo | 9.44 | 15.75 | 17.00 | 40%",
+    "contínuo | 3.56 | 5.50 | 11.25 | 60%",
+    "cache de 4 pedidos, em tokens | usado | reservado inteiro | em páginas de 16",
+    "total | 1050 | 32768 | 1072",
+    "parte desperdiçada | | 97% | 2%"
+   ],
+   "tolerancia": true
+  },
+  {
    "pagina": "f01",
    "cmd": "python3 observar.py",
    "novo": false,
@@ -519,7 +544,7 @@
    "outonly": false,
    "tail": null,
    "head": null,
-   "lines": "1-22",
+   "lines": "1-23",
    "has": false,
    "code": 0,
    "esperado": [
@@ -535,6 +560,7 @@
     "igual      python3 versao.py train",
     "igual      python3 versao.py compare",
     "igual      python3 llm.py cache",
+    "igual      python3 continuo.py",
     "igual      python3 ambiente.py diff manifestos/montagem.json manifestos/exemplo-colega.json",
     "igual      python3 empacotar.py check",
     "igual      python3 testar.py",

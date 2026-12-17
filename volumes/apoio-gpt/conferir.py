@@ -3,7 +3,7 @@ esperado.
 
 Uso: python3 conferir.py
 Os comandos dependem uns dos outros: cada etapa usa o que a anterior gravou. Na CPU
-da montagem, o conjunto leva uns quatro minutos. Números decimais que diferem só
+da montagem, o conjunto leva uns oito minutos. Números decimais que diferem só
 no arredondamento contam como iguais dentro da tolerância; inteiros, só se iguais.
 """
 
@@ -41,6 +41,8 @@ preferencia.py train
 preferencia.py train --pure
 preferencia.py ask "Quantas páginas tem o título 777?"
 preferencia.py ask "Quantas páginas tem o título 507?"
+grpo.py probe
+grpo.py train
 escala.py flops
 escala.py chinchilla
 escala.py memory

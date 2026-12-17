@@ -1,0 +1,19 @@
+passo | recompensa média | grupos com sinal
+1 | 0.00 | 0 de 6
+10 | 0.00 | 0 de 6
+20 | 0.00 | 0 de 6
+30 | 0.00 | 0 de 6
+40 | 0.19 | 2 de 6
+50 | 0.06 | 1 de 6
+60 | 0.04 | 1 de 6
+70 | 0.23 | 2 de 6
+80 | 0.15 | 1 de 6
+90 | 0.12 | 1 de 6
+100 | 0.19 | 3 de 6
+110 | 0.31 | 1 de 6
+120 | 0.38 | 3 de 6
+grupos com acertos e erros | 139 de 720
+gravado | modelo-recompensa.pt
+perguntas | instrução: sem sorteio, alguma de 8 | recompensa: idem
+ajuste (48) | 6, 5 | 14, 17
+teste (24) | 4, 4 | 3, 4

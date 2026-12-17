@@ -17,6 +17,7 @@ AQUI = Path(__file__).resolve().parent
 COMANDOS = [
     'modelo.py train', 'modelo.py card', 'modelo.py predict "Tem estacionamento?"', 'servir.py demo',
     'fila.py', 'cache.py', 'quantizar.py', 'observar.py', 'versao.py train', 'versao.py compare', 'llm.py cache',
+    'continuo.py',
     'ambiente.py diff manifestos/montagem.json manifestos/exemplo-colega.json', 'empacotar.py check',
     'testar.py', 'ci.py', 'ci.py --change corte', 'monitor.py weeks', 'monitor.py weeks --strip',
     'monitor.py sample 7', 'implantar.py demo', 'implantar.py pairs',

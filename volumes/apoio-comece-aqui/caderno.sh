@@ -7,9 +7,13 @@ REGRA="Responda só com base no texto. Se a resposta não estiver
 no texto, diga que não está."
 SAIDA=caderno-da-tarde.txt
 
-# O pedido: o regulamento e a pergunta, no mesmo texto.
-pedido() { printf '%s\n\nPergunta: a feira abre no domingo?' \
-             "$(cat regulamento.txt)"; }
+# O pedido: o regulamento e uma pergunta, no mesmo texto.
+pedido() { printf '%s\n\nPergunta: %s' "$(cat regulamento.txt)" "$1"; }
+# Para o Ollama, a regra vai entre o texto e a pergunta.
+pedido_aberto() { printf '%s\n\n%s\nPergunta: %s' \
+                    "$(cat regulamento.txt)" "$REGRA" "$1"; }
+HORA="até que horas a feira funciona?"
+DOMINGO="a feira abre no domingo?"
 
 # O tempo de relógio de um comando, em segundos.
 segundos() {
@@ -25,14 +29,18 @@ segundos() {
   echo
 
   echo "1. O modelo da Apple"
-  if command -v fm >/dev/null 2>&1; then
-    fm respond --instructions "$REGRA" "$(pedido)"
-    echo "tempo, em segundos:" \
-         "$(segundos fm respond --instructions "$REGRA" "$(pedido)")"
+  if command -v fm >/dev/null 2>&1 &&
+     fm respond "Responda só: ok" 2>&1 | grep -q "LEGAL NOTICE"; then
+    echo "falta aceitar os termos do fm, uma vez: sudo fm license"
+  elif command -v fm >/dev/null 2>&1; then
+    fm respond --instructions "$REGRA" "$(pedido "$HORA")"
+    t=$(segundos fm respond --instructions "$REGRA" "$(pedido "$HORA")")
+    echo "tempo, em segundos: $t"
     fm schema object --name Resposta \
        --string resposta --string trecho > resposta-esquema.json
     fm respond --instructions "$REGRA" \
-       --schema resposta-esquema.json "$(pedido)" > resposta.json
+       --schema resposta-esquema.json \
+       "$(pedido "$DOMINGO")" > resposta.json
     echo "em formato fixo: $(cat resposta.json)"
     for campo in resposta trecho; do
       if grep -q "\"$campo\"" resposta.json
@@ -47,9 +55,8 @@ segundos() {
 
   echo "2. Um modelo aberto, pelo Ollama"
   if command -v ollama >/dev/null 2>&1; then
-    ollama run "$MODELO" --verbose "$(pedido)
-
-$REGRA" > velocidade.log 2>&1
+    ollama run "$MODELO" --verbose "$(pedido_aberto "$HORA")" \
+      > velocidade.log 2>&1
     sed -n '1,/^total duration/p' velocidade.log | sed '$d'
     sh velocidade.sh velocidade.log
   else
