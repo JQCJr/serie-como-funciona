@@ -79,6 +79,34 @@ def url_simulador():
     return _servico['url']
 
 
+def pedacos_local(pedido):
+    """O mesmo pedido, com "stream": true: devolve os pedaços do texto à medida
+    que o servidor local os manda, em server-sent events."""
+    corpo = {
+        'model': pedido['model'],
+        'max_tokens': pedido['max_tokens'],
+        'temperature': pedido['temperature'],
+        'stream': True,
+        'messages': [{'role': 'system', 'content': pedido['system']}]
+        + pedido['messages'],
+    }
+    req = urllib.request.Request(
+        LOCAL['url'] + '/chat/completions',
+        json.dumps(corpo).encode('utf-8'),
+        {'content-type': 'application/json'},
+        method='POST',
+    )
+    sem_proxy = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+    with sem_proxy.open(req, timeout=600) as r:
+        for linha in r:
+            linha = linha.decode('utf-8').strip()
+            if not linha.startswith('data: ') or linha == 'data: [DONE]':
+                continue
+            delta = json.loads(linha[6:])['choices'][0]['delta']
+            if delta.get('content'):
+                yield delta['content']
+
+
 def chamar(pedido, real=False, tentativas=3):
     """Envia o pedido e devolve (resposta, milissegundos). Repete depois de uma
     espera quando o serviço responde 429 ou 529, os erros de limite e de

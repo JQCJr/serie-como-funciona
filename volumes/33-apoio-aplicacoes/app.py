@@ -8,8 +8,9 @@ python3 app.py request "pergunta" [--prompt v4]
 import argparse
 import json
 import re
+import time
 
-from cliente import chamar, usar_local
+from cliente import chamar, pedacos_local, usar_local
 from feira import RAIZ, contexto, mostrar
 
 ESQUEMA = {
@@ -138,6 +139,28 @@ def perguntar(
     )
 
 
+def aos_pedacos(pergunta, prompt, modelo):
+    """Mostra o texto enquanto chega; mede o primeiro pedaço e a resposta inteira."""
+    pedido = montar(pergunta, prompt, modelo)
+    inicio, primeiro, partes = time.perf_counter(), None, []
+    for pedaco in pedacos_local(pedido):
+        if primeiro is None:
+            primeiro = round((time.perf_counter() - inicio) * 1000)
+        partes.append(pedaco)
+        print(pedaco, end='', flush=True)
+    total = round((time.perf_counter() - inicio) * 1000)
+    print()
+    texto = ''.join(partes)
+    if 'objeto JSON' in pedido['system']:
+        campos, problema = ler_json(texto)
+        lido = json.dumps(campos, ensure_ascii=False) if campos else problema
+        print(f'campos | {lido}')
+    print(
+        f'primeiro pedaço | {primeiro} ms | resposta inteira | {total} ms | '
+        f'{len(partes)} pedaços'
+    )
+
+
 def main():
     ap = argparse.ArgumentParser(description='O assistente da feira')
     ap.add_argument('mode', choices=['ask', 'request'])
@@ -147,9 +170,16 @@ def main():
     ap.add_argument('--real', action='store_true')
     ap.add_argument('--schema', action='store_true')
     ap.add_argument('--local', metavar='URL')
+    ap.add_argument(
+        '--stream', action='store_true', help='aos pedaços; pede --local'
+    )
     a = ap.parse_args()
     if a.local:
         usar_local(a.local)
+    if a.stream:
+        if not a.local:
+            ap.error('--stream pede --local')
+        return aos_pedacos(a.pergunta, a.prompt, a.model)
     if a.mode == 'request':
         pedido = montar(a.pergunta, a.prompt, a.model)
         mostrar(pedido['messages'][0]['content'])

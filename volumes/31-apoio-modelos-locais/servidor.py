@@ -64,6 +64,39 @@ class Modelo:
         inicio = self.tok.decode(ids[0, :16]) if cortados else ""
         return texto, fim, uso, cortados, inicio
 
+    def aos_pedacos(self, mensagens, max_tokens, temperatura, semente=7):
+        """Os pedaços do texto à medida que o modelo gera, para "stream": true."""
+        from threading import Thread
+
+        from transformers import TextIteratorStreamer
+
+        ids = self.tok.apply_chat_template(
+            mensagens,
+            add_generation_prompt=True,
+            return_tensors="pt",
+            return_dict=True,
+        )["input_ids"][:, -self.contexto :]
+        fluxo = TextIteratorStreamer(
+            self.tok, skip_prompt=True, skip_special_tokens=True
+        )
+        opcoes = dict(
+            max_new_tokens=max_tokens, do_sample=temperatura > 0, streamer=fluxo
+        )
+        if temperatura > 0:
+            opcoes["temperature"] = temperatura
+        with self.trava:
+            torch.manual_seed(semente)
+            gerar = Thread(
+                target=self.rede.generate,
+                args=(ids,),
+                kwargs=dict(attention_mask=torch.ones_like(ids), **opcoes),
+            )
+            gerar.start()
+            for pedaco in fluxo:
+                if pedaco:
+                    yield pedaco
+            gerar.join()
+
 
 def criar(modelo):
     class Pedido(BaseHTTPRequestHandler):
@@ -77,6 +110,26 @@ def criar(modelo):
             self.send_header("Content-Length", str(len(dados)))
             self.end_headers()
             self.wfile.write(dados)
+
+        def em_pedacos(self, modelo, pedido, mensagens):
+            """Server-sent events: um data: por pedaço e, no fim, [DONE]."""
+            self.send_response(200)
+            self.send_header("Content-Type", "text/event-stream; charset=utf-8")
+            self.end_headers()
+            pedacos = modelo.aos_pedacos(
+                mensagens,
+                int(pedido.get("max_tokens", 64)),
+                float(pedido.get("temperature", 0)),
+                int(pedido.get("seed", 7)),
+            )
+            for pedaco in pedacos:
+                corpo = {"choices": [{"index": 0, "delta": {"content": pedaco}}]}
+                self.wfile.write(f"data: {json.dumps(corpo)}\n\n".encode("utf-8"))
+                self.wfile.flush()
+            fim = {"choices": [{"index": 0, "delta": {}, "finish_reason": "stop"}]}
+            self.wfile.write(
+                f"data: {json.dumps(fim)}\n\ndata: [DONE]\n\n".encode()
+            )
 
         def do_GET(self):
             if self.path == "/v1/models":
@@ -101,6 +154,8 @@ def criar(modelo):
                 return self.enviar(
                     400, {"error": {"message": "JSON sem o campo messages"}}
                 )
+            if pedido.get("stream"):
+                return self.em_pedacos(modelo, pedido, mensagens)
             texto, fim, uso, cortados, inicio = modelo.responder(
                 mensagens,
                 int(pedido.get("max_tokens", 64)),
