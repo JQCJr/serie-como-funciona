@@ -335,7 +335,7 @@
   "arquivo": "v30.html",
   "pdf": "30-huggingface.pdf",
   "bloco": "F",
-  "paginas": 61,
+  "paginas": 62,
   "mb": 1.0,
   "lab": "30-apoio-huggingface",
   "zip": "apoio-huggingface.zip"
@@ -346,7 +346,7 @@
   "arquivo": "v31.html",
   "pdf": "31-locais.pdf",
   "bloco": "F",
-  "paginas": 37,
+  "paginas": 38,
   "mb": 0.6,
   "lab": "31-apoio-modelos-locais",
   "zip": "apoio-modelos-locais.zip"

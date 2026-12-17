@@ -1,12 +1,14 @@
 """A câmera e o microfone do Mac: uma foto e uma fala suas, nos mesmos modelos do volume.
 
-Uso: python3 meu_mac.py devices                     (câmeras e microfones que o ffmpeg vê)
+Uso: python3 meu_mac.py devices                     (câmeras e microfones que o Mac vê)
      python3 meu_mac.py photo [--threshold 0.5]     (tira uma foto e procura objetos)
      python3 meu_mac.py voice [--seconds 5]         (grava a sua voz e transcreve)
      python3 meu_mac.py image ARQUIVO [--threshold 0.5]
      python3 meu_mac.py audio ARQUIVO.wav
-devices, photo e voice pedem um Mac, o ffmpeg (brew install ffmpeg) e a permissão do
-Terminal para a câmera e o microfone: Ajustes do Sistema > Privacidade e Segurança.
+devices, photo e voice pedem um Mac e a permissão do Terminal para a câmera e o
+microfone: Ajustes do Sistema > Privacidade e Segurança. Com o ffmpeg (brew install
+ffmpeg), usam o ffmpeg; sem o Homebrew, usam o OpenCV e o sounddevice:
+python3 -m pip install opencv-python sounddevice
 Nada sai do Mac: a foto e o som ficam na pasta saida, e os modelos rodam aqui.
 """
 import argparse
@@ -22,18 +24,47 @@ AQUI = Path(__file__).resolve().parent
 SAIDA = AQUI / 'saida'
 
 
+SEM_NADA = ('pede o ffmpeg (brew install ffmpeg) ou, sem o Homebrew:\n'
+            'python3 -m pip install opencv-python sounddevice')
+
+
+def tem_ffmpeg():
+    if sys.platform != 'darwin':
+        sys.exit('pede um Mac: a câmera e o microfone são lidos pelo AVFoundation')
+    return shutil.which('ffmpeg') is not None
+
+
 def ffmpeg(*args):
-    if sys.platform != 'darwin' or not shutil.which('ffmpeg'):
-        sys.exit('pede um Mac com o ffmpeg: brew install ffmpeg')
     return subprocess.run(['ffmpeg', '-hide_banner', '-loglevel', 'error', *args],
                           capture_output=True, text=True)
 
 
+def biblioteca(nome):
+    """O OpenCV ou o sounddevice, para quem não tem o ffmpeg."""
+    try:
+        return __import__(nome)
+    except ImportError:
+        sys.exit(SEM_NADA)
+
+
 def dispositivos():
-    r = ffmpeg('-loglevel', 'info', '-f', 'avfoundation', '-list_devices', 'true', '-i', '')
-    for linha in r.stderr.splitlines():
-        if 'AVFoundation' in linha:
-            print(linha.split('] ', 1)[-1])
+    if tem_ffmpeg():
+        r = ffmpeg('-loglevel', 'info', '-f', 'avfoundation', '-list_devices', 'true', '-i', '')
+        for linha in r.stderr.splitlines():
+            if 'AVFoundation' in linha:
+                print(linha.split('] ', 1)[-1])
+        return
+    cv2, sd = biblioteca('cv2'), biblioteca('sounddevice')
+    print('pelo OpenCV e pelo sounddevice, sem o ffmpeg')
+    for i in range(4):
+        cam = cv2.VideoCapture(i, cv2.CAP_AVFOUNDATION)
+        if cam.isOpened():
+            print(f'câmera [{i}]: {int(cam.get(cv2.CAP_PROP_FRAME_WIDTH))} × '
+                  f'{int(cam.get(cv2.CAP_PROP_FRAME_HEIGHT))} pixels')
+        cam.release()
+    for i, d in enumerate(sd.query_devices()):
+        if d['max_input_channels'] > 0:
+            print(f'microfone [{i}]: {d["name"]}')
 
 
 def imagem(arquivo, limiar):
@@ -66,21 +97,44 @@ def audio(arquivo):
 def foto(limiar):
     SAIDA.mkdir(exist_ok=True)
     destino = SAIDA / 'camera.jpg'
-    r = ffmpeg('-f', 'avfoundation', '-framerate', '30', '-i', '0',
-               '-frames:v', '1', '-y', str(destino))
-    if r.returncode:
-        sys.exit('a câmera não respondeu; confira a permissão do Terminal\n' + r.stderr)
+    if tem_ffmpeg():
+        r = ffmpeg('-f', 'avfoundation', '-framerate', '30', '-i', '0',
+                   '-frames:v', '1', '-y', str(destino))
+        if r.returncode:
+            sys.exit('a câmera não respondeu; confira a permissão do Terminal\n' + r.stderr)
+    else:
+        cv2 = biblioteca('cv2')
+        cam = cv2.VideoCapture(0, cv2.CAP_AVFOUNDATION)
+        ok, quadro = False, None
+        for _ in range(30):  # os primeiros quadros saem escuros, antes da exposição
+            ok, quadro = cam.read()
+        cam.release()
+        if not ok:
+            sys.exit('a câmera não respondeu; confira a permissão do Terminal')
+        cv2.imwrite(str(destino), quadro)
     imagem(destino, limiar)
 
 
 def voz(segundos):
     SAIDA.mkdir(exist_ok=True)
     destino = SAIDA / 'voz.wav'
-    print(f'gravando {segundos} s: fale agora')
-    r = ffmpeg('-f', 'avfoundation', '-i', ':0', '-t', str(segundos), '-ar', '16000',
-               '-ac', '1', '-sample_fmt', 's16', '-y', str(destino))
-    if r.returncode:
-        sys.exit('o microfone não respondeu; confira a permissão do Terminal\n' + r.stderr)
+    if tem_ffmpeg():
+        print(f'gravando {segundos} s: fale agora')
+        r = ffmpeg('-f', 'avfoundation', '-i', ':0', '-t', str(segundos), '-ar', '16000',
+                   '-ac', '1', '-sample_fmt', 's16', '-y', str(destino))
+        if r.returncode:
+            sys.exit('o microfone não respondeu; confira a permissão do Terminal\n' + r.stderr)
+    else:
+        import wave
+        sd = biblioteca('sounddevice')
+        print(f'gravando {segundos} s: fale agora')
+        x = sd.rec(segundos * 16000, samplerate=16000, channels=1, dtype='int16')
+        sd.wait()
+        with wave.open(str(destino), 'wb') as w:
+            w.setnchannels(1)
+            w.setsampwidth(2)
+            w.setframerate(16000)
+            w.writeframes(x.tobytes())
     audio(destino)
 
 

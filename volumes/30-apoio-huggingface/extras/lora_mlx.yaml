@@ -1,7 +1,10 @@
-# O LoRA do ensinar.py no mlx_lm.lora: posto 8 e escala 2 (alpha 16 dividido por 8).
+# O LoRA do ensinar.py no mlx_lm.lora: posto 8, escala 2 (alpha 16 dividido por 8)
+# e só as projeções q e v, como no ensinar.py: 540.672 parâmetros treináveis.
 # Sem este arquivo, o MLX usa escala 20, dez vezes maior, e o treino com
-# --learning-rate 3e-4 diverge (página {p:h09}).
+# --learning-rate 3e-4 diverge; e põe o LoRA nas sete projeções de cada camada,
+# com 4,4 milhões de parâmetros (página 47).
 lora_parameters:
   rank: 8
   scale: 2.0
   dropout: 0.0
+  keys: ["self_attn.q_proj", "self_attn.v_proj"]

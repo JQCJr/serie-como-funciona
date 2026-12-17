@@ -17,7 +17,7 @@ Os comandos, na ordem do volume
   python3 segmentar.py draw --photo quarto              grava saida/quarto-segmentacao.png
   python3 fala.py show, mel, one, run, norm, lang e noise   páginas 27 a 35
   python3 feira.py photos e speech                      páginas 37 e 38
-  python3 meu_mac.py photo e voice (no Mac, com ffmpeg)  página 41
+  python3 meu_mac.py photo e voice (no Mac; pip install opencv-python sounddevice)  página 41
   python3 meu_mac.py audio fala/leitura1.wav            página 41
   python3 conferir.py                                   página 43
 

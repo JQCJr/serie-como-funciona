@@ -20,7 +20,7 @@ Comandos, um por vez. O número à direita é a página do volume.
    python3 memoria.py macs                          14
    python3 cliente.py demo                          18
    python3 cliente.py context                       19
-   python3 memoria.py macs --bits 16                33
+   python3 memoria.py macs --bits 16                34
 
 O servidor, para outros programas usarem (Ctrl-C encerra):
    python3 servidor.py --port 8080
@@ -30,4 +30,4 @@ O servidor, para outros programas usarem (Ctrl-C encerra):
 O cabeçalho de um arquivo GGUF, por exemplo um do Ollama:
    python3 gguf.py ~/.ollama/models/blobs/sha256-...     10
 
-Com o Ollama, o llama.cpp ou o MLX: páginas 22 a 26.
+Com o Ollama, o llama.cpp ou o MLX: páginas 22 a 27.
