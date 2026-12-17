@@ -1,4 +1,4 @@
-"""O produto de matrizes e a regra das formas (página 75)."""
+"""O produto de matrizes e a regra das formas (página 61)."""
 import numpy as np
 
 M = np.array([[1, 2], [3, 4]])

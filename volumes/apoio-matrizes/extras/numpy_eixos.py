@@ -1,4 +1,4 @@
-"""Somar e tirar médias ao longo de um eixo (página 76)."""
+"""Somar e tirar médias ao longo de um eixo (página 62)."""
 import numpy as np
 
 X = np.array([[2, 1], [0, 1], [1, -1]])

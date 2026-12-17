@@ -1,4 +1,4 @@
-"""Os três ciclos da Parte I como arrays do NumPy (página 74)."""
+"""Os três ciclos da Parte I como arrays do NumPy (página 60)."""
 import numpy as np
 
 X = np.array([[2, 1],

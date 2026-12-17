@@ -1,4 +1,4 @@
-"""A loss, o gradiente e as equações normais da Parte II (página 78)."""
+"""A loss, o gradiente e as equações normais da Parte II (página 64)."""
 import numpy as np
 
 X = np.array([[2., 1.], [0., 1.], [1., -1.]])

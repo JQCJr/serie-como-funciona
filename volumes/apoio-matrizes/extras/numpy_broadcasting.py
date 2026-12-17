@@ -1,9 +1,9 @@
-"""Broadcasting: quando formas diferentes se combinam (página 77)."""
+"""Broadcasting: quando formas diferentes se combinam (página 63)."""
 import numpy as np
 
 X = np.array([[2, 1], [0, 1], [1, -1]])
 y = np.array([5, 1, 1])
-w = np.array([1.1, 0.5])           # os weights da página 35
+w = np.array([1.1, 0.5])           # os weights da página 28
 
 centrado = X - X.mean(axis=0)        # (3, 2) menos (2,)
 print("X - X.mean(axis=0):", centrado.round(4).tolist())

@@ -1,4 +1,4 @@
-"""O treino do laboratório das duas colunas, com o NumPy (página 79)."""
+"""O treino do laboratório das duas colunas, com o NumPy (página 65)."""
 import sys
 from pathlib import Path
 

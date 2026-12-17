@@ -171,7 +171,7 @@ def probabilidades_do_lote(lote):
 
 
 def testar_softmax():
-    """Teste da página 109: alterar uma linha e comparar as duas observações."""
+    """Teste da página 79: alterar uma linha e comparar as duas observações."""
     a = (log(2), 0., 0.)
     b = (0., 0., log(2))
     antes = probabilidades_do_lote((a, b))
@@ -459,7 +459,7 @@ def main():
     sub.add_parser('momentum', help='média móvel de gradientes e seu efeito no vale')
     sub.add_parser('newton', help='passo de Newton em duas escalas e em uma loss não quadrática')
     sub.add_parser('gradient', help='escolha de h na checagem por diferença central')
-    sub.add_parser('softmax', help='teste do eixo das classes da página 109')
+    sub.add_parser('softmax', help='teste do eixo das classes da página 79')
     d = sub.add_parser('descent', help='gradient descent na reta de três pontos')
     d.add_argument('--rate', dest='taxa',type=float,default=.75)
     d.add_argument('--steps', dest='passos',type=int,default=6)

@@ -1,4 +1,4 @@
-"""O gradiente inicial da rede (página 120), agora pelo autograd do PyTorch.
+"""O gradiente inicial da rede (página 89), agora pelo autograd do PyTorch.
 
 Pede o PyTorch: pip install torch, no ambiente do volume 1.
 """
