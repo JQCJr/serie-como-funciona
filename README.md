@@ -7,6 +7,8 @@ Laboratórios, conferência e histórico de versões da **Série Como funciona**
 - **Ler:** no navegador, em https://jqcjr.github.io/serie-como-funciona/, ou nos PDFs, com o laboratório anexado, na mesma página.
 - **Rodar um laboratório:** baixe o repositório, entre na pasta do volume, em `volumes/`, e siga o `LEIA-ME.txt`.
 - **Conferir:** `python3 conferir.py 19`, pelo número, ou `python3 conferir.py apoio-ml`, pelo nome da pasta.
+- **O que muda em meses:** modelos, versões, leis e processos estão no caderno semestral **Estado da arte 2026-2**, em [`docs/pdf/estado-da-arte-2026-2.pdf`](docs/pdf/estado-da-arte-2026-2.pdf).
+- **Medir o próprio progresso:** `python3 progresso.py`, em `volumes/apoio-comece-aqui`, com um teste por bloco, uma tarefa sem consulta e o registro local.
 - **Num Mac:** `zsh ferramentas/conferir-mac.zsh` repete as partes que dependem do Mac; `--modelos`, `--camera` e `--llamacpp` somam os modelos de linguagem, a câmera e o llama.cpp. Nenhum passo pede o Homebrew.
 
 **Versões:** a série não tem edições. Cada volume tem a sua versão, datada pelo dia em que o texto, as figuras ou o laboratório mudaram; a troca de número, quando um volume entra no meio da série, não muda a versão. Uma correção entra no volume assim que é confirmada. O histórico está em [`HISTORICO.md`](HISTORICO.md).
