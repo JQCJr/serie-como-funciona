@@ -335,7 +335,7 @@
   "arquivo": "v30.html",
   "pdf": "30-huggingface.pdf",
   "bloco": "F",
-  "paginas": 62,
+  "paginas": 63,
   "mb": 1.0,
   "lab": "30-apoio-huggingface",
   "zip": "apoio-huggingface.zip"
@@ -346,8 +346,8 @@
   "arquivo": "v31.html",
   "pdf": "31-locais.pdf",
   "bloco": "F",
-  "paginas": 38,
-  "mb": 0.6,
+  "paginas": 43,
+  "mb": 0.7,
   "lab": "31-apoio-modelos-locais",
   "zip": "apoio-modelos-locais.zip"
  },
@@ -368,7 +368,7 @@
   "arquivo": "v33.html",
   "pdf": "33-aplicacoes.pdf",
   "bloco": "F",
-  "paginas": 59,
+  "paginas": 60,
   "mb": 0.8,
   "lab": "33-apoio-aplicacoes",
   "zip": "apoio-aplicacoes.zip"

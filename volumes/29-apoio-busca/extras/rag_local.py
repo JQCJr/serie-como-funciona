@@ -3,12 +3,17 @@ modelo de linguagem pequeno, os dois rodando localmente.
 
 Uso: python3 extras/rag_local.py ["pergunta" ...]
 Outro modelo: RAG_GERADOR=Qwen/Qwen2.5-7B-Instruct python3 extras/rag_local.py
+Um servidor no formato da API de chat, como o Ollama do volume 31:
+python3 extras/rag_local.py --base http://127.0.0.1:11434/v1 --model qwen2.5:7b
 Pede: python3 -m pip install sentence-transformers transformers
 Na primeira vez, baixa os dois modelos, cerca de 1,5 GB juntos. Com a GPU do Mac
 (mps), o modelo que redige roda em 16 bits.
 """
+import json
 import os
 import sys
+import time
+import urllib.request
 from pathlib import Path
 
 os.environ.setdefault("TQDM_DISABLE", "1")
@@ -35,17 +40,45 @@ PERGUNTAS = ["Até quando posso buscar o que encomendei?",
              "Qual é a cotação do dólar hoje?"]
 
 
+def opcoes(args):
+    """Tira --base e --model da linha de comando; o resto são perguntas."""
+    base = modelo = None
+    resto = []
+    it = iter(args)
+    for a in it:
+        if a == "--base":
+            base = next(it)
+        elif a == "--model":
+            modelo = next(it)
+        else:
+            resto.append(a)
+    return base, modelo, resto
+
+
+def pelo_servidor(base, modelo, pedido):
+    """O mesmo pedido, a um servidor no formato da API de chat."""
+    corpo = json.dumps({"model": modelo, "max_tokens": 80, "temperature": 0,
+                        "messages": [{"role": "user", "content": pedido}]})
+    req = urllib.request.Request(base.rstrip("/") + "/chat/completions",
+                                 data=corpo.encode("utf-8"),
+                                 headers={"Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=600) as r:
+        return json.load(r)["choices"][0]["message"]["content"]
+
+
 def main():
+    base, modelo, perguntas = opcoes(sys.argv[1:])
     acervo = ler_acervo()
     guarda = Respondedor(acervo)       # a recusa de responder.py, antes do modelo
     emb = SentenceTransformer(EMBEDDINGS, device="cpu")
     matriz = emb.encode([t["titulo"] + ". " + t["texto"] for t in acervo],
                         normalize_embeddings=True)
-    tok = AutoTokenizer.from_pretrained(GERADOR, revision=REVISAO)
-    tipo = torch.float16 if DISPOSITIVO == "mps" else torch.float32
-    lm = AutoModelForCausalLM.from_pretrained(GERADOR, revision=REVISAO,
-                                              dtype=tipo).to(DISPOSITIVO).eval()
-    for pergunta in sys.argv[1:] or PERGUNTAS:
+    if not base:
+        tok = AutoTokenizer.from_pretrained(GERADOR, revision=REVISAO)
+        tipo = torch.float16 if DISPOSITIVO == "mps" else torch.float32
+        lm = AutoModelForCausalLM.from_pretrained(GERADOR, revision=REVISAO,
+                                                  dtype=tipo).to(DISPOSITIVO).eval()
+    for pergunta in perguntas or PERGUNTAS:
         print("P:", pergunta)
         if guarda.confianca(pergunta) < guarda.limiar:
             print("   confiança abaixo de 0.80:",
@@ -57,17 +90,23 @@ def main():
         trechos = "\n".join(f"[{acervo[i]['id']}] ({acervo[i]['documento']}) "
                             f"{acervo[i]['texto']}" for i in melhores)
         pedido = f"{INSTRUCAO}\n\nTrechos:\n{trechos}\n\nPergunta: {pergunta}"
-        ids = tok.apply_chat_template([{"role": "user", "content": pedido}],
-                                      add_generation_prompt=True,
-                                      return_tensors="pt",
-                                      return_dict=True)["input_ids"]
-        with torch.no_grad():
-            saida = lm.generate(ids.to(DISPOSITIVO), max_new_tokens=80,
-                                do_sample=False)
-        resposta = tok.decode(saida[0, ids.shape[1]:], skip_special_tokens=True)
+        t0 = time.perf_counter()
+        if base:
+            resposta = pelo_servidor(base, modelo, pedido)
+        else:
+            ids = tok.apply_chat_template([{"role": "user", "content": pedido}],
+                                          add_generation_prompt=True,
+                                          return_tensors="pt",
+                                          return_dict=True)["input_ids"]
+            with torch.no_grad():
+                saida = lm.generate(ids.to(DISPOSITIVO), max_new_tokens=80,
+                                    do_sample=False)
+            resposta = tok.decode(saida[0, ids.shape[1]:], skip_special_tokens=True)
         print("   trechos:", ", ".join(f"{acervo[i]['id']} {notas[i]:.2f}"
                                        for i in melhores))
         print(quebrar("R: " + resposta.strip(), recuo="   "))
+        if base:
+            print(f"   {modelo} em {base}: {time.perf_counter() - t0:.1f} s")
 
 
 if __name__ == "__main__":

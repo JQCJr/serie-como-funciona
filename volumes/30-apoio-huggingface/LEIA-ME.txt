@@ -75,6 +75,6 @@ No MLX, só em Mac com chip da Apple (pasta extras)
 O modelo maior, em 4 bits, está na página 28.
 
 Conferência
-   python3 conferir.py                              50
+   python3 conferir.py                              51
 Compara as saídas com a pasta esperado, com tolerância. Num Mac com chip
 da Apple, roda também os comandos da GPU. Tempos nunca são comparados.

@@ -58,5 +58,7 @@ python3 extras/com_sklearn.py        o mesmo TF-IDF na biblioteca (p. 78)
 python3 extras/com_sbert.py          um modelo de embeddings real (p. 33)
 python3 extras/scifact.py sf --baixar  o BM25 num acervo real (p. 42)
 python3 extras/rag_local.py          busca e resposta, os dois modelos locais (p. 66)
+python3 extras/rag_local.py --base http://127.0.0.1:11434/v1 --model qwen2.5:7b
+                                     a resposta pelo Ollama do volume 31 (p. 67)
 
 Os programas gravam em duas pastas, treino e saida, que podem ser apagadas.

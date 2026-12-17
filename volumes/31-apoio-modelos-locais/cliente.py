@@ -3,6 +3,8 @@
 Uso: python3 cliente.py ask "pergunta" [--base URL] [--model NOME]
      python3 cliente.py demo | context
      python3 cliente.py load [--requests 4] [--base URL]
+     python3 cliente.py long [--base URL] [--model NOME]   (o pedido de 536 tokens
+     do context, mandado a outro servidor, para ver o que ele faz com o excesso)
 --base: http://127.0.0.1:8080/v1 (servidor.py, llama-server, mlx_lm.server)
         ou http://127.0.0.1:11434/v1 (Ollama).
 demo e context sobem o servidor.py numa porta livre, fazem os pedidos e o encerram.
@@ -133,11 +135,33 @@ def carga(base, modelo, n):
     print("   " + " | ".join(f"{t:.1f} s" for t in tempos))
 
 
+def longo(base, modelo):
+    """O pedido longo do context a um servidor qualquer: a resposta, ou o erro."""
+    import urllib.error
+
+    try:
+        resposta, segundos = perguntar(
+            base, modelo,
+            conversa("Até que dia posso retirar um livro reservado?", 20))
+    except urllib.error.HTTPError as e:
+        corpo = e.read().decode("utf-8", "replace")
+        try:
+            corpo = json.loads(corpo)["error"]["message"]
+        except (ValueError, KeyError, TypeError):
+            pass
+        print(f"{modelo} em {base}: erro {e.code}")
+        print(textwrap.fill(str(corpo), 76, initial_indent="   ",
+                            subsequent_indent="   "))
+        return
+    print(f"{resposta['model']} em {base}, {segundos:.1f} s")
+    mostrar(resposta)
+
+
 def main():
     cli = argparse.ArgumentParser(
         description=__doc__.split("\n")[0], allow_abbrev=False
     )
-    cli.add_argument("acao", choices=("ask", "demo", "context", "load"))
+    cli.add_argument("acao", choices=("ask", "demo", "context", "load", "long"))
     cli.add_argument("pergunta", nargs="?", default="A feira abre no domingo?")
     cli.add_argument("--base", default="http://127.0.0.1:8080/v1")
     cli.add_argument("--model", dest="modelo", default="qwen2.5-0.5b-instruct")
@@ -149,6 +173,8 @@ def main():
         mostrar(resposta)
     elif opt.acao == "load":
         carga(opt.base, opt.modelo, opt.n)
+    elif opt.acao == "long":
+        longo(opt.base, opt.modelo)
     elif opt.acao == "demo":
         com_servidor(32768, demo)
     else:
