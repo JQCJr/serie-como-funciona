@@ -9,3 +9,8 @@ Extraia em Downloads e, no Terminal:
 O programa treina uma atenção de uma cabeça em três experimentos e grava lab_atencao.json na mesma pasta.
 Usa só a biblioteca padrão do Python 3.
 A pasta referencia traz a saída obtida na montagem do PDF.
+
+extras/modelo_real.py roda um modelo de linguagem pronto, o Qwen2.5-0.5B-Instruct:
+    python3 -m pip install torch transformers
+    python3 extras/modelo_real.py
+Na primeira vez, baixa cerca de 1 GB.

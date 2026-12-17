@@ -1,0 +1,15 @@
+pergunta: Até que dia posso retirar um livro reservado?
+16 bits | weights 0.988 GB | loss 1.975 | perplexidade 7.2
+   -> Aqui está a resposta: Dois dias após o dia da feira. Explicação:
+ 8 bits | weights 0.525 GB | loss 1.976 | perplexidade 7.2
+   -> Aqui está a resposta: Dois dias após o dia da feira. Explicação:
+ 4 bits | weights 0.278 GB | loss 2.131 | perplexidade 8.4
+   -> O livro reserva pode ser retirado na banca até sexta-feira, às 18
+      horas
+ 3 bits | weights 0.216 GB | loss 3.188 | perplexidade 24.2
+   -> quase qualquer dia e no final do ano, mas as condições são
+      variáveis e dependem tanto
+ 2 bits | weights 0.155 GB | loss 15.663 | perplexidade 6345289.4
+   -> *g ****?azines existence?? putCLUDINGRED? ticket Her and?????
+      shortictured?:host
+583 tokens do regulamento; Qwen/Qwen2.5-0.5B-Instruct

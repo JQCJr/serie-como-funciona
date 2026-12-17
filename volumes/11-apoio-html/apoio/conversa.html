@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Conversa com um modelo local</title>
+  <link rel="stylesheet" href="feira.css">
+  <script defer src="conversa.js"></script>
+</head>
+<body><main>
+  <h1>Conversa com um modelo local</h1>
+  <form id="conversa">
+    <label class="campo" for="endereco">Endereço do serviço</label>
+    <input id="endereco" name="endereco" value="/api/chat" size="34">
+    <label class="campo" for="modelo">Modelo</label>
+    <input id="modelo" name="modelo" value="ensaio">
+    <label class="campo" for="pergunta">Pergunta</label>
+    <textarea id="pergunta" name="pergunta" rows="3" required></textarea>
+    <p><button>Enviar</button></p>
+  </form>
+  <ol id="historico" aria-live="polite"></ol>
+</main></body>
+</html>

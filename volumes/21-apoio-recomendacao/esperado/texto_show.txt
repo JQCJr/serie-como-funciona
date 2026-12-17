@@ -1,0 +1,11 @@
+T064 | Chuva e vento | Técnico
+sinopse | projeto modelo prática chuva vento cálculo exemplos aventura cozinha
+  0.376 | modelo
+  0.376 | chuva
+  0.361 | cálculo
+  0.361 | cozinha
+  0.548 | T062 | Papel e janela | Técnico
+  0.478 | T112 | Mapa e vento | Culinária
+  0.411 | T070 | Ponte e chuva | Técnico
+  0.403 | T065 | Praça e porto | Técnico
+  0.362 | T106 | Chuva e mapa | Culinária

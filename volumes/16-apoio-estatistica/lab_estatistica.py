@@ -11,11 +11,12 @@ Exemplos no terminal:
     python3 lab_estatistica.py logistic
     python3 lab_estatistica.py uncertainty
     python3 lab_estatistica.py stability
+    python3 lab_estatistica.py cases
 """
 import argparse
 from collections import Counter, defaultdict
 from itertools import combinations
-from math import comb, exp, isfinite, log, sqrt
+from math import ceil, comb, exp, isfinite, log, sqrt
 from random import Random
 from statistics import mean, stdev
 from typing import NamedTuple
@@ -505,6 +506,33 @@ def incerteza(semente=29, custo_fn=5, repeticoes=10000):
             'so_alta_menos_regra': (sum(v[1] for v in por_dia.values()), diferenca[a], diferenca[b])}
 
 
+def binomial_bilateral(k, n):
+    """Valor de p exato e bilateral para k em n, com probabilidade 1/2 em cada caso."""
+    extremo = min(k, n - k)
+    cauda = sum(comb(n, i) for i in range(extremo + 1)) / 2**n
+    return min(1.0, 2 * cauda)
+
+
+def casos(taxa=0.8, outra=0.6, tamanhos=(20, 50, 200)):
+    """Quantos casos bastam para medir uma taxa de acerto, e para comparar duas."""
+    print(f'Um prompt com {taxa:.0%} de acerto: intervalo de Wilson de 95%')
+    print('casos | acertos | intervalo | largura em pontos')
+    for n in tamanhos:
+        k = round(taxa * n)
+        lo, hi = wilson(k, n)
+        print(f'{n} | {k} | {lo:.1%} a {hi:.1%} | {100 * (hi - lo):.1f}')
+    necessarios = Z_95**2 * taxa * (1 - taxa) / 0.05**2
+    print(f'Casos para ±5 pontos perto de {taxa:.0%}, pela aproximação normal:',
+          ceil(necessarios))
+    print(f'Dois prompts nos mesmos casos: A acerta {taxa:.0%}, B acerta {outra:.0%}')
+    print('casos | só A acerta | só B acerta | valor de p exato')
+    for n in tamanhos:
+        so_b = round((1 - taxa) * n / 2)
+        so_a = so_b + round((taxa - outra) * n)
+        p = binomial_bilateral(so_b, so_a + so_b)
+        print(f'{n} | {so_a} | {so_b} |', f'{p:.4f}' if p >= 1e-4 else '< 0.0001')
+
+
 def imprimir_ampliado(ensaio, semente):
     if ensaio == 'bootstrap':
         r = bootstrap(semente=semente)
@@ -563,7 +591,7 @@ def imprimir_ampliado(ensaio, semente):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('ensaio', choices=('sample', 'regression', 'alarms', 'bootstrap', 'permutation', 'degrees', 'logistic', 'uncertainty', 'stability'),
+    parser.add_argument('ensaio', choices=('sample', 'regression', 'alarms', 'bootstrap', 'permutation', 'degrees', 'logistic', 'uncertainty', 'stability', 'cases'),
                         nargs='?', default='alarms')
     parser.add_argument('--seed', dest='semente', type=int, help='17 para sample e regression, 29 para alarms por padrão')
     parser.add_argument('--n', type=int, default=20, help='peças por coleta no ensaio sample')
@@ -572,7 +600,7 @@ def main():
     parser.add_argument('--slots', dest='vagas', type=int, default=8, help='máximo de inspeções por dia em alarms (padrão: 8)')
     args = parser.parse_args()
     args.ensaio = {'sample': 'amostra', 'regression': 'regressao', 'alarms': 'alarmes', 'permutation': 'permutacao', 'degrees': 'graus',
-                   'logistic': 'logistica', 'uncertainty': 'incerteza', 'stability': 'estabilidade'}.get(args.ensaio, args.ensaio)
+                   'logistic': 'logistica', 'uncertainty': 'incerteza', 'stability': 'estabilidade', 'cases': 'casos'}.get(args.ensaio, args.ensaio)
     if args.vagas < 0:
         parser.error('Use zero ou mais vagas por dia.')
     if args.n < 1 or args.repeticoes < 2 or not isfinite(args.custo_fn) or args.custo_fn <= 0:
@@ -581,7 +609,9 @@ def main():
     if semente is None:
         semente = 29 if args.ensaio in ('alarmes', 'logistica', 'incerteza') else 17
 
-    if args.ensaio == 'amostra':
+    if args.ensaio == 'casos':
+        casos()
+    elif args.ensaio == 'amostra':
         histograma, intervalos = cobertura(args.n, 0.1, args.repeticoes, semente)
         print('Defeitos por amostra e frequências:', sorted(histograma.items()))
         print('Cobertura Wald e Wilson:', *(round(valor, 4) for valor in intervalos))

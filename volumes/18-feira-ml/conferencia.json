@@ -680,6 +680,167 @@
    ]
   },
   {
+   "pagina": "pa1",
+   "cmd": "python3 extras/painel_pandas.py 1",
+   "novo": false,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "formas: (4, 3) (29, 3) (84, 4)",
+    "id_evento       data id_livro quantidade",
+    "    V0001 2026-06-01      001          2",
+    "    V0002 2026-06-01      001          1",
+    "    V0003 2026-06-01      002          1",
+    "tipos: {'id_evento': 'str', 'data': 'str', 'id_livro': 'str', 'quantidade': 'str'}"
+   ],
+   "requer": [
+    "pandas"
+   ]
+  },
+  {
+   "pagina": "pa2",
+   "cmd": "python3 extras/painel_pandas.py 2",
+   "novo": false,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "formas depois de drop_duplicates: (3, 3) (83, 4)",
+    "quantidade agora é int64"
+   ],
+   "requer": [
+    "pandas"
+   ]
+  },
+  {
+   "pagina": "pa3",
+   "cmd": "python3 extras/painel_pandas.py 3",
+   "novo": false,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "      data id_livro  quantidade",
+    "2026-06-06      001           5",
+    "2026-06-06      003           1",
+    "pares com venda: 52 | exemplares: 150"
+   ],
+   "requer": [
+    "pandas"
+   ]
+  },
+  {
+   "pagina": "pa4",
+   "cmd": "python3 extras/painel_pandas.py 4",
+   "novo": false,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    " data_alvo id_livro aberta      caixa  y_exemplares",
+    "2026-06-01      003      1   completo             0",
+    "2026-06-07      003      0 dispensado          <NA>",
+    "2026-06-10      003      1    ausente          <NA>",
+    "2026-06-29      003      1   pendente          <NA>",
+    "linhas: 87 | zeros observados: 17"
+   ],
+   "requer": [
+    "pandas"
+   ]
+  },
+  {
+   "pagina": "pa5",
+   "cmd": "python3 extras/painel_pandas.py 5",
+   "novo": false,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    " data_alvo id_livro  y_exemplares  lag_7d  tem_lag_7d  media_7d  n_dias_7d",
+    "2026-06-07      001          <NA>       0           0    3.0000          6",
+    "2026-06-08      001             1       3           1    3.0000          6",
+    "2026-06-09      001             4       3           1    2.6667          6",
+    "2026-06-10      001          <NA>       2           1    2.8333          6"
+   ],
+   "requer": [
+    "pandas"
+   ]
+  },
+  {
+   "pagina": "pa6",
+   "cmd": "python3 extras/painel_pandas.py 6",
+   "novo": false,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "{'treino': 33, 'validacao': 18, 'teste': 18, 'prever': 3}"
+   ],
+   "requer": [
+    "pandas"
+   ]
+  },
+  {
+   "pagina": "pa6",
+   "cmd": "python3 extras/painel_pandas.py",
+   "novo": false,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "treino    | 33 linhas | igual à referência: True",
+    "validacao | 18 linhas | igual à referência: True",
+    "teste     | 18 linhas | igual à referência: True",
+    "prever    |  3 linhas | igual à referência: True"
+   ],
+   "requer": [
+    "pandas"
+   ]
+  },
+  {
    "pagina": "sqlp",
    "cmd": "python3 explorar.py grid",
    "novo": false,
@@ -710,29 +871,6 @@
     "2026-06-07 | 003 | dispensado | (vazio)",
     "2026-06-10 | 003 | ausente | (vazio)",
     "2026-06-29 | 003 | pendente | (vazio)"
-   ]
-  },
-  {
-   "pagina": "pand",
-   "cmd": "python3 extras/com_pandas.py",
-   "novo": false,
-   "cwd": null,
-   "stdin": null,
-   "err": false,
-   "outonly": false,
-   "tail": null,
-   "head": null,
-   "lines": null,
-   "has": false,
-   "code": 0,
-   "esperado": [
-    "pares no painel | 87",
-    "exemplares observados | 150",
-    "zeros observados | 17",
-    "igual a referencia/painel.csv | True"
-   ],
-   "requer": [
-    "pandas"
    ]
   },
   {

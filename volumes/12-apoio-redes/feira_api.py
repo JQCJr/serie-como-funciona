@@ -292,6 +292,8 @@ class Feira(BaseHTTPRequestHandler):
         cortou = len(palavras) > limite
         ESTADO["uso"][chave] = feitos + 1
         ESTADO["mensagens"] += 1
+        if dados.get("stream") is True:
+            return self.em_pedacos(palavras[:limite], cortou)
         return (
             200,
             {
@@ -311,13 +313,44 @@ class Feira(BaseHTTPRequestHandler):
             None,
         )
 
+    def em_pedacos(self, palavras, cortou):
+        """Resposta em eventos (text/event-stream): um evento por palavra."""
+        self.send_response_only(200)
+        self.send_header("Content-Type", "text/event-stream; charset=utf-8")
+        self.send_header("Connection", "close")
+        self.end_headers()
+        self.close_connection = True
+        eventos = [("message_start", {"type": "message_start"})]
+        for i, palavra in enumerate(palavras):
+            texto = palavra if i == 0 else " " + palavra
+            delta = {"type": "text_delta", "text": texto}
+            eventos.append(
+                ("content_block_delta",
+                 {"type": "content_block_delta", "delta": delta})
+            )
+        parada = "max_tokens" if cortou else "end_turn"
+        eventos.append(
+            ("message_delta",
+             {"type": "message_delta", "delta": {"stop_reason": parada},
+              "usage": {"output_tokens": len(palavras)}})
+        )
+        eventos.append(("message_stop", {"type": "message_stop"}))
+        for nome, dados in eventos:
+            linha = json.dumps(dados, ensure_ascii=False, separators=(",", ":"))
+            self.wfile.write(f"event: {nome}\ndata: {linha}\n\n".encode("utf-8"))
+            self.wfile.flush()
+            time.sleep(0.05)
+        print(f"{self.command} {self.path} -> 200, em pedaços", flush=True)
+        return None, None, None
+
     def trata(self):
         try:
             status, dados, cabecalhos = self.atende()
         except Erro as e:
             status, cabecalhos = e.status, e.cabecalhos
             dados = {"erro": e.erro, "detalhe": e.detalhe}
-        self.responde(status, dados, cabecalhos)
+        if status is not None:
+            self.responde(status, dados, cabecalhos)
 
     do_GET = do_POST = do_PUT = do_DELETE = do_PATCH = trata
 

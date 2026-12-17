@@ -801,10 +801,23 @@ FIM_DO_QUADRO
 export GIT_AUTHOR_DATE="2026-06-01T09:49:00-03:00" GIT_COMMITTER_DATE="2026-06-01T09:49:00-03:00"
 (exit $__st)
 {
+python3 sql.py "SELECT hora, titulo FROM atividades
+                WHERE titulo LIKE '%desenh%';"
+} > "$base/obtido" 2>&1
+__st=$?
+confere 'p. 50 · Terminal · procure desenho nos títulos' 0 <<'FIM_DO_QUADRO'
+hora  titulo
+----  ------
+(nenhuma linha)
+FIM_DO_QUADRO
+
+export GIT_AUTHOR_DATE="2026-06-01T09:50:00-03:00" GIT_COMMITTER_DATE="2026-06-01T09:50:00-03:00"
+(exit $__st)
+{
 python3 sql.py -f sql/ocupacao.sql
 } > "$base/obtido" 2>&1
 __st=$?
-confere 'p. 52 · Terminal · rode a solução do anexo' 0 <<'FIM_DO_QUADRO'
+confere 'p. 53 · Terminal · rode a solução do anexo' 0 <<'FIM_DO_QUADRO'
 titulo        inscritos  vagas  livres
 ------------  ---------  -----  ------
 Cordel        3          3      0
@@ -816,7 +829,7 @@ Troca         0          50     50
 Encerramento  1          100    99
 FIM_DO_QUADRO
 
-export GIT_AUTHOR_DATE="2026-06-01T09:50:00-03:00" GIT_COMMITTER_DATE="2026-06-01T09:50:00-03:00"
+export GIT_AUTHOR_DATE="2026-06-01T09:51:00-03:00" GIT_COMMITTER_DATE="2026-06-01T09:51:00-03:00"
 (exit $__st)
 {
 python3 solucoes/inscrever.py caio@exemplo.com Cordel
@@ -824,7 +837,7 @@ python3 solucoes/inscrever.py caio@exemplo.com Poesia
 python3 solucoes/inscrever.py caio@exemplo.com Poesia
 } > "$base/obtido" 2>&1
 __st=$?
-confere 'p. 54 · Terminal · lotada, feita e repetida' 0 <<'FIM_DO_QUADRO'
+confere 'p. 55 · Terminal · lotada, feita e repetida' 0 <<'FIM_DO_QUADRO'
 atividade lotada
 inscrição feita, 4 no total
 já estava inscrita

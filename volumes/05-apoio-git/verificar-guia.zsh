@@ -1064,7 +1064,7 @@ mv novo.py boletim.py
 python3 boletim.py Sul
 } > "$base/obtido" 2>&1
 __st=$?
-confere 'p. 65 · Terminal · receba, abra o branch e altere' 0 <<'FIM_DO_QUADRO'
+confere 'p. 67 · Terminal · receba, abra o branch e altere' 0 <<'FIM_DO_QUADRO'
 Already up to date.
 Switched to a new branch 'pavilhao'
 Sul 15h Capas
@@ -1084,7 +1084,7 @@ git branch -d pavilhao
 git status -sb
 } > "$base/obtido" 2>&1
 __st=$?
-confere 'p. 65 · Terminal · confira, grave, junte, envie e limpe' 0 <<'FIM_DO_QUADRO'
+confere 'p. 67 · Terminal · confira, grave, junte, envie e limpe' 0 <<'FIM_DO_QUADRO'
  boletim.py | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 [pavilhao 6f1730f] Mostra o pavilhão em cada linha do boletim
@@ -1107,7 +1107,7 @@ export GIT_AUTHOR_DATE="2026-06-01T10:13:00-03:00" GIT_COMMITTER_DATE="2026-06-0
 git log --oneline --grep "log"
 } > "$base/obtido" 2>&1
 __st=$?
-confere 'p. 67 · Terminal · ache o commit pela mensagem' 0 <<'FIM_DO_QUADRO'
+confere 'p. 69 · Terminal · ache o commit pela mensagem' 0 <<'FIM_DO_QUADRO'
 e8cbc81 Ignora arquivos de log
 FIM_DO_QUADRO
 
@@ -1118,7 +1118,7 @@ git revert --no-edit $(git log --format=%h --grep "log")
 cat .gitignore
 } > "$base/obtido" 2>&1
 __st=$?
-confere 'p. 67 · Terminal · anule, usando o identificador que apareceu' 0 <<'FIM_DO_QUADRO'
+confere 'p. 69 · Terminal · anule, usando o identificador que apareceu' 0 <<'FIM_DO_QUADRO'
 [main 0c850f2] Revert "Ignora arquivos de log"
  Date: Mon Jun 1 10:14:00 2026 -0300
  1 file changed, 1 deletion(-)
@@ -1134,7 +1134,7 @@ git push
 git log --oneline -3
 } > "$base/obtido" 2>&1
 __st=$?
-confere 'p. 67 · Terminal · envie e leia o fim da história' 0 <<'FIM_DO_QUADRO'
+confere 'p. 69 · Terminal · envie e leia o fim da história' 0 <<'FIM_DO_QUADRO'
 To /Users/ana/servidor/feira.git
    6f1730f..0c850f2  main -> main
 0c850f2 Revert "Ignora arquivos de log"

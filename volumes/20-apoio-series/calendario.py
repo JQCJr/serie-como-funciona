@@ -1,13 +1,18 @@
-"""O calendário da livraria: feriados nacionais, a semana da feira e as datas do varejo.
+"""O calendário da livraria: feriados nacionais, a semana da feira e as datas
+do varejo.
 
 Uso: python3 calendario.py 2026     (os dias especiais de um ano)
 """
+
 import sys
 from datetime import date, timedelta
 
 DIAS = ['seg', 'ter', 'qua', 'qui', 'sex', 'sáb', 'dom']
-FEIRA = {2024: (date(2024, 6, 4), date(2024, 6, 9)), 2025: (date(2025, 6, 10), date(2025, 6, 15)),
-         2026: (date(2026, 6, 8), date(2026, 6, 13))}
+FEIRA = {
+    2024: (date(2024, 6, 4), date(2024, 6, 9)),
+    2025: (date(2025, 6, 10), date(2025, 6, 15)),
+    2026: (date(2026, 6, 8), date(2026, 6, 13)),
+}
 
 
 def pascoa(ano):
@@ -28,9 +33,17 @@ def pascoa(ano):
 def feriados(ano):
     """Os feriados nacionais e as datas móveis que o comércio trata como feriado."""
     p = pascoa(ano)
-    fixos = [(1, 1, 'Confraternização'), (4, 21, 'Tiradentes'), (5, 1, 'Dia do Trabalho'), (9, 7, 'Independência'),
-             (10, 12, 'Nossa Senhora Aparecida'), (11, 2, 'Finados'), (11, 15, 'Proclamação da República'),
-             (11, 20, 'Consciência Negra'), (12, 25, 'Natal')]
+    fixos = [
+        (1, 1, 'Confraternização'),
+        (4, 21, 'Tiradentes'),
+        (5, 1, 'Dia do Trabalho'),
+        (9, 7, 'Independência'),
+        (10, 12, 'Nossa Senhora Aparecida'),
+        (11, 2, 'Finados'),
+        (11, 15, 'Proclamação da República'),
+        (11, 20, 'Consciência Negra'),
+        (12, 25, 'Natal'),
+    ]
     d = {date(ano, m, dd): n for m, dd, n in fixos}
     d[p - timedelta(days=48)] = 'Carnaval, segunda'
     d[p - timedelta(days=47)] = 'Carnaval, terça'
@@ -61,7 +74,10 @@ def main():
     print(f'{bf:%d/%m} {DIAS[bf.weekday()]}  Black Friday')
     if ano in FEIRA:
         ini, fim = FEIRA[ano]
-        print(f'{ini:%d/%m} a {fim:%d/%m}  semana da feira, {DIAS[ini.weekday()]} a {DIAS[fim.weekday()]}')
+        print(
+            f'{ini:%d/%m} a {fim:%d/%m}  semana da feira, {DIAS[ini.weekday()]} a '
+            f'{DIAS[fim.weekday()]}'
+        )
 
 
 if __name__ == '__main__':

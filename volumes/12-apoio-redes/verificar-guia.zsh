@@ -594,7 +594,7 @@ curl http://localhost:8011/modelo \
                         "content": "O que há no pavilhão Sul?"}]}'
 } > "$base/obtido" 2>&1
 __st=$?
-confere 'p. 55 · Terminal · uma pergunta ao serviço de ensaio' 0 <<'FIM_DO_QUADRO'
+confere 'p. 56 · Terminal · uma pergunta ao serviço de ensaio' 0 <<'FIM_DO_QUADRO'
 {
   "id": "msg_0001",
   "type": "message",
@@ -620,7 +620,7 @@ export GIT_AUTHOR_DATE="2026-06-01T09:39:00-03:00" GIT_COMMITTER_DATE="2026-06-0
 python3 exemplos/modelo.py
 } > "$base/obtido" 2>&1
 __st=$?
-confere 'p. 57 · Terminal · duas perguntas, a segunda com limite de 6 tokens' 0 <<'FIM_DO_QUADRO'
+confere 'p. 58 · Terminal · duas perguntas, a segunda com limite de 6 tokens' 0 <<'FIM_DO_QUADRO'
 O que há no pavilhão Sul?
    A agenda tem 2 atividades para essa pergunta: Troca, Capas.
    end_turn | entrada 6 | saída 10
@@ -635,7 +635,7 @@ export GIT_AUTHOR_DATE="2026-06-01T09:40:00-03:00" GIT_COMMITTER_DATE="2026-06-0
 python3 exemplos/limite.py
 } > "$base/obtido" 2>&1
 __st=$?
-confere 'p. 58 · Terminal · peça até o servidor recusar' 0 <<'FIM_DO_QUADRO'
+confere 'p. 59 · Terminal · peça até o servidor recusar' 0 <<'FIM_DO_QUADRO'
 1 200
 2 200
 3 429 | o servidor pede 30 s de espera
@@ -651,7 +651,7 @@ curl -i http://localhost:8011/modelo \
           "messages": [{"role": "user", "content": "Oi"}]}'
 } > "$base/obtido" 2>&1
 __st=$?
-confere 'p. 59 · Terminal · a resposta 429 inteira' 0 <<'FIM_DO_QUADRO'
+confere 'p. 60 · Terminal · a resposta 429 inteira' 0 <<'FIM_DO_QUADRO'
 HTTP/1.1 429 Too Many Requests
 Content-Type: application/json; charset=utf-8
 Content-Length: 88
@@ -670,7 +670,7 @@ curl -X POST http://localhost:8011/reiniciar \
      -H "Authorization: Bearer $FEIRA_CHAVE"
 } > "$base/obtido" 2>&1
 __st=$?
-confere 'p. 59 · Terminal · devolva o servidor ao estado inicial' 0 <<'FIM_DO_QUADRO'
+confere 'p. 60 · Terminal · devolva o servidor ao estado inicial' 0 <<'FIM_DO_QUADRO'
 {
   "situacao": "dados de volta ao início"
 }
@@ -679,10 +679,49 @@ FIM_DO_QUADRO
 export GIT_AUTHOR_DATE="2026-06-01T09:43:00-03:00" GIT_COMMITTER_DATE="2026-06-01T09:43:00-03:00"
 (exit $__st)
 {
+curl -N http://localhost:8011/modelo \
+     -H "Authorization: Bearer $FEIRA_CHAVE" \
+     -H "Content-Type: application/json" \
+     -d '{"model": "ensaio-1", "max_tokens": 2, "stream": true,
+          "messages": [{"role": "user",
+                        "content": "O que há no pavilhão Sul?"}]}'
+} > "$base/obtido" 2>&1
+__st=$?
+confere 'p. 61 · Terminal · a mesma pergunta, com limite de 2 tokens, em pedaços' 0 <<'FIM_DO_QUADRO'
+event: message_start
+data: {"type":"message_start"}
+
+event: content_block_delta
+data: {"type":"content_block_delta","delta":{"type":"text_delta","text":"A"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","delta":{"type":"text_delta","text":" agenda"}}
+
+event: message_delta
+data: {"type":"message_delta","delta":{"stop_reason":"max_tokens"},"usage":{"output_tokens":2}}
+
+event: message_stop
+data: {"type":"message_stop"}
+FIM_DO_QUADRO
+
+export GIT_AUTHOR_DATE="2026-06-01T09:44:00-03:00" GIT_COMMITTER_DATE="2026-06-01T09:44:00-03:00"
+(exit $__st)
+{
+python3 exemplos/pedacos.py
+} > "$base/obtido" 2>&1
+__st=$?
+confere 'p. 62 · Terminal · a resposta inteira, montada pedaço por pedaço' 0 <<'FIM_DO_QUADRO'
+A agenda tem 2 atividades para essa pergunta: Troca, Capas.
+10 pedaços | end_turn
+FIM_DO_QUADRO
+
+export GIT_AUTHOR_DATE="2026-06-01T09:45:00-03:00" GIT_COMMITTER_DATE="2026-06-01T09:45:00-03:00"
+(exit $__st)
+{
 python3 solucoes/resumo.py
 } > "$base/obtido" 2>&1
 __st=$?
-confere 'p. 63 · Terminal · rode a solução do anexo' 0 <<'FIM_DO_QUADRO'
+confere 'p. 66 · Terminal · rode a solução do anexo' 0 <<'FIM_DO_QUADRO'
 pavilhao Norte 2
 pavilhao Sul   2
 hora     10h   2
@@ -690,7 +729,7 @@ hora     14h   2
 total 4
 FIM_DO_QUADRO
 
-export GIT_AUTHOR_DATE="2026-06-01T09:44:00-03:00" GIT_COMMITTER_DATE="2026-06-01T09:44:00-03:00"
+export GIT_AUTHOR_DATE="2026-06-01T09:46:00-03:00" GIT_COMMITTER_DATE="2026-06-01T09:46:00-03:00"
 (exit $__st)
 {
 python3 solucoes/importar.py
@@ -698,7 +737,7 @@ python3 solucoes/importar.py
 python3 cliente.py listar --pavilhao Norte
 } > "$base/obtido" 2>&1
 __st=$?
-confere 'p. 65 · Terminal · rode duas vezes e liste o pavilhão Norte' 0 <<'FIM_DO_QUADRO'
+confere 'p. 68 · Terminal · rode duas vezes e liste o pavilhão Norte' 0 <<'FIM_DO_QUADRO'
 criadas 3, já existiam 1
 criadas 0, já existiam 4
  1  10h  Norte  Poesia
@@ -707,7 +746,7 @@ criadas 0, já existiam 4
 3 atividades
 FIM_DO_QUADRO
 
-export GIT_AUTHOR_DATE="2026-06-01T09:45:00-03:00" GIT_COMMITTER_DATE="2026-06-01T09:45:00-03:00"
+export GIT_AUTHOR_DATE="2026-06-01T09:47:00-03:00" GIT_COMMITTER_DATE="2026-06-01T09:47:00-03:00"
 { kill $(cat ~/api.pid); } > /dev/null 2>&1
 
 echo

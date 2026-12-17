@@ -8,47 +8,58 @@ Quando um volume entra no meio da série, os números dos seguintes mudam, e a v
 
 | Nº | Volume | Versão |
 |---|---|---|
-| 0 | Guia da série | 16 de dezembro de 2026 |
-| 1 | Terminal no Mac | 16 de dezembro de 2026 |
-| 2 | Python do zero | 16 de dezembro de 2026 |
-| 3 | Python intermediário | 16 de dezembro de 2026 |
-| 4 | Algoritmos e estruturas de dados | 16 de dezembro de 2026 |
-| 5 | Git | 16 de dezembro de 2026 |
-| 6 | Como funciona um computador? | 16 de dezembro de 2026 |
-| 7 | Eletrônica básica para IA | 16 de dezembro de 2026 |
-| 8 | Como funcionam a CPU e a GPU? | 16 de dezembro de 2026 |
-| 9 | Como funciona a memória de um computador? | 16 de dezembro de 2026 |
-| 10 | Do silício ao rack | 16 de dezembro de 2026 |
-| 11 | HTML do zero | 16 de dezembro de 2026 |
-| 12 | Redes, HTTP e APIs | 16 de dezembro de 2026 |
-| 13 | Bancos de dados e SQL | 16 de dezembro de 2026 |
-| 14 | Como funciona a cibersegurança? | 16 de dezembro de 2026 |
-| 15 | Cálculo para machine learning | 16 de dezembro de 2026 |
-| 16 | Estatística para machine learning | 16 de dezembro de 2026 |
-| 17 | Matrizes e vetores para machine learning | 16 de dezembro de 2026 |
-| 18 | Dados para machine learning | 16 de dezembro de 2026 |
-| 19 | Machine learning clássico | 16 de dezembro de 2026 |
-| 20 | Séries temporais e previsão | 16 de dezembro de 2026 |
-| 21 | Como funciona um sistema de recomendação? | 16 de dezembro de 2026 |
-| 22 | Como funciona uma rede neural? | 16 de dezembro de 2026 |
-| 23 | Redes para imagem e sequência | 16 de dezembro de 2026 |
-| 24 | Como funciona o reinforcement learning? | 16 de dezembro de 2026 |
-| 25 | Como funciona a geração de imagens? | 16 de dezembro de 2026 |
-| 26 | Do laboratório ao framework: PyTorch e MPS | 16 de dezembro de 2026 |
-| 27 | Como funciona um LLM? | 16 de dezembro de 2026 |
-| 28 | Um modelo de linguagem do zero | 16 de dezembro de 2026 |
-| 29 | Embeddings e recuperação | 16 de dezembro de 2026 |
-| 30 | Do laboratório ao framework: Hugging Face | 16 de dezembro de 2026 |
-| 31 | Percepção aplicada: imagem e som | 16 de dezembro de 2026 |
-| 32 | Aplicações com modelos de linguagem | 16 de dezembro de 2026 |
-| 33 | Agentes de IA na prática | 16 de dezembro de 2026 |
-| 34 | Segurança de sistemas de IA | 16 de dezembro de 2026 |
-| 35 | Modelos em produção | 16 de dezembro de 2026 |
-| 36 | Governança de sistemas de IA em operação | 16 de dezembro de 2026 |
-| 37 | Projeto integrador: a feira de ponta a ponta | 16 de dezembro de 2026 |
-| 38 | Como funciona um computador quântico? | 16 de dezembro de 2026 |
+| 0 | Guia da série | 17 de dezembro de 2026 |
+| 1 | Terminal no Mac | 17 de dezembro de 2026 |
+| 2 | Python do zero | 17 de dezembro de 2026 |
+| 3 | Python intermediário | 17 de dezembro de 2026 |
+| 4 | Algoritmos e estruturas de dados | 17 de dezembro de 2026 |
+| 5 | Git | 17 de dezembro de 2026 |
+| 6 | Como funciona um computador? | 17 de dezembro de 2026 |
+| 7 | Eletrônica básica para IA | 17 de dezembro de 2026 |
+| 8 | Como funcionam a CPU e a GPU? | 17 de dezembro de 2026 |
+| 9 | Como funciona a memória de um computador? | 17 de dezembro de 2026 |
+| 10 | Do silício ao rack | 17 de dezembro de 2026 |
+| 11 | HTML do zero | 17 de dezembro de 2026 |
+| 12 | Redes, HTTP e APIs | 17 de dezembro de 2026 |
+| 13 | Bancos de dados e SQL | 17 de dezembro de 2026 |
+| 14 | Como funciona a cibersegurança? | 17 de dezembro de 2026 |
+| 15 | Cálculo para machine learning | 17 de dezembro de 2026 |
+| 16 | Estatística para machine learning | 17 de dezembro de 2026 |
+| 17 | Matrizes e vetores para machine learning | 17 de dezembro de 2026 |
+| 18 | Dados para machine learning | 17 de dezembro de 2026 |
+| 19 | Machine learning clássico | 17 de dezembro de 2026 |
+| 20 | Séries temporais e previsão | 17 de dezembro de 2026 |
+| 21 | Como funciona um sistema de recomendação? | 17 de dezembro de 2026 |
+| 22 | Como funciona uma rede neural? | 17 de dezembro de 2026 |
+| 23 | Do laboratório ao framework: PyTorch e MPS | 17 de dezembro de 2026 |
+| 24 | Redes para imagem e sequência | 17 de dezembro de 2026 |
+| 25 | Como funciona o reinforcement learning? | 17 de dezembro de 2026 |
+| 26 | Como funciona a geração de imagens? | 17 de dezembro de 2026 |
+| 27 | Como funciona um LLM? | 17 de dezembro de 2026 |
+| 28 | Um modelo de linguagem do zero | 17 de dezembro de 2026 |
+| 29 | Embeddings e recuperação | 17 de dezembro de 2026 |
+| 30 | Do laboratório ao framework: Hugging Face | 17 de dezembro de 2026 |
+| 31 | Modelos de linguagem no seu Mac | 17 de dezembro de 2026 |
+| 32 | Percepção aplicada: imagem e som | 17 de dezembro de 2026 |
+| 33 | Aplicações com modelos de linguagem | 17 de dezembro de 2026 |
+| 34 | Agentes de IA na prática | 17 de dezembro de 2026 |
+| 35 | Segurança de sistemas de IA | 17 de dezembro de 2026 |
+| 36 | Modelos em produção | 17 de dezembro de 2026 |
+| 37 | Governança de sistemas de IA em operação | 17 de dezembro de 2026 |
+| 38 | Projeto integrador: a feira de ponta a ponta | 17 de dezembro de 2026 |
+| 39 | Como funciona um computador quântico? | 17 de dezembro de 2026 |
 
 ## O que mudou
+
+### 17 de dezembro de 2026
+
+- Volume 31 novo, Modelos de linguagem no seu Mac, no bloco F: a memória dos weights e do cache de atenção, o que cabe em cada MacBook Pro e Mac Studio, o contexto cortado sem aviso, um servidor local no formato da API de chat, Ollama, llama.cpp e MLX. A série passa a ter 39 volumes, e o PyTorch passa a ser o volume 23, logo depois de Como funciona uma rede neural.
+- Revisão crítica aplicada aos 39 volumes, com o Mac como máquina de referência: páginas e programas novos para rodar cada assunto no próprio Mac, da GPU (mps e MLX) aos modelos prontos e aos modelos de linguagem locais.
+- Volumes 17, 18 e 19: partes novas com NumPy, pandas e scikit-learn, conferidas contra os programas do volume. Volume 15: o mesmo exemplo com o autograd do PyTorch.
+- Volume 30: quantização medida em 16, 8, 4, 3 e 2 bits, um modelo maior no Mac e o LoRA no MLX. Volume 29: o RAG inteiro no Mac, com a recusa antes do modelo.
+- Volumes 33, 35 e 38: os mesmos conjuntos e medições com um modelo servido no próprio Mac (--local e --base), medidos na montagem com o Qwen de 494 milhões de parâmetros. Volume 38: etapa 6, Governar, com a ficha do sistema.
+- Volume 34: a trilha de um agente de programação real. Volume 36: um modelo de linguagem servido no Mac e o que o Docker Desktop pede. Volume 37: e se a regra fosse um assistente. Volume 32: a câmera e o microfone do Mac. Volume 39: o par de Bell no Qiskit.
+- Volume 0: trilha nova, IA na prática no Mac; a trilha dos modelos de linguagem passa a incluir o PyTorch, o Hugging Face e Modelos em produção; página O seu Mac.
 
 ### 16 de dezembro de 2026
 
@@ -56,7 +67,7 @@ Quando um volume entra no meio da série, os números dos seguintes mudam, e a v
 - As referências de um volume a outro passam a ser marcadores trocados pelo número na montagem; uma checagem barra número de volume escrito à mão, e uma conferência automática roda a cada envio ao repositório.
 - Volume 20, Séries temporais e previsão: parte VIII nova, Causa e efeito (contrafactual, datas falsas e diferenças em diferenças), e uma página com os modelos de base nas 4.227 séries diárias da M4.
 - Volume 19, Machine learning clássico: parte X nova, Explicar uma previsão (contribuições, valores de Shapley, dependência parcial e explicação contrafactual).
-- Volume 32, Aplicações com modelos de linguagem: parte VIII nova, Números que vêm de fora (margem, contaminação e modelo como juiz).
+- Volume 33, Aplicações com modelos de linguagem: parte VIII nova, Números que vêm de fora (margem, contaminação e modelo como juiz).
 - Volume 28, Um modelo de linguagem do zero: parte IX nova, O custo do treino (operações, memória, paralelismo e energia).
 - Volume 29, Embeddings e recuperação: parte VIII, Grafos, e uma página com o BM25 do volume no SciFact, um acervo real.
 - Volume 21, Como funciona um sistema de recomendação: uma página com os vizinhos do volume no goodbooks-10k, 6 milhões de notas reais.
@@ -72,7 +83,7 @@ Quando um volume entra no meio da série, os números dos seguintes mudam, e a v
 - Série renumerada para 38 volumes, com um volume novo no bloco F, Governança de sistemas de IA em operação: papéis e ficha do sistema, registro encadeado das decisões, revisão humana e viés de automação, critérios de suspensão, grupo de controle, contestação e o que pedem o NIST AI RMF, a ISO/IEC 42001, o regulamento europeu e a LGPD.
 - Volume 19: modelos de acerto igual que avisam encomendas diferentes e dependem de colunas diferentes, o teste lido muitas vezes e os erros do mesmo modelo em dois grupos.
 - Volume 18: histograma, dispersão e resíduos por grupo, gravados em SVG com a biblioteca padrão, para achar problemas nos dados e no modelo.
-- Volumes 21, 35 e 37: o efeito de uma lista separado do acerto, o canário como experimento e o aviso que muda o que prevê.
+- Volumes 21, 36 e 38: o efeito de uma lista separado do acerto, o canário como experimento e o aviso que muda o que prevê.
 - Volume 28: a troca contra o cálculo e as três maneiras de dividir um modelo entre GPUs.
-- Volume 33: um seletor que planeja, com ações descritas por pré-condições e efeitos e busca A*.
-- Volume 36, Governança de sistemas de IA em operação, revisto: avaliação de impacto antes de ligar e matriz RACI com escalada; âncoras do registro fora do sistema, retenção e acesso; custo de suspender, ponto cego do disjuntor e registro de incidentes; regra de decisão sobre diferenças entre grupos; parte VI nova, O que depende das hipóteses, com análise de sensibilidade; arts. 27 e 86 do regulamento europeu, ISO/IEC 42005 e 23894 e o PL 2338/2023; o código inteiro impresso; doze exercícios e um problema aberto. A descrição de como o controle é sorteado foi corrigida.
+- Volume 34: um seletor que planeja, com ações descritas por pré-condições e efeitos e busca A*.
+- Volume 37, Governança de sistemas de IA em operação, revisto: avaliação de impacto antes de ligar e matriz RACI com escalada; âncoras do registro fora do sistema, retenção e acesso; custo de suspender, ponto cego do disjuntor e registro de incidentes; regra de decisão sobre diferenças entre grupos; parte VI nova, O que depende das hipóteses, com análise de sensibilidade; arts. 27 e 86 do regulamento europeu, ISO/IEC 42005 e 23894 e o PL 2338/2023; o código inteiro impresso; doze exercícios e um problema aberto. A descrição de como o controle é sorteado foi corrigida.

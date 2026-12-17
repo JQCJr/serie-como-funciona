@@ -1,6 +1,6 @@
 # Bloco G · Grover com três qubits
 
-Solução comentada do problema aberto do volume 38. Os números saem de `python3 grover.py`, que usa só a biblioteca padrão. A saída está em `saida.txt`.
+Solução comentada do problema aberto do volume 39. Os números saem de `python3 grover.py`, que usa só a biblioteca padrão. A saída está em `saida.txt`.
 
 ## 1. Iteração por iteração
 

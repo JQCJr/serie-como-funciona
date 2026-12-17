@@ -28,6 +28,10 @@ bpr.py train
 bpr.py neighbors T064
 frio.py clients
 frio.py titles
+sinopses.py
+texto.py show
+texto.py eval
+texto.py cold
 ciclo.py
 efeito.py
 """.strip().split('\n')]

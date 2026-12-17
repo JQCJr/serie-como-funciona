@@ -1,0 +1,3 @@
+Banda sustentada: 614.0 GB/s. Cada token lê todos os weights uma vez.
+16 bits por weight: 14.0 GB, teto de 43.9 tokens/s
+4 bits por weight: 3.5 GB, teto de 175.4 tokens/s

@@ -183,6 +183,25 @@ def experimento_6():
     teto8 = {b: round(v / (parametros * 1 / 1e9), 1) for b, v in banda.items()}
     return {"gigabytes": ocupa, "cabe": cabe, "teto_tokens_por_segundo_16_bits": teto, "teto_tokens_por_segundo_8_bits": teto8}
 
+# ------------------------------------------------------------------ experimento 7
+# O mesmo cálculo para os Macs de dezembro de 2026: a GPU usa a memória unificada inteira.
+MACS = [  # chip, memória em GB, largura de banda em GB/s (fichas da Apple, dezembro de 2026)
+    ("M5 Pro", 24, 307), ("M5 Pro", 48, 307), ("M5 Pro", 64, 307),
+    ("M5 Max, 32 núcleos de GPU", 36, 460), ("M5 Max, 40 núcleos de GPU", 64, 614),
+    ("M5 Max, 40 núcleos de GPU", 128, 614),
+    ("M5 Ultra", 96, 1200), ("M5 Ultra", 256, 1200), ("M5 Ultra", 512, 1200)]
+FOLGA = 0.75   # hipótese: três quartos da memória para o modelo; o resto, sistema e programas
+
+def experimento_7():
+    linhas = []
+    for chip, gb, banda in MACS:
+        maior = round(FOLGA * gb / 0.5)          # bilhões de parâmetros em 4 bits (0,5 byte cada)
+        t8 = round(banda / (8.03e9 * 0.5 / 1e9))
+        t70 = round(banda / (70e9 * 0.5 / 1e9)) if 70 * 0.5 <= FOLGA * gb else None
+        linhas.append({"chip": chip, "memoria_gb": gb, "banda_gb_s": banda, "maior_em_4_bits_bilhoes": maior,
+                       "teto_8b_4_bits": t8, "teto_70b_4_bits": t70})
+    return {"folga": FOLGA, "linhas": linhas}
+
 # ------------------------------------------------------------------ medição opcional
 def _soma_produtos(args):
     a, b = args; s = 0
@@ -203,41 +222,54 @@ def medir(n=4_000_000):
 
 def main():
     r = {"e1": experimento_1(), "e2": experimento_2(), "e3": experimento_3(),
-         "e4": experimento_4(), "e5": experimento_5(), "e6": experimento_6()}
+         "e4": experimento_4(), "e5": experimento_5(), "e6": experimento_6(),
+         "e7": experimento_7()}
+    so = int(sys.argv[sys.argv.index("--so") + 1]) if "--so" in sys.argv else 0
+    import builtins
+    imprime = builtins.print
+    def print(*a, **k):
+        if so == 0 or so == atual[0]:
+            imprime(*a, **k)
+    atual = [1]
     e = r["e1"]
     print("Experimento 1 · máquina de bancada")
     print(f"  produto de {PESOS} por {ENTRADAS} = {e['resultado']}; {e['contagem']['instruções']} instruções, {e['contagem']['leituras']} leituras de memória")
     print(f"  com {e['n_grande']} pares: {e['contagem_grande']['instruções']} instruções, {e['contagem_grande']['leituras']} leituras")
-    e = r["e2"]
+    e = r["e2"]; atual[0] = 2
     print(f"Experimento 2 · previsão de desvio · {e['n']} valores, {e['grandes']} entram na soma")
     for k in ("embaralhados", "ordenados", "alternados"):
         print(f"  {k:13} erros no desvio de dados: {e[k]['erros_dado']:5} | no loop: {e[k]['erros_laco']} | ciclos: {e[k]['ciclos']} ({e[k]['ciclos_por_valor']} por valor)")
-    e = r["e3"]
+    e = r["e3"]; atual[0] = 3
     print(f"Experimento 3 · cache de {LINHAS} linhas de {PALAVRAS} números; falta custa {CUSTO_FALTA} ciclos")
     for nome, chave in (("matriz 16 × 16", "matriz_16"), ("matriz 128 × 128", "matriz_128")):
         for o in ("linhas", "colunas"):
             x = e[chave][o]; print(f"  {nome} por {o:8} acessos {x['acessos']:6} | faltas {x['faltas']:6} | ciclos {x['ciclos']}")
     for o in ("ijk", "ikj"):
         x = e["produto_48"][o]; print(f"  produto 48 × 48, ordem {o}: acessos {x['acessos']} | faltas {x['faltas']} | ciclos {x['ciclos']}")
-    e = r["e4"]
+    e = r["e4"]; atual[0] = 4
     print(f"Experimento 4 · faixas paralelas · {e['n']} valores, {e['positivos']} positivos")
     for f in ("1", "8", "32"):
         d = e["com_desvio"][f]
         print(f"  {f:>2} {'faixa ' if f == '1' else 'faixas'} | sem desvio: {e['sem_desvio'][f]:5} passos | com desvio, embaralhados: {d['embaralhados']['passos']:6} (ocupação {d['embaralhados']['ocupacao']:.0%}) | agrupados: {d['agrupados']['passos']:6} (ocupação {d['agrupados']['ocupacao']:.0%})")
-    e = r["e5"]
+    e = r["e5"]; atual[0] = 5
     print("Experimento 5 · modelo CPU × GPU · ganho da GPU conforme as operações feitas com cada dado")
     for l in e["linhas"]:
         print(f"  n = 2^{l['expoente']:<2} | CPU {l['cpu']:>12} | 1 operação por dado: GPU {l['gpu_1']:>12}, ganho {l['ganho_1']:>5} | 1.000 por dado: GPU {l['gpu_1000']:>10}, ganho {l['ganho_1000']:>5}")
     for nome in ("1", "1000"):
         print(f"  {nome:>4} operação(ões) por dado: empate em n ≈ {e['resumo'][nome]['empate']}; teto do ganho {e['resumo'][nome]['teto']}")
     print(f"  Amdahl: {e['amdahl']}")
-    e = r["e6"]
+    e = r["e6"]; atual[0] = 6
     print("Experimento 6 · memória de um modelo de 8 bilhões de parâmetros")
     print(f"  {e['gigabytes']}"); print(f"  teto de passagens pelos weights por segundo, em 16 bits: {e['teto_tokens_por_segundo_16_bits']}")
     print(f"  em 8 bits: {e['teto_tokens_por_segundo_8_bits']}")
+    e = r["e7"]; atual[0] = 7
+    print(f"Experimento 7 · o seu Mac · {e['folga']:.0%} da memória para o modelo, weights em 4 bits")
+    for l in e["linhas"]:
+        t70 = l["teto_70b_4_bits"] if l["teto_70b_4_bits"] is not None else "não cabe"
+        print(f"  {l['chip']:26} {l['memoria_gb']:>3} GB {l['banda_gb_s']:>5} GB/s | maior modelo {l['maior_em_4_bits_bilhoes']:>3} bilhões | teto 8B: {l['teto_8b_4_bits']:>3} | 70B: {t70}")
     json.dump(r, open("lab_chips.json", "w"), ensure_ascii=False, indent=1)
     if "--measure" in sys.argv:
-        print("Medição neste computador (segundos; varia de máquina para máquina):", medir())
+        imprime("Medição neste computador (segundos; varia de máquina para máquina):", medir())
 
 if __name__ == "__main__":
     main()

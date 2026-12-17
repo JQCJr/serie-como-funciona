@@ -5,3 +5,4 @@
 05		lab_rede2.py three_classes
 06		lab_rede2.py optimizers
 07	torch	extras/com_pytorch.py
+08		lab_digitos.py

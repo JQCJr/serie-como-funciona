@@ -7,15 +7,31 @@ os resultados são iguais em qualquer computador.
     python3 lab_computador.py           imprime os experimentos e grava lab_computador.json
     python3 lab_computador.py --meu     acrescenta dados do computador em que o programa roda
     python3 lab_computador.py --medir   acrescenta três medições de tempo neste computador
+    python3 lab_computador.py --so 5    imprime só o experimento 5 (1 a 6)
+Opções que mudam um valor, para as caixas "O que mudar" do volume:
+    --frase TEXTO       a frase do experimento 1
+    --fatia MS          a fatia de tempo do experimento 5, em milissegundos
+    --bloco BYTES --blocos N   o tamanho e o número de blocos do experimento 6
+Com uma opção dessas, o programa não grava lab_computador.json: a referência é a do padrão.
 """
 import json, sys
+
+def opcao(nome, padrao, tipo=str):
+    """O valor depois de --nome na linha de comando, ou o padrão."""
+    if nome in sys.argv:
+        return tipo(sys.argv[sys.argv.index(nome) + 1])
+    return padrao
+
+FRASE = opcao("--frase", "Olá, mundo")
+FATIA = opcao("--fatia", 10, int)
+MUDOU = any(o in sys.argv for o in ("--frase", "--fatia", "--bloco", "--blocos"))
 
 # ------------------------------------------------------------------ experimento 1
 # Texto vira números, números viram bits.
 def experimento_1():
     def bits(b): return " ".join(f"{x:08b}" for x in b)
     letras = {c: {"codigo": ord(c), "bytes": len(c.encode("utf-8")), "bits": bits(c.encode("utf-8"))} for c in ("A", "a", "é", "ç", "€", "😀")}
-    frase = "Olá, mundo"
+    frase = FRASE
     return {"letras": letras, "frase": frase, "caracteres": len(frase), "bytes_utf8": len(frase.encode("utf-8")),
             "bytes_utf16": len(frase.encode("utf-16-le")), "bits_frase": bits(frase.encode("utf-8"))}
 
@@ -103,18 +119,18 @@ def revezar(tarefas, fatia, tecla_em=None):
 
 def experimento_5():
     tarefas = {"editor": 30, "música": 60, "cópia de arquivo": 90}
-    rev = revezar(tarefas, 10, tecla_em=47)
+    rev = revezar(tarefas, FATIA, tecla_em=47)
     seguido = revezar(tarefas, 10 ** 6)
     fim_da_fatia = next(b for n, a, b in rev["linha"] if a <= 47 < b) - 47
     fim_do_programa = next(b for n, a, b in seguido["linha"] if a <= 47 < b) - 47
     comeco = {n: next(a for m, a, b in rev["linha"] if m == n) for n in tarefas}
     comeco_seq = {n: next(a for m, a, b in seguido["linha"] if m == n) for n in tarefas}
-    return {"tarefas": tarefas, "fatia": 10, "com_revezamento": rev, "em_sequencia": seguido, "comeco": comeco, "comeco_em_sequencia": comeco_seq,
+    return {"tarefas": tarefas, "fatia": FATIA, "com_revezamento": rev, "em_sequencia": seguido, "comeco": comeco, "comeco_em_sequencia": comeco_seq,
             "espera_ate_o_fim_da_fatia": fim_da_fatia, "espera_ate_o_fim_do_programa": fim_do_programa}
 
 # ------------------------------------------------------------------ experimento 6
 # Um disco de 16 blocos de 4.096 bytes e uma tabela que diz de quem é cada bloco.
-BLOCO, N_BLOCOS = 4096, 16
+BLOCO, N_BLOCOS = opcao("--bloco", 4096, int), opcao("--blocos", 16, int)
 
 class Disco:
     def __init__(self): self.dono = [None] * N_BLOCOS; self.tamanho = {}
@@ -163,24 +179,32 @@ def medir():
 
 def main():
     r = {f"e{i}": f() for i, f in enumerate((experimento_1, experimento_2, experimento_3, experimento_4, experimento_5, experimento_6), 1)}
-    e = r["e1"]; print("Experimento 1 · texto em bits")
-    for c, v in e["letras"].items(): print(f"  {c!r}: código {v['codigo']:>6} | {v['bytes']} byte(s) | {v['bits']}")
-    print(f"  {e['frase']!r}: {e['caracteres']} caracteres, {e['bytes_utf8']} bytes em UTF-8, {e['bytes_utf16']} em UTF-16")
-    e = r["e2"]; print("Experimento 2 · circuitos feitos só de portas NÃO-E")
-    print(f"  portas por circuito: {e['portas']}")
-    print(f"  65 + 1 = {e['soma_65_1']} → {e['letra']!r}; 255 + 1 = {e['soma_255_1']}, vai um {e['vai_um_255_1']}; transistores no somador de 8 bits: {e['transistores_somador_8']}")
-    e = r["e3"]; print("Experimento 3 · um bit de memória"); print("  " + " → ".join(f"{p['comando']}: {p['guardado']}" for p in e["passos"]))
-    e = r["e4"]; print("Experimento 4 · a letra na tela")
-    for l in e["linhas"]: print("  " + l.replace("1", "█").replace("0", "·"))
-    print(f"  {e['acesos']} pontos acesos em {e['pontos']}; tela: {e['pixels_tela']} pixels, {e['megabytes_por_quadro']} MB por quadro, {e['megabytes_por_segundo']} MB por segundo")
-    e = r["e5"]; print("Experimento 5 · revezamento de três programas")
-    print(f"  com fatias de {e['fatia']} ms: término {e['com_revezamento']['fim']}, {e['com_revezamento']['trocas']} trocas")
-    print(f"  em sequência: término {e['em_sequencia']['fim']}; começo de cada um: {e['comeco_em_sequencia']}")
-    print(f"  tecla aos 47 ms: atendida na hora com interrupção; sem ela, {e['espera_ate_o_fim_da_fatia']} ms até o fim da fatia ou {e['espera_ate_o_fim_do_programa']} ms até o fim do programa")
-    e = r["e6"]; print("Experimento 6 · arquivos em blocos")
-    for p in e["passos"]: print(f"  {p['acao']:34} " + "".join((x[0] if x else ".") for x in p["mapa"]))
-    print(f"  carta: {e['blocos_carta']} bloco, {e['desperdicio_carta']} bytes sem uso; vídeo nos blocos {e['blocos_video']} ({e['pedacos_video']} pedaços); úteis {e['bytes_uteis']}, ocupados {e['bytes_ocupados']}; livres {e['livres']}; coube mais um de 6 blocos? {e['coube_grande']}")
-    json.dump(r, open("lab_computador.json", "w"), ensure_ascii=False, indent=1)
+    so = opcao("--so", 0, int)
+    if so in (0, 1):
+        e = r["e1"]; print("Experimento 1 · texto em bits")
+        for c, v in e["letras"].items(): print(f"  {c!r}: código {v['codigo']:>6} | {v['bytes']} byte(s) | {v['bits']}")
+        print(f"  {e['frase']!r}: {e['caracteres']} caracteres, {e['bytes_utf8']} bytes em UTF-8, {e['bytes_utf16']} em UTF-16")
+    if so in (0, 2):
+        e = r["e2"]; print("Experimento 2 · circuitos feitos só de portas NÃO-E")
+        print(f"  portas por circuito: {e['portas']}")
+        print(f"  65 + 1 = {e['soma_65_1']} → {e['letra']!r}; 255 + 1 = {e['soma_255_1']}, vai um {e['vai_um_255_1']}; transistores no somador de 8 bits: {e['transistores_somador_8']}")
+    if so in (0, 3):
+        e = r["e3"]; print("Experimento 3 · um bit de memória"); print("  " + " → ".join(f"{p['comando']}: {p['guardado']}" for p in e["passos"]))
+    if so in (0, 4):
+        e = r["e4"]; print("Experimento 4 · a letra na tela")
+        for l in e["linhas"]: print("  " + l.replace("1", "█").replace("0", "·"))
+        print(f"  {e['acesos']} pontos acesos em {e['pontos']}; tela: {e['pixels_tela']} pixels, {e['megabytes_por_quadro']} MB por quadro, {e['megabytes_por_segundo']} MB por segundo")
+    if so in (0, 5):
+        e = r["e5"]; print("Experimento 5 · revezamento de três programas")
+        print(f"  com fatias de {e['fatia']} ms: término {e['com_revezamento']['fim']}, {e['com_revezamento']['trocas']} trocas")
+        print(f"  em sequência: término {e['em_sequencia']['fim']}; começo de cada um: {e['comeco_em_sequencia']}")
+        print(f"  tecla aos 47 ms: atendida na hora com interrupção; sem ela, {e['espera_ate_o_fim_da_fatia']} ms até o fim da fatia ou {e['espera_ate_o_fim_do_programa']} ms até o fim do programa")
+    if so in (0, 6):
+        e = r["e6"]; print("Experimento 6 · arquivos em blocos")
+        for p in e["passos"]: print(f"  {p['acao']:34} " + "".join((x[0] if x else ".") for x in p["mapa"]))
+        print(f"  carta: {e['blocos_carta']} bloco, {e['desperdicio_carta']} bytes sem uso; vídeo nos blocos {e['blocos_video']} ({e['pedacos_video']} pedaços); úteis {e['bytes_uteis']}, ocupados {e['bytes_ocupados']}; livres {e['livres']}; coube mais um de 6 blocos? {e['coube_grande']}")
+    if not MUDOU:
+        json.dump(r, open("lab_computador.json", "w"), ensure_ascii=False, indent=1)
     if "--medir" in sys.argv:
         print("Medições neste computador (variam de máquina para máquina):", medir())
     if "--meu" in sys.argv:

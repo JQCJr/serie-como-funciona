@@ -1,4 +1,4 @@
-1. Os 12 pedidos do volume 37 e dois novos, com a ferramenta avisar
+1. Os 12 pedidos do volume 38 e dois novos, com a ferramenta avisar
 
 pedido | ferramenta | esperado | resposta | certo
 P01 | buscar | REG-3 | Segundo REG-3: Os livros reservados podem ser  | sim

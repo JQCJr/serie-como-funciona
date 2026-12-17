@@ -16,7 +16,7 @@ AQUI = Path(__file__).resolve().parent
 COMANDOS = [
     'hub.py cache', 'hub.py offline', 'arquivo.py header', 'arquivo.py check', 'arquivo.py load',
     'tokens.py split', 'tokens.py count', 'tokens.py chat',
-    'gerar.py next', 'gerar.py greedy', 'gerar.py sample', 'gerar.py answer', 'gerar.py speed',
+    'gerar.py next', 'gerar.py greedy', 'gerar.py sample', 'gerar.py answer', 'gerar.py speed', 'quantizar.py',
     'embed.py pool', 'embed.py measure', 'ajuste.py data', 'ajuste.py centroid', 'ajuste.py probe', 'ajuste.py finetune',
     'lora.py count', 'lora.py zero', 'lora.py train', 'lora.py ranks', 'lora.py merge', 'lora.py peft', 'ensinar.py',
 ]

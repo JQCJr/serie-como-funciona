@@ -479,6 +479,44 @@
     "Deslocamento na página de 4 KiB: 2748",
     "Página virtual 34110391655. Com página de 2 MiB, deslocamento 1473212."
    ]
+  },
+  {
+   "pagina": "",
+   "cmd": "python3 lab_memoria.py ceiling --bandwidth 6",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "Banda sustentada: 6.0 GB/s. Cada token lê todos os weights uma vez.",
+    "16 bits por weight: 14.0 GB, teto de 0.4 tokens/s",
+    "4 bits por weight: 3.5 GB, teto de 1.7 tokens/s"
+   ]
+  },
+  {
+   "pagina": "",
+   "cmd": "python3 lab_memoria.py ceiling --bandwidth 614",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "Banda sustentada: 614.0 GB/s. Cada token lê todos os weights uma vez.",
+    "16 bits por weight: 14.0 GB, teto de 43.9 tokens/s",
+    "4 bits por weight: 3.5 GB, teto de 175.4 tokens/s"
+   ]
   }
  ]
 }

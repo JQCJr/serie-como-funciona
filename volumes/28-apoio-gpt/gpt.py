@@ -1,4 +1,4 @@
-"""Etapa 3 · O modelo: um GPT pequeno, escrito com as peças do volume 26.
+"""Etapa 3 · O modelo: um GPT pequeno, escrito com as peças do volume 23.
 
 Uso: python3 gpt.py describe | mask | start
 """

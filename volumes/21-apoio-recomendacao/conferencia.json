@@ -332,6 +332,94 @@
    ]
   },
   {
+   "pagina": "tx1",
+   "cmd": "python3 sinopses.py",
+   "novo": false,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "sinopses | 120 | palavras por sinopse | 9",
+    "T001 | silêncio poemas versos vento cidade voz saudade pão poemas",
+    "T002 | rima memória silêncio sertão cidade luz versos fuga sistema",
+    "T003 | versos poemas tempo caderno praça luz saudade amor viagem"
+   ]
+  },
+  {
+   "pagina": "tx2",
+   "cmd": "python3 texto.py show",
+   "novo": false,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "T064 | Chuva e vento | Técnico",
+    "sinopse | projeto modelo prática chuva vento cálculo exemplos aventura cozinha",
+    "  0.376 | modelo",
+    "  0.376 | chuva",
+    "  0.361 | cálculo",
+    "  0.361 | cozinha",
+    "  0.548 | T062 | Papel e janela | Técnico",
+    "  0.478 | T112 | Mapa e vento | Culinária",
+    "  0.411 | T070 | Ponte e chuva | Técnico",
+    "  0.403 | T065 | Praça e porto | Técnico",
+    "  0.362 | T106 | Chuva e mapa | Culinária"
+   ]
+  },
+  {
+   "pagina": "tx3",
+   "cmd": "python3 texto.py eval",
+   "novo": false,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "modelo | recall@10 | NDCG@10 | cobertura do catálogo",
+    "texto, validação | 0.302 | 0.133 | 119 de 120",
+    "texto, teste | 0.263 | 0.118 | 119 de 120"
+   ]
+  },
+  {
+   "pagina": "tx4",
+   "cmd": "python3 texto.py cold",
+   "novo": false,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "título sem compra | gênero | em quantas listas do teste aparece",
+    "T007 | Poesia | 21 de 232",
+    "T036 | Ficção | 19 de 232",
+    "T050 | Infantil | 30 de 232",
+    "T100 | História | 44 de 232",
+    "T103 | Culinária | 43 de 232"
+   ]
+  },
+  {
    "pagina": "g02",
    "cmd": "python3 ciclo.py",
    "novo": false,
@@ -407,9 +495,13 @@
     "igual      python3 bpr.py neighbors T064",
     "igual      python3 frio.py clients",
     "igual      python3 frio.py titles",
+    "igual      python3 sinopses.py",
+    "igual      python3 texto.py show",
+    "igual      python3 texto.py eval",
+    "igual      python3 texto.py cold",
     "igual      python3 ciclo.py",
     "igual      python3 efeito.py",
-    "comandos: 17 | iguais 17 | diferentes 0"
+    "comandos: 21 | iguais 21 | diferentes 0"
    ],
    "maquina": true
   }

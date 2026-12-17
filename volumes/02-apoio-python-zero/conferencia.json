@@ -957,6 +957,44 @@
    ]
   },
   {
+   "pagina": "a048",
+   "cmd": "python3 oficinas/vendas_por_dia.py",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "Dias com venda: 23",
+    "Unidades: 152",
+    "Média por dia: 6.6",
+    "Melhor dia: 2026-06-27 com 12"
+   ]
+  },
+  {
+   "pagina": "a049",
+   "cmd": "python3 oficinas/eventos_repetidos.py",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "Eventos diferentes: 83",
+    "V0001 aparece nas linhas [2, 85]"
+   ]
+  },
+  {
    "pagina": "g01",
    "cmd": "python3 solucoes/01_imprimir.py",
    "novo": true,

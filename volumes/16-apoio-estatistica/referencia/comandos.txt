@@ -13,3 +13,4 @@
 13	lab_estatistica.py logistic
 14	lab_estatistica.py uncertainty
 15	lab_estatistica.py stability
+16	lab_estatistica.py cases

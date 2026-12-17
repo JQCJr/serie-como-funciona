@@ -218,6 +218,38 @@
    "requer": [
     "torch"
    ]
+  },
+  {
+   "pagina": "digitos",
+   "cmd": "python3 lab_digitos.py",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "treino 2000 imagens; teste 500; ruído 5% por ponto",
+    "a primeira imagem do treino, um 2:",
+    "   .#...",
+    "   .#...",
+    "   #...#",
+    "   .###.",
+    "   ..##.",
+    "   .####",
+    "   ..#..",
+    "molde mais perto, sem aprender | teste 0.180",
+    "rede | weights | acerto no treino | acerto no teste | loss no teste",
+    "sem layer oculta | 360 | 0.685 | 0.606 | 1.177",
+    "16 unidades ocultas | 746 | 0.879 | 0.792 | 0.944",
+    "32 unidades ocultas | 1482 | 1.000 | 0.914 | 0.325",
+    "confusões mais comuns com 32 unidades, no teste:",
+    "   3 lido como 7 (4x), 1 lido como 4 (3x), 5 lido como 3 (3x)"
+   ]
   }
  ]
 }

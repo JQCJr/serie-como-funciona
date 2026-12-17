@@ -1,6 +1,6 @@
 # A série fora do Mac
 
-Os laboratórios foram executados primeiro no Linux, em bash, com Python 3.13, e depois repetidos em um Mac. Quatro volumes falam do Mac nos comandos: 1, 5, 12 e 13. Quatro usam a GPU do Mac quando ela existe: 26, 28, 30 e 35. Nos outros, os comandos são os mesmos; o 31 usa o torch só na CPU e ainda não foi repetido no Mac. O Volume 0 resume este arquivo na página "Fora do Mac".
+Os laboratórios foram executados primeiro no Linux, em bash, com Python 3.13, e depois repetidos em um Mac. Quatro volumes falam do Mac nos comandos: 1, 5, 12 e 13. Quatro usam a GPU do Mac quando ela existe: 23, 28, 30 e 36. Nos outros, os comandos são os mesmos; o 32 usa o torch só na CPU e ainda não foi repetido no Mac. O Volume 0 resume este arquivo na página "Fora do Mac".
 
 ## Instalar o que os quatro volumes pedem
 
@@ -47,9 +47,9 @@ O zsh é opcional. Sem ele, `python3 conferir.py` roda os scripts de conferênci
 - Os caminhos dos exemplos começam em `/home/ana`.
 - Para guardar o token do GitHub, o GitHub CLI usa o chaveiro do sistema quando há um. O Git Credential Manager, no Linux, pede que o lugar seja escolhido, por exemplo com `git config --global credential.credentialStore secretservice`.
 
-## Volumes 26, 28, 30 e 35 · PyTorch
+## Volumes 23, 28, 30 e 36 · PyTorch
 
-Os programas escolhem a GPU do Mac (`mps`) quando ela existe e, sem ela, a CPU. As saídas impressas foram obtidas na CPU, no Linux, e a conferência compara com tolerância os números que variam no arredondamento. O volume 28 roda na CPU, com uma thread, salvo com `--device mps`, e pede também o NumPy. As medições da parte V do volume 26, sobre a GPU do Mac, pedem um Mac com chip da Apple. Com uma GPU NVIDIA, o PyTorch usa `cuda`, mas os programas da série não a escolhem sozinhos, e os tempos seriam outros.
+Os programas escolhem a GPU do Mac (`mps`) quando ela existe e, sem ela, a CPU. As saídas impressas foram obtidas na CPU, no Linux, e a conferência compara com tolerância os números que variam no arredondamento. O volume 28 roda na CPU, com uma thread, salvo com `--device mps`, e pede também o NumPy. As medições da parte V do volume 23, sobre a GPU do Mac, pedem um Mac com chip da Apple. Com uma GPU NVIDIA, o PyTorch usa `cuda`, mas os programas da série não a escolhem sozinhos, e os tempos seriam outros.
 
 ## Volume 12 · Redes, HTTP e APIs
 

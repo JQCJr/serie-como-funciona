@@ -830,6 +830,38 @@
    ]
   },
   {
+   "pagina": "r09",
+   "cmd": "python3 extras/rag_local.py",
+   "novo": false,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": true,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "P: Até quando posso buscar o que encomendei?",
+    "   trechos: REG-4 0.30, REG-3 0.30, AV-1 0.28",
+    "R: Para saber quanto tempo você tem de tempo para buscar o livro que encomendou, seria",
+    "   necessário acessar o site da Feira de Livros ou verificar se há informações específicas",
+    "   disponíveis sobre o prazo de retorno das reservas. No entanto, baseando-se nos trechos",
+    "   fornecidos, não há informações claramente relacionadas diretamente com o prazo de",
+    "   retorno. Port",
+    "P: Tem abatimento para aluno?",
+    "   trechos: REG-8 0.43, REG-10 0.34, CAT-010 0.29",
+    "R: Não tem abatimento para alunos.",
+    "P: Qual é a cotação do dólar hoje?",
+    "   confiança abaixo de 0.80: o programa recusa sem chamar o modelo"
+   ],
+   "varia": true,
+   "requer": [
+    "transformers"
+   ]
+  },
+  {
    "pagina": "k01",
    "cmd": "python3 grafo.py show",
    "novo": false,

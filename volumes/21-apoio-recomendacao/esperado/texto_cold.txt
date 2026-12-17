@@ -1,0 +1,6 @@
+título sem compra | gênero | em quantas listas do teste aparece
+T007 | Poesia | 21 de 232
+T036 | Ficção | 19 de 232
+T050 | Infantil | 30 de 232
+T100 | História | 44 de 232
+T103 | Culinária | 43 de 232

@@ -359,6 +359,38 @@
    "tolerancia": true
   },
   {
+   "pagina": "d06",
+   "cmd": "python3 quantizar.py",
+   "novo": false,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "pergunta: Até que dia posso retirar um livro reservado?",
+    "16 bits | weights 0.988 GB | loss 1.975 | perplexidade 7.2",
+    "   -> Aqui está a resposta: Dois dias após o dia da feira. Explicação:",
+    " 8 bits | weights 0.525 GB | loss 1.976 | perplexidade 7.2",
+    "   -> Aqui está a resposta: Dois dias após o dia da feira. Explicação:",
+    " 4 bits | weights 0.278 GB | loss 2.131 | perplexidade 8.4",
+    "   -> O livro reserva pode ser retirado na banca até sexta-feira, às 18",
+    "      horas",
+    " 3 bits | weights 0.216 GB | loss 3.188 | perplexidade 24.2",
+    "   -> quase qualquer dia e no final do ano, mas as condições são",
+    "      variáveis e dependem tanto",
+    " 2 bits | weights 0.155 GB | loss 15.663 | perplexidade 6345289.4",
+    "   -> *g ****?azines existence?? putCLUDINGRED? ticket Her and?????",
+    "      shortictured?:host",
+    "583 tokens do regulamento; Qwen/Qwen2.5-0.5B-Instruct"
+   ],
+   "tolerancia": true
+  },
+  {
    "pagina": "e01",
    "cmd": "python3 embed.py pool",
    "novo": false,
@@ -690,6 +722,32 @@
    "tolerancia": true
   },
   {
+   "pagina": "h09",
+   "cmd": "python3 extras/para_mlx.py",
+   "novo": false,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "dados_mlx/train.jsonl | 24 conversas, uma por linha",
+    "dados_mlx/valid.jsonl | 4 conversas, uma por linha",
+    "a primeira linha de train.jsonl:",
+    "   {\"messages\": [{\"role\": \"system\", \"content\": \"Responda em uma frase,",
+    "   só com base neste regulamento: Cada pessoa pode reservar até dois",
+    "   exemplares por título. A reserva pode ser feita na banca ou pelo",
+    "   site.\"}, {\"role\": \"user\", \"content\": \"Posso reservar três exemplares",
+    "   do mesmo livro?\"}, {\"role\": \"assistant\", \"content\": \"Não. Cada pessoa",
+    "   pode reservar até dois exemplares por título.\"}]}"
+   ],
+   "tolerancia": true
+  },
+  {
    "pagina": "l01",
    "cmd": "python3 conferir.py",
    "novo": false,
@@ -717,6 +775,7 @@
     "igual      python3 gerar.py sample",
     "igual      python3 gerar.py answer",
     "igual      python3 gerar.py speed",
+    "igual      python3 quantizar.py",
     "igual      python3 embed.py pool",
     "igual      python3 embed.py measure",
     "igual      python3 ajuste.py data",
@@ -730,7 +789,7 @@
     "igual      python3 lora.py merge",
     "igual      python3 lora.py peft",
     "igual      python3 ensinar.py",
-    "comandos: 26 | iguais 26 | iguais dentro da tolerância 0 | diferentes 0",
+    "comandos: 27 | iguais 27 | iguais dentro da tolerância 0 | diferentes 0",
     "MPS indisponível: os comandos da GPU ficaram de fora."
    ],
    "maquina": true,

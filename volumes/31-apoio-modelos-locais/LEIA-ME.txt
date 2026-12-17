@@ -1,0 +1,29 @@
+MODELOS DE LINGUAGEM NO SEU MAC — LABORATÓRIO
+Série Como funciona, volume 31
+
+O que é
+Quatro programas: a conta de memória dos modelos Qwen2.5 em cada Mac,
+um servidor no formato da API de chat e um cliente para ele, para o
+Ollama, para o llama-server e para o mlx_lm.server.
+
+Antes de começar
+No Terminal, com o ambiente virtual da série:
+   source ~/serie-venv/bin/activate
+   python3 -m pip install --upgrade torch transformers
+O servidor usa o Qwen2.5-0.5B-Instruct do volume 30. Se ele não
+estiver no cache, rode python3 hub.py download na pasta daquele volume.
+
+Comandos, um por vez. O número à direita é a página do volume.
+   python3 memoria.py models                        11
+   python3 memoria.py cache                         12
+   python3 memoria.py macs                          13
+   python3 cliente.py demo                          17
+   python3 cliente.py context                       18
+   python3 memoria.py macs --bits 16                30
+
+O servidor, para outros programas usarem (Ctrl-C encerra):
+   python3 servidor.py --port 8080
+   python3 cliente.py ask "A feira abre no domingo?"
+   python3 cliente.py load --requests 4     (quatro pedidos ao mesmo tempo)
+
+Com o Ollama, o llama.cpp ou o MLX: páginas 21 a 23.

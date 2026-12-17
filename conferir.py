@@ -3,7 +3,7 @@
 Uso, na pasta do repositório:
     python3 conferir.py 18          um volume
     python3 conferir.py 18 -v       mostra as diferenças
-    python3 conferir.py todos       os 38 volumes, um depois do outro
+    python3 conferir.py todos       os 39 volumes, um depois do outro
     python3 conferir.py todos --leves   só os que usam a biblioteca padrão (a conferência do GitHub Actions)
     python3 conferir.py lista       os volumes e o modo de conferência de cada um
 

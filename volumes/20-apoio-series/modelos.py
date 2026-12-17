@@ -1,8 +1,10 @@
-"""Os modelos de previsão do volume e a avaliação semana a semana. Só a biblioteca padrão.
+"""Os modelos de previsão do volume e a avaliação semana a semana. Só a
+biblioteca padrão.
 
-Cada modelo recebe o histórico, uma lista de (data, vendas) que termina num domingo,
-e devolve a previsão dos sete dias seguintes, de segunda a domingo.
+Cada modelo recebe o histórico, uma lista de (data, vendas) que termina num
+domingo, e devolve a previsão dos sete dias seguintes, de segunda a domingo.
 """
+
 import math
 from datetime import timedelta
 
@@ -14,6 +16,7 @@ H = 7
 
 # ---------- as medidas ----------
 
+
 def mae(e):
     return sum(abs(x) for x in e) / len(e)
 
@@ -23,16 +26,21 @@ def rmse(e):
 
 
 def mape(reais, erros):
-    return 100 * sum(abs(e) / r for r, e in zip(reais, erros) if r > 0) / sum(1 for r in reais if r > 0)
+    return (
+        100
+        * sum(abs(e) / r for r, e in zip(reais, erros) if r > 0)
+        / sum(1 for r in reais if r > 0)
+    )
 
 
 def escala_sazonal(hist):
-    """O erro médio do ingênuo sazonal dentro do histórico: o denominador do MASE."""
+    """O erro médio do ingênuo sazonal no histórico: o denominador do MASE."""
     y = [v for _, v in hist]
     return sum(abs(y[t] - y[t - 7]) for t in range(7, len(y))) / (len(y) - 7)
 
 
 # ---------- os modelos de base ----------
+
 
 def ingenuo(hist):
     return [hist[-1][1]] * H
@@ -49,8 +57,10 @@ def media4(hist):
 
 # ---------- Holt-Winters ----------
 
+
 def holt_winters(hist, a, b, g, passos=H, devolve_ajuste=False):
-    """Suavização exponencial com nível, tendência e fator multiplicativo do dia da semana."""
+    """Suavização exponencial com nível, tendência e fator multiplicativo do dia da
+    semana."""
     y = [max(v, 1) for _, v in hist]
     nivel = sum(y[:28]) / 28
     tend = (sum(y[28:56]) - sum(y[:28])) / 28 / 28
@@ -68,13 +78,20 @@ def holt_winters(hist, a, b, g, passos=H, devolve_ajuste=False):
     return (prev, ajuste) if devolve_ajuste else prev
 
 
-GRADE = [(a, b, g) for a in (0.05, 0.1, 0.2, 0.3, 0.5) for b in (0.0, 0.01, 0.05) for g in (0.05, 0.1, 0.2, 0.3)]
+GRADE = [
+    (a, b, g)
+    for a in (0.05, 0.1, 0.2, 0.3, 0.5)
+    for b in (0.0, 0.01, 0.05)
+    for g in (0.05, 0.1, 0.2, 0.3)
+]
 
 
 # ---------- regressão com o calendário ----------
 
+
 def atributos(d, com_feira=True):
-    """Os números que descrevem um dia: tendência, dia da semana, mês, feriados e eventos."""
+    """Os números que descrevem um dia: tendência, dia da semana, mês, feriados e
+    eventos."""
     x = [1.0, (d - vendas.INICIO).days / 365.25]
     x += [1.0 if d.weekday() == k else 0.0 for k in range(1, 7)]
     x += [1.0 if d.month == m else 0.0 for m in range(2, 13)]
@@ -86,8 +103,17 @@ def atributos(d, com_feira=True):
     return x
 
 
-NOMES = (['constante', 'anos desde o início'] + [f'dia: {cal.DIAS[k]}' for k in range(1, 7)]
-         + [f'mês: {m}' for m in range(2, 13)] + ['feriado', 'Black Friday', 'fim de semana da Black Friday', 'semana da feira'])
+NOMES = (
+    ['constante', 'anos desde o início']
+    + [f'dia: {cal.DIAS[k]}' for k in range(1, 7)]
+    + [f'mês: {m}' for m in range(2, 13)]
+    + [
+        'feriado',
+        'Black Friday',
+        'fim de semana da Black Friday',
+        'semana da feira',
+    ]
+)
 
 
 def resolver(A, b):
@@ -107,11 +133,18 @@ def resolver(A, b):
 
 
 def ajustar(hist, com_feira=True, ridge=1e-3):
-    """Mínimos quadrados no logaritmo das vendas: cada coeficiente vira um fator multiplicativo."""
+    """Mínimos quadrados no logaritmo das vendas: cada coeficiente vira um fator
+    multiplicativo."""
     X = [atributos(d, com_feira) for d, _ in hist]
     y = [math.log(v + 1) for _, v in hist]
     k = len(X[0])
-    A = [[sum(x[i] * x[j] for x in X) + (ridge if i == j and i > 0 else 0) for j in range(k)] for i in range(k)]
+    A = [
+        [
+            sum(x[i] * x[j] for x in X) + (ridge if i == j and i > 0 else 0)
+            for j in range(k)
+        ]
+        for i in range(k)
+    ]
     b = [sum(x[i] * v for x, v in zip(X, y)) for i in range(k)]
     return resolver(A, b)
 
@@ -120,36 +153,53 @@ def regressao(hist, com_feira=True, janela=None):
     h = hist[-janela:] if janela else hist
     w = ajustar(h, com_feira)
     d0 = hist[-1][0]
-    return [math.exp(sum(a * b for a, b in zip(w, atributos(d0 + timedelta(days=k + 1), com_feira)))) - 1
-            for k in range(H)]
+    return [
+        math.exp(
+            sum(
+                a * b
+                for a, b in zip(w, atributos(d0 + timedelta(days=k + 1), com_feira))
+            )
+        )
+        - 1
+        for k in range(H)
+    ]
 
 
 # ---------- avaliação semana a semana ----------
+
 
 def semanas(dias, inicio, fim=None):
     """As segundas-feiras de inicio a fim em que há uma semana inteira de dados."""
     datas = [d for d, _ in dias]
     ultimo = fim or datas[-1]
-    return [d for d in datas if d >= inicio and d.weekday() == 0 and d + timedelta(days=6) <= ultimo]
+    return [
+        d
+        for d in datas
+        if d >= inicio and d.weekday() == 0 and d + timedelta(days=6) <= ultimo
+    ]
 
 
 def avaliar(modelo, dias, inicio, fim=None):
-    """Toda segunda-feira, prevê a semana com os dados até o domingo; devolve reais, previstos e datas."""
+    """Toda segunda-feira, prevê a semana com os dados até o domingo; devolve reais,
+    previstos e datas."""
     pos = {d: i for i, (d, _) in enumerate(dias)}
     reais, prev, datas = [], [], []
     for seg in semanas(dias, inicio, fim):
         i = pos[seg]
         p = modelo(dias[:i])
-        reais += [v for _, v in dias[i:i + H]]
+        reais += [v for _, v in dias[i : i + H]]
         prev += p
-        datas += [d for d, _ in dias[i:i + H]]
+        datas += [d for d, _ in dias[i : i + H]]
     return reais, prev, datas
 
 
 def resumo(nome, reais, prev, escala):
     e = [p - r for r, p in zip(reais, prev)]
-    return (f'{nome:24s} | {mae(e):5.1f} | {rmse(e):5.1f} | {mape(reais, e):5.1f}% | {mae(e) / escala:4.2f} | '
-            f'{sum(e) / len(e):+6.1f}')
+    return (
+        f'{nome:24s} | {mae(e):5.1f} | {rmse(e):5.1f} | {mape(reais, e):5.1f}% | '
+        f'{mae(e) / escala:4.2f} | '
+        f'{sum(e) / len(e):+6.1f}'
+    )
 
 
 CABECALHO = 'modelo                   |   MAE |  RMSE |   MAPE | MASE |   viés'

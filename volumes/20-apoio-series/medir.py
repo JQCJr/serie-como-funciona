@@ -1,8 +1,10 @@
-"""As medidas de erro de uma previsão e os três modelos de base, no período de teste.
+"""As medidas de erro de uma previsão e os três modelos de base, no período de
+teste.
 
-Uso: python3 medir.py example     (uma semana, prevista pelo ingênuo sazonal, conta por conta)
+Uso: python3 medir.py example     (uma semana do ingênuo sazonal, conta por conta)
      python3 medir.py baselines   (os três modelos de base nas 12 semanas de teste)
 """
+
 import argparse
 
 import calendario as cal
@@ -33,7 +35,11 @@ def baselines():
     esc = M.escala_sazonal(tr)
     print(f'12 semanas de teste, 84 dias; escala do MASE: {esc:.1f}')
     print(M.CABECALHO)
-    for nome, f in [('ingênuo', M.ingenuo), ('ingênuo sazonal', M.sazonal), ('média de 4 semanas', M.media4)]:
+    for nome, f in [
+        ('ingênuo', M.ingenuo),
+        ('ingênuo sazonal', M.sazonal),
+        ('média de 4 semanas', M.media4),
+    ]:
         r, p, _ = M.avaliar(f, dias, V.TESTE)
         print(M.resumo(nome, r, p, esc))
 

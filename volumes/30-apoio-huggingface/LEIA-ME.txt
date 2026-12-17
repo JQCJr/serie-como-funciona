@@ -8,7 +8,7 @@ volume 29. O acervo e as perguntas da feira vêm daquele volume.
 
 Antes de começar
 No Terminal, com o ambiente virtual da série:
-   source ~/ml-guia/bin/activate
+   source ~/serie-venv/bin/activate
    python3 -m pip install --upgrade torch transformers peft
 Montado com o torch 2.15, o transformers 5.27 e o peft 0.22. O peft só é
 usado por python3 lora.py peft.
@@ -42,29 +42,39 @@ Gerar texto
    python3 gerar.py answer                          25
    python3 gerar.py speed                           26
    python3 gerar.py speed --device mps --dtype float16
+   python3 quantizar.py                             27
 
 Embeddings
-   python3 embed.py pool                            28
-   python3 embed.py measure                         29
+   python3 embed.py pool                            30
+   python3 embed.py measure                         31
 
 Ajuste fino
-   python3 ajuste.py data                           31
-   python3 ajuste.py centroid                       32
-   python3 ajuste.py probe                          33
-   python3 ajuste.py finetune                       34
-   python3 ajuste.py finetune --device mps          35
+   python3 ajuste.py data                           33
+   python3 ajuste.py centroid                       34
+   python3 ajuste.py probe                          35
+   python3 ajuste.py finetune                       36
+   python3 ajuste.py finetune --device mps          37
 
 LoRA
-   python3 lora.py count                            37
-   python3 lora.py zero                             38
-   python3 lora.py train                            39
-   python3 lora.py ranks                            40
-   python3 lora.py merge                            41
-   python3 lora.py peft                             42
-   python3 ensinar.py                               43
+   python3 lora.py count                            39
+   python3 lora.py zero                             40
+   python3 lora.py train                            41
+   python3 lora.py ranks                            42
+   python3 lora.py merge                            43
+   python3 lora.py peft                             44
+   python3 ensinar.py                               45
    python3 ensinar.py --device mps
 
+No MLX, só em Mac com chip da Apple (pasta extras)
+   python3 -m pip install "mlx-lm[train]"
+   python3 extras/para_mlx.py                       47
+   mlx_lm.lora --model "$(python3 extras/com_mlx.py pasta)" --train \
+      --data dados_mlx --mask-prompt --num-layers 24 --batch-size 1 \
+      --iters 96 --learning-rate 3e-4               47
+   python3 extras/com_mlx.py responder --adapter adapters
+O modelo maior, em 4 bits, está na página 28.
+
 Conferência
-   python3 conferir.py                              46
+   python3 conferir.py                              49
 Compara as saídas com a pasta esperado, com tolerância. Num Mac com chip
 da Apple, roda também os comandos da GPU. Tempos nunca são comparados.

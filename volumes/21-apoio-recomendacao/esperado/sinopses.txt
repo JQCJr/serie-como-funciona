@@ -1,0 +1,4 @@
+sinopses | 120 | palavras por sinopse | 9
+T001 | silêncio poemas versos vento cidade voz saudade pão poemas
+T002 | rima memória silêncio sertão cidade luz versos fuga sistema
+T003 | versos poemas tempo caderno praça luz saudade amor viagem

@@ -1110,6 +1110,142 @@
    ]
   },
   {
+   "pagina": "skl",
+   "cmd": "python3 extras/com_sklearn.py",
+   "novo": false,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "modelo | MAE na validação",
+    "regressão linear | 1.1291",
+    "10 vizinhos | 1.0968",
+    "árvore, profundidade 4 | 1.0346",
+    "floresta de 50 | 1.1189",
+    "logística, limiar 0.3 | precisão 0.5676 | recall 0.8400"
+   ],
+   "aceita": {
+    "10 vizinhos | 1.0968": [
+     "10 vizinhos | 1.0960",
+     "10 vizinhos | 1.0952"
+    ]
+   },
+   "requer": [
+    "sklearn"
+   ]
+  },
+  {
+   "pagina": "sk1",
+   "cmd": "python3 extras/skl_pipeline.py",
+   "novo": false,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "treino (355, 6) | validação (125, 6)",
+    "regressão linear | MAE na validação 1.1291",
+    "escala | médias [ 295.  5056.8] | desvios [ 138.2 2292.5]",
+    "weights: [ 1.4447 -0.2749 -1.1714  0.0963 -0.1287  2.6031] | intercepto: 4.2144"
+   ],
+   "requer": [
+    "sklearn"
+   ]
+  },
+  {
+   "pagina": "sk2",
+   "cmd": "python3 extras/skl_dobras.py",
+   "novo": false,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "modelo | as dobras de base.py: média, desvio | GroupKFold: média",
+    "regressão linear | 1.1065, 0.1323 | 1.1378",
+    "árvore, profundidade 4 | 1.0385, 0.1106 | 1.0788",
+    "dobra a dobra, regressão linear: [1.2177 0.9339 0.9567 1.1941 1.2302]"
+   ],
+   "requer": [
+    "sklearn"
+   ]
+  },
+  {
+   "pagina": "sk3",
+   "cmd": "python3 extras/skl_grade.py",
+   "novo": false,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "profundidade | mínimo por folha | MAE médio | desvio",
+    "3 | 1 | 1.0660 | 0.1182",
+    "3 | 5 | 1.0697 | 0.1157",
+    "3 | 10 | 1.0678 | 0.1140",
+    "3 | 20 | 1.0598 | 0.0996",
+    "4 | 1 | 1.0385 | 0.1106",
+    "4 | 5 | 1.0467 | 0.1189",
+    "4 | 10 | 1.0336 | 0.1258",
+    "4 | 20 | 1.0770 | 0.1291",
+    "6 | 1 | 1.0885 | 0.1241",
+    "6 | 5 | 1.0993 | 0.1265",
+    "6 | 10 | 1.0225 | 0.1380",
+    "6 | 20 | 1.0780 | 0.1265",
+    "10 | 1 | 1.2686 | 0.1050",
+    "10 | 5 | 1.1103 | 0.0927",
+    "10 | 10 | 1.0201 | 0.1377",
+    "10 | 20 | 1.0780 | 0.1265",
+    "melhor: {'max_depth': 10, 'min_samples_leaf': 10} | 1.0201"
+   ],
+   "requer": [
+    "sklearn"
+   ]
+  },
+  {
+   "pagina": "sk4",
+   "cmd": "python3 extras/skl_teste.py",
+   "novo": false,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "profundidade 4, random_state de 0 a 9 | MAE no teste e quantas vezes",
+    "1.0799 | 5",
+    "1.0966 | 5"
+   ],
+   "requer": [
+    "sklearn"
+   ]
+  },
+  {
    "pagina": "pr2",
    "cmd": "python3 previsao.py baselines",
    "novo": false,
@@ -1364,37 +1500,6 @@
     "floresta de 50 | 0.8906 | 0.168 | 0.094 | 0.043 | -0.006",
     "10 vizinhos | 0.8680 | 0.216 | 0.091 | 0.072 | -0.011",
     "árvore, profundidade 6 | 0.8634 | 0.190 | 0.153 | 0.057 | -0.003"
-   ]
-  },
-  {
-   "pagina": "skl",
-   "cmd": "python3 extras/com_sklearn.py",
-   "novo": false,
-   "cwd": null,
-   "stdin": null,
-   "err": false,
-   "outonly": false,
-   "tail": null,
-   "head": null,
-   "lines": null,
-   "has": false,
-   "code": 0,
-   "esperado": [
-    "modelo | MAE na validação",
-    "regressão linear | 1.1291",
-    "10 vizinhos | 1.0968",
-    "árvore, profundidade 4 | 1.0346",
-    "floresta de 50 | 1.1189",
-    "logística, limiar 0.3 | precisão 0.5676 | recall 0.8400"
-   ],
-   "aceita": {
-    "10 vizinhos | 1.0968": [
-     "10 vizinhos | 1.0960",
-     "10 vizinhos | 1.0952"
-    ]
-   },
-   "requer": [
-    "sklearn"
    ]
   }
  ]

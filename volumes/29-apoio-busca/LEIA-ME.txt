@@ -13,6 +13,7 @@ Primeiro contato
    extras/com_sbert.py pede o pacote sentence-transformers e baixa um modelo de 470 MB.
    extras/com_modelo.py pede o Ollama em execução. Rodou uma vez, em um Mac.
    extras/scifact.py pede o pacote pyarrow e baixa um acervo de 5 MB.
+   extras/rag_local.py pede sentence-transformers e transformers e baixa 1,5 GB.
 
 Roteiro executável (um comando por linha)
 python3 base.py                      o acervo e as perguntas (p. 8)
@@ -47,14 +48,15 @@ python3 responder.py answer          respostas com fonte (p. 58)
 python3 responder.py refuse          quando não responder (p. 59)
 python3 responder.py validity        documento revogado (p. 60)
 python3 responder.py evaluate        a fonte certa em 36 perguntas (p. 61)
-python3 grafo.py show                o grafo dos chunks (p. 67)
-python3 grafo.py neighbors AV-1      os vizinhos de um chunk (p. 68)
-python3 grafo.py path CAT-014 REG-14 o caminho mais curto (p. 68)
-python3 grafo.py ask                 perguntas de duas fontes (p. 69)
-python3 grafo.py spread              a pontuação espalhada (p. 72)
-python3 grafo.py revoked             o vigente mais parecido com cada revogado (p. 73)
-python3 extras/com_sklearn.py        o mesmo TF-IDF na biblioteca (p. 76)
+python3 grafo.py show                o grafo dos chunks (p. 68)
+python3 grafo.py neighbors AV-1      os vizinhos de um chunk (p. 69)
+python3 grafo.py path CAT-014 REG-14 o caminho mais curto (p. 69)
+python3 grafo.py ask                 perguntas de duas fontes (p. 70)
+python3 grafo.py spread              a pontuação espalhada (p. 73)
+python3 grafo.py revoked             o vigente mais parecido com cada revogado (p. 74)
+python3 extras/com_sklearn.py        o mesmo TF-IDF na biblioteca (p. 77)
 python3 extras/com_sbert.py          um modelo de embeddings real (p. 33)
 python3 extras/scifact.py sf --baixar  o BM25 num acervo real (p. 42)
+python3 extras/rag_local.py          busca e resposta, os dois modelos locais (p. 66)
 
 Os programas gravam em duas pastas, treino e saida, que podem ser apagadas.

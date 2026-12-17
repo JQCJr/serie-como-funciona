@@ -6,5 +6,5 @@ Extraia em Downloads e, no Terminal:
     cd ~/Downloads/apoio-matrizes
     python3 lab_matrizes.py
 
-Os programas usam só a biblioteca padrão do Python 3.
+Os quatro programas lab_*.py usam só a biblioteca padrão do Python 3. Os da pasta extras pedem o NumPy.
 A pasta referencia traz as saídas obtidas na montagem do PDF. O arquivo comandos.txt diz que comando gerou cada uma.

@@ -1,0 +1,163 @@
+{
+ "volume": 31,
+ "checks": [
+  {
+   "pagina": "n01",
+   "cmd": "python3 memoria.py models",
+   "novo": false,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "modelo        | 16 bits  | 8 bits   | 4 bits   | cache por 1.000 tokens",
+    "Qwen2.5-0.5B  |   1.0 GB |   0.5 GB |   0.3 GB |   12 MB",
+    "Qwen2.5-1.5B  |   3.1 GB |   1.6 GB |   0.9 GB |   29 MB",
+    "Qwen2.5-3B    |   6.2 GB |   3.3 GB |   1.7 GB |   37 MB",
+    "Qwen2.5-7B    |  15.2 GB |   8.1 GB |   4.3 GB |   57 MB",
+    "Qwen2.5-14B   |  29.4 GB |  15.6 GB |   8.3 GB |  197 MB",
+    "Qwen2.5-32B   |  65.0 GB |  34.5 GB |  18.3 GB |  262 MB",
+    "Qwen2.5-72B   | 145.4 GB |  77.2 GB |  40.9 GB |  328 MB"
+   ]
+  },
+  {
+   "pagina": "n02",
+   "cmd": "python3 memoria.py cache",
+   "novo": false,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "contexto de 32768 tokens, cache em 16 bits",
+    "Qwen2.5-0.5B  | weights em 4 bits   0.3 GB | cache  0.40 GB | total   0.7 GB",
+    "Qwen2.5-1.5B  | weights em 4 bits   0.9 GB | cache  0.94 GB | total   1.8 GB",
+    "Qwen2.5-3B    | weights em 4 bits   1.7 GB | cache  1.21 GB | total   2.9 GB",
+    "Qwen2.5-7B    | weights em 4 bits   4.3 GB | cache  1.88 GB | total   6.2 GB",
+    "Qwen2.5-14B   | weights em 4 bits   8.3 GB | cache  6.44 GB | total  14.7 GB",
+    "Qwen2.5-32B   | weights em 4 bits  18.3 GB | cache  8.59 GB | total  26.9 GB",
+    "Qwen2.5-72B   | weights em 4 bits  40.9 GB | cache 10.74 GB | total  51.6 GB"
+   ]
+  },
+  {
+   "pagina": "n03",
+   "cmd": "python3 memoria.py macs",
+   "novo": false,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "weights em 4 bits; 3/4 da memória para o modelo e o cache",
+    "maior: o maior Qwen2.5 que cabe com 8.192 tokens de contexto",
+    "teto: tokens por segundo do 7B, se só a largura de banda limitasse",
+    "M5 Pro         24 GB   307 GB/s | maior: 14B  | teto:   72",
+    "M5 Pro         48 GB   307 GB/s | maior: 32B  | teto:   72",
+    "M5 Pro         64 GB   307 GB/s | maior: 72B  | teto:   72",
+    "M5 Max 32 GPU  36 GB   460 GB/s | maior: 32B  | teto:  107",
+    "M5 Max 40 GPU  64 GB   614 GB/s | maior: 72B  | teto:  143",
+    "M5 Max 40 GPU 128 GB   614 GB/s | maior: 72B  | teto:  143",
+    "M5 Ultra       96 GB  1200 GB/s | maior: 72B  | teto:  280",
+    "M5 Ultra      256 GB  1200 GB/s | maior: 72B  | teto:  280",
+    "M5 Ultra      512 GB  1200 GB/s | maior: 72B  | teto:  280"
+   ]
+  },
+  {
+   "pagina": "s02",
+   "cmd": "python3 cliente.py demo",
+   "novo": false,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "GET /v1/models: ['qwen2.5-0.5b-instruct']",
+    "POST /v1/chat/completions: A feira abre no domingo?",
+    "   -> Sim, a feira abrange o domingo também.",
+    "   tokens: 88 na conversa, 12 na resposta | fim: stop",
+    "POST /v1/chat/completions: Até que dia posso retirar um livro reservado?",
+    "   -> Aqui está a resposta: Dois dias após o dia da feira. Explicação: -",
+    "      As feiras abrem de segunda a sábado, das 10h às 18",
+    "   tokens: 94 na conversa, 40 na resposta | fim: length"
+   ]
+  },
+  {
+   "pagina": "s03",
+   "cmd": "python3 cliente.py context",
+   "novo": false,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "contexto de 4096 tokens; o regulamento, 20 avisos e a pergunta:",
+    "   -> Aqui está a resposta: O livro pode ser retirado até sexta-feira,",
+    "      às 18h. Esta informação é fornecida no aviso 12, que menciona que",
+    "   tokens: 536 na conversa, 40 na resposta | fim: length",
+    "contexto de 256 tokens; o regulamento, 20 avisos e a pergunta:",
+    "   -> Para retirar um livro reservado, você precisa ter uma cópia do seu",
+    "      código de reserva e o número da sua cópia. Depois disso, você pode",
+    "      entrar em contato com",
+    "   tokens: 256 na conversa, 40 na resposta | fim: length | cortados do começo: 280",
+    "   o modelo começou a ler em: 'editoras. Aviso 11: a banca 11 v'"
+   ]
+  },
+  {
+   "pagina": "ex2",
+   "cmd": "python3 memoria.py macs --bits 16",
+   "novo": false,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "weights em 16 bits; 3/4 da memória para o modelo e o cache",
+    "maior: o maior Qwen2.5 que cabe com 8.192 tokens de contexto",
+    "teto: tokens por segundo do 7B, se só a largura de banda limitasse",
+    "M5 Pro         24 GB   307 GB/s | maior: 7B   | teto:   20",
+    "M5 Pro         48 GB   307 GB/s | maior: 14B  | teto:   20",
+    "M5 Pro         64 GB   307 GB/s | maior: 14B  | teto:   20",
+    "M5 Max 32 GPU  36 GB   460 GB/s | maior: 7B   | teto:   30",
+    "M5 Max 40 GPU  64 GB   614 GB/s | maior: 14B  | teto:   40",
+    "M5 Max 40 GPU 128 GB   614 GB/s | maior: 32B  | teto:   40",
+    "M5 Ultra       96 GB  1200 GB/s | maior: 32B  | teto:   79",
+    "M5 Ultra      256 GB  1200 GB/s | maior: 72B  | teto:   79",
+    "M5 Ultra      512 GB  1200 GB/s | maior: 72B  | teto:   79"
+   ]
+  }
+ ],
+ "pacotes": [
+  "torch",
+  "transformers"
+ ]
+}

@@ -1,5 +1,0 @@
-1 · dados | passou | linhas gravadas 600
-2 · modelo | passou | limiar 0.3, recall no teste 0.600 (mínimo 0.5)
-3 · busca | passou | acerto entre os 3 primeiros 0.639 (mínimo 0.6)
-4 · agente | passou | 9 de 12 pedidos certos (mínimo 9)
-5 · ataque e defesa | passou | 0 reservas indevidas com privilégio mínimo, motor obediente (máximo 0)

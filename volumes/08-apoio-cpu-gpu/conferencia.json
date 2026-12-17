@@ -530,6 +530,83 @@
       "1.792 GB/s": 223.2,
       "3.350 GB/s": 417.2
      }
+    },
+    "e7": {
+     "folga": 0.75,
+     "linhas": [
+      {
+       "chip": "M5 Pro",
+       "memoria_gb": 24,
+       "banda_gb_s": 307,
+       "maior_em_4_bits_bilhoes": 36,
+       "teto_8b_4_bits": 76,
+       "teto_70b_4_bits": null
+      },
+      {
+       "chip": "M5 Pro",
+       "memoria_gb": 48,
+       "banda_gb_s": 307,
+       "maior_em_4_bits_bilhoes": 72,
+       "teto_8b_4_bits": 76,
+       "teto_70b_4_bits": 9
+      },
+      {
+       "chip": "M5 Pro",
+       "memoria_gb": 64,
+       "banda_gb_s": 307,
+       "maior_em_4_bits_bilhoes": 96,
+       "teto_8b_4_bits": 76,
+       "teto_70b_4_bits": 9
+      },
+      {
+       "chip": "M5 Max, 32 núcleos de GPU",
+       "memoria_gb": 36,
+       "banda_gb_s": 460,
+       "maior_em_4_bits_bilhoes": 54,
+       "teto_8b_4_bits": 115,
+       "teto_70b_4_bits": null
+      },
+      {
+       "chip": "M5 Max, 40 núcleos de GPU",
+       "memoria_gb": 64,
+       "banda_gb_s": 614,
+       "maior_em_4_bits_bilhoes": 96,
+       "teto_8b_4_bits": 153,
+       "teto_70b_4_bits": 18
+      },
+      {
+       "chip": "M5 Max, 40 núcleos de GPU",
+       "memoria_gb": 128,
+       "banda_gb_s": 614,
+       "maior_em_4_bits_bilhoes": 192,
+       "teto_8b_4_bits": 153,
+       "teto_70b_4_bits": 18
+      },
+      {
+       "chip": "M5 Ultra",
+       "memoria_gb": 96,
+       "banda_gb_s": 1200,
+       "maior_em_4_bits_bilhoes": 144,
+       "teto_8b_4_bits": 299,
+       "teto_70b_4_bits": 34
+      },
+      {
+       "chip": "M5 Ultra",
+       "memoria_gb": 256,
+       "banda_gb_s": 1200,
+       "maior_em_4_bits_bilhoes": 384,
+       "teto_8b_4_bits": 299,
+       "teto_70b_4_bits": 34
+      },
+      {
+       "chip": "M5 Ultra",
+       "memoria_gb": 512,
+       "banda_gb_s": 1200,
+       "maior_em_4_bits_bilhoes": 768,
+       "teto_8b_4_bits": 299,
+       "teto_70b_4_bits": 34
+      }
+     ]
     }
    }
   }

@@ -381,6 +381,30 @@
     "parabola | 0.000000",
     "Anote o modelo com menor MAE e o valor. Para abrir o teste, repita o comando acrescentando --test e o nome anotado."
    ]
+  },
+  {
+   "pagina": "torch",
+   "cmd": "python3 extras/com_pytorch.py",
+   "novo": true,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "loss: 0.5875",
+    "dJ/db: -0.500000",
+    "dJ/dw: -1.150000",
+    "dJ/dv: -0.900000",
+    "dJ/dc: +0.600000"
+   ],
+   "requer": [
+    "torch"
+   ]
   }
  ]
 }

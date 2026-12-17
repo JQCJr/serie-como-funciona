@@ -1,4 +1,0 @@
-treino: 300 imagens | teste: 200 | 20 epochs | um exemplo por passo, SGD com taxa 0.05
-rede | weights | loss na epoch 1 | loss na última | acerto no treino | acerto no teste
-convolucional | 55 | 0.733510 | 0.004887 | 100.0% | 100.0%
-tempo do treino: 1.00 s para 6000 passos, 167 µs por passo

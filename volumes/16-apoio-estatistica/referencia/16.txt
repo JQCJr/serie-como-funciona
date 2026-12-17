@@ -1,0 +1,11 @@
+Um prompt com 80% de acerto: intervalo de Wilson de 95%
+casos | acertos | intervalo | largura em pontos
+20 | 16 | 58.4% a 91.9% | 33.5
+50 | 40 | 67.0% a 88.8% | 21.8
+200 | 160 | 73.9% a 85.0% | 11.0
+Casos para ±5 pontos perto de 80%, pela aproximação normal: 246
+Dois prompts nos mesmos casos: A acerta 80%, B acerta 60%
+casos | só A acerta | só B acerta | valor de p exato
+20 | 6 | 2 | 0.2891
+50 | 15 | 5 | 0.0414
+200 | 60 | 20 | < 0.0001
