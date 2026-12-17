@@ -699,7 +699,7 @@ cat agenda.txt
 ls -1 dados
 } > "$base/obtido" 2>&1
 __st=$?
-confere 'p. 82 · Terminal · partindo da oficina' 0 <<'FIM_DO_QUADRO'
+confere 'p. 81 · Terminal · partindo da oficina' 0 <<'FIM_DO_QUADRO'
 cat: agenda.txt: No such file or directory
 agenda.txt
 FIM_DO_QUADRO

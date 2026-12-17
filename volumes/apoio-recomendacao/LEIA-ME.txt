@@ -15,6 +15,7 @@ O que é
    ciclo.py       Parte VIII. Dez rodadas de recomendação e compra.
    efeito.py      Parte VIII. Quanto das compras da lista teria acontecido sem a lista.
    conferir.py    Roda os 21 comandos e compara com a pasta esperado.
+   extras/goodbooks.py  Parte III. Os vizinhos num acervo real, o goodbooks-10k.
 
 Antes de começar
    Python 3. O programa da pasta extras pede NumPy e SciPy: python3 -m pip install numpy scipy.
@@ -28,6 +29,8 @@ Comandos, um por vez. O número à direita é a página do volume.
    python3 vizinhos.py similar T021                     16
    python3 vizinhos.py similar T064                     17
    python3 vizinhos.py eval                             18
+   python3 extras/goodbooks.py medir dados-goodbooks --baixar
+                                    baixa cerca de 70 MB uma vez; 19
    python3 notas.py baseline                            21
    python3 notas.py factor                              24
    python3 notas.py factor --k 1                        25

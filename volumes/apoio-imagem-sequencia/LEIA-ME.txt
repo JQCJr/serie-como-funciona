@@ -5,7 +5,8 @@ Série Como funciona, volume 24
 O que é
 Uma convolução feita à mão, uma rede convolucional, uma rede recorrente
 com e sem porta e um autocodificador. Tudo em Python puro, sem instalar
-nada e sem rede. Os programas mais lentos levam cerca de dez segundos.
+nada e sem rede, salvo a parte IX, na pasta extras, que pede o
+torch. Os programas mais lentos levam cerca de dez segundos.
 
 Para começar
 1. Extraia o ZIP e abra o Terminal na pasta apoio-imagem-sequencia.
@@ -43,6 +44,12 @@ Autocodificadores
    python3 auto.py path                           54
    python3 auto.py anomaly                          55
    python3 auto.py denoise                            56
+
+Parte IX, a mesma rede no torch (pasta extras)
+   python3 -m pip install torch          uma vez, no ambiente do volume 1
+   python3 extras/conv_torch.py same                 59
+   python3 extras/conv_torch.py train                60
+   python3 extras/conv_torch.py scale --device cpu   62
 
 Prática
    python3 conferir.py                               64

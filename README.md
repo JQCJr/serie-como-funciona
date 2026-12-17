@@ -76,9 +76,9 @@ O que cada laboratório pede está na última coluna da tabela abaixo. A maior p
 
 | Nº | Volume | Pasta | Conferência | O que o laboratório pede |
 |---|---|---|---|---|
-| 15 | Cálculo para machine learning | [`volumes/apoio-calculo`](volumes/apoio-calculo) | `python3 conferir.py 15` · comandos | Python 3.8 ou superior |
+| 15 | Cálculo para machine learning | [`volumes/apoio-calculo`](volumes/apoio-calculo) | `python3 conferir.py 15` · comandos | Python 3.8 ou superior. O extra, torch |
 | 16 | Estatística para machine learning | [`volumes/apoio-estatistica`](volumes/apoio-estatistica) | `python3 conferir.py 16` · comandos | Python 3.8 ou superior |
-| 17 | Matrizes e vetores para machine learning | [`volumes/apoio-matrizes`](volumes/apoio-matrizes) | `python3 conferir.py 17` · comandos | Python 3 |
+| 17 | Matrizes e vetores para machine learning | [`volumes/apoio-matrizes`](volumes/apoio-matrizes) | `python3 conferir.py 17` · comandos | Python 3. A parte IV, NumPy |
 
 ### Bloco E · Aprendizado de máquina
 
@@ -88,7 +88,7 @@ O que cada laboratório pede está na última coluna da tabela abaixo. A maior p
 | 19 | Machine learning clássico | [`volumes/apoio-ml`](volumes/apoio-ml) | `python3 conferir.py 19` · comandos | Python 3. Os programas extras, scikit-learn |
 | 20 | Séries temporais e previsão | [`volumes/apoio-series`](volumes/apoio-series) | `python3 conferir.py 20` · comandos | Python 3 |
 | 21 | Como funciona um sistema de recomendação? | [`volumes/apoio-recomendacao`](volumes/apoio-recomendacao) | `python3 conferir.py 21` · comandos | Python 3. O extra, NumPy e SciPy |
-| 22 | Como funciona uma rede neural? | [`volumes/apoio-rede-neural`](volumes/apoio-rede-neural) | `python3 conferir.py 22` · comandos | Python 3. O programa extra, PyTorch |
+| 22 | Como funciona uma rede neural? | [`volumes/apoio-rede-neural`](volumes/apoio-rede-neural) | `python3 conferir.py 22` · comandos | Python 3. O programa extra, torch |
 | 23 | Do laboratório ao framework: PyTorch e MPS | [`volumes/apoio-pytorch`](volumes/apoio-pytorch) | `python3 conferir.py 23` · comandos | Python 3 e torch. A parte V, um Mac com chip da Apple |
 | 24 | Redes para imagem e sequência | [`volumes/apoio-imagem-sequencia`](volumes/apoio-imagem-sequencia) | `python3 conferir.py 24` · comandos | Python 3. A parte IX, torch |
 | 25 | Como funciona o reinforcement learning? | [`volumes/apoio-reforco`](volumes/apoio-reforco) | `python3 conferir.py 25` · comandos | Python 3 |
@@ -98,24 +98,24 @@ O que cada laboratório pede está na última coluna da tabela abaixo. A maior p
 
 | Nº | Volume | Pasta | Conferência | O que o laboratório pede |
 |---|---|---|---|---|
-| 27 | Como funciona um LLM? | [`volumes/apoio-llm`](volumes/apoio-llm) | `python3 conferir.py 27` · comandos | Python 3 |
+| 27 | Como funciona um LLM? | [`volumes/apoio-llm`](volumes/apoio-llm) | `python3 conferir.py 27` · comandos | Python 3. O extra, torch e transformers |
 | 28 | Um modelo de linguagem do zero | [`volumes/apoio-gpt`](volumes/apoio-gpt) | `python3 conferir.py 28` · comandos | Python 3, torch e NumPy |
 | 29 | Embeddings e recuperação | [`volumes/apoio-busca`](volumes/apoio-busca) | `python3 conferir.py 29` · comandos | Python 3. Os extras, scikit-learn, sentence-transformers, transformers, Ollama e pyarrow |
 | 30 | Do laboratório ao framework: Hugging Face | [`volumes/apoio-huggingface`](volumes/apoio-huggingface) | `python3 conferir.py 30` · comandos | Python 3, torch e transformers; peft em um comando; mlx-lm na pasta extras. Um download de 1,5 GB, uma vez |
 | 31 | Modelos de linguagem no seu Mac | [`volumes/apoio-modelos-locais`](volumes/apoio-modelos-locais) | `python3 conferir.py 31` · comandos | Python 3, torch e transformers; o modelo do volume 30 no cache. Ollama, llama.cpp e MLX, só no Mac |
-| 32 | Percepção aplicada: imagem e som | [`volumes/apoio-percepcao`](volumes/apoio-percepcao) | `python3 conferir.py 32` · comandos | Python 3, torch e transformers. Um download de cerca de 700 MB, uma vez |
-| 33 | Aplicações com modelos de linguagem | [`volumes/apoio-aplicacoes`](volumes/apoio-aplicacoes) | `python3 conferir.py 33` · comandos | Python 3. A parte VII, uma chave de API da Anthropic |
+| 32 | Percepção aplicada: imagem e som | [`volumes/apoio-percepcao`](volumes/apoio-percepcao) | `python3 conferir.py 32` · comandos | Python 3, torch e transformers. Um download de cerca de 700 MB, uma vez. A câmera e o microfone, opencv-python e sounddevice |
+| 33 | Aplicações com modelos de linguagem | [`volumes/apoio-aplicacoes`](volumes/apoio-aplicacoes) | `python3 conferir.py 33` · comandos | Python 3. A parte VII, uma chave de API da Anthropic ou o servidor local do volume 31 |
 | 34 | Agentes de IA na prática | [`volumes/apoio-agentes`](volumes/apoio-agentes) | `python3 conferir.py 34` · comandos | Python 3. O modo com modelo, Ollama e qwen2.5:3b |
 | 35 | Segurança de sistemas de IA | [`volumes/apoio-seguranca-ia`](volumes/apoio-seguranca-ia) | `python3 conferir.py 35` · comandos | Python 3. As respostas do modelo vêm gravadas |
 | 36 | Modelos em produção | [`volumes/apoio-producao`](volumes/apoio-producao) | `python3 conferir.py 36` · comandos | Python 3, torch e transformers. Os modelos do volume 30 no cache |
 | 37 | Governança de sistemas de IA em operação | [`volumes/apoio-governanca`](volumes/apoio-governanca) | `python3 conferir.py 37` · comandos | Python 3.8 ou superior |
-| 38 | Projeto integrador: a feira de ponta a ponta | [`volumes/apoio-integrador`](volumes/apoio-integrador) | `python3 conferir.py 38` · comandos | Python 3.8 ou superior |
+| 38 | Projeto integrador: a feira de ponta a ponta | [`volumes/apoio-integrador`](volumes/apoio-integrador) | `python3 conferir.py 38` · comandos | Python 3.8 ou superior. O --local, o servidor do volume 31 |
 
 ### Bloco G · Outra forma de computar
 
 | Nº | Volume | Pasta | Conferência | O que o laboratório pede |
 |---|---|---|---|---|
-| 39 | Como funciona um computador quântico? | [`volumes/apoio-quantica`](volumes/apoio-quantica) | `python3 conferir.py 39` · comandos | Python 3 |
+| 39 | Como funciona um computador quântico? | [`volumes/apoio-quantica`](volumes/apoio-quantica) | `python3 conferir.py 39` · comandos | Python 3. O extra, Qiskit |
 
 ## Problemas abertos
 

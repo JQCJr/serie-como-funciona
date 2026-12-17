@@ -452,8 +452,8 @@ qwen2.5:7b em http://127.0.0.1:8080/v1: erro 400
 <div class="lst"><a href="#o01"><div>Ollama<small></small></div><span>24</span></a><a href="#o01b"><div>O Ollama medido<small></small></div><span>25</span></a><a href="#o02"><div>llama.cpp<small></small></div><span>26</span></a><a href="#o02b"><div>O llama.cpp medido<small></small></div><span>27</span></a><a href="#o02c"><div>O llama.cpp no Mac, sem o Homebrew<small></small></div><span>28</span></a><a href="#o02d"><div>O llama.cpp medido no Mac<small></small></div><span>29</span></a><a href="#o03"><div>MLX<small></small></div><span>30</span></a><a href="#o04"><div>Medir no seu Mac<small></small></div><span>31</span></a></div>
 <div class="niv"><span class="lv l2">nível 2</span> · O Terminal, do volume 1. A quantização e o MLX, do volume 30.</div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">23 / 43</span></footer></section><section class="page" id="o01"><header aria-hidden="true" class="rh"><span>Modelos de linguagem no seu Mac</span><b>Ollama, llama.cpp e MLX</b></header><div class="dt">Conferido em dezembro de 2026</div><main><h1>Ollama</h1>
 <p class="lead">O Ollama baixa o modelo do seu próprio repositório, guarda e serve. O volume 27 já o usou com o qwen2.5:0.5b; aqui, o 7B, em 4 bits.</p>
-<div class="term"><div class="lab">No Terminal do Mac</div><pre style="font-size:8.0pt">brew install ollama          # ou o aplicativo de ollama.com, sem o Homebrew
-brew services start ollama   # o aplicativo já deixa o serviço rodando
+<div class="term"><div class="lab">No Terminal do Mac</div><pre style="font-size:8.0pt"># com o aplicativo de ollama.com instalado e aberto; pelo Homebrew,
+# antes: brew install ollama e brew services start ollama
 ollama pull qwen2.5:7b
 ollama run qwen2.5:7b --verbose "A feira de livros abre de segunda a"
 ollama ps
@@ -491,7 +491,8 @@ qwen2.5:7b em http://127.0.0.1:11434/v1, 0.2 s
 <table class="t"><colgroup><col style="width:34%"><col style="width:33%"><col style="width:33%"></colgroup><tr><th>Grandeza</th><th>A conta</th><th>O Ollama no M5 Max</th></tr><tr><td>Memória do 7B, com 32.768 tokens</td><td>6,2 GB, na página <a class="pr" href="#n02">13</a></td><td>6,6 GB, no ollama ps</td></tr><tr><td>Geração</td><td>teto de 98 tokens/s, com os 4,68 GB do arquivo, página <a class="pr" href="#o04">31</a></td><td>84 tokens/s nesta rodada; 83 na mediana da página <a class="pr" href="#o04">31</a></td></tr><tr><td>Leitura do pedido</td><td>não entra na conta</td><td>272 tokens/s, com 39 tokens</td></tr></table>
 <p>A conta ficou 0,4 GB abaixo: o Q4_K_M guarda algumas matrizes com mais bits, como a página <a class="pr" href="#m04">10</a> mostrou, e o programa reserva memória de trabalho. A coluna RUNNER diz llamacpp: o Ollama roda o llama.cpp por baixo. A primeira resposta pagou 1,8 s de carga; com o modelo já na memória, o cliente.py levou 0,2 s. À mesma pergunta, o 0,5B do servidor.py respondeu sim, na página <a class="pr" href="#s02">19</a>.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref1">[1]</a> <a href="#ref2">[2]</a></span><span class="pg" aria-hidden="true">25 / 43</span></footer></section><section class="page" id="o02"><header aria-hidden="true" class="rh"><span>Modelos de linguagem no seu Mac</span><b>Ollama, llama.cpp e MLX</b></header><div class="dt">Conferido em dezembro de 2026</div><main><h1>llama.cpp</h1>
 <p class="lead">O llama.cpp roda arquivos GGUF e traz um programa para cada tarefa. Com -hf, baixa o arquivo do Hugging Face e o guarda no cache, o mesmo do volume 30.</p>
-<div class="term"><div class="lab">No Terminal do Mac</div><pre style="font-size:9.3pt">brew install llama.cpp       # ou compilado do código, página 28
+<div class="term"><div class="lab">No Terminal do Mac</div><pre style="font-size:9.3pt"># o llama.cpp compilado do código, página 28, ou brew install llama.cpp;
+# compilado, o programa fica em ~/llama.cpp/build/bin
 llama-server -hf Qwen/Qwen2.5-7B-Instruct-GGUF:Q4_K_M -c 8192
 python3 cliente.py ask "A feira abre no domingo?" --base http://127.0.0.1:8080/v1</pre></div>
 <table class="t"><colgroup><col style="width:30%"><col style="width:70%"></colgroup><tr><th>Programa</th><th>O que faz</th></tr><tr><td>llama-server</td><td>O servidor na porta 8080, com uma página de chat no navegador.</td></tr><tr><td>llama-cli</td><td>A conversa no Terminal.</td></tr><tr><td>llama-bench</td><td>Mede a leitura do pedido e a geração, em tokens por segundo.</td></tr><tr><td>llama-quantize</td><td>Converte um GGUF para outro tipo, como Q8_0 ou Q4_K_M.</td></tr><tr><td>llama-perplexity</td><td>Mede a perplexidade num texto, como em "Menos bits por weight", no volume 30.</td></tr></table>
@@ -509,7 +510,8 @@ qwen-Q4_K_M.gguf em http://127.0.0.1:8088/v1, 0.8 s
 <div class="term"><div class="lab">No Terminal do Mac, com o serie-venv ativo</div><pre style="font-size:9.3pt">python3 -m pip install cmake
 git clone --depth 1 https://github.com/ggml-org/llama.cpp ~/llama.cpp
 cd ~/llama.cpp
-cmake -B build -DCMAKE_BUILD_TYPE=Release -DLLAMA_CURL=OFF -DLLAMA_OPENSSL=OFF
+cmake -B build -DCMAKE_BUILD_TYPE=Release -DLLAMA_CURL=OFF -DLLAMA_OPENSSL=OFF \
+      -DLLAMA_BUILD_BORINGSSL=ON     # o HTTPS que o -hf usa
 cmake --build build -j --target llama-server llama-bench</pre></div>
 <div class="term"><div class="lab">Saída de llama-bench -m ARQUIVO -p 512 -n 128 -r 3, no Mac; colunas aproximadas</div><pre style="font-size:9.3pt">model                  | size     | params | backend  | test  | t/s
 qwen2 7B Q4_K - Medium | 4.36 GiB | 7.62 B | MTL,BLAS | pp512 | 2408.85 ± 2.57

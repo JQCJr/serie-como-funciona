@@ -64,6 +64,27 @@ Quando um volume entra no meio da série, os números dos seguintes mudam, mas a
 - Medidas num MacBook Pro com M5 Max e 36 GB: o qwen2.5:7b no Ollama e no MLX (volume 31), o RAG com o 7B (volume 29), a avaliação do volume 33, em que o portão bloqueou o 7B, e o agente do volume 38. Os programas acrescentados aos volumes 2, 9, 12, 13, 15, 16, 17, 18, 19, 20, 21 e 22 deram no Mac as mesmas saídas da montagem.
 - Revisão dos volumes novos com medidas num Mac, sem o Homebrew. Volume 31: ler o pedido e gerar a resposta, o corte do contexto no Ollama e no llama-server, o llama.cpp compilado e medido na GPU, o teto refeito com o arquivo real, o Modelfile, o mlx_lm.server e seis desafios. Volume 33: o prompt v5. Volume 30: o LoRA do MLX igual ao do volume e a variação da semente. Volume 29: o RAG com --base. Volume 32: câmera e microfone pelo pip. No repositório, ferramentas/conferir-mac.zsh.
 - Repositório: as pastas dos laboratórios passam a ter nome fixo, sem número (por exemplo volumes/apoio-modelos-locais), e o conferir.py aceita o número ou o nome da pasta; feira-ml passa a apoio-dados, e laboratorio-agentes, a apoio-agentes. A versão de um volume passa a mudar só com o conteúdo, e não com a troca de número. LEIA-ME novos nos volumes 4, 21, 28 e 33; fontes que faltavam nas páginas de fontes dos volumes 19 e 28; mapas de laboratório completados nos volumes 21, 30, 28 e 38. O 7B convertido pelo MLX passa a ficar em ~/serie-modelos. Conferência semanal completa num Mac do GitHub.
+- Volume 0, Guia da série, conferido página a página contra os 39 volumes: o que cada volume pressupõe, nos volumes 26, 27, 29, 35 e 37; o 23 na trilha do machine learning e o 14 na dos modelos de linguagem; as repetições no Mac de 19, 23, 24, 26, 29, 32, 38 e 39; o que cada anexo pede; onde ficam os problemas abertos; três começos na página Como usar este guia; e oito trilhas, e não sete, na capa.
+- Volume 1: a página O Python da série diz que a série foi repetida no Mac com o Python 3.15, e não só montada com o 3.13; as soluções 5 e 6 e os exercícios 7 a 10 passam a dividir uma página.
+- Volume 2: os dois tropeços do primeiro dia e as suas soluções passam a dividir uma página, com as soluções no pé.
+- Volume 3: o exercício dos dois interpretadores e a sua solução passam a dividir uma página.
+- Volume 5: o clone do repositório mostra as pastas com os nomes novos, sem número, e o conferir.py aceita o nome da pasta; o gh tem também o instalador para macOS, sem o Homebrew; os exercícios 7 a 9 e as respostas passam a dividir uma página.
+- Volume 9: os quinze exercícios passam a dois grupos, com as soluções depois de cada um, em quatro páginas em vez de oito.
+- Volume 11: os dois exercícios de preparação e as soluções passam a dividir uma página.
+- Volume 14: os exercícios 9 a 12 e as respostas passam a dividir uma página.
+- Volume 15: o laboratório pede os volumes 1 e 2 para rodar e o 3 para ler, como no resto da série.
+- Volume 19: as duas últimas páginas de fontes com títulos que dizem o que trazem.
+- Volume 20: a página Em outra máquina diz como repetir a conferência no seu Mac e o que fazer quando uma saída diferir.
+- Volume 23: a página Para onde a série vai dizia que o bloco E terminava ali; agora cita os volumes 24 a 26, que o fecham, e os volumes 28, 31 e 36, que usam o que ele ensina.
+- Volume 24: o mapa do laboratório e o LEIA-ME passam a incluir a pasta extras, da parte IX, que pede o torch; antes diziam que tudo usava só a biblioteca padrão.
+- Volume 21: o mapa do laboratório, a página Como usar este guia e o LEIA-ME passam a citar o programa da pasta extras, que baixa o goodbooks-10k e pede o NumPy e o SciPy; o mapa dizia dez programas, e são catorze.
+- Volume 27: o Ollama se instala pelo aplicativo de ollama.com, como no resto da série; o Homebrew fica como alternativa.
+- Volume 29: os quatro exercícios sobre o grafo e as respostas passam a dividir uma página.
+- Volume 30: os cinco desafios e o gabarito comentado passam a dividir uma página.
+- Volume 31: o Ollama aparece primeiro pelo aplicativo de ollama.com, e o llama.cpp pela compilação do código, com o HTTPS que o -hf usa; o Homebrew fica como alternativa nos dois.
+- Volume 35: os quatro exercícios de leitura e as respostas passam a dividir uma página.
+- Volume 36: a página Como usar este guia cita o 37, que fica entre ele e o projeto integrador.
+- Volume 37: a lista da parte Por dentro do laboratório invadia o rodapé; passa a agrupar as páginas de cada programa. A montagem agora acusa lista de parte que passa do rodapé, em todos os volumes.
 
 ### 16 de dezembro de 2026
 
