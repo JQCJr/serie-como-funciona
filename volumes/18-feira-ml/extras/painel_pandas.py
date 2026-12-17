@@ -65,7 +65,7 @@ def atributos(p):
     }
     longas = [t.stack().rename(nome) for nome, t in feitas.items()]
     a = pd.concat(longas, axis=1).reset_index()
-    a['sabado'] = (pd.to_datetime(a['data_alvo']).dt.dayofweek == 5).astype(int)
+    a['sabado'] = (pd.to_datetime(a['data_alvo']).dt.day_of_week == 5).astype(int)
     return p.merge(a, on=['data_alvo', 'id_livro'], validate='one_to_one')
 
 

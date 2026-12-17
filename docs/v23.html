@@ -724,7 +724,14 @@ depois de empty_cache | tensores 0 MiB | reservado pelo Metal 0 MiB</pre></div>
             otimizador.update(rede, grads)
             mx.eval(rede.parameters(), otimizador.state)  # as contas acontecem aqui</pre></div>
 <table class="t"><colgroup><col style="width:34%"><col style="width:33%"><col style="width:33%"></colgroup><tr><th>No PyTorch</th><th>No MLX</th><th>O que muda</th></tr><tr><td>rede.to("mps")</td><td>nada</td><td>A memória é a mesma para a CPU e a GPU: os arrays não mudam de lugar [17].</td></tr><tr><td>custo.backward() e step()</td><td>value_and_grad e update</td><td>A loss e os gradientes saem de uma função; o otimizador recebe os gradientes.</td></tr><tr><td>as contas rodam ao chamar</td><td>mx.eval(...)</td><td>O MLX adia as contas até alguém pedir o resultado.</td></tr></table>
-<div class="box"><div class="bt"><span>O que não foi conferido nesta página</span></div><p>O MLX foi feito para os chips da Apple; no Linux, há só uma versão para a CPU, lenta. O programa não foi executado na montagem. Rode python3 -m pip install mlx e depois python3 mlx_treino.py. Compare com a tabela da página <a class="pr" href="#d05">31</a>: a loss e o acerto devem ficar próximos, e não iguais, porque o sorteio inicial e a ordem dos batches são outros.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref17">[17]</a></span><span class="pg" aria-hidden="true">44 / 64</span></footer></section><section class="page part" id="pG"><main><div class="pn">Parte VI</div>
+<div class="term"><div class="lab">Saída de python3 mlx_treino.py, num MacBook Pro com M5 Max, em dezembro de 2026</div><pre style="font-size:9.3pt">dispositivo Device(gpu, 0) | treino 400 | teste 400 | batch 16 | Adam, lr 0.05
+epoch | loss no treino | acerto no treino
+1 | 0.1501 | 95.7%
+10 | 0.0416 | 98.7%
+40 | 0.0134 | 100.0%
+teste | loss 0.0088 | acerto 100.0%
+tempo do treino: 2.14 s</pre></div>
+<p>A loss e o acerto ficam perto dos da página <a class="pr" href="#d05">31</a>, e não iguais: o sorteio inicial e a ordem dos batches são outros. O MLX não roda na máquina da montagem, no Linux, onde só há uma versão para a CPU, lenta.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref17">[17]</a></span><span class="pg" aria-hidden="true">44 / 64</span></footer></section><section class="page part" id="pG"><main><div class="pn">Parte VI</div>
 <h1>Armadilhas e o que vem depois</h1>
 <p class="lead">Até onde um resultado se repete, os erros que todo mundo comete na primeira semana, as ferramentas em volta do torch e o caminho até os modelos de linguagem.</p>
 <div class="lst"><a href="#g01"><div>Reprodutível onde?<small></small></div><span>46</span></a><a href="#g02"><div>Os erros da primeira semana<small></small></div><span>47</span></a><a href="#g03"><div>Ferramentas em volta<small></small></div><span>48</span></a><a href="#g04"><div>Para onde a série vai<small></small></div><span>49</span></a></div>

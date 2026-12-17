@@ -32,10 +32,10 @@ Os laboratórios foram executados na montagem dos PDFs, no Linux, com Python 3.1
 | 26 | Como funciona a geração de imagens? | 17 de dezembro de 2026 | 3.8 a 3.12 e 3.15 | 22 |
 | 27 | Como funciona um LLM? | 17 de dezembro de 2026 | 3.8 a 3.12 e 3.15 | laboratório inteiro |
 | 28 | Um modelo de linguagem do zero | 17 de dezembro de 2026 | 3.13 na montagem; 3.15 no Mac | 17 de 30; 1 na tolerância; 11 diferentes; 1 não repetido |
-| 29 | Embeddings e recuperação | 17 de dezembro de 2026 | 3.8 a 3.12 e 3.15 | 39 de 40; o extra, sem scikit-learn; o rag_local, ainda não repetido |
-| 30 | Do laboratório ao framework: Hugging Face | 17 de dezembro de 2026 | 3.13 na montagem; 3.15 no Mac | 23 de 26; 2 na tolerância; 1 diferente; quantizar.py e o MLX, ainda não repetidos |
-| 31 | Modelos de linguagem no seu Mac | 17 de dezembro de 2026 | 3.13 na montagem | ainda não repetido |
-| 32 | Percepção aplicada: imagem e som | 17 de dezembro de 2026 | 3.13 na montagem | ainda não repetido |
+| 29 | Embeddings e recuperação | 17 de dezembro de 2026 | 3.8 a 3.12 e 3.15 | 39 de 40; o extra, sem scikit-learn |
+| 30 | Do laboratório ao framework: Hugging Face | 17 de dezembro de 2026 | 3.13 na montagem; 3.15 no Mac | 23 de 26; 2 na tolerância; 1 diferente; LoRA do MLX a refazer |
+| 31 | Modelos de linguagem no seu Mac | 17 de dezembro de 2026 | 3.13 na montagem; 3.15 no Mac | iguais; Ollama e MLX a medir |
+| 32 | Percepção aplicada: imagem e som | 17 de dezembro de 2026 | 3.13 na montagem; 3.15 no Mac | 22 |
 | 33 | Aplicações com modelos de linguagem | 17 de dezembro de 2026 | 3.13 na montagem; 3.15 no Mac | 26 |
 | 34 | Agentes de IA na prática | 17 de dezembro de 2026 | 3.8 a 3.12 e 3.15 | 27 de 30; os 3 novos, não repetidos |
 | 35 | Segurança de sistemas de IA | 17 de dezembro de 2026 | 3.8 a 3.12 e 3.15 | 33 |

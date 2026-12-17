@@ -68,7 +68,7 @@ LoRA
 No MLX, só em Mac com chip da Apple (pasta extras)
    python3 -m pip install "mlx-lm[train]"
    python3 extras/para_mlx.py                       47
-   mlx_lm.lora --model "$(python3 extras/com_mlx.py pasta)" --train \
+   mlx_lm.lora -c extras/lora_mlx.yaml --model "$(python3 extras/com_mlx.py pasta)" --train \
       --data dados_mlx --mask-prompt --num-layers 24 --batch-size 1 \
       --iters 96 --learning-rate 3e-4               47
    python3 extras/com_mlx.py responder --adapter adapters

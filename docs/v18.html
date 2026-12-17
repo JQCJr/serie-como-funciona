@@ -929,7 +929,7 @@ pares com venda: 52 | exemplares: 150</pre></div>
 linhas: 87 | zeros observados: 17</pre></div>
 <p>São as quatro linhas da consulta SQL da página <a class="pr" href="#sqlp">74</a>, e a regra da página <a class="pr" href="#d011">21</a>. validate='one_to_one' faz o merge falhar se uma chave aparecer duas vezes em algum lado, em vez de multiplicar linhas em silêncio. &lt;NA&gt; é a falta de valor de uma coluna de inteiros: o alvo que não se conhece, diferente de zero.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref3">[3]</a> <a href="#ref8">[8]</a></span><span class="pg" aria-hidden="true">69 / 113</span></footer></section><section class="page" id="pa5"><header aria-hidden="true" class="rh"><span>Dados para machine learning</span><b>O painel em pandas</b></header><main><h1 class=long>A semana anterior, sem olhar o dia previsto</h1>
 <p class="lead">pivot põe uma coluna por livro e uma linha por dia. shift(1) desloca a tabela um dia para baixo: a linha de cada dia passa a ver só os dias anteriores. rolling(7) junta as sete linhas anteriores.</p>
-<div class="code"><div class="lab">extras/painel_pandas.py · linhas 54 a 69 de 140 · passo 5</div><pre style="font-size:9.3pt">def atributos(p):
+<div class="code"><div class="lab">extras/painel_pandas.py · linhas 54 a 69 de 140 · passo 5</div><pre style="font-size:8.7pt">def atributos(p):
     """Passo 5: a semana anterior de cada livro, sem olhar o dia previsto."""
     y = p.pivot(index='data_alvo', columns='id_livro', values='y_exemplares')
     y = y.astype('float')                      # NaN onde não houve observação
@@ -943,7 +943,7 @@ linhas: 87 | zeros observados: 17</pre></div>
     }
     longas = [t.stack().rename(nome) for nome, t in feitas.items()]
     a = pd.concat(longas, axis=1).reset_index()
-    a['sabado'] = (pd.to_datetime(a['data_alvo']).dt.dayofweek == 5).astype(int)
+    a['sabado'] = (pd.to_datetime(a['data_alvo']).dt.day_of_week == 5).astype(int)
     return p.merge(a, on=['data_alvo', 'id_livro'], validate='one_to_one')</pre></div>
 <div class="term"><div class="lab">Saída de python3 extras/painel_pandas.py 5</div><pre style="font-size:9.9pt"> data_alvo id_livro  y_exemplares  lag_7d  tem_lag_7d  media_7d  n_dias_7d
 2026-06-07      001          &lt;NA&gt;       0           0    3.0000          6
