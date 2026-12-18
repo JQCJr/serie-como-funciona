@@ -1,5 +1,16 @@
 {
  "volume": 1,
  "checks": [],
- "script": "verificar-guia.zsh"
+ "script": "verificar-guia.zsh",
+ "arquivos": [
+  "LEIA-ME.txt",
+  "conferir.zsh",
+  "exemplos/boletim.zsh",
+  "exemplos/contar.zsh",
+  "exemplos/sessao.zsh",
+  "exemplos/todos.zsh",
+  "exemplos/zshrc-exemplo.txt",
+  "reiniciar.zsh",
+  "verificar-guia.zsh"
+ ]
 }

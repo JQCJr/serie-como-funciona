@@ -1,5 +1,25 @@
 {
  "volume": 13,
  "checks": [],
- "script": "verificar-guia.zsh"
+ "script": "verificar-guia.zsh",
+ "arquivos": [
+  "LEIA-ME.txt",
+  "agenda_bd.py",
+  "exemplos/csv_banco.py",
+  "exemplos/gravar.py",
+  "exemplos/linhas.py",
+  "exemplos/parametros.py",
+  "exemplos/primeiro.py",
+  "exemplos/usar_agenda.py",
+  "feira.db",
+  "pessoas_novas.csv",
+  "solucoes/inscrever.py",
+  "sql.py",
+  "sql/agenda.sql",
+  "sql/criar_feira.sql",
+  "sql/desistir.sql",
+  "sql/ocupacao.sql",
+  "sql/troca.sql",
+  "verificar-guia.zsh"
+ ]
 }

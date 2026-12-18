@@ -26,6 +26,7 @@ MEDIDAS = ['ambiente.py check', 'carga.py compare', 'lote.py', 'llm.py ttft']
 GPU = ['lote.py --device mps', 'llm.py ttft --device mps', 'llm.py cache --device mps']
 TEMPO = re.compile(r'( ms\b|\d s \||tokens por segundo|^tempo|sha256)')
 NUM = re.compile(r'[-+]?\d+(?:\.\d+)?(?:e[-+]?\d+)?%?')
+PACOTE_RESUMO = re.compile(r'(?<=-)[0-9a-f]{12}(?=\.zip)')  # o resumo no nome do pacote depende dos bits do treino
 
 
 def rodar(cmd):
@@ -49,6 +50,9 @@ def compara_linha(a, b):
     números decimais a até 2 unidades na última casa impressa, ou 0,1% do valor; números abaixo
     de 0,000001 nos dois lados contam como zero (resíduo de arredondamento)."""
     if a == b or (TEMPO.search(a) and TEMPO.search(b)):
+        return 'igual'
+    a, b = PACOTE_RESUMO.sub('#', a), PACOTE_RESUMO.sub('#', b)
+    if a == b:
         return 'igual'
     if NUM.sub('#', a) != NUM.sub('#', b):
         return 'diferente'

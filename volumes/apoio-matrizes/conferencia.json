@@ -668,5 +668,34 @@
     "numpy"
    ]
   }
+ ],
+ "arquivos": [
+  "LEIA-ME.txt",
+  "extras/numpy_broadcasting.py",
+  "extras/numpy_eixos.py",
+  "extras/numpy_formas.py",
+  "extras/numpy_laboratorio.py",
+  "extras/numpy_minimos.py",
+  "extras/numpy_produto.py",
+  "lab_dinamica.py",
+  "lab_geometria.py",
+  "lab_matrizes.py",
+  "lab_planejamento.py",
+  "referencia/01.txt",
+  "referencia/02.txt",
+  "referencia/03.txt",
+  "referencia/04.txt",
+  "referencia/05.txt",
+  "referencia/06.txt",
+  "referencia/07.txt",
+  "referencia/08.txt",
+  "referencia/09.txt",
+  "referencia/10.txt",
+  "referencia/11.txt",
+  "referencia/12.txt",
+  "referencia/13.txt",
+  "referencia/14.txt",
+  "referencia/15.txt",
+  "referencia/comandos.txt"
  ]
 }

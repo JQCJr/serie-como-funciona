@@ -352,5 +352,26 @@
     "Pares de códigos (a, b) que aparecem nas duas classes: [(1, 1), (1, 2), (1, 3)]"
    ]
   }
+ ],
+ "arquivos": [
+  "LEIA-ME.txt",
+  "lab_eletronica.py",
+  "referencia/adc.txt",
+  "referencia/adc_--bits_12_--vref_3.3_--v_1.0.txt",
+  "referencia/alias.txt",
+  "referencia/buck.txt",
+  "referencia/ceiling.txt",
+  "referencia/decoupling.txt",
+  "referencia/detector.txt",
+  "referencia/divider.txt",
+  "referencia/led.txt",
+  "referencia/led_--v_3.0_--vf_2.0_--i_0.003.txt",
+  "referencia/mac.txt",
+  "referencia/nand.txt",
+  "referencia/pdm.txt",
+  "referencia/power.txt",
+  "referencia/rc.txt",
+  "referencia/train.txt",
+  "referencia/train_--seed_5.txt"
  ]
 }

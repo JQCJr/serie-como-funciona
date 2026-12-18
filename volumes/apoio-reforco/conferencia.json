@@ -806,5 +806,18 @@
     "episódios   81 a  100 | retorno médio   +7.00"
    ]
   }
+ ],
+ "arquivos": [
+  "LEIA-ME.txt",
+  "bandido.py",
+  "conferir.py",
+  "corredor.py",
+  "extras/q_torch.py",
+  "mundo.py",
+  "politica.py",
+  "preferencia.py",
+  "qlearning.py",
+  "recompensa.py",
+  "valor.py"
  ]
 }

@@ -1018,5 +1018,33 @@
     "sklearn"
    ]
   }
+ ],
+ "arquivos": [
+  "LEIA-ME.txt",
+  "acervo/avisos.txt",
+  "acervo/catalogo.txt",
+  "acervo/perguntas_frequentes.txt",
+  "acervo/regulamento.txt",
+  "acervo/regulamento_2025.txt",
+  "base.py",
+  "busca.py",
+  "densa.py",
+  "embeddings.py",
+  "extras/com_modelo.py",
+  "extras/com_sbert.py",
+  "extras/com_sklearn.py",
+  "extras/rag_local.py",
+  "extras/scifact.py",
+  "fora_do_acervo.txt",
+  "gerar_frases.py",
+  "grafo.py",
+  "guardar.py",
+  "indice.py",
+  "medir.py",
+  "perguntas.tsv",
+  "responder.py",
+  "skipgram.py",
+  "trechos.py",
+  "treino/frases.txt"
  ]
 }

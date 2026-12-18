@@ -610,5 +610,11 @@
     }
    }
   }
+ ],
+ "arquivos": [
+  "LEIA-ME.txt",
+  "lab_chips.py",
+  "medir_gpu.py",
+  "referencia/lab_chips.json"
  ]
 }

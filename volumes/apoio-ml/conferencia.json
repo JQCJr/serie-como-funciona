@@ -1502,5 +1502,39 @@
     "árvore, profundidade 6 | 0.8634 | 0.190 | 0.153 | 0.057 | -0.003"
    ]
   }
+ ],
+ "arquivos": [
+  "LEIA-ME.txt",
+  "arvore.py",
+  "arvore_classe.py",
+  "avaliar.py",
+  "base.py",
+  "bayes.py",
+  "causa.py",
+  "classificar.py",
+  "componentes.py",
+  "dados/encomendas.csv",
+  "dupla.py",
+  "explicar.py",
+  "extras/com_sklearn.py",
+  "extras/skl_comum.py",
+  "extras/skl_dobras.py",
+  "extras/skl_grade.py",
+  "extras/skl_pipeline.py",
+  "extras/skl_teste.py",
+  "floresta.py",
+  "gerar_dados.py",
+  "grupos.py",
+  "importancia.py",
+  "justica.py",
+  "linear.py",
+  "logistica.py",
+  "previsao.py",
+  "rashomon.py",
+  "reforco.py",
+  "serie.py",
+  "svm.py",
+  "tempo.py",
+  "vizinhos.py"
  ]
 }

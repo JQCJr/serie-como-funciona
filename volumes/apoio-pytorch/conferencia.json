@@ -593,5 +593,37 @@
  ],
  "pacotes": [
   "torch"
+ ],
+ "arquivos": [
+  "LEIA-ME.txt",
+  "ambiente.py",
+  "autograd.py",
+  "conferir.py",
+  "dispositivo.py",
+  "esperado/autograd_accumulate.txt",
+  "esperado/autograd_check.txt",
+  "esperado/autograd_derivative.txt",
+  "esperado/autograd_graph.txt",
+  "esperado/autograd_network.txt",
+  "esperado/autograd_nograd.txt",
+  "esperado/tensores_broadcast.txt",
+  "esperado/tensores_dtype.txt",
+  "esperado/tensores_random.txt",
+  "esperado/tensores_shape.txt",
+  "esperado/tensores_speed.txt",
+  "esperado/tensores_strides.txt",
+  "esperado/treino_compare.txt",
+  "esperado/treino_dropout.txt",
+  "esperado/treino_loop.txt",
+  "esperado/treino_loop_forget-zero-grad.txt",
+  "esperado/treino_loss.txt",
+  "esperado/treino_module.txt",
+  "esperado/treino_optim.txt",
+  "esperado/treino_save.txt",
+  "manual.py",
+  "mlx_treino.py",
+  "mps.py",
+  "tensores.py",
+  "treino.py"
  ]
 }

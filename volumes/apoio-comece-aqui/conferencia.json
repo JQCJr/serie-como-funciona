@@ -136,8 +136,8 @@
    "has": false,
    "code": 0,
    "esperado": [
-    "bloco | entrada | saída | ganho | tarefa: primeira, última, tentativas",
-    "A | 7 de 10 | 10 de 10 | +3 | não passou, não passou, 1",
+    "bloco | entrada | saída | ganho | tarefa: primeira, última, melhor, tentativas",
+    "A | 7 de 10 | 10 de 10 | +3 | não passou, não passou, não passou, 1",
     "B | - | - | - | -",
     "C | - | - | - | -",
     "D | - | - | - | -",
@@ -147,5 +147,14 @@
     "volumes lidos: 1 (1) | horas anotadas: 4"
    ]
   }
+ ],
+ "arquivos": [
+  "caderno.sh",
+  "exemplos/contar_quase.py",
+  "perguntas.sh",
+  "progresso.py",
+  "regulamento.txt",
+  "velocidade-exemplo.log",
+  "velocidade.sh"
  ]
 }

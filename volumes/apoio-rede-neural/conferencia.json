@@ -251,5 +251,22 @@
     "   3 lido como 7 (4x), 1 lido como 4 (3x), 5 lido como 3 (3x)"
    ]
   }
+ ],
+ "arquivos": [
+  "LEIA-ME.txt",
+  "extras/com_pytorch.py",
+  "extras/digitos_torch.py",
+  "lab_digitos.py",
+  "lab_rede.py",
+  "lab_rede2.py",
+  "referencia/01.txt",
+  "referencia/02.txt",
+  "referencia/03.txt",
+  "referencia/04.txt",
+  "referencia/05.txt",
+  "referencia/06.txt",
+  "referencia/07.txt",
+  "referencia/08.txt",
+  "referencia/comandos.txt"
  ]
 }

@@ -407,7 +407,7 @@ def lido(op):
 
 def resumo(_):
     r = ler()
-    print('bloco | entrada | saída | ganho | tarefa: primeira, última, tentativas')
+    print('bloco | entrada | saída | ganho | tarefa: primeira, última, melhor, tentativas')
     for b in BLOCOS:
         h = [acertos(x) for x in r['testes'].get(b, [])]
         ent = f'{h[0]} de 10' if h else '-'
@@ -415,7 +415,8 @@ def resumo(_):
         ganho = f'{h[-1] - h[0]:+d}' if len(h) > 1 else '-'
         ts = tarefas_de(r, b)
         nome = lambda t: 'passou' if t['passou'] else 'não passou'
-        tar = f'{nome(ts[0])}, {nome(ts[-1])}, {len(ts)}' if ts else '-'
+        melhor = {'passou': any(t['passou'] for t in ts)}
+        tar = f'{nome(ts[0])}, {nome(ts[-1])}, {nome(melhor)}, {len(ts)}' if ts else '-'
         print(f'{b} | {ent} | {sai} | {ganho} | {tar}')
     v = r['volumes']
     horas = sum(x for x in v.values() if x)

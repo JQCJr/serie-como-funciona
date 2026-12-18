@@ -1,5 +1,12 @@
 {
  "volume": 5,
  "checks": [],
- "script": "verificar-guia.zsh"
+ "script": "verificar-guia.zsh",
+ "arquivos": [
+  "LEIA-ME.txt",
+  "exemplos/agenda.txt",
+  "exemplos/boletim.py",
+  "exemplos/contagem.py",
+  "verificar-guia.zsh"
+ ]
 }

@@ -756,5 +756,27 @@
     "soma das 4 rodadas | | 7184 | 8239"
    ]
   }
+ ],
+ "arquivos": [
+  "LEIA-ME.txt",
+  "agente.py",
+  "avaliar.py",
+  "cliente_mcp.py",
+  "custo.py",
+  "encomenda.py",
+  "ensaio.py",
+  "extras/com_apple_tools.py",
+  "extras/mcp_claude.py",
+  "falhas.py",
+  "feira.json",
+  "feira.py",
+  "injecao.py",
+  "medir.py",
+  "motores.py",
+  "oficina.py",
+  "outra_ordem.py",
+  "planejador.py",
+  "regulamento.txt",
+  "servidor_mcp.py"
  ]
 }

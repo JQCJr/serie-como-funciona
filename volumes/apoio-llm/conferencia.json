@@ -140,5 +140,12 @@
     "transformers"
    ]
   }
+ ],
+ "arquivos": [
+  "LEIA-ME.txt",
+  "extras/modelo_real.py",
+  "lab_atencao.py",
+  "referencia/01.txt",
+  "referencia/comandos.txt"
  ]
 }

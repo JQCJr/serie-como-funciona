@@ -68,6 +68,7 @@ def ambiente(atalho):
 
 TEMPO = re.compile(r"( ms\b|\d s \||imagens por segundo|GFLOP|^razão|^tempo)")
 NUM = re.compile(r"[-+]?\d+(?:\.\d+)?(?:e[-+]?\d+)?%?")
+PACOTE_RESUMO = re.compile(r"(?<=-)[0-9a-f]{12}(?=\.zip)")  # o resumo no nome do pacote depende dos bits do treino
 
 
 def _unidade(t):
@@ -82,6 +83,9 @@ def _perto(a, b):
     números decimais a até 2 unidades na última casa impressa, ou 0,1% do valor; números abaixo
     de 0,000001 nos dois lados contam como zero (resíduo de arredondamento)."""
     if a == b or (TEMPO.search(a) and TEMPO.search(b)):
+        return True
+    a, b = PACOTE_RESUMO.sub("#", a), PACOTE_RESUMO.sub("#", b)
+    if a == b:
         return True
     if NUM.sub("#", a) != NUM.sub("#", b):
         return False
@@ -118,7 +122,14 @@ def por_comandos(pasta, dados, verboso):
             continue
         if c["novo"] or tmp is None:
             tmp = Path(tempfile.mkdtemp()) / pasta.name
-            shutil.copytree(pasta, tmp, ignore=shutil.ignore_patterns("conferencia.json", "__pycache__"))
+            if dados.get("arquivos"):  # só o que veio no anexo: arquivos que o leitor gerou ficam de fora
+                for rel in dados["arquivos"]:
+                    if (pasta / rel).is_file():
+                        (tmp / rel).parent.mkdir(parents=True, exist_ok=True)
+                        shutil.copy2(pasta / rel, tmp / rel)
+                tmp.mkdir(parents=True, exist_ok=True)
+            else:
+                shutil.copytree(pasta, tmp, ignore=shutil.ignore_patterns("conferencia.json", "__pycache__"))
         cwd = tmp / c["cwd"] if c["cwd"] else tmp
         args = shlex.split(c["cmd"])
         if args[0] == "python3":

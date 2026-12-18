@@ -914,5 +914,36 @@
     "Validação | MAE 1.4444"
    ]
   }
+ ],
+ "arquivos": [
+  "LEIA-ME.txt",
+  "ajustar.py",
+  "avaliar.py",
+  "cenarios.py",
+  "comparar_tempo.py",
+  "conferir.py",
+  "dados/calendario.csv",
+  "dados/catalogo.csv",
+  "dados/vendas.csv",
+  "dados2/encomendas.csv",
+  "encomendas.py",
+  "explorar.py",
+  "extras/com_matplotlib.py",
+  "extras/com_sklearn.py",
+  "extras/painel_pandas.py",
+  "gerar_encomendas.py",
+  "graficos.py",
+  "ler_xy.py",
+  "preparar.py",
+  "primeira_linha.py",
+  "referencia/painel.csv",
+  "referencia/prever.csv",
+  "referencia/resumo.json",
+  "referencia/teste.csv",
+  "referencia/treino.csv",
+  "referencia/validacao.csv",
+  "regras.py",
+  "serie.py",
+  "vazamento.py"
  ]
 }

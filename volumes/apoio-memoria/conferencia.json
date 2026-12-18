@@ -518,5 +518,32 @@
     "4 bits por weight: 3.5 GB, teto de 175.4 tokens/s"
    ]
   }
+ ],
+ "arquivos": [
+  "LEIA-ME.txt",
+  "lab_memoria.py",
+  "referencia/ai_--kv-heads_4.txt",
+  "referencia/ai_--tokens_16384_--batch_2.txt",
+  "referencia/ai_--tokens_8192_--batch_2.txt",
+  "referencia/bytes.txt",
+  "referencia/cache_--ways_1.txt",
+  "referencia/cache_--ways_2.txt",
+  "referencia/cache_--ways_2_--blocks_0_2_0_4_2.txt",
+  "referencia/ceiling.txt",
+  "referencia/ceiling_--bandwidth_6.txt",
+  "referencia/ceiling_--bandwidth_614.txt",
+  "referencia/ceiling_--bandwidth_89.6.txt",
+  "referencia/hamming.txt",
+  "referencia/hamming_--error_3_6.txt",
+  "referencia/pages.txt",
+  "referencia/pages_--frames_3.txt",
+  "referencia/pages_--frames_3_--policy_fifo_--refs_A_B_C_D_A_B_E_A_B_C_D_E.txt",
+  "referencia/pages_--frames_4_--policy_fifo_--refs_A_B_C_D_A_B_E_A_B_C_D_E.txt",
+  "referencia/queue.txt",
+  "referencia/queue_--buffers_1.txt",
+  "referencia/queue_--buffers_3.txt",
+  "referencia/ssd.txt",
+  "referencia/table.txt",
+  "referencia/table_--address_0x7f1234567abc.txt"
  ]
 }

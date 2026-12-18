@@ -1,5 +1,28 @@
 {
  "volume": 12,
  "checks": [],
- "script": "verificar-guia.zsh"
+ "script": "verificar-guia.zsh",
+ "arquivos": [
+  "LEIA-ME.txt",
+  "agenda_extra.txt",
+  "cliente.py",
+  "exemplos/bytes.py",
+  "exemplos/codificar.py",
+  "exemplos/criar.py",
+  "exemplos/erros.py",
+  "exemplos/json_ruim.py",
+  "exemplos/ler_json.py",
+  "exemplos/limite.py",
+  "exemplos/modelo.py",
+  "exemplos/partes_url.py",
+  "exemplos/pedacos.py",
+  "exemplos/pedido_bruto.py",
+  "exemplos/primeiro_pedido.py",
+  "exemplos/tempo.py",
+  "exemplos/tentativas.py",
+  "feira_api.py",
+  "solucoes/importar.py",
+  "solucoes/resumo.py",
+  "verificar-guia.zsh"
+ ]
 }

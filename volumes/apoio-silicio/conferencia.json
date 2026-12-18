@@ -411,5 +411,30 @@
     "Perda em relação ao teto: 24%"
    ]
   }
+ ],
+ "arquivos": [
+  "LEIA-ME.txt",
+  "lab_silicio.py",
+  "referencia/01.txt",
+  "referencia/02.txt",
+  "referencia/03.txt",
+  "referencia/04.txt",
+  "referencia/05.txt",
+  "referencia/06.txt",
+  "referencia/07.txt",
+  "referencia/08.txt",
+  "referencia/09.txt",
+  "referencia/10.txt",
+  "referencia/11.txt",
+  "referencia/12.txt",
+  "referencia/13.txt",
+  "referencia/14.txt",
+  "referencia/15.txt",
+  "referencia/16.txt",
+  "referencia/17.txt",
+  "referencia/18.txt",
+  "referencia/19.txt",
+  "referencia/20.txt",
+  "referencia/21.txt"
  ]
 }

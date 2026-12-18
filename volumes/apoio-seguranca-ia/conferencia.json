@@ -851,5 +851,21 @@
     "5 de 6 conferências passaram"
    ]
   }
+ ],
+ "arquivos": [
+  "LEIA-ME.txt",
+  "adversarial.py",
+  "arquivo.py",
+  "consumo.py",
+  "dados.py",
+  "injecao.py",
+  "medidas/qwen2.5-0.5b.json",
+  "medidas/qwen2.5-3b.json",
+  "memoria.py",
+  "modelo.py",
+  "recuperacao.py",
+  "resposta.py",
+  "testes.py",
+  "veneno.py"
  ]
 }

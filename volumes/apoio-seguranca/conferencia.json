@@ -979,5 +979,25 @@
     "   falta recusá-la no cadastro e pedir segundo fator"
    ]
   }
+ ],
+ "arquivos": [
+  "LEIA-ME.txt",
+  "acesso.py",
+  "chaves.py",
+  "cifra.py",
+  "comuns.txt",
+  "documentos/aviso.txt",
+  "documentos/contrato.txt",
+  "documentos/precos.csv",
+  "maquina.py",
+  "oficina.py",
+  "problema/servico.py",
+  "projeto/ambiente.exemplo",
+  "projeto/config.py",
+  "projeto/notas.md",
+  "resumo.py",
+  "senhas.py",
+  "sorteio.py",
+  "web.py"
  ]
 }

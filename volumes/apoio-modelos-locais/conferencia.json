@@ -159,5 +159,15 @@
  "pacotes": [
   "torch",
   "transformers"
+ ],
+ "arquivos": [
+  "LEIA-ME.txt",
+  "Modelfile",
+  "Modelfile-256",
+  "cliente.py",
+  "comum.py",
+  "gguf.py",
+  "memoria.py",
+  "servidor.py"
  ]
 }
