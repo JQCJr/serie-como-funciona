@@ -1105,7 +1105,7 @@
    "cmd": "python3 solucoes/07_decidir.py",
    "novo": true,
    "cwd": null,
-   "stdin": null,
+   "stdin": "5",
    "err": false,
    "outonly": false,
    "tail": null,
@@ -1114,7 +1114,44 @@
    "has": false,
    "code": 0,
    "esperado": [
+    "Idade? 5",
+    "Gratuito"
+   ]
+  },
+  {
+   "pagina": "g07",
+   "cmd": "python3 solucoes/07_decidir.py",
+   "novo": false,
+   "cwd": null,
+   "stdin": "12",
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "Idade? 12",
     "Infantil"
+   ]
+  },
+  {
+   "pagina": "g07",
+   "cmd": "python3 solucoes/07_decidir.py",
+   "novo": false,
+   "cwd": null,
+   "stdin": "13",
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "Idade? 13",
+    "Integral"
    ]
   },
   {

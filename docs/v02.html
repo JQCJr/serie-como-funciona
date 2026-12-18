@@ -475,7 +475,7 @@ print(rascunho)</pre></div>
 <div class="fig"><div class="ft">Para onde os nomes apontam após append?</div><svg viewBox="0 0 540 132" style="width:100%;max-width:540pt;height:auto;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Figura: Para onde os nomes apontam após append?. Rótulos: original; outro_nome; rascunho; [&quot;pão&quot;, &quot;chá&quot;]; [&quot;pão&quot;]; uma lista, dois nomes; append aparece nos dois; outra lista, criada por copy(); não recebeu o chá."><rect x="20.0" y="8.0" width="92.0" height="26.0" rx="3" fill="#fdfcf7" stroke="#9eb6a3" stroke-width="0.8" /><text x="66.0" y="24.0" class="m" text-anchor="middle" >original</text><rect x="20.0" y="46.0" width="92.0" height="26.0" rx="3" fill="#fdfcf7" stroke="#9eb6a3" stroke-width="0.8" /><text x="66.0" y="62.0" class="m" text-anchor="middle" >outro_nome</text><rect x="20.0" y="96.0" width="92.0" height="26.0" rx="3" fill="#fdfcf7" stroke="#9eb6a3" stroke-width="0.8" /><text x="66.0" y="112.0" class="m" text-anchor="middle" >rascunho</text><line x1="112.0" y1="21.0" x2="231.0" y2="35.4" stroke="#1f5644" stroke-width="1.2" /><polygon points="236.0,36.0 230.7,37.9 231.3,32.9" fill="#1f5644"/><line x1="112.0" y1="59.0" x2="231.0" y2="44.6" stroke="#1f5644" stroke-width="1.2" /><polygon points="236.0,44.0 231.3,47.1 230.7,42.1" fill="#1f5644"/><line x1="112.0" y1="109.0" x2="231.0" y2="109.0" stroke="#1f5644" stroke-width="1.2" /><polygon points="236.0,109.0 231.0,111.5 231.0,106.5" fill="#1f5644"/><rect x="240.0" y="22.0" width="150.0" height="34.0" rx="3" fill="#d6e5d3" stroke="#1f5644" stroke-width="0.8" /><text x="315.0" y="43.0" class="m" text-anchor="middle" >["pão", "chá"]</text><rect x="240.0" y="92.0" width="150.0" height="34.0" rx="3" fill="#f8e6d8" stroke="#a9432a" stroke-width="0.8" /><text x="315.0" y="113.0" class="m" text-anchor="middle" >["pão"]</text><text x="402.0" y="36.0" class="s" text-anchor="start" >uma lista, dois nomes</text><text x="402.0" y="48.0" class="s" text-anchor="start" >append aparece nos dois</text><text x="402.0" y="106.0" class="s" text-anchor="start" >outra lista, criada por copy()</text><text x="402.0" y="118.0" class="s" text-anchor="start" >não recebeu o chá</text></svg></div>
 <p>Atribuir original a outro_nome associa o segundo nome ao mesmo objeto. Alterar essa lista por qualquer um dos nomes torna a mudança visível pelos dois. Na figura, siga as duas setas que chegam à mesma caixa.</p>
 <p>O método copy cria uma nova lista externa. Neste exemplo, seus elementos são textos imutáveis. Se a lista contivesse outras listas, a cópia externa continuaria compartilhando esses elementos internos. Isso é uma cópia rasa. O 3 volta ao assunto com compras aninhadas.</p>
-<div class="ex"><div class="bt"><span>Experimente</span><span class="lk">Conferir na p. <a class="pr" href="#g13">81</a></span></div><p>Crie base = [2, 4], faça uma cópia independente da lista externa e altere o primeiro item da cópia para 9. Exiba as duas listas para demonstrar a diferença.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref6">[6]</a></span><span class="pg" aria-hidden="true">24 / 96</span></footer></section><section class="page" id="a016"><header aria-hidden="true" class="rh"><span>Python do zero</span><b>Dados e funções</b></header><main><div class="kk">AULA 14</div>
+<div class="ex"><div class="bt"><span>Experimente</span><span class="lk">Conferir na p. <a class="pr" href="#g13">81</a></span></div><p>Crie base = [2, 4], faça uma cópia independente da lista e altere o primeiro item da cópia para 9. Exiba as duas listas para demonstrar a diferença.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref6">[6]</a></span><span class="pg" aria-hidden="true">24 / 96</span></footer></section><section class="page" id="a016"><header aria-hidden="true" class="rh"><span>Python do zero</span><b>Dados e funções</b></header><main><div class="kk">AULA 14</div>
 <h1>Encontre valores pelo nome</h1>
 <p class="lead">Um gasto tem descrição e valor. Qual era mesmo a posição do valor? Ao usar um dicionário, você recupera a informação pela chave que descreve seu significado.</p>
 <div class="code"><div class="lab">aulas/14_dicionario.py</div><pre style="font-size:9.9pt">gasto = {"descricao": "Café", "centavos": 650}
@@ -1405,7 +1405,7 @@ Cartões: 24</pre></div>
 <p>O produto usa a quantidade inteira. Se você multiplicar o texto "3" por 8, o Python repetirá o caractere oito vezes.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">76 / 96</span></footer></section><section class="page" id="g05"><header aria-hidden="true" class="rh"><span>Python do zero</span><b>Soluções comentadas</b></header><main><h1>Exercícios 05 e 06</h1>
 <h2>05 · Limpe e combine textos · aula na p. <a class="pr" href="#a009">14</a></h2>
 <p>Parta do texto " Ana ". Remova os espaços e produza a mensagem Olá, Ana! usando uma f-string.</p>
-<div class="code"><div class="lab">solucoes/05_texto.py</div><pre style="font-size:9.9pt">nome = "  Ana  ".strip()
+<div class="code"><div class="lab">solucoes/05_texto.py</div><pre style="font-size:9.9pt">nome = " Ana ".strip()
 print(f"Olá, {nome}!")</pre></div>
 <div class="term"><div class="lab">Conferência</div><pre style="font-size:9.9pt">Olá, Ana!</pre></div>
 <p>A limpeza acontece antes da interpolação. A vírgula e a exclamação são partes fixas da mensagem.</p>
@@ -1421,15 +1421,20 @@ True</pre></div>
 <p>A primeira condição é falsa em ambos os testes. A mudança no cupom basta para o segundo resultado ser verdadeiro.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">77 / 96</span></footer></section><section class="page" id="g07"><header aria-hidden="true" class="rh"><span>Python do zero</span><b>Soluções comentadas</b></header><main><h1>Exercícios 07 e 08</h1>
 <h2>07 · Escolha um caminho com if · aula na p. <a class="pr" href="#a011">17</a></h2>
 <p>Um ingresso é gratuito até 5 anos, infantil dos 6 aos 12 e integral a partir dos 13. Escreva os três branches e teste as idades 5, 12 e 13, uma por vez.</p>
-<div class="code"><div class="lab">solucoes/07_decidir.py</div><pre style="font-size:9.9pt">idade = 12
+<div class="code"><div class="lab">solucoes/07_decidir.py</div><pre style="font-size:9.9pt">idade = int(input("Idade? "))
 if idade &lt;= 5:
     print("Gratuito")
 elif idade &lt;= 12:
     print("Infantil")
 else:
     print("Integral")</pre></div>
-<div class="term"><div class="lab">Conferência</div><pre style="font-size:9.9pt">Infantil</pre></div>
-<p>Para as idades 5, 12 e 13, respectivamente, as saídas são Gratuito, Infantil e Integral. Considere idades inteiras a partir de zero.</p>
+<div class="term"><div class="lab">Conferência · três execuções, com 5, 12 e 13</div><pre style="font-size:9.9pt">Idade? 5
+Gratuito</pre></div>
+<div class="term"><pre style="font-size:9.9pt">Idade? 12
+Infantil</pre></div>
+<div class="term"><pre style="font-size:9.9pt">Idade? 13
+Integral</pre></div>
+<p>Com input, como no exercício 04, cada teste é só uma nova execução.</p>
 <h2>08 · Guarde uma sequência em uma lista · aula na p. <a class="pr" href="#a012">18</a></h2>
 <p>Monte a lista ["azul", "cinza", "verde"]. Troque cinza por rosa e acrescente lilás. Exiba a lista completa e, em outra linha, o slice com os dois últimos itens.</p>
 <div class="code"><div class="lab">solucoes/08_listas.py</div><pre style="font-size:9.9pt">cores = ["azul", "cinza", "verde"]
@@ -1439,7 +1444,7 @@ print(cores)
 print(cores[-2:])</pre></div>
 <div class="term"><div class="lab">Conferência</div><pre style="font-size:9.9pt">['azul', 'rosa', 'verde', 'lilás']
 ['verde', 'lilás']</pre></div>
-<p>A primeira saída confirma a troca por rosa e a inclusão de lilás. Na segunda, -2 aponta para o penúltimo item e o slice vai até o fim.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">78 / 96</span></footer></section><section class="page" id="g09"><header aria-hidden="true" class="rh"><span>Python do zero</span><b>Soluções comentadas</b></header><main><h1>Exercícios 09 e 10</h1>
+<p>Na segunda linha, -2 aponta para o penúltimo item, e o slice vai até o fim.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">78 / 96</span></footer></section><section class="page" id="g09"><header aria-hidden="true" class="rh"><span>Python do zero</span><b>Soluções comentadas</b></header><main><h1>Exercícios 09 e 10</h1>
 <h2>09 · Ordene, procure e remova itens · aula na p. <a class="pr" href="#n09">19</a></h2>
 <p>Na lista ["uva", "chá", "pão", "chá"], confira com in se há chá. Se houver, remova uma ocorrência. Ordene a lista, exiba o resultado e mostre quantas vezes chá ainda aparece.</p>
 <div class="code"><div class="lab">solucoes/09_metodos.py</div><pre style="font-size:9.9pt">itens = ["uva", "chá", "pão", "chá"]
@@ -1485,7 +1490,7 @@ print(viagens, saldo)</pre></div>
 <div class="term"><div class="lab">Conferência</div><pre style="font-size:9.9pt">3 2</pre></div>
 <p>O saldo percorre 17, 12, 7 e 2. O teste falha em 2, depois da terceira viagem.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">80 / 96</span></footer></section><section class="page" id="g13"><header aria-hidden="true" class="rh"><span>Python do zero</span><b>Soluções comentadas</b></header><main><h1>Exercícios 13 e 14</h1>
 <h2>13 · Descubra quem vê uma mudança · aula na p. <a class="pr" href="#a015">24</a></h2>
-<p>Crie base = [2, 4], faça uma cópia independente da lista externa e altere o primeiro item da cópia para 9. Exiba as duas listas para demonstrar a diferença.</p>
+<p>Crie base = [2, 4], faça uma cópia independente da lista e altere o primeiro item da cópia para 9. Exiba as duas listas para demonstrar a diferença.</p>
 <div class="code"><div class="lab">solucoes/13_copiar.py</div><pre style="font-size:9.9pt">base = [2, 4]
 copia = base.copy()
 copia[0] = 9

@@ -892,18 +892,18 @@ deactivate</pre></div>
 <p>Um ambiente virtual é uma pasta com os pacotes de um projeto. source executa, na sessão atual, o arquivo que ajusta PATH para ela. deactivate desfaz o ajuste. Se python3 não for encontrado, volte à página <a class="pr" href="#clt">57</a>.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">62 / 95</span></footer></section><section class="page" id="pyserie"><header aria-hidden="true" class="rh"><span>Terminal no Mac</span><b>Instalar e rodar</b></header><main><h1>O Python da série</h1>
 <p class="lead">O Python das ferramentas da Apple serve para os primeiros volumes. Os laboratórios do PyTorch, do Hugging Face e dos modelos locais pedem um Python instalado à parte, igual para todos os volumes, e nativo do chip da Apple.</p>
 <h2>Uma instalação, duas formas</h2>
-<table class="t"><colgroup><col style="width:26%"><col style="width:74%"></colgroup><tr><th>Forma</th><th>Como</th></tr><tr><td>Instalador oficial</td><td>Baixe o instalador para macOS em python.org/downloads, versão 3.13, e siga as telas. Ele instala python3.13 em /usr/local/bin.</td></tr><tr><td>Homebrew</td><td>brew install python@3.13, depois de instalar o Homebrew, página <a class="pr" href="#brew">59</a>.</td></tr></table>
-<p>A série foi montada com o 3.13 e repetida num Mac com o 3.15, com o torch, o transformers e o MLX. Um Python de poucas semanas pode ainda não ter esses pacotes: na dúvida, use o 3.13.</p>
+<table class="t"><colgroup><col style="width:26%"><col style="width:74%"></colgroup><tr><th>Forma</th><th>Como</th></tr><tr><td>Instalador oficial</td><td>Baixe o instalador para macOS em python.org/downloads, versão 3.13 ou mais nova, e siga as telas; o da 3.13 instala python3.13.</td></tr><tr><td>Homebrew</td><td>brew install python@3.13, depois de instalar o Homebrew, página <a class="pr" href="#brew">59</a>.</td></tr></table>
+<p>A série foi montada com o 3.13 e conferida num Mac com o 3.15, com torch, transformers, MLX e apple_fm_sdk. Um Python de poucas semanas pode ainda não ter esses pacotes; fique então no anterior. Nos comandos abaixo, troque 3.13 pela sua versão.</p>
 <div class="term"><div class="lab">Terminal · confira o Python e o chip para o qual ele foi feito</div><pre style="font-size:9.9pt">python3.13 --version
 python3.13 -c "import platform; print(platform.machine())"</pre></div>
 <div class="term"><div class="lab">Exemplo de resposta num MacBook Pro ou num Mac Studio</div><pre style="font-size:9.9pt">Python 3.13.11
 arm64</pre></div>
-<p>A segunda linha precisa dizer arm64. Um Python que responde x86_64 roda por tradução, mais devagar, e não enxerga a GPU do Mac que os volumes 23 em diante usam.</p>
+<p>A segunda linha precisa dizer arm64. Um Python x86_64 roda por tradução, mais devagar, e não enxerga a GPU do Mac que os volumes 23 em diante usam.</p>
 <h2>Um ambiente para a série</h2>
 <div class="term"><div class="lab">Terminal · crie uma vez, ative a cada sessão</div><pre style="font-size:9.9pt">python3.13 -m venv ~/serie-venv
 source ~/serie-venv/bin/activate
 command -v python3</pre></div>
-<p>Com o ambiente ativo, python3 é o Python 3.13 da pasta ~/serie-venv, e os pacotes que um volume pedir ficam ali. deactivate volta ao Python do sistema. O ambiente virtual está explicado no fim da página anterior e no volume 3.</p>
+<p>Com o ambiente ativo, python3 é o Python da pasta ~/serie-venv, e os pacotes de cada volume ficam ali. deactivate volta ao Python do sistema. O volume 3 explica o ambiente virtual.</p>
 <div class="box"><div class="bt"><span>O que conferir quando algo falhar</span></div><p>command -v python3 mostra qual Python o Terminal achou. Se não for o de ~/serie-venv, o ambiente não está ativo nesta janela.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">63 / 95</span></footer></section><section class="page" id="assist1"><header aria-hidden="true" class="rh"><span>Terminal no Mac</span><b>Estudar com um assistente</b></header><main><h1>Estudar com um assistente de IA</h1>
 <p class="lead">Um assistente como o Claude ou o ChatGPT explica um erro em segundos. Usado como atalho, ele também leva o que você deveria aprender.</p>
 <h2>O que um estudo mediu</h2>
@@ -1097,7 +1097,7 @@ Poesia</pre></div>
 find relatorios -type f -name '*.txt' | wc -l</pre></div>
 <div class="term"><div class="lab">Saída conferida · o total depende do que você criou; os dois números devem ser iguais</div><pre style="font-size:9.9pt">9
 9</pre></div>
-<p>As respostas seriam diferentes se relatorios tivesse subpastas com arquivos .txt: find entraria nelas e o padrão não.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">79 / 95</span></footer></section><section class="page" id="ex3"><header aria-hidden="true" class="rh"><span>Terminal no Mac</span><b>Exercícios</b></header><main><h1 class=long>Soluções 5 e 6, e mais quatro exercícios</h1>
+<p>As respostas seriam diferentes em dois casos. Com subpastas com arquivos .txt, find entraria nelas e o padrão não. Com um arquivo oculto, como .rascunho.txt, find o listaria e o padrão do zsh não, porque * não pega nomes que começam com ponto.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">79 / 95</span></footer></section><section class="page" id="ex3"><header aria-hidden="true" class="rh"><span>Terminal no Mac</span><b>Exercícios</b></header><main><h1 class=long>Soluções 5 e 6, e mais quatro exercícios</h1>
 <p class="lead">Depois das soluções, um exercício para cada parte que os seis primeiros não praticam.</p>
 <div class="term"><div class="lab">5 · comparação silenciosa</div><pre style="font-size:9.9pt">diff -q relatorios/sul.txt relatorios/boletim.txt &gt; /dev/null
 echo $?</pre></div>

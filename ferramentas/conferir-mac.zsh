@@ -47,7 +47,12 @@ python3 -m pip install -q --upgrade pip
 echo "== $(date) | macOS $(sw_vers -productVersion) | $(sysctl -n machdep.cpu.brand_string) | $(python3 -V)"
 echo "== memória: $(( $(sysctl -n hw.memsize) / 1073741824 )) GB | pasta: $BASE"
 
-passo() { echo; echo "######## $1"; }
+TEMPOS=${BASE:h}/conferir-mac-tempos.tsv   # segundos de cada passo, para o Volume 0
+print -r -- "passo	segundos" > $TEMPOS
+PASSO=""; T0=$SECONDS
+anotar() { [[ -n $PASSO ]] && print -r -- "$PASSO	$(( SECONDS - T0 ))" >> $TEMPOS; }
+passo() { anotar; PASSO=$1; T0=$SECONDS; echo; echo "######## $1"; }
+trap anotar EXIT
 em() {  # em PASTA comando: roda dentro da pasta do volume, sem parar o script se falhar
   local nome=$1; shift
   local d=( $BASE/$nome(N) $BASE/[0-9][0-9]-$nome(N) )
@@ -210,4 +215,5 @@ if (( LLAMACPP )); then
     fi
   fi
 fi
-echo; echo "== fim. O resultado está em $LOG."
+anotar; PASSO=""
+echo; echo "== fim. O resultado está em $LOG; os tempos de cada passo, em $TEMPOS."

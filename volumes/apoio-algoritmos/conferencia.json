@@ -722,6 +722,23 @@
     "comandos: 32 | iguais 32 | diferentes 0"
    ],
    "maquina": true
+  },
+  {
+   "pagina": "ex4b",
+   "cmd": "python3 -c \"from grafos import dijkstra; print(dijkstra({'A': [('B', 2), ('C', 5)], 'C': [('B', -4)], 'B': []}, 'A', 'B'))\"",
+   "novo": false,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "(['A', 'B'], 2)"
+   ]
   }
  ]
 }
