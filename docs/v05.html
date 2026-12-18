@@ -184,6 +184,10 @@ h2{font-size:14.5pt;margin:13pt 0 5pt}
 pre{margin:0;font-family:"Mono";line-height:1.36;color:#22332c;white-space:pre;overflow:hidden}
 .term pre{color:#f1f5ee}
 .code+.term{margin-top:-4pt}
+.term.saida{background:#e8efe9;border-left:2.2pt solid var(--gd);padding-left:9.8pt}
+.term.saida .lab{color:#3d5c4c}
+.term.saida pre{color:#1d2b25}
+.term+.term.saida{margin-top:-5pt}
 .fig{padding:9pt 12pt 9pt;margin:8pt 0 11pt}
 .fig .ft{font-weight:800;font-size:9.8pt;color:var(--gd);margin-bottom:5pt}
 .fig table.t{margin:0;font-size:9.6pt}.fig table.t th{font-size:8.8pt;padding:4.5pt 9pt}.fig table.t td{padding:4.5pt 9pt}
@@ -239,6 +243,7 @@ table.serie tr.eu td{background:var(--gd);color:#fff;font-weight:700}table.serie
 .term pre .ar{display:inline-block;width:1ch;position:relative;left:-.32ch}
 
 .flow .st.on small{color:#c3dccd}
+.term.saida{padding-left:9.8pt}
 </style><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="web.css"></head><body><nav class="web" aria-label="Série"><a class="casa" href="index.html">Série Como funciona</a><span>Volume 5 de 39</span><a href="pdf/05-git.pdf">PDF</a><a href="lab/apoio-git.zip" download>Laboratório (.zip)</a><a href="https://github.com/JQCJr/serie-como-funciona/tree/main/volumes/apoio-git">Laboratório no GitHub</a><a href="https://github.com/JQCJr/serie-como-funciona/issues/new/choose">Relatar um erro</a></nav><section class="page cover" id="capa"><div class="top">Série Como funciona &nbsp;/&nbsp; Volume 5 de 39 &nbsp;/&nbsp; Bloco A · Ferramentas<span style="float:right">Versão de 18 de dezembro de 2026</span></div>
 <h1>Git</h1>
 <div class="sub">Versões, branches e trabalho em equipe, com a agenda de uma feira de livros.</div>
@@ -257,7 +262,7 @@ table.serie tr.eu td{background:var(--gd);color:#fff;font-weight:700}table.serie
 <table class="t"><colgroup><col style="width:14%"><col style="width:30%"><col style="width:56%"></colgroup><tr><th>Nível</th><th>Onde aparece</th><th>O que você precisa</th></tr><tr><td><span class="lv l1">nível 1</span></td><td>Partes I a III</td><td>Os volumes 1 e 2. Um branch só.</td></tr><tr><td><span class="lv l2">nível 2</span></td><td>Partes IV a VI</td><td>As partes I a III.</td></tr><tr><td><span class="lv l3">nível 3</span></td><td>Parte VII</td><td>Tudo o que veio antes. São desafios e exercícios.</td></tr></table></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">03 / 84</span></footer></section><section class="page" id="confp"><header aria-hidden="true" class="rh"><span>Git</span><b>Como usar este guia</b></header><main><h1>O que foi conferido, e onde</h1>
 <p class="lead">Um guia de comandos precisa dizer quais saídas foram obtidas por execução. Neste volume, quase todas.</p>
 <h2>Como ler os quadros</h2>
-<table class="t"><colgroup><col style="width:30%"><col style="width:70%"></colgroup><tr><th>Quadro</th><th>O que traz</th></tr><tr><td>Escuro, rótulo iniciado por Terminal</td><td>Linhas para você digitar, uma por vez. Digite somente o que está no quadro: o prompt já está na sua janela.</td></tr><tr><td>Escuro, rótulo Saída conferida</td><td>O que os comandos do quadro anterior escreveram quando foram executados na montagem deste PDF.</td></tr><tr><td>Escuro, rótulo Exemplo de resposta</td><td>Uma saída que depende da sua máquina, escrita como ilustração.</td></tr><tr><td>Claro</td><td>O conteúdo de um arquivo.</td></tr></table>
+<table class="t"><colgroup><col style="width:30%"><col style="width:70%"></colgroup><tr><th>Quadro</th><th>O que traz</th></tr><tr><td>Verde-escuro, rótulo iniciado por Terminal</td><td>Linhas para você digitar, uma por vez. Digite somente o que está no quadro: o prompt já está na sua janela.</td></tr><tr><td>Verde-claro, rótulo Saída conferida</td><td>O que os comandos do quadro anterior escreveram quando foram executados na montagem deste PDF.</td></tr><tr><td>Verde-claro, rótulo Exemplo de resposta</td><td>Uma saída que depende da sua máquina, escrita como ilustração.</td></tr><tr><td>Bege</td><td>O conteúdo de um arquivo.</td></tr></table>
 <h2>As condições da execução</h2>
 <table class="t"><colgroup><col style="width:34%"><col style="width:66%"></colgroup><tr><th>Condição</th><th>Valor</th></tr><tr><td>Versão do Git</td><td>2.43, no Linux, e um Mac, página <a class="pr" href="#refs">83</a>. O guia pede a 2.28 ou superior, por causa de init.defaultBranch.</td></tr><tr><td>Shell</td><td>bash, com a pasta pessoal apresentada como /Users/ana</td></tr><tr><td>Autora e horário dos commits</td><td>Fixados, para que os identificadores se repitam</td></tr><tr><td>Idioma das mensagens</td><td>Inglês, que é o padrão do Git instalado pela Apple</td></tr></table>
 <p>Os identificadores de commit que você vir serão diferentes dos impressos: cada um é calculado a partir do conteúdo, de quem gravou e do instante da gravação. O restante deve coincidir.</p>
@@ -282,16 +287,16 @@ table.serie tr.eu td{background:var(--gd);color:#fff;font-weight:700}table.serie
 <table class="t"><colgroup><col style="width:30%"><col style="width:70%"></colgroup><tr><th>Confusão comum</th><th>Esclarecimento</th></tr><tr><td>Git é o GitHub</td><td>O Git é o programa, e roda sozinho na sua máquina. O GitHub é um serviço que hospeda repositórios. A parte V mostra a diferença.</td></tr><tr><td>Git é backup</td><td>Um repositório só na sua máquina se perde com ela. O Git registra história. A cópia em outro lugar é assunto da parte V.</td></tr><tr><td>Git salva sozinho</td><td>Nada é gravado sem um comando seu. É você quem decide o que forma uma versão.</td></tr></table></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref1">[1]</a></span><span class="pg" aria-hidden="true">07 / 84</span></footer></section><section class="page" id="g02"><header aria-hidden="true" class="rh"><span>Git</span><b>O repositório</b></header><main><h1>Apresente-se ao Git</h1>
 <p class="lead">O Git assina cada commit com um nome e um endereço. Antes do primeiro, ele precisa saber os seus, uma vez por computador.</p>
 <div class="term"><div class="lab">Terminal · confira se o Git está instalado</div><pre style="font-size:9.9pt">git --version</pre></div>
-<div class="term"><div class="lab">Resposta de um Mac em dezembro de 2026</div><pre style="font-size:9.9pt">git version 2.54.0 (Apple Git-157)</pre></div>
-<p>Se em vez disso aparecer uma janela oferecendo as ferramentas de linha de comando para desenvolvedores, aceite: o Git do macOS vem nelas. O volume 1 trata dessa instalação. Consulte antes com git config --global --list: se já há nome e e-mail seus, pule as duas primeiras linhas.</p>
+<div class="term saida"><div class="lab">Resposta de um Mac em dezembro de 2026</div><pre style="font-size:9.9pt">git version 2.54.0 (Apple Git-157)</pre></div>
+<p>Se em vez disso aparecer uma janela oferecendo as ferramentas de linha de comando para desenvolvedores, aceite: o Git do macOS vem nelas. O volume 1 trata dessa instalação. Consulte antes com git config <span style="white-space:nowrap">--global</span> <span style="white-space:nowrap">--list</span>: se já há nome e e-mail seus, pule as duas primeiras linhas.</p>
 <div class="term"><div class="lab">Terminal · diga quem você é e como o primeiro branch deve se chamar</div><pre style="font-size:9.9pt">git config --global user.name "Ana Souza"
 git config --global user.email "ana@feira.example"
 git config --global init.defaultBranch main
 git config --global --list</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">user.name=Ana Souza
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">user.name=Ana Souza
 user.email=ana@feira.example
 init.defaultbranch=main</pre></div>
-<p>Use o seu nome e o seu endereço. --global grava no arquivo .gitconfig da sua pasta pessoal, e vale para todos os repositórios deste computador; sem ela, só para o atual, como Bia faz na página <a class="pr" href="#g27">47</a>. A terceira escolhe main para o branch inicial.</p>
+<p>Use o seu nome e o seu endereço. <span style="white-space:nowrap">--global</span> grava no arquivo .gitconfig da sua pasta pessoal, e vale para todos os repositórios deste computador; sem ela, só para o atual, como Bia faz na página <a class="pr" href="#g27">47</a>. A terceira escolhe main para o branch inicial.</p>
 <h2>O que cada configuração afeta</h2>
 <table class="t"><colgroup><col style="width:30%"><col style="width:70%"></colgroup><tr><th>Chave</th><th>Onde aparece</th></tr><tr><td>user.name e user.email</td><td>Na assinatura de cada commit. Quem receber o repositório verá esses dois dados.</td></tr><tr><td>init.defaultBranch</td><td>No nome do primeiro branch de cada repositório criado daqui em diante.</td></tr></table>
 <div class="box"><div class="bt"><span>O endereço fica na história</span></div><p>O nome e o endereço gravados em um commit não podem ser trocados depois sem reescrever a história. Em um repositório público, eles ficam visíveis para qualquer pessoa. Escolha o endereço que você aceita mostrar.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">08 / 84</span></footer></section><section class="page" id="g03"><header aria-hidden="true" class="rh"><span>Git</span><b>O repositório</b></header><main><h1 class=long>Transforme uma pasta em repositório</h1>
@@ -301,7 +306,7 @@ printf '%s\n' '10h Norte Poesia' '10h Sul Troca' &gt; agenda.txt
 printf '%s\n' '14h Norte Autores' '14h Sul Capas' &gt;&gt; agenda.txt</pre></div>
 <div class="term"><div class="lab">Terminal · copie o programa do anexo e teste</div><pre style="font-size:9.9pt">cp ~/Downloads/apoio-git/exemplos/boletim.py .
 python3 boletim.py Sul</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">10h Troca
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">10h Troca
 14h Capas</pre></div>
 <div class="code"><div class="lab">exemplos/boletim.py · arquivo inteiro, 14 linhas</div><pre style="font-size:9.9pt">"""Mostra as atividades de um pavilhão da feira."""
 
@@ -318,12 +323,12 @@ with Path("agenda.txt").open(encoding="utf-8") as arquivo:
         if local == pavilhao:
             print(horario, atividade)</pre></div>
 <div class="term"><div class="lab">Terminal · crie o repositório</div><pre style="font-size:9.9pt">git init</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Initialized empty Git repository in /Users/ana/feira/.git/</pre></div>
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Initialized empty Git repository in /Users/ana/feira/.git/</pre></div>
 <p>git init criou a pasta .git. Tudo o que o Git sabe sobre este projeto ficará nela. Apagar .git apaga a história e deixa os arquivos como estão.</p>
 <p>Rode git init na pasta do projeto, e não na pasta pessoal: o repositório abrange tudo o que está abaixo dele. Os arquivos que já existem ainda não são acompanhados; isso começa com git add, na página <a class="pr" href="#g05">11</a>.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref1">[1]</a></span><span class="pg" aria-hidden="true">09 / 84</span></footer></section><section class="page" id="g04"><header aria-hidden="true" class="rh"><span>Git</span><b>O repositório</b></header><main><h1>Pergunte ao Git o que ele vê</h1>
 <p class="lead">O comando que você mais vai digitar não altera nada: git status descreve a situação da pasta em relação à última versão gravada.</p>
 <div class="term"><div class="lab">Terminal · a primeira pergunta</div><pre style="font-size:9.9pt">git status</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">On branch main
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">On branch main
 
 No commits yet
 
@@ -337,24 +342,24 @@ nothing added to commit but untracked files present (use "git add" to track)</pr
 <table class="t"><colgroup><col style="width:34%"><col style="width:66%"></colgroup><tr><th>Trecho</th><th>Significado</th></tr><tr><td>On branch main</td><td>Você está no branch main.</td></tr><tr><td>No commits yet</td><td>Ainda não há nenhuma versão gravada.</td></tr><tr><td>Untracked files</td><td>O Git vê estes arquivos na pasta e não os acompanha.</td></tr><tr><td>a dica entre parênteses</td><td>O próprio Git sugere o próximo comando.</td></tr></table>
 <p>A versão curta, git status -s, mostra uma linha por arquivo com duas letras na frente. Ela aparece em quase todas as páginas seguintes, porque cabe em pouco espaço.</p>
 <div class="term"><div class="lab">Terminal · a mesma pergunta, em formato curto</div><pre style="font-size:9.9pt">git status -s</pre></div>
-<div class="term"><div class="lab">Saída conferida · dois pontos de interrogação: sem rastreio</div><pre style="font-size:9.9pt">?? agenda.txt
+<div class="term saida"><div class="lab">Saída conferida · dois pontos de interrogação: sem rastreio</div><pre style="font-size:9.9pt">?? agenda.txt
 ?? boletim.py</pre></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">10 / 84</span></footer></section><section class="page" id="g05"><header aria-hidden="true" class="rh"><span>Git</span><b>O repositório</b></header><main><h1>Grave a primeira versão</h1>
 <p class="lead">Gravar uma versão leva dois passos. No primeiro você escolhe o que entra. No segundo você grava, com uma frase que diz o que a versão contém.</p>
 <div class="fig"><div class="lab">Os três lugares de um arquivo</div><svg viewBox="0 0 508 102" style="width:100%;max-width:508pt;height:auto;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Figura: Os três lugares de um arquivo. Rótulos: Working tree; os arquivos que você edita; Staging area; o que entra no próximo commit; Repositório; os commits já gravados; add; commit; restore --staged; restore: traz de volta a versão gravada."><rect x="8.0" y="6.0" width="144.0" height="44.0" rx="3" fill="#ebefe4" stroke="none" stroke-width="0.8" /><text x="80.0" y="26.5" class="b" text-anchor="middle" >Working tree</text><text x="80.0" y="37.0" class="s" text-anchor="middle" style="font-size:7pt;font-weight:400">os arquivos que você edita</text><rect x="182.0" y="6.0" width="144.0" height="44.0" rx="3" fill="#d6e5d3" stroke="none" stroke-width="0.8" /><text x="254.0" y="26.5" class="b" text-anchor="middle" >Staging area</text><text x="254.0" y="37.0" class="s" text-anchor="middle" style="font-size:7pt;font-weight:400">o que entra no próximo commit</text><rect x="356.0" y="6.0" width="144.0" height="44.0" rx="3" fill="#ebefe4" stroke="none" stroke-width="0.8" /><text x="428.0" y="26.5" class="b" text-anchor="middle" >Repositório</text><text x="428.0" y="37.0" class="s" text-anchor="middle" style="font-size:7pt;font-weight:400">os commits já gravados</text><line x1="154.0" y1="22.0" x2="175.0" y2="22.0" stroke="#1f5644" stroke-width="1.2" /><polygon points="180.0,22.0 175.0,24.5 175.0,19.5" fill="#1f5644"/><text x="167.0" y="16.0" class="g" text-anchor="middle" >add</text><line x1="328.0" y1="22.0" x2="349.0" y2="22.0" stroke="#1f5644" stroke-width="1.2" /><polygon points="354.0,22.0 349.0,24.5 349.0,19.5" fill="#1f5644"/><text x="341.0" y="16.0" class="g" text-anchor="middle" >commit</text><line x1="180.0" y1="38.0" x2="159.0" y2="38.0" stroke="#a9432a" stroke-width="1.2" /><polygon points="154.0,38.0 159.0,35.5 159.0,40.5" fill="#a9432a"/><text x="160.0" y="61.0" class="s" text-anchor="middle" >restore --staged</text><path d="M 428 52 Q 428 84 254 84 Q 80 84 80 54" fill="none" stroke="#a9432a" stroke-width="1.2"/><line x1="80.0" y1="60.0" x2="80.0" y2="57.0" stroke="#a9432a" stroke-width="1.2" /><polygon points="80.0,52.0 82.5,57.0 77.5,57.0" fill="#a9432a"/><text x="254.0" y="96.0" class="s" text-anchor="middle" >restore: traz de volta a versão gravada</text></svg><div class="cap">As setas verdes levam uma alteração adiante. As vermelhas a trazem de volta.</div></div>
 <p>A working tree (árvore de trabalho) são os arquivos do projeto como estão na pasta. É o nome que o Git dá a ela, e aparece nas mensagens como working tree.</p>
 <div class="term"><div class="lab">Terminal · escolha os dois arquivos e veja a situação</div><pre style="font-size:9.9pt">git add agenda.txt boletim.py
 git status -s</pre></div>
-<div class="term"><div class="lab">Saída conferida · A de added, na primeira coluna: preparado</div><pre style="font-size:9.9pt">A  agenda.txt
+<div class="term saida"><div class="lab">Saída conferida · A de added, na primeira coluna: preparado</div><pre style="font-size:9.9pt">A  agenda.txt
 A  boletim.py</pre></div>
 <div class="term"><div class="lab">Terminal · grave, com a frase que descreve a versão</div><pre style="font-size:9.9pt">git commit -m "Agenda inicial e boletim por pavilhão"</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">[main (root-commit) a1d100b] Agenda inicial e boletim por pavilhão
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">[main (root-commit) a1d100b] Agenda inicial e boletim por pavilhão
  2 files changed, 18 insertions(+)
  create mode 100644 agenda.txt
  create mode 100644 boletim.py</pre></div>
 <p>A resposta traz o branch, a palavra root-commit, porque este não tem antecessor, o começo do identificador e a contagem de arquivos e linhas.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref1">[1]</a></span><span class="pg" aria-hidden="true">11 / 84</span></footer></section><section class="page" id="g05b"><header aria-hidden="true" class="rh"><span>Git</span><b>O repositório</b></header><main><h1>Leia o registro do commit</h1>
 <p class="lead">A história tem uma entrada. git log a mostra com os quatro dados que todo commit carrega.</p>
 <div class="term"><div class="lab">Terminal · leia a história</div><pre style="font-size:9.9pt">git log</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">commit a1d100b82975800f661b1b3e7f8f034311e98ff5
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">commit a1d100b82975800f661b1b3e7f8f034311e98ff5
 Author: Ana Souza &lt;ana@feira.example&gt;
 Date:   Mon Jun 1 09:08:00 2026 -0300
 
@@ -371,9 +376,9 @@ Date:   Mon Jun 1 09:08:00 2026 -0300
 <p class="lead">Chegou uma atividade nova. Acrescente-a à agenda e, antes de gravar, peça ao Git que mostre a diferença entre a pasta e a última versão.</p>
 <div class="term"><div class="lab">Terminal · acrescente a quinta linha e pergunte a situação</div><pre style="font-size:9.9pt">printf '%s\n' '16h Sul Cordel' &gt;&gt; agenda.txt
 git status -s</pre></div>
-<div class="term"><div class="lab">Saída conferida · M de modified, na segunda coluna: modificado, ainda não preparado</div><pre style="font-size:9.9pt"> M agenda.txt</pre></div>
+<div class="term saida"><div class="lab">Saída conferida · M de modified, na segunda coluna: modificado, ainda não preparado</div><pre style="font-size:9.9pt"> M agenda.txt</pre></div>
 <div class="term"><div class="lab">Terminal · peça a diferença</div><pre style="font-size:9.9pt">git diff</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">diff --git a/agenda.txt b/agenda.txt
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">diff --git a/agenda.txt b/agenda.txt
 index c77e2fc..50cb2b8 100644
 --- a/agenda.txt
 +++ b/agenda.txt
@@ -383,19 +388,19 @@ index c77e2fc..50cb2b8 100644
  14h Sul Capas
 +16h Sul Cordel</pre></div>
 <h2>Como ler um diff</h2>
-<table class="t"><colgroup><col style="width:30%"><col style="width:70%"></colgroup><tr><th>Linha</th><th>Significado</th></tr><tr><td>diff --git a/agenda.txt b/agenda.txt</td><td>O arquivo comparado. a é a versão da área de preparação, aqui ainda igual ao último commit; b é a da pasta.</td></tr><tr><td>@@ -2,3 +2,4 @@</td><td>O trecho: três linhas a partir da 2 na versão antiga, quatro na nova.</td></tr><tr><td>linhas iniciadas por espaço</td><td>Contexto. Não mudaram.</td></tr><tr><td>linha iniciada por +</td><td>Acrescentada.</td></tr><tr><td>linha iniciada por -</td><td>Retirada. Não há nenhuma neste exemplo.</td></tr></table>
+<table class="t"><colgroup><col style="width:30%"><col style="width:70%"></colgroup><tr><th>Linha</th><th>Significado</th></tr><tr><td>diff <span style="white-space:nowrap">--git</span> a/agenda.txt b/agenda.txt</td><td>O arquivo comparado. a é a versão da área de preparação, aqui ainda igual ao último commit; b é a da pasta.</td></tr><tr><td>@@ -2,3 +2,4 @@</td><td>O trecho: três linhas a partir da 2 na versão antiga, quatro na nova.</td></tr><tr><td>linhas iniciadas por espaço</td><td>Contexto. Não mudaram.</td></tr><tr><td>linha iniciada por +</td><td>Acrescentada.</td></tr><tr><td>linha iniciada por -</td><td>Retirada. Não há nenhuma neste exemplo.</td></tr></table>
 <p>Uma linha alterada aparece como duas: a antiga com o sinal de menos e a nova com o de mais. É o mesmo raciocínio do comando diff do volume 1, com outro formato.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref1">[1]</a></span><span class="pg" aria-hidden="true">14 / 84</span></footer></section><section class="page" id="g07"><header aria-hidden="true" class="rh"><span>Git</span><b>O dia a dia</b></header><main><h1>Grave a mudança</h1>
 <p class="lead">Os mesmos dois passos da primeira versão: preparar e gravar. A história passa a ter duas linhas.</p>
 <div class="term"><div class="lab">Terminal · prepare, grave e leia a história resumida</div><pre style="font-size:9.9pt">git add agenda.txt
 git commit -m "Acrescenta o cordel das 16h"
 git log --oneline</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">[main 840d858] Acrescenta o cordel das 16h
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">[main 840d858] Acrescenta o cordel das 16h
  1 file changed, 1 insertion(+)
 840d858 Acrescenta o cordel das 16h
 a1d100b Agenda inicial e boletim por pavilhão</pre></div>
-<p>A opção --oneline mostra cada commit em uma linha: os sete primeiros caracteres do identificador e a primeira linha da mensagem. É a forma de ler a história neste guia. No seu Terminal, a primeira linha traz ainda (HEAD -&gt; main): são os nomes que apontam para aquele commit, e as saídas impressas só os mostram na página <a class="pr" href="#g19">32</a>.</p>
+<p>A opção <span style="white-space:nowrap">--oneline</span> mostra cada commit em uma linha: os sete primeiros caracteres do identificador e a primeira linha da mensagem. É a forma de ler a história neste guia. No seu Terminal, a primeira linha traz ainda (HEAD -&gt; main): são os nomes que apontam para aquele commit, e as saídas impressas só os mostram na página <a class="pr" href="#g19">32</a>.</p>
 <div class="term"><div class="lab">Terminal · depois de gravar, a pasta está limpa</div><pre style="font-size:9.9pt">git status</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">On branch main
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">On branch main
 nothing to commit, working tree clean</pre></div>
 <p>“Working tree clean” quer dizer que a pasta está igual à última versão gravada. É o estado em que convém estar antes de começar outra mudança, de trocar de branch ou de receber o trabalho de outra pessoa.</p>
 <h2>O ciclo</h2>
@@ -404,12 +409,12 @@ nothing to commit, working tree clean</pre></div>
 <div class="term"><div class="lab">Terminal · faça duas mudanças: uma atividade nova e um arquivo de rascunho</div><pre style="font-size:9.9pt">printf '%s\n' '16h Norte Contos' &gt;&gt; agenda.txt
 printf '%s\n' 'Ligar para a gráfica' &gt; notas.txt
 git status -s</pre></div>
-<div class="term"><div class="lab">Saída conferida · um arquivo modificado, um sem rastreio</div><pre style="font-size:9.9pt"> M agenda.txt
+<div class="term saida"><div class="lab">Saída conferida · um arquivo modificado, um sem rastreio</div><pre style="font-size:9.9pt"> M agenda.txt
 ?? notas.txt</pre></div>
 <div class="term"><div class="lab">Terminal · prepare só a agenda e veja o que está preparado</div><pre style="font-size:9.9pt">git add agenda.txt
 git status -s
 git diff --staged</pre></div>
-<div class="term"><div class="lab">Saída conferida · o M passou para a primeira coluna</div><pre style="font-size:9.9pt">M  agenda.txt
+<div class="term saida"><div class="lab">Saída conferida · o M passou para a primeira coluna</div><pre style="font-size:9.9pt">M  agenda.txt
 ?? notas.txt
 diff --git a/agenda.txt b/agenda.txt
 index 50cb2b8..4da82f0 100644
@@ -420,11 +425,11 @@ index 50cb2b8..4da82f0 100644
  14h Sul Capas
  16h Sul Cordel
 +16h Norte Contos</pre></div>
-<p>git diff sem opções compara a pasta com a staging area. git diff --staged compara a staging area com a última versão gravada: é o conteúdo exato do próximo commit.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref1">[1]</a></span><span class="pg" aria-hidden="true">16 / 84</span></footer></section><section class="page" id="g08b"><header aria-hidden="true" class="rh"><span>Git</span><b>O dia a dia</b></header><main><h1>Os quatro estados de um arquivo</h1>
+<p>git diff sem opções compara a pasta com a staging area. git diff <span style="white-space:nowrap">--staged</span> compara a staging area com a última versão gravada: é o conteúdo exato do próximo commit.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref1">[1]</a></span><span class="pg" aria-hidden="true">16 / 84</span></footer></section><section class="page" id="g08b"><header aria-hidden="true" class="rh"><span>Git</span><b>O dia a dia</b></header><main><h1>Os quatro estados de um arquivo</h1>
 <p class="lead">Grave o que foi preparado. Depois, o quadro resume por onde um arquivo passa e como git status -s mostra cada etapa.</p>
 <div class="term"><div class="lab">Terminal · grave o que foi preparado</div><pre style="font-size:9.9pt">git commit -m "Acrescenta os contos das 16h"
 git status -s</pre></div>
-<div class="term"><div class="lab">Saída conferida · notas.txt continua na pasta, fora da história</div><pre style="font-size:9.9pt">[main 784d5da] Acrescenta os contos das 16h
+<div class="term saida"><div class="lab">Saída conferida · notas.txt continua na pasta, fora da história</div><pre style="font-size:9.9pt">[main 784d5da] Acrescenta os contos das 16h
  1 file changed, 1 insertion(+)
 ?? notas.txt</pre></div>
 <div class="fig"><div class="lab">Os quatro estados de um arquivo e a marca em git status -s</div><svg viewBox="0 0 508 66" style="width:100%;max-width:508pt;height:auto;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Figura: Os quatro estados de um arquivo e a marca em git status -s. Rótulos: sem rastreio; fora da história; modificado; difere do gravado; preparado; vai no próximo commit; gravado; igual ao repositório; ??; M na 2ª coluna; M ou A na 1ª coluna; não aparece."><rect x="4.0" y="6.0" width="116.0" height="40.0" rx="3" fill="#fdfcf7" stroke="#9eb6a3" stroke-width="0.8" /><text x="62.0" y="22.0" class="b" text-anchor="middle" >sem rastreio</text><text x="62.0" y="34.0" class="s" text-anchor="middle" >fora da história</text><line x1="122.0" y1="26.0" x2="125.0" y2="26.0" stroke="#1f5644" stroke-width="1.2" /><polygon points="130.0,26.0 125.0,28.5 125.0,23.5" fill="#1f5644"/><rect x="131.0" y="6.0" width="116.0" height="40.0" rx="3" fill="#f8e6d8" stroke="none" stroke-width="0.8" /><text x="189.0" y="22.0" class="b" text-anchor="middle" >modificado</text><text x="189.0" y="34.0" class="s" text-anchor="middle" >difere do gravado</text><line x1="249.0" y1="26.0" x2="252.0" y2="26.0" stroke="#1f5644" stroke-width="1.2" /><polygon points="257.0,26.0 252.0,28.5 252.0,23.5" fill="#1f5644"/><rect x="258.0" y="6.0" width="116.0" height="40.0" rx="3" fill="#d6e5d3" stroke="none" stroke-width="0.8" /><text x="316.0" y="22.0" class="b" text-anchor="middle" >preparado</text><text x="316.0" y="34.0" class="s" text-anchor="middle" >vai no próximo commit</text><line x1="376.0" y1="26.0" x2="379.0" y2="26.0" stroke="#1f5644" stroke-width="1.2" /><polygon points="384.0,26.0 379.0,28.5 379.0,23.5" fill="#1f5644"/><rect x="385.0" y="6.0" width="116.0" height="40.0" rx="3" fill="#ebefe4" stroke="none" stroke-width="0.8" /><text x="443.0" y="22.0" class="b" text-anchor="middle" >gravado</text><text x="443.0" y="34.0" class="s" text-anchor="middle" >igual ao repositório</text><text x="60.0" y="60.0" class="" text-anchor="middle" style="font-family:Mono;font-size:8pt;fill:#18382e;font-weight:700">??</text><text x="189.0" y="60.0" class="" text-anchor="middle" style="font-family:Mono;font-size:8pt;fill:#18382e;font-weight:700">M na 2ª coluna</text><text x="316.0" y="60.0" class="" text-anchor="middle" style="font-family:Mono;font-size:8pt;fill:#18382e;font-weight:700">M ou A na 1ª coluna</text><text x="443.0" y="60.0" class="" text-anchor="middle" style="font-family:Mono;font-size:8pt;fill:#18382e;font-weight:700">não aparece</text></svg></div>
@@ -438,16 +443,16 @@ git status -s</pre></div>
 <table class="t"><colgroup><col style="width:50%"><col style="width:50%"></colgroup><tr><th>Diz pouco</th><th>Diz o que mudou</th></tr><tr><td>ajustes</td><td>Passa Capas das 14h para as 15h</td></tr><tr><td>agora vai</td><td>Corrige a leitura de linhas vazias no boletim</td></tr><tr><td>versão final</td><td>Acrescenta a contagem por pavilhão</td></tr><tr><td>mudanças da Bia</td><td>Acrescenta o debate das 17h</td></tr></table>
 <h2>Quando uma frase não basta</h2>
 <p>git commit sem a opção -m abre um editor de texto. A primeira linha é o resumo. Depois de uma linha em branco, cabe um parágrafo com o motivo. O editor é o vim, a menos que você tenha definido outro. O volume 1 mostra como definir o nano com a variável EDITOR e como sair do vim: Esc, depois :q! e Return.</p>
-<div class="box"><div class="bt"><span>O teste da história</span></div><p>Leia git log --oneline de cima a baixo. Se as linhas contam o que aconteceu com o projeto sem que você abra nenhum arquivo, as mensagens estão boas.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">18 / 84</span></footer></section><section class="page" id="g10"><header aria-hidden="true" class="rh"><span>Git</span><b>O dia a dia</b></header><main><h1>Diga ao Git o que ignorar</h1>
+<div class="box"><div class="bt"><span>O teste da história</span></div><p>Leia git log <span style="white-space:nowrap">--oneline</span> de cima a baixo. Se as linhas contam o que aconteceu com o projeto sem que você abra nenhum arquivo, as mensagens estão boas.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">18 / 84</span></footer></section><section class="page" id="g10"><header aria-hidden="true" class="rh"><span>Git</span><b>O dia a dia</b></header><main><h1>Diga ao Git o que ignorar</h1>
 <p class="lead">Nem tudo o que está na pasta é fonte. Relatórios gerados, rascunhos e arquivos que o Python cria sozinho não pertencem à história. Um arquivo chamado .gitignore lista o que o Git deve fingir que não vê.</p>
 <div class="term"><div class="lab">Terminal · gere um relatório e veja a situação</div><pre style="font-size:9.9pt">mkdir relatorios
 python3 boletim.py Sul &gt; relatorios/sul.txt
 git status -s</pre></div>
-<div class="term"><div class="lab">Saída conferida · dois itens sem rastreio</div><pre style="font-size:9.9pt">?? notas.txt
+<div class="term saida"><div class="lab">Saída conferida · dois itens sem rastreio</div><pre style="font-size:9.9pt">?? notas.txt
 ?? relatorios/</pre></div>
 <div class="term"><div class="lab">Terminal · escreva as regras e pergunte de novo</div><pre style="font-size:9.9pt">printf '%s\n' 'relatorios/' 'notas.txt' '__pycache__/' &gt; .gitignore
 git status -s</pre></div>
-<div class="term"><div class="lab">Saída conferida · os dois sumiram; o próprio .gitignore apareceu</div><pre style="font-size:9.9pt">?? .gitignore</pre></div>
+<div class="term saida"><div class="lab">Saída conferida · os dois sumiram; o próprio .gitignore apareceu</div><pre style="font-size:9.9pt">?? .gitignore</pre></div>
 <h2>O que costuma ficar fora</h2>
 <table class="t"><colgroup><col style="width:34%"><col style="width:66%"></colgroup><tr><th>Tipo</th><th>Exemplos</th></tr><tr><td>Arquivos gerados</td><td>Relatórios, saídas de programas, PDFs montados a partir de fontes.</td></tr><tr><td>Arquivos da ferramenta</td><td>__pycache__/ do Python, pastas de ambiente como .venv/.</td></tr><tr><td>Arquivos do sistema</td><td>.DS_Store, que o Finder cria nas pastas.</td></tr><tr><td>Rascunhos pessoais</td><td>Notas e testes que só interessam a você.</td></tr><tr><td>Segredos</td><td>Senhas, chaves e tokens.</td></tr></table>
 <p>A regra prática: entra na história o que não pode ser recriado a partir do resto.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref1">[1]</a></span><span class="pg" aria-hidden="true">19 / 84</span></footer></section><section class="page" id="g10b"><header aria-hidden="true" class="rh"><span>Git</span><b>O dia a dia</b></header><main><h1>Leia e grave as regras</h1>
@@ -457,7 +462,7 @@ git status -s</pre></div>
 <div class="term"><div class="lab">Terminal · o arquivo de regras faz parte do projeto: grave-o</div><pre style="font-size:9.9pt">git add .gitignore
 git commit -m "Ignora relatórios, notas e cache do Python"
 git log --oneline</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">[main 0665ca9] Ignora relatórios, notas e cache do Python
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">[main 0665ca9] Ignora relatórios, notas e cache do Python
  1 file changed, 3 insertions(+)
  create mode 100644 .gitignore
 0665ca9 Ignora relatórios, notas e cache do Python
@@ -468,7 +473,7 @@ a1d100b Agenda inicial e boletim por pavilhão</pre></div>
 <div class="box"><div class="bt"><span>Num projeto Python da série</span></div><p>Quatro linhas costumam bastar: .venv/, para o ambiente virtual; __pycache__/; .ruff_cache/, que o verificador de estilo do volume 36 cria; e .DS_Store, que o Finder grava em cada pasta aberta.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref1">[1]</a></span><span class="pg" aria-hidden="true">20 / 84</span></footer></section><section class="page" id="g11"><header aria-hidden="true" class="rh"><span>Git</span><b>O dia a dia</b></header><main><h1>Leia a história</h1>
 <p class="lead">Quatro commits já contam uma história. Três comandos a leem de formas diferentes: a lista, o conteúdo de um commit e a vida de um arquivo.</p>
 <div class="term"><div class="lab">Terminal · o que o último commit alterou</div><pre style="font-size:9.9pt">git show --stat HEAD</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">commit 0665ca98457c0ecf3e83d96eefdb20b08998213d
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">commit 0665ca98457c0ecf3e83d96eefdb20b08998213d
 Author: Ana Souza &lt;ana@feira.example&gt;
 Date:   Mon Jun 1 09:19:00 2026 -0300
 
@@ -476,37 +481,37 @@ Date:   Mon Jun 1 09:19:00 2026 -0300
 
  .gitignore | 3 +++
  1 file changed, 3 insertions(+)</pre></div>
-<p>HEAD é o nome do commit em que você está. git show mostra autor, data, mensagem e, com --stat, quais arquivos mudaram e quantas linhas. Sem --stat, mostra o diff inteiro.</p>
+<p>HEAD é o nome do commit em que você está. git show mostra autor, data, mensagem e, com <span style="white-space:nowrap">--stat</span>, quais arquivos mudaram e quantas linhas. Sem <span style="white-space:nowrap">--stat</span>, mostra o diff inteiro.</p>
 <div class="term"><div class="lab">Terminal · só os commits que tocaram na agenda</div><pre style="font-size:9.9pt">git log --oneline -- agenda.txt</pre></div>
-<div class="term"><div class="lab">Saída conferida · três dos quatro</div><pre style="font-size:9.9pt">784d5da Acrescenta os contos das 16h
+<div class="term saida"><div class="lab">Saída conferida · três dos quatro</div><pre style="font-size:9.9pt">784d5da Acrescenta os contos das 16h
 840d858 Acrescenta o cordel das 16h
 a1d100b Agenda inicial e boletim por pavilhão</pre></div>
 <div class="term"><div class="lab">Terminal · outras formas de pedir a história</div><pre style="font-size:9.9pt">git log --oneline -2
 git log --oneline --grep=cordel
 git log --oneline --author=Ana -1</pre></div>
-<div class="term"><div class="lab">Saída conferida · os dois últimos; o que cita cordel; o último de Ana</div><pre style="font-size:9.9pt">0665ca9 Ignora relatórios, notas e cache do Python
+<div class="term saida"><div class="lab">Saída conferida · os dois últimos; o que cita cordel; o último de Ana</div><pre style="font-size:9.9pt">0665ca9 Ignora relatórios, notas e cache do Python
 784d5da Acrescenta os contos das 16h
 840d858 Acrescenta o cordel das 16h
 0665ca9 Ignora relatórios, notas e cache do Python</pre></div>
-<p>-2 limita a quantidade, --grep procura na mensagem e --author procura no nome de quem gravou. git log --stat acrescenta a cada commit os arquivos alterados.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref1">[1]</a></span><span class="pg" aria-hidden="true">21 / 84</span></footer></section><section class="page" id="g11b"><header aria-hidden="true" class="rh"><span>Git</span><b>O dia a dia</b></header><main><h1>Aponte para um commit</h1>
+<p>-2 limita a quantidade, <span style="white-space:nowrap">--grep</span> procura na mensagem e <span style="white-space:nowrap">--author</span> procura no nome de quem gravou. git log <span style="white-space:nowrap">--stat</span> acrescenta a cada commit os arquivos alterados.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref1">[1]</a></span><span class="pg" aria-hidden="true">21 / 84</span></footer></section><section class="page" id="g11b"><header aria-hidden="true" class="rh"><span>Git</span><b>O dia a dia</b></header><main><h1>Aponte para um commit</h1>
 <p class="lead">Quase todo comando do Git aceita a indicação de um commit. Há quatro formas de escrevê-la.</p>
 <h2>Como apontar para um commit</h2>
 <table class="t"><colgroup><col style="width:26%"><col style="width:74%"></colgroup><tr><th>Escrita</th><th>Aponta para</th></tr><tr><td>HEAD</td><td>O commit atual.</td></tr><tr><td>HEAD~1</td><td>O anterior. HEAD~2 é o anterior a esse.</td></tr><tr><td>os primeiros caracteres do identificador</td><td>Aquele commit, onde quer que você esteja.</td></tr><tr><td>main</td><td>O último commit do branch main.</td></tr></table>
 <div class="term"><div class="lab">Terminal · a agenda como estava dois commits atrás</div><pre style="font-size:9.9pt">git show HEAD~2:agenda.txt</pre></div>
-<div class="term"><div class="lab">Saída conferida · cinco linhas: os contos ainda não tinham entrado</div><pre style="font-size:9.9pt">10h Norte Poesia
+<div class="term saida"><div class="lab">Saída conferida · cinco linhas: os contos ainda não tinham entrado</div><pre style="font-size:9.9pt">10h Norte Poesia
 10h Sul Troca
 14h Norte Autores
 14h Sul Capas
 16h Sul Cordel</pre></div>
 <p>A forma commit:arquivo mostra o conteúdo de um arquivo em qualquer ponto da história, sem alterar a pasta.</p>
 <div class="term"><div class="lab">Terminal · o que mudou entre dois commits</div><pre style="font-size:9.9pt">git diff --stat HEAD~2 HEAD</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt"> .gitignore | 3 +++
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt"> .gitignore | 3 +++
  agenda.txt | 1 +
  2 files changed, 4 insertions(+)</pre></div>
-<p>git diff com dois commits compara um com o outro. Sem --stat, mostra as linhas.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref1">[1]</a></span><span class="pg" aria-hidden="true">22 / 84</span></footer></section><section class="page" id="g12"><header aria-hidden="true" class="rh"><span>Git</span><b>O dia a dia</b></header><main><h1>O que há dentro de um commit</h1>
+<p>git diff com dois commits compara um com o outro. Sem <span style="white-space:nowrap">--stat</span>, mostra as linhas.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref1">[1]</a></span><span class="pg" aria-hidden="true">22 / 84</span></footer></section><section class="page" id="g12"><header aria-hidden="true" class="rh"><span>Git</span><b>O dia a dia</b></header><main><h1>O que há dentro de um commit</h1>
 <p class="lead">Um commit é um registro pequeno, com quatro informações. Vê-lo por dentro explica por que a história não pode ser alterada sem que todos percebam.</p>
 <div class="term"><div class="lab">Terminal · peça ao Git que mostre o registro do commit atual</div><pre style="font-size:9.9pt">git cat-file -p HEAD</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">tree fa67946674805ca6d144750b3f97e2a7675e03c7
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">tree fa67946674805ca6d144750b3f97e2a7675e03c7
 parent 784d5da9b4c26fc4b3e817929b3c09738bd21881
 author Ana Souza &lt;ana@feira.example&gt; 1780316340 -0300
 committer Ana Souza &lt;ana@feira.example&gt; 1780316340 -0300
@@ -526,12 +531,12 @@ Ignora relatórios, notas e cache do Python</pre></div>
 <div class="term"><div class="lab">Terminal · estrague a agenda de propósito</div><pre style="font-size:9.9pt">printf '%s\n' 'linha errada' &gt; agenda.txt
 git status -s
 wc -l &lt; agenda.txt</pre></div>
-<div class="term"><div class="lab">Saída conferida · o arquivo tem uma linha só</div><pre style="font-size:9.9pt"> M agenda.txt
+<div class="term saida"><div class="lab">Saída conferida · o arquivo tem uma linha só</div><pre style="font-size:9.9pt"> M agenda.txt
 1</pre></div>
 <div class="term"><div class="lab">Terminal · traga de volta a versão gravada</div><pre style="font-size:9.9pt">git restore agenda.txt
 git status -s
 wc -l &lt; agenda.txt</pre></div>
-<div class="term"><div class="lab">Saída conferida · pasta limpa, seis linhas</div><pre style="font-size:9.9pt">6</pre></div>
+<div class="term saida"><div class="lab">Saída conferida · pasta limpa, seis linhas</div><pre style="font-size:9.9pt">6</pre></div>
 <p>git status -s não imprimiu nada na segunda vez: a pasta voltou a ser igual à última versão.</p>
 <h2>O que este comando alcança</h2>
 <table class="t"><colgroup><col style="width:40%"><col style="width:60%"></colgroup><tr><th>Situação</th><th>git restore arquivo</th></tr><tr><td>Arquivo acompanhado, modificado</td><td>Volta à versão preparada; sem git add, à do último commit.</td></tr><tr><td>Arquivo acompanhado, apagado da pasta</td><td>Reaparece.</td></tr><tr><td>Arquivo sem rastreio</td><td>Nada acontece: o Git não tem versão dele.</td></tr></table>
@@ -540,57 +545,57 @@ wc -l &lt; agenda.txt</pre></div>
 <div class="term"><div class="lab">Terminal · acrescente uma atividade e prepare</div><pre style="font-size:9.9pt">printf '%s\n' '18h Sul Sarau' &gt;&gt; agenda.txt
 git add agenda.txt
 git status -s</pre></div>
-<div class="term"><div class="lab">Saída conferida · M na primeira coluna</div><pre style="font-size:9.9pt">M  agenda.txt</pre></div>
+<div class="term saida"><div class="lab">Saída conferida · M na primeira coluna</div><pre style="font-size:9.9pt">M  agenda.txt</pre></div>
 <div class="term"><div class="lab">Terminal · desfaça o add</div><pre style="font-size:9.9pt">git restore --staged agenda.txt
 git status -s
 tail -n 1 agenda.txt</pre></div>
-<div class="term"><div class="lab">Saída conferida · M na segunda coluna; a linha continua no arquivo</div><pre style="font-size:9.9pt"> M agenda.txt
+<div class="term saida"><div class="lab">Saída conferida · M na segunda coluna; a linha continua no arquivo</div><pre style="font-size:9.9pt"> M agenda.txt
 18h Sul Sarau</pre></div>
-<p>A opção --staged age sobre a staging area e deixa a pasta como está. Sem ela, git restore age sobre a pasta. São dois comandos com o mesmo nome e efeitos opostos sobre o seu trabalho: um não perde nada, o outro descarta.</p>
+<p>A opção <span style="white-space:nowrap">--staged</span> age sobre a staging area e deixa a pasta como está. Sem ela, git restore age sobre a pasta. São dois comandos com o mesmo nome e efeitos opostos sobre o seu trabalho: um não perde nada, o outro descarta.</p>
 <h2>Os dois sentidos</h2>
-<table class="t"><colgroup><col style="width:40%"><col style="width:60%"></colgroup><tr><th>Comando</th><th>Efeito</th></tr><tr><td>git add arquivo</td><td>Da pasta para a staging area.</td></tr><tr><td>git restore --staged arquivo</td><td>Tira da staging area. A pasta não muda.</td></tr><tr><td>git restore arquivo</td><td>Descarta a alteração da pasta.</td></tr></table>
+<table class="t"><colgroup><col style="width:40%"><col style="width:60%"></colgroup><tr><th>Comando</th><th>Efeito</th></tr><tr><td>git add arquivo</td><td>Da pasta para a staging area.</td></tr><tr><td>git restore <span style="white-space:nowrap">--staged</span> arquivo</td><td>Tira da staging area. A pasta não muda.</td></tr><tr><td>git restore arquivo</td><td>Descarta a alteração da pasta.</td></tr></table>
 <div class="box"><div class="bt"><span>Confira com a figura</span></div><p>A página <a class="pr" href="#g05">11</a> mostra as três áreas e as setas. Cada comando desta parte é uma das setas vermelhas.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref2">[2]</a></span><span class="pg" aria-hidden="true">26 / 84</span></footer></section><section class="page" id="g15"><header aria-hidden="true" class="rh"><span>Git</span><b>Desfazer</b></header><main><h1>Corrija o último commit</h1>
 <p class="lead">Você gravou e percebeu um erro na mensagem, ou esqueceu um arquivo. Se o commit ainda não saiu da sua máquina, dá para refazê-lo.</p>
 <div class="term"><div class="lab">Terminal · grave o sarau com um erro de digitação na mensagem</div><pre style="font-size:9.9pt">git add agenda.txt
 git commit -m "Acresenta o sarau"</pre></div>
 <div class="term"><div class="lab">Terminal · refaça o commit com a mensagem certa</div><pre style="font-size:9.9pt">git commit --amend -m "Acrescenta o sarau das 18h"
 git log --oneline -3</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">[main 9595ea2] Acrescenta o sarau das 18h
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">[main 9595ea2] Acrescenta o sarau das 18h
  Date: Mon Jun 1 09:30:00 2026 -0300
  1 file changed, 1 insertion(+)
 9595ea2 Acrescenta o sarau das 18h
 0665ca9 Ignora relatórios, notas e cache do Python
 784d5da Acrescenta os contos das 16h</pre></div>
-<p>A opção --amend substitui o último commit por um novo. Se houver arquivos na staging area, eles entram junto: é assim que se acrescenta um arquivo esquecido. A linha Date da resposta mostra que o commit refeito conserva o horário do original.</p>
+<p>A opção <span style="white-space:nowrap">--amend</span> substitui o último commit por um novo. Se houver arquivos na staging area, eles entram junto: é assim que se acrescenta um arquivo esquecido. A linha Date da resposta mostra que o commit refeito conserva o horário do original.</p>
 <h2>O que mudou por baixo</h2>
 <p>O commit com a mensagem errada não foi editado. Foi criado outro, com outro identificador, e main passou a apontar para ele. A página <a class="pr" href="#g12">23</a> explica por quê: a mensagem faz parte do texto do qual o identificador é calculado.</p>
-<div class="box"><div class="bt"><span>Só antes de compartilhar</span></div><p>Refazer um commit que outra pessoa já recebeu deixa as duas histórias diferentes no mesmo ponto. Use --amend em commits que ainda não foram enviados. Para os já enviados, o caminho é o da página seguinte.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref1">[1]</a></span><span class="pg" aria-hidden="true">27 / 84</span></footer></section><section class="page" id="g16"><header aria-hidden="true" class="rh"><span>Git</span><b>Desfazer</b></header><main><h1 class=long>Anule um commit sem apagar a história</h1>
+<div class="box"><div class="bt"><span>Só antes de compartilhar</span></div><p>Refazer um commit que outra pessoa já recebeu deixa as duas histórias diferentes no mesmo ponto. Use <span style="white-space:nowrap">--amend</span> em commits que ainda não foram enviados. Para os já enviados, o caminho é o da página seguinte.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref1">[1]</a></span><span class="pg" aria-hidden="true">27 / 84</span></footer></section><section class="page" id="g16"><header aria-hidden="true" class="rh"><span>Git</span><b>Desfazer</b></header><main><h1 class=long>Anule um commit sem apagar a história</h1>
 <p class="lead">O sarau foi cancelado. O commit que o acrescentou é bom como registro: aconteceu. O que se quer é uma nova versão sem aquela linha. git revert grava o commit contrário.</p>
 <div class="term"><div class="lab">Terminal · anule o último commit</div><pre style="font-size:9.9pt">git revert --no-edit HEAD</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">[main 45bbaaf] Revert "Acrescenta o sarau das 18h"
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">[main 45bbaaf] Revert "Acrescenta o sarau das 18h"
  Date: Mon Jun 1 09:32:00 2026 -0300
  1 file changed, 1 deletion(-)</pre></div>
 <div class="term"><div class="lab">Terminal · leia a história e o fim da agenda</div><pre style="font-size:9.9pt">git log --oneline -3
 tail -n 1 agenda.txt</pre></div>
-<div class="term"><div class="lab">Saída conferida · dois commits sobre o sarau; a agenda termina nos contos</div><pre style="font-size:9.9pt">45bbaaf Revert "Acrescenta o sarau das 18h"
+<div class="term saida"><div class="lab">Saída conferida · dois commits sobre o sarau; a agenda termina nos contos</div><pre style="font-size:9.9pt">45bbaaf Revert "Acrescenta o sarau das 18h"
 9595ea2 Acrescenta o sarau das 18h
 0665ca9 Ignora relatórios, notas e cache do Python
 16h Norte Contos</pre></div>
-<p>A história agora diz as duas coisas: o sarau entrou e o sarau saiu. git revert não apaga nada. Ele calcula a mudança oposta à do commit indicado e a grava como um commit novo. A opção --no-edit aceita a mensagem que o Git propõe.</p>
+<p>A história agora diz as duas coisas: o sarau entrou e o sarau saiu. git revert não apaga nada. Ele calcula a mudança oposta à do commit indicado e a grava como um commit novo. A opção <span style="white-space:nowrap">--no-edit</span> aceita a mensagem que o Git propõe.</p>
 <h2>Por que não apagar o commit</h2>
 <table class="t"><colgroup><col style="width:30%"><col style="width:70%"></colgroup><tr><th>Caminho</th><th>Consequência</th></tr><tr><td>git revert</td><td>A história cresce. Quem já recebeu o commit anulado recebe também o que o anula.</td></tr><tr><td>Apagar o commit</td><td>A história muda. Quem já o recebeu fica com um commit que não existe mais na origem.</td></tr></table>
 <div class="box"><div class="bt"><span>Qualquer commit, não só o último</span></div><p>git revert aceita o identificador de um commit antigo. Se as linhas que ele mudou foram alteradas depois, o Git avisa que há conflito, e você o resolve como na página <a class="pr" href="#g23">37</a>.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref1">[1]</a></span><span class="pg" aria-hidden="true">28 / 84</span></footer></section><section class="page" id="g17"><header aria-hidden="true" class="rh"><span>Git</span><b>Desfazer</b></header><main><h1>Qual desfazer usar</h1>
 <p class="lead">A escolha depende de uma pergunta: até onde a mudança chegou? Quanto mais longe, mais cuidadoso o comando.</p>
-<table class="t"><colgroup><col style="width:34%"><col style="width:34%"><col style="width:32%"></colgroup><tr><th>A mudança está…</th><th>Use</th><th>Perde algo?</th></tr><tr><td>só na pasta</td><td>git restore arquivo</td><td>Sim: a alteração não gravada.</td></tr><tr><td>na staging area</td><td>git restore --staged arquivo</td><td>Não.</td></tr><tr><td>parte preparada, parte só na pasta</td><td>git restore --staged arquivo; a parte da pasta fica</td><td>Não.</td></tr><tr><td>no último commit, não enviado</td><td>git commit --amend</td><td>Não.</td></tr><tr><td>em um commit qualquer, enviado ou não</td><td>git revert</td><td>Não.</td></tr><tr><td>em um arquivo que você quer como era</td><td>git restore --source=HEAD~2 arquivo</td><td>A versão atual da pasta, se não estiver gravada.</td></tr></table>
+<table class="t"><colgroup><col style="width:34%"><col style="width:34%"><col style="width:32%"></colgroup><tr><th>A mudança está…</th><th>Use</th><th>Perde algo?</th></tr><tr><td>só na pasta</td><td>git restore arquivo</td><td>Sim: a alteração não gravada.</td></tr><tr><td>na staging area</td><td>git restore <span style="white-space:nowrap">--staged</span> arquivo</td><td>Não.</td></tr><tr><td>parte preparada, parte só na pasta</td><td>git restore <span style="white-space:nowrap">--staged</span> arquivo; a parte da pasta fica</td><td>Não.</td></tr><tr><td>no último commit, não enviado</td><td>git commit <span style="white-space:nowrap">--amend</span></td><td>Não.</td></tr><tr><td>em um commit qualquer, enviado ou não</td><td>git revert</td><td>Não.</td></tr><tr><td>em um arquivo que você quer como era</td><td>git restore <span style="white-space:nowrap">--source</span>=HEAD~2 arquivo</td><td>A versão atual da pasta, se não estiver gravada.</td></tr></table>
 <div class="term"><div class="lab">Terminal · traga para a pasta a agenda de quatro commits atrás, olhe e devolva</div><pre style="font-size:9.9pt">git restore --source=HEAD~4 agenda.txt
 wc -l &lt; agenda.txt
 git status -s
 git restore agenda.txt</pre></div>
-<div class="term"><div class="lab">Saída conferida · cinco linhas: a versão antiga chega à pasta como uma alteração comum</div><pre style="font-size:9.9pt">5
+<div class="term saida"><div class="lab">Saída conferida · cinco linhas: a versão antiga chega à pasta como uma alteração comum</div><pre style="font-size:9.9pt">5
  M agenda.txt</pre></div>
 <p>A versão antiga veio para a pasta e o Git a trata como qualquer modificação: você pode gravá-la, se era o que queria, ou descartá-la, como fez a última linha.</p>
 <h2>O comando que este guia evita</h2>
-<p>git reset --hard move o branch para um commit anterior e descarta tudo o que veio depois, na pasta e na staging area. É o comando mais citado em respostas de fóruns e o que mais causa perda de trabalho. Tudo o que ele faz de útil para quem está começando, os comandos da tabela fazem sem risco.</p>
+<p>git reset <span style="white-space:nowrap">--hard</span> move o branch para um commit anterior e descarta tudo o que veio depois, na pasta e na staging area. É o comando mais citado em respostas de fóruns e o que mais causa perda de trabalho. Tudo o que ele faz de útil para quem está começando, os comandos da tabela fazem sem risco.</p>
 <div class="box"><div class="bt"><span>A rede de segurança</span></div><p>Um commit gravado quase nunca se perde de verdade. O Git guarda por semanas um registro de onde HEAD esteve, acessível com git reflog. Alteração que nunca foi gravada não tem registro nenhum. Grave antes de experimentar.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref2">[2]</a></span><span class="pg" aria-hidden="true">29 / 84</span></footer></section><section class="page part" id="pD"><main><div class="pn">Parte IV</div>
 <h1>Branches</h1>
 <p class="lead">Um branch é uma linha de trabalho separada. Serve para fazer uma mudança sem mexer na versão que funciona, e para juntá-la quando estiver pronta.</p>
@@ -600,7 +605,7 @@ git restore agenda.txt</pre></div>
 <p class="lead">A organização quer um segundo programa, que conte as atividades por pavilhão. Enquanto ele não estiver pronto, main deve continuar como está.</p>
 <div class="term"><div class="lab">Terminal · crie o branch contagem e passe para ele</div><pre style="font-size:9.9pt">git switch -c contagem
 git branch</pre></div>
-<div class="term"><div class="lab">Saída conferida · o asterisco marca o branch em que você está</div><pre style="font-size:9.9pt">Switched to a new branch 'contagem'
+<div class="term saida"><div class="lab">Saída conferida · o asterisco marca o branch em que você está</div><pre style="font-size:9.9pt">Switched to a new branch 'contagem'
 * contagem
   main</pre></div>
 <p>git switch troca de branch. Com -c, cria o branch antes de trocar. git branch lista os branches.</p>
@@ -608,7 +613,7 @@ git branch</pre></div>
 python3 contagem.py
 git add contagem.py
 git commit -m "Acrescenta a contagem por pavilhão"</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Norte 3
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Norte 3
 Sul 3
 [contagem 14f9ec1] Acrescenta a contagem por pavilhão
  1 file changed, 12 insertions(+)
@@ -619,14 +624,14 @@ Sul 3
 <p class="lead">Trocar de branch troca a pasta: os arquivos acompanhados passam a ser os do commit do branch. Se uma alteração não gravada fosse perdida, o Git recusa.</p>
 <div class="term"><div class="lab">Terminal · volte para main e liste a pasta</div><pre style="font-size:9.9pt">git switch main
 ls</pre></div>
-<div class="term"><div class="lab">Saída conferida · contagem.py não está aqui</div><pre style="font-size:9.9pt">Switched to branch 'main'
+<div class="term saida"><div class="lab">Saída conferida · contagem.py não está aqui</div><pre style="font-size:9.9pt">Switched to branch 'main'
 agenda.txt
 boletim.py
 notas.txt
 relatorios</pre></div>
 <div class="term"><div class="lab">Terminal · vá para contagem e liste de novo</div><pre style="font-size:9.9pt">git switch contagem
 ls</pre></div>
-<div class="term"><div class="lab">Saída conferida · agora está</div><pre style="font-size:9.9pt">Switched to branch 'contagem'
+<div class="term saida"><div class="lab">Saída conferida · agora está</div><pre style="font-size:9.9pt">Switched to branch 'contagem'
 agenda.txt
 boletim.py
 contagem.py
@@ -634,14 +639,14 @@ notas.txt
 relatorios</pre></div>
 <p>O arquivo não foi apagado nem recriado por você. O Git reescreve a pasta para que ela corresponda ao commit do branch. notas.txt e relatorios aparecem nos dois casos porque estão ignorados: o Git não mexe no que não acompanha.</p>
 <div class="term"><div class="lab">Terminal · a história dos dois branches, em um desenho</div><pre style="font-size:9.9pt">git log --oneline --graph --all --decorate -3</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">* 14f9ec1 (HEAD -&gt; contagem) Acrescenta a contagem por pavilhão
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">* 14f9ec1 (HEAD -&gt; contagem) Acrescenta a contagem por pavilhão
 * 45bbaaf (main) Revert "Acrescenta o sarau das 18h"
 * 9595ea2 Acrescenta o sarau das 18h</pre></div>
-<p>Entre parênteses, depois do identificador, estão os nomes que apontam para cada commit. HEAD -&gt; contagem diz que você está em contagem. main ficou um commit atrás. A opção --decorate pede esses nomes. No seu Terminal, git log já os mostra sem ela.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref1">[1]</a></span><span class="pg" aria-hidden="true">32 / 84</span></footer></section><section class="page" id="g20"><header aria-hidden="true" class="rh"><span>Git</span><b>Branches</b></header><main><h1>Junte o branch: o caso simples</h1>
+<p>Entre parênteses, depois do identificador, estão os nomes que apontam para cada commit. HEAD -&gt; contagem diz que você está em contagem. main ficou um commit atrás. A opção <span style="white-space:nowrap">--decorate</span> pede esses nomes. No seu Terminal, git log já os mostra sem ela.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref1">[1]</a></span><span class="pg" aria-hidden="true">32 / 84</span></footer></section><section class="page" id="g20"><header aria-hidden="true" class="rh"><span>Git</span><b>Branches</b></header><main><h1>Junte o branch: o caso simples</h1>
 <p class="lead">A contagem está pronta. Juntar um branch a outro chama-se merge (junção). Vá para o branch que vai receber e peça o merge.</p>
 <div class="term"><div class="lab">Terminal · volte para main e junte contagem</div><pre style="font-size:9.9pt">git switch main
 git merge contagem</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Switched to branch 'main'
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Switched to branch 'main'
 Updating 45bbaaf..14f9ec1
 Fast-forward
  contagem.py | 12 ++++++++++++
@@ -652,7 +657,7 @@ Fast-forward
 <div class="term"><div class="lab">Terminal · os dois nomes apontam para o mesmo commit; apague o que não serve mais</div><pre style="font-size:9.9pt">git log --oneline -1
 git branch -d contagem
 git branch</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">14f9ec1 Acrescenta a contagem por pavilhão
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">14f9ec1 Acrescenta a contagem por pavilhão
 Deleted branch contagem (was 14f9ec1).
 * main</pre></div>
 <p>git branch -d apaga o nome. Os commits continuam na história, alcançados por main. O Git se recusa a apagar com -d um branch que ainda não foi juntado, justamente para que nenhum commit fique sem nome.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref1">[1]</a></span><span class="pg" aria-hidden="true">33 / 84</span></footer></section><section class="page" id="g21"><header aria-hidden="true" class="rh"><span>Git</span><b>Branches</b></header><main><h1 class=long>Junte o branch: os dois lados avançaram</h1>
@@ -661,27 +666,27 @@ Deleted branch contagem (was 14f9ec1).
 sed 's/14h Sul Capas/15h Sul Capas/' agenda.txt &gt; nova.txt
 mv nova.txt agenda.txt
 git commit -am "Passa Capas das 14h para as 15h"</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Switched to a new branch 'horarios'
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Switched to a new branch 'horarios'
 [horarios 2313876] Passa Capas das 14h para as 15h
  1 file changed, 1 insertion(+), 1 deletion(-)</pre></div>
 <p>É o sed do volume 1, com a mesma troca de horário. Você pode fazer a alteração abrindo agenda.txt no nano. A opção -a de git commit prepara, antes de gravar, todos os arquivos já acompanhados que foram modificados. Ela dispensa o git add quando não há nada a escolher.</p>
 <div class="term"><div class="lab">Terminal · em main, acrescente o debate</div><pre style="font-size:9.9pt">git switch main
 printf '%s\n' '17h Norte Debate' &gt;&gt; agenda.txt
 git commit -am "Acrescenta o debate das 17h"</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Switched to branch 'main'
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Switched to branch 'main'
 [main 9451bba] Acrescenta o debate das 17h
  1 file changed, 1 insertion(+)</pre></div>
 <div class="box"><div class="bt"><span>Dois branches, dois commits</span></div><p>Cada branch tem agora um commit que o outro não tem. Nenhum dos dois nomes pode simplesmente andar para a frente, como na página <a class="pr" href="#g20">33</a>.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref1">[1]</a></span><span class="pg" aria-hidden="true">34 / 84</span></footer></section><section class="page" id="g21b"><header aria-hidden="true" class="rh"><span>Git</span><b>Branches</b></header><main><h1>O commit de merge</h1>
 <p class="lead">main tem o debate e não tem o horário novo. horarios tem o horário novo e não tem o debate. O merge precisa de um commit que reúna os dois.</p>
 <div class="term"><div class="lab">Terminal · junte horarios</div><pre style="font-size:9.9pt">git merge --no-edit horarios</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Auto-merging agenda.txt
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Auto-merging agenda.txt
 Merge made by the 'ort' strategy.
  agenda.txt | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)</pre></div>
 <div class="fig"><div class="lab">Quando os dois lados avançaram</div><svg viewBox="0 0 508 106" style="width:100%;max-width:508pt;height:auto;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Figura: Quando os dois lados avançaram. Rótulos: c5; c6; c7; c8; horarios; main, antes; commit de merge; dois pais; Branches mudaram linhas diferentes.; O Git junta e grava um commit; que tem os dois como pais.."><circle cx="40" cy="52" r="11" fill="#1f5644"/><text x="40.0" y="55.0" class="w" text-anchor="middle" style="font-size:7pt">c5</text><circle cx="150" cy="28" r="11" fill="#d99a4e"/><text x="150.0" y="31.0" class="w" text-anchor="middle" style="font-size:7pt">c6</text><circle cx="150" cy="76" r="11" fill="#1f5644"/><text x="150.0" y="79.0" class="w" text-anchor="middle" style="font-size:7pt">c7</text><circle cx="270" cy="52" r="11" fill="#18382e"/><text x="270.0" y="55.0" class="w" text-anchor="middle" style="font-size:7pt">c8</text><line x1="138.0" y1="32.0" x2="56.9" y2="47.1" stroke="#6d7a73" stroke-width="1.2" /><polygon points="52.0,48.0 56.5,44.6 57.4,49.5" fill="#6d7a73"/><line x1="138.0" y1="72.0" x2="56.9" y2="56.9" stroke="#6d7a73" stroke-width="1.2" /><polygon points="52.0,56.0 57.4,54.5 56.5,59.4" fill="#6d7a73"/><line x1="258.0" y1="48.0" x2="166.9" y2="32.8" stroke="#6d7a73" stroke-width="1.2" /><polygon points="162.0,32.0 167.3,30.4 166.5,35.3" fill="#6d7a73"/><line x1="258.0" y1="56.0" x2="166.9" y2="71.2" stroke="#6d7a73" stroke-width="1.2" /><polygon points="162.0,72.0 166.5,68.7 167.3,73.6" fill="#6d7a73"/><text x="150.0" y="11.0" class="" text-anchor="middle" style="font-family:Mono;font-size:8pt;fill:#18382e;font-weight:700">horarios</text><text x="150.0" y="100.0" class="s" text-anchor="middle" >main, antes</text><text x="270.0" y="78.0" class="s" text-anchor="middle" >commit de merge</text><text x="270.0" y="88.0" class="s" text-anchor="middle" >dois pais</text><text x="306.0" y="38.0" class="" text-anchor="start" >Branches mudaram linhas diferentes.</text><text x="306.0" y="51.0" class="" text-anchor="start" >O Git junta e grava um commit</text><text x="306.0" y="64.0" class="" text-anchor="start" >que tem os dois como pais.</text></svg></div>
-<p>As duas mudanças estão no mesmo arquivo, em linhas diferentes. O Git combinou as duas e gravou um commit de merge. A opção --no-edit aceita a mensagem proposta. A palavra entre aspas na resposta é o nome do método de merge e varia com a versão do Git.</p>
+<p>As duas mudanças estão no mesmo arquivo, em linhas diferentes. O Git combinou as duas e gravou um commit de merge. A opção <span style="white-space:nowrap">--no-edit</span> aceita a mensagem proposta. A palavra entre aspas na resposta é o nome do método de merge e varia com a versão do Git.</p>
 <div class="term"><div class="lab">Terminal · o desenho da história</div><pre style="font-size:9.9pt">git log --oneline --graph -4</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">*   7b380e8 Merge branch 'horarios'
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">*   7b380e8 Merge branch 'horarios'
 |\
 | * 2313876 Passa Capas das 14h para as 15h
 * | 9451bba Acrescenta o debate das 17h
@@ -697,16 +702,16 @@ sed 's/10h Sul Troca/11h Sul Troca/' agenda.txt &gt; nova.txt
 mv nova.txt agenda.txt
 git commit -am "Passa a Troca para as 11h"</pre></div>
 <div class="term"><div class="lab">Terminal · tente juntar</div><pre style="font-size:9.9pt">git merge sala</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Auto-merging agenda.txt
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Auto-merging agenda.txt
 CONFLICT (content): Merge conflict in agenda.txt
 Automatic merge failed; fix conflicts and then commit the result.</pre></div>
 <div class="term"><div class="lab">Terminal · o que o Git diz da situação</div><pre style="font-size:9.9pt">git status -s</pre></div>
-<div class="term"><div class="lab">Saída conferida · UU: os dois lados modificaram</div><pre style="font-size:9.9pt">UU agenda.txt</pre></div>
+<div class="term saida"><div class="lab">Saída conferida · UU: os dois lados modificaram</div><pre style="font-size:9.9pt">UU agenda.txt</pre></div>
 <div class="fig"><div class="lab">Por que há conflito</div><svg viewBox="0 0 508 82" style="width:100%;max-width:508pt;height:auto;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Figura: Por que há conflito. Rótulos: linha gravada em comum; 10h Sul Troca; branch sala; 10h Norte Troca; branch main; 11h Sul Troca; qual vale?; o Git não escolhe."><text x="254.0" y="10.0" class="s" text-anchor="middle" >linha gravada em comum</text><rect x="179.0" y="14.0" width="150.0" height="18.0" rx="3" fill="#ebefe4" stroke="none" stroke-width="0.8" /><text x="254.0" y="26.0" class="" text-anchor="middle" style="font-family:Mono;font-size:8pt;fill:#18382e;font-weight:700">10h Sul Troca</text><line x1="210.0" y1="34.0" x2="114.9" y2="51.1" stroke="#6d7a73" stroke-width="1.2" /><polygon points="110.0,52.0 114.5,48.7 115.4,53.6" fill="#6d7a73"/><line x1="298.0" y1="34.0" x2="393.1" y2="51.1" stroke="#6d7a73" stroke-width="1.2" /><polygon points="398.0,52.0 392.6,53.6 393.5,48.7" fill="#6d7a73"/><text x="85.0" y="50.0" class="s" text-anchor="middle" >branch sala</text><rect x="10.0" y="54.0" width="150.0" height="18.0" rx="3" fill="#f3dfb9" stroke="none" stroke-width="0.8" /><text x="85.0" y="66.0" class="" text-anchor="middle" style="font-family:Mono;font-size:8pt;fill:#18382e;font-weight:700">10h Norte Troca</text><text x="423.0" y="50.0" class="s" text-anchor="middle" >branch main</text><rect x="348.0" y="54.0" width="150.0" height="18.0" rx="3" fill="#f8e6d8" stroke="none" stroke-width="0.8" /><text x="423.0" y="66.0" class="" text-anchor="middle" style="font-family:Mono;font-size:8pt;fill:#18382e;font-weight:700">11h Sul Troca</text><line x1="162.0" y1="63.0" x2="217.0" y2="63.0" stroke="#a9432a" stroke-width="1.2" /><polygon points="222.0,63.0 217.0,65.5 217.0,60.5" fill="#a9432a"/><line x1="346.0" y1="63.0" x2="291.0" y2="63.0" stroke="#a9432a" stroke-width="1.2" /><polygon points="286.0,63.0 291.0,60.5 291.0,65.5" fill="#a9432a"/><text x="254.0" y="60.0" class="b" text-anchor="middle" >qual vale?</text><text x="254.0" y="74.0" class="s" text-anchor="middle" >o Git não escolhe</text></svg></div>
-<p>O merge ficou pela metade, e nada foi perdido: os dois commits existem. O Git espera que você edite o arquivo e conclua. Para desistir, git merge --abort devolve a pasta ao estado anterior.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref1">[1]</a></span><span class="pg" aria-hidden="true">36 / 84</span></footer></section><section class="page" id="g23"><header aria-hidden="true" class="rh"><span>Git</span><b>Branches</b></header><main><h1>Resolva o conflito</h1>
+<p>O merge ficou pela metade, e nada foi perdido: os dois commits existem. O Git espera que você edite o arquivo e conclua. Para desistir, git merge <span style="white-space:nowrap">--abort</span> devolve a pasta ao estado anterior.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref1">[1]</a></span><span class="pg" aria-hidden="true">36 / 84</span></footer></section><section class="page" id="g23"><header aria-hidden="true" class="rh"><span>Git</span><b>Branches</b></header><main><h1>Resolva o conflito</h1>
 <p class="lead">O Git marcou no arquivo o trecho em disputa, com as duas versões. Resolver é deixar o trecho como deve ficar e apagar as marcas.</p>
 <div class="term"><div class="lab">Terminal · veja o começo do arquivo</div><pre style="font-size:9.9pt">head -n 6 agenda.txt</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">10h Norte Poesia
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">10h Norte Poesia
 &lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
 11h Sul Troca
 =======
@@ -720,14 +725,14 @@ Automatic merge failed; fix conflicts and then commit the result.</pre></div>
     -e 's/^11h Sul Troca$/11h Norte Troca/' agenda.txt &gt; nova.txt
 mv nova.txt agenda.txt
 head -n 3 agenda.txt</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">10h Norte Poesia
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">10h Norte Poesia
 11h Norte Troca
 14h Norte Autores</pre></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref1">[1]</a></span><span class="pg" aria-hidden="true">37 / 84</span></footer></section><section class="page" id="g23b"><header aria-hidden="true" class="rh"><span>Git</span><b>Branches</b></header><main><h1>Conclua o merge</h1>
 <p class="lead">O arquivo está como deve ficar. Falta dizer isso ao Git.</p>
 <div class="term"><div class="lab">Terminal · diga ao Git que está resolvido e conclua o merge</div><pre style="font-size:9.9pt">git add agenda.txt
 git commit --no-edit
 git log --oneline --graph -3</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">[main 8541f39] Merge branch 'sala'
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">[main 8541f39] Merge branch 'sala'
 *   8541f39 Merge branch 'sala'
 |\
 | * 0adea78 Leva a Troca para o pavilhão Norte
@@ -739,16 +744,16 @@ git log --oneline --graph -3</pre></div>
 <div class="box"><div class="bt"><span>Conflito não é erro</span></div><p>Ele aparece quando duas pessoas mexem no mesmo trecho, e quer dizer que o Git se recusou a escolher por você. Commits pequenos e merges frequentes mantêm os conflitos curtos.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref1">[1]</a></span><span class="pg" aria-hidden="true">38 / 84</span></footer></section><section class="page" id="g24"><header aria-hidden="true" class="rh"><span>Git</span><b>Branches</b></header><main><h1 class=long>Marque uma versão e limpe os branches</h1>
 <p class="lead">A agenda está fechada para a gráfica. Uma tag dá um nome fixo a um commit. Um branch anda a cada commit. Uma tag fica onde foi posta.</p>
 <div class="term"><div class="lab">Terminal · apague os branches já juntados</div><pre style="font-size:9.9pt">git branch -d horarios sala</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Deleted branch horarios (was 2313876).
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Deleted branch horarios (was 2313876).
 Deleted branch sala (was 0adea78).</pre></div>
 <div class="term"><div class="lab">Terminal · marque a versão 1.0</div><pre style="font-size:9.9pt">git tag -a v1.0 -m "Agenda enviada à gráfica"
 git tag
 git log --oneline -1</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">v1.0
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">v1.0
 8541f39 Merge branch 'sala'</pre></div>
 <p>Apagar um branch juntado não apaga os commits, que seguem em main. A opção -a cria uma tag anotada, com autor, data e mensagem. v1.0 passa a apontar para o commit como qualquer nome.</p>
 <div class="term"><div class="lab">Terminal · o registro da tag e o commit marcado</div><pre style="font-size:9.9pt">git show -s v1.0</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">tag v1.0
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">tag v1.0
 Tagger: Ana Souza &lt;ana@feira.example&gt;
 Date:   Mon Jun 1 09:54:00 2026 -0300
 
@@ -765,38 +770,38 @@ Date:   Mon Jun 1 09:52:00 2026 -0300
     #       agenda.txt</pre></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref1">[1]</a></span><span class="pg" aria-hidden="true">39 / 84</span></footer></section><section class="page" id="g24b"><header aria-hidden="true" class="rh"><span>Git</span><b>Branches</b></header><main><h1>Branch e tag</h1>
 <p class="lead">Os dois são nomes para commits. A diferença está em andar ou ficar parado.</p>
 <div class="term"><div class="lab">Terminal · a agenda como foi para a gráfica, a qualquer momento</div><pre style="font-size:9.9pt">git show v1.0:agenda.txt</pre></div>
-<div class="term"><div class="lab">Saída conferida · sete atividades</div><pre style="font-size:9.9pt">10h Norte Poesia
+<div class="term saida"><div class="lab">Saída conferida · sete atividades</div><pre style="font-size:9.9pt">10h Norte Poesia
 11h Norte Troca
 14h Norte Autores
 15h Sul Capas
 16h Sul Cordel
 16h Norte Contos
 17h Norte Debate</pre></div>
-<p>No registro da tag, na página anterior, as linhas iniciadas por # vieram da mensagem que o Git propôs para o merge com conflito. Com --no-edit elas foram gravadas como estavam. Sem --no-edit, o editor abre e o Git as descarta ao gravar.</p>
+<p>No registro da tag, na página anterior, as linhas iniciadas por # vieram da mensagem que o Git propôs para o merge com conflito. Com <span style="white-space:nowrap">--no-edit</span> elas foram gravadas como estavam. Sem <span style="white-space:nowrap">--no-edit</span>, o editor abre e o Git as descarta ao gravar.</p>
 <h2>Branch e tag</h2>
 <table class="t"><colgroup><col style="width:22%"><col style="width:39%"><col style="width:39%"></colgroup><tr><th></th><th>Branch</th><th>Tag</th></tr><tr><td>Aponta para</td><td>Um commit</td><td>Um commit</td></tr><tr><td>Anda quando você grava</td><td>Sim</td><td>Não</td></tr><tr><td>Serve para</td><td>Trabalho em andamento</td><td>Versões entregues</td></tr><tr><td>Costuma ser apagado</td><td>Sim, depois do merge</td><td>Não</td></tr></table>
-<div class="box"><div class="bt"><span>A história até aqui</span></div><p>Rode git log --oneline --graph e leia de baixo para cima. Estão ali a agenda inicial, três atividades acrescentadas, um sarau que entrou e saiu, um programa novo, dois merges e um conflito resolvido.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref1">[1]</a></span><span class="pg" aria-hidden="true">40 / 84</span></footer></section><section class="page" id="g24c"><header aria-hidden="true" class="rh"><span>Git</span><b>Branches</b></header><main><h1>Guarde o trabalho pela metade</h1>
+<div class="box"><div class="bt"><span>A história até aqui</span></div><p>Rode git log <span style="white-space:nowrap">--oneline</span> <span style="white-space:nowrap">--graph</span> e leia de baixo para cima. Estão ali a agenda inicial, três atividades acrescentadas, um sarau que entrou e saiu, um programa novo, dois merges e um conflito resolvido.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref1">[1]</a></span><span class="pg" aria-hidden="true">40 / 84</span></footer></section><section class="page" id="g24c"><header aria-hidden="true" class="rh"><span>Git</span><b>Branches</b></header><main><h1>Guarde o trabalho pela metade</h1>
 <p class="lead">Você começou a mexer na agenda e precisa parar no meio: olhar outro branch, puxar uma correção, atender um pedido urgente. O trabalho ainda não merece um commit. git stash guarda as mudanças numa pilha e deixa a pasta como no último commit.</p>
 <div class="term"><div class="lab">Terminal · uma mudança pela metade, guardada</div><pre style="font-size:9.9pt">echo "18h Sul Encerramento" &gt;&gt; agenda.txt
 git status -s
 git stash
 git status -s
 git stash list</pre></div>
-<div class="term"><div class="lab">Saída conferida · depois do stash, git status não mostra nada</div><pre style="font-size:9.3pt"> M agenda.txt
+<div class="term saida"><div class="lab">Saída conferida · depois do stash, git status não mostra nada</div><pre style="font-size:9.3pt"> M agenda.txt
 Saved working directory and index state WIP on main: 8541f39 Merge branch 'sala'
 stash@{0}: WIP on main: 8541f39 Merge branch 'sala'</pre></div>
 <p>Com a pasta limpa, git switch, git pull e um commit de correção funcionam como em qualquer outro momento. A mudança fica guardada no repositório, fora de qualquer branch.</p>
 <div class="term"><div class="lab">Terminal · de volta ao trabalho</div><pre style="font-size:9.9pt">git stash pop -q
 git status -s
 tail -n 1 agenda.txt</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt"> M agenda.txt
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt"> M agenda.txt
 18h Sul Encerramento</pre></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref1">[1]</a></span><span class="pg" aria-hidden="true">41 / 84</span></footer></section><section class="page" id="g24d"><header aria-hidden="true" class="rh"><span>Git</span><b>Branches</b></header><main><h1>Stash ou commit</h1>
 <p class="lead">O stash é uma pilha de mudanças guardadas, fora dos branches. Quatro comandos cobrem o uso do dia a dia.</p>
 <table class="t"><colgroup><col style="width:30%"><col style="width:70%"></colgroup><tr><th>Comando</th><th>O que faz</th></tr><tr><td>git stash</td><td>Guarda as mudanças dos arquivos que o Git acompanha e limpa a pasta.</td></tr><tr><td>git stash list</td><td>Mostra a pilha; stash@{0} é a mais recente.</td></tr><tr><td>git stash pop</td><td>Devolve a mais recente e a tira da pilha. Se ela entrar em conflito com o que mudou, o Git marca o arquivo como na página <a class="pr" href="#g22">36</a>.</td></tr><tr><td>git stash -u</td><td>Guarda também os arquivos novos, que o Git ainda não acompanha.</td></tr></table>
 <p>Um commit num branch provisório também guarda o trabalho, e é o melhor caminho quando a pausa for longa ou o trabalho precisar ir para outro computador. O stash é para pausas curtas: não tem mensagem clara e fica só nesta máquina.</p>
 <div class="term"><div class="lab">Terminal · o encerramento era só um teste</div><pre style="font-size:9.9pt">git restore agenda.txt
 git status -s</pre></div>
-<div class="term"><div class="lab">Saída conferida · nada: a pasta voltou ao commit</div><pre style="font-size:9.9pt"></pre></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref1">[1]</a></span><span class="pg" aria-hidden="true">42 / 84</span></footer></section><section class="page part" id="pE"><main><div class="pn">Parte V</div>
+<div class="term saida"><div class="lab">Saída conferida · nada: a pasta voltou ao commit</div><pre style="font-size:9.9pt"></pre></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref1">[1]</a></span><span class="pg" aria-hidden="true">42 / 84</span></footer></section><section class="page part" id="pE"><main><div class="pn">Parte V</div>
 <h1>Remotos</h1>
 <p class="lead">Até aqui tudo aconteceu em uma pasta. Um remoto é outro repositório do mesmo projeto, em outro lugar. É por ele que o trabalho chega a outras pessoas e sobrevive ao seu computador.</p>
 <div class="lst dense"><a href="#g25"><div>Crie o repositório compartilhado<small></small></div><span>44</span></a><a href="#g25b"><div>Registre o remoto<small></small></div><span>45</span></a><a href="#g26"><div>Envie a história<small></small></div><span>46</span></a><a href="#g27"><div>Clone: a chegada de uma colega<small></small></div><span>47</span></a><a href="#g28"><div>Receba o trabalho de outra pessoa<small></small></div><span>48</span></a><a href="#g28b"><div>Busque, leia e junte<small></small></div><span>49</span></a><a href="#g29"><div>Quando o push é recusado<small></small></div><span>50</span></a><a href="#g29b"><div>Busque, junte e envie de novo<small></small></div><span>51</span></a><a href="#g30"><div>Do servidor de pasta ao GitHub<small></small></div><span>52</span></a><a href="#g30b"><div>Clone um repositório público<small></small></div><span>53</span></a><a href="#g31"><div>A rotina de quem trabalha em equipe<small></small></div><span>54</span></a></div>
@@ -805,17 +810,17 @@ git status -s</pre></div>
 <p class="lead">Em um projeto real, o repositório compartilhado fica em um servidor, como o GitHub. Os comandos são os mesmos quando ele fica em uma pasta. Use uma pasta para aprender sem depender de conta nem de rede.</p>
 <div class="fig"><div class="lab">Três repositórios completos</div><svg viewBox="0 0 508 84" style="width:100%;max-width:508pt;height:auto;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Figura: Três repositórios completos. Rótulos: ~/feira; o repositório de Ana; servidor/feira.git; o remoto: origin; ~/feira-bia; o repositório de Bia; push; fetch, pull; clone, pull."><rect x="8.0" y="34.0" width="130.0" height="44.0" rx="3" fill="#ebefe4" stroke="none" stroke-width="0.8" /><text x="73.0" y="54.5" class="b" text-anchor="middle" >~/feira</text><text x="73.0" y="65.0" class="s" text-anchor="middle" style="font-size:7pt;font-weight:400">o repositório de Ana</text><rect x="189.0" y="6.0" width="130.0" height="44.0" rx="3" fill="#d6e5d3" stroke="none" stroke-width="0.8" /><text x="254.0" y="26.5" class="b" text-anchor="middle" >servidor/feira.git</text><text x="254.0" y="37.0" class="s" text-anchor="middle" style="font-size:7pt;font-weight:400">o remoto: origin</text><rect x="370.0" y="34.0" width="130.0" height="44.0" rx="3" fill="#ebefe4" stroke="none" stroke-width="0.8" /><text x="435.0" y="54.5" class="b" text-anchor="middle" >~/feira-bia</text><text x="435.0" y="65.0" class="s" text-anchor="middle" style="font-size:7pt;font-weight:400">o repositório de Bia</text><line x1="140.0" y1="46.0" x2="181.2" y2="35.3" stroke="#1f5644" stroke-width="1.2" /><polygon points="186.0,34.0 181.8,37.7 180.5,32.8" fill="#1f5644"/><text x="150.0" y="32.0" class="g" text-anchor="middle" >push</text><line x1="186.0" y1="44.0" x2="144.7" y2="58.4" stroke="#a9432a" stroke-width="1.2" /><polygon points="140.0,60.0 143.9,56.0 145.5,60.7" fill="#a9432a"/><text x="176.0" y="66.0" class="s" text-anchor="middle" >fetch, pull</text><line x1="321.0" y1="34.0" x2="363.2" y2="44.8" stroke="#a9432a" stroke-width="1.2" /><polygon points="368.0,46.0 362.5,47.2 363.8,42.3" fill="#a9432a"/><text x="356.0" y="32.0" class="s" text-anchor="middle" >clone, pull</text><line x1="368.0" y1="60.0" x2="325.7" y2="45.6" stroke="#1f5644" stroke-width="1.2" /><polygon points="321.0,44.0 326.5,43.2 324.9,48.0" fill="#1f5644"/><text x="336.0" y="66.0" class="g" text-anchor="middle" >push</text></svg><div class="cap">Cada um dos três guarda a história inteira. Nenhum comando altera dois repositórios ao mesmo tempo: push envia, fetch recebe.</div></div>
 <div class="term"><div class="lab">Terminal · crie o repositório do servidor</div><pre style="font-size:9.9pt">git init --bare ~/servidor/feira.git</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Initialized empty Git repository in /Users/ana/servidor/feira.git/</pre></div>
-<p>A opção --bare cria um repositório sem working tree: só a história. Ninguém edita arquivos nele. Ele existe para receber e entregar commits. Por convenção, o nome termina em .git.</p>
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Initialized empty Git repository in /Users/ana/servidor/feira.git/</pre></div>
+<p>A opção <span style="white-space:nowrap">--bare</span> cria um repositório sem working tree: só a história. Ninguém edita arquivos nele. Ele existe para receber e entregar commits. Por convenção, o nome termina em .git.</p>
 <div class="term"><div class="lab">Terminal · onde ficam os nomes de branches e tags</div><pre style="font-size:9.9pt">ls ~/servidor/feira.git/refs</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">heads
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">heads
 tags</pre></div>
 <p>O repositório do servidor tem a mesma estrutura da pasta .git do repositório de Ana, mas ainda está vazio: a história chega com o primeiro envio, na página <a class="pr" href="#g26">46</a>. A pasta objects guarda os commits e os arquivos. A pasta refs guarda os nomes: heads para os branches, tags para as tags. O arquivo HEAD diz qual é o branch principal. Os demais itens variam com a versão do Git.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref1">[1]</a></span><span class="pg" aria-hidden="true">44 / 84</span></footer></section><section class="page" id="g25b"><header aria-hidden="true" class="rh"><span>Git</span><b>Remotos</b></header><main><h1>Registre o remoto</h1>
 <p class="lead">O repositório de Ana ainda não sabe que o do servidor existe. Registrar um remoto é dar um alias (apelido) a um endereço.</p>
 <div class="term"><div class="lab">Terminal · no repositório de Ana, registre o remoto</div><pre style="font-size:9.9pt">cd ~/feira
 git remote add origin ~/servidor/feira.git
 git remote -v</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">origin	/Users/ana/servidor/feira.git (fetch)
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">origin	/Users/ana/servidor/feira.git (fetch)
 origin	/Users/ana/servidor/feira.git (push)</pre></div>
 <p>origin é um alias para o endereço. É o nome que o Git dá ao remoto por convenção. As duas linhas dizem que o mesmo endereço serve para receber (fetch) e para enviar (push).</p>
 <h2>Endereços de remoto</h2>
@@ -824,7 +829,7 @@ origin	/Users/ana/servidor/feira.git (push)</pre></div>
 <p class="lead">O remoto está vazio. git push envia os commits de um branch seu para o remoto.</p>
 <div class="term"><div class="lab">Terminal · envie main e a tag</div><pre style="font-size:9.9pt">git push -u origin main
 git push origin v1.0</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">To /Users/ana/servidor/feira.git
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">To /Users/ana/servidor/feira.git
  * [new branch]      main -&gt; main
 branch 'main' set up to track 'origin/main'.
 To /Users/ana/servidor/feira.git
@@ -832,7 +837,7 @@ To /Users/ana/servidor/feira.git
 <p>No seu Terminal, antes dessas linhas aparece o progresso do envio: contagem e compressão de objetos. A opção -u, usada uma vez, liga o seu branch main ao main do remoto. Daí em diante, git push e git pull sem argumentos sabem para onde ir. Tags não seguem com o branch: são enviadas pelo nome.</p>
 <div class="term"><div class="lab">Terminal · a situação, com a ligação</div><pre style="font-size:9.9pt">git status -sb
 git branch -vv</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">## main...origin/main
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">## main...origin/main
 * main 8541f39 [origin/main] Merge branch 'sala'</pre></div>
 <p>origin/main é a lembrança que o seu repositório guarda de onde main estava no remoto, na última vez em que os dois conversaram. Ela só é atualizada por push, fetch e pull.</p>
 <div class="box"><div class="bt"><span>O que foi enviado</span></div><p>Todos os commits alcançados por main, com os arquivos de cada um. notas.txt e a pasta relatorios não foram: nunca fizeram parte de nenhum commit.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref1">[1]</a></span><span class="pg" aria-hidden="true">46 / 84</span></footer></section><section class="page" id="g27"><header aria-hidden="true" class="rh"><span>Git</span><b>Remotos</b></header><main><h1>Clone: a chegada de uma colega</h1>
@@ -841,7 +846,7 @@ git branch -vv</pre></div>
 git clone ~/servidor/feira.git feira-bia
 cd feira-bia
 git log --oneline -3</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Cloning into 'feira-bia'...
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Cloning into 'feira-bia'...
 done.
 8541f39 Merge branch 'sala'
 ad6eeab Passa a Troca para as 11h
@@ -850,21 +855,21 @@ ad6eeab Passa a Troca para as 11h
 <div class="term"><div class="lab">Terminal · neste repositório, os commits serão assinados por Bia</div><pre style="font-size:9.9pt">git config user.name "Bia Lima"
 git config user.email "bia@feira.example"
 ls</pre></div>
-<div class="term"><div class="lab">Saída conferida · sem notas.txt e sem relatorios</div><pre style="font-size:9.9pt">agenda.txt
+<div class="term saida"><div class="lab">Saída conferida · sem notas.txt e sem relatorios</div><pre style="font-size:9.9pt">agenda.txt
 boletim.py
 contagem.py</pre></div>
-<p>git config sem --global grava só neste repositório. Na vida real Bia estaria em outro computador, com a configuração global dela. Aqui as duas pastas estão na mesma máquina, e esta configuração local é o que separa as duas pessoas.</p>
+<p>git config sem <span style="white-space:nowrap">--global</span> grava só neste repositório. Na vida real Bia estaria em outro computador, com a configuração global dela. Aqui as duas pastas estão na mesma máquina, e esta configuração local é o que separa as duas pessoas.</p>
 <div class="box"><div class="bt"><span>O que não veio</span></div><p>Os arquivos ignorados de Ana ficaram com Ana. O clone traz o que está na história. É mais um motivo para manter fora dela o que é só seu.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref1">[1]</a></span><span class="pg" aria-hidden="true">47 / 84</span></footer></section><section class="page" id="g28"><header aria-hidden="true" class="rh"><span>Git</span><b>Remotos</b></header><main><h1 class=long>Receba o trabalho de outra pessoa</h1>
 <p class="lead">Bia acrescenta uma atividade e envia. Ana, do outro lado, busca e junta.</p>
 <div class="term"><div class="lab">Terminal · como Bia: grave e envie</div><pre style="font-size:9.9pt">printf '%s\n' '18h Norte Oficina' &gt;&gt; agenda.txt
 git commit -am "Acrescenta a oficina das 18h"
 git status -sb</pre></div>
-<div class="term"><div class="lab">Saída conferida · ahead 1: um commit que o remoto não tem</div><pre style="font-size:9.9pt">[main 8edea04] Acrescenta a oficina das 18h
+<div class="term saida"><div class="lab">Saída conferida · ahead 1: um commit que o remoto não tem</div><pre style="font-size:9.9pt">[main 8edea04] Acrescenta a oficina das 18h
  1 file changed, 1 insertion(+)
 ## main...origin/main [ahead 1]</pre></div>
 <div class="term"><div class="lab">Terminal · envie e pergunte de novo</div><pre style="font-size:9.9pt">git push
 git status -sb</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">To /Users/ana/servidor/feira.git
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">To /Users/ana/servidor/feira.git
    8541f39..8edea04  main -&gt; main
 ## main...origin/main</pre></div>
 <p>A linha do push mostra dois identificadores: o commit em que main estava no remoto e o commit em que passou a estar.</p>
@@ -876,7 +881,7 @@ git status -sb</pre></div>
 git fetch
 git status -sb
 git log --oneline main..origin/main</pre></div>
-<div class="term"><div class="lab">Saída conferida · main está um commit atrás de origin/main</div><pre style="font-size:9.9pt">From /Users/ana/servidor/feira
+<div class="term saida"><div class="lab">Saída conferida · main está um commit atrás de origin/main</div><pre style="font-size:9.9pt">From /Users/ana/servidor/feira
    8541f39..8edea04  main       -&gt; origin/main
 ## main...origin/main [behind 1]
 8edea04 Acrescenta a oficina das 18h</pre></div>
@@ -884,7 +889,7 @@ git log --oneline main..origin/main</pre></div>
 <p>git fetch traz os commits novos e atualiza origin/main. Não toca em main nem na pasta. A escrita main..origin/main lista o que origin/main tem e main não tem. É o momento de ler o que chegou antes de juntar.</p>
 <div class="term"><div class="lab">Terminal · junte o que chegou</div><pre style="font-size:9.9pt">git merge origin/main
 tail -n 1 agenda.txt</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Updating 8541f39..8edea04
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Updating 8541f39..8edea04
 Fast-forward
  agenda.txt | 1 +
  1 file changed, 1 insertion(+)
@@ -898,7 +903,7 @@ git push</pre></div>
 printf '%s\n' '19h Sul Encerramento' &gt;&gt; agenda.txt
 git commit -am "Acrescenta o encerramento das 19h"
 git push</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">[main 9e677f1] Acrescenta o encerramento das 19h
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">[main 9e677f1] Acrescenta o encerramento das 19h
  1 file changed, 1 insertion(+)
 To /Users/ana/servidor/feira.git
  ! [rejected]        main -&gt; main (fetch first)
@@ -916,7 +921,7 @@ hint: See the 'Note about fast-forwards' in 'git push --help' for details.</pre>
 git merge --no-edit origin/main
 git push
 git log --oneline --graph -4</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">From /Users/ana/servidor/feira
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">From /Users/ana/servidor/feira
    8edea04..e8cbc81  main       -&gt; origin/main
 Merge made by the 'ort' strategy.
  .gitignore | 1 +
@@ -929,14 +934,14 @@ To /Users/ana/servidor/feira.git
 * | 9e677f1 Acrescenta o encerramento das 19h
 |/
 * 8edea04 Acrescenta a oficina das 18h</pre></div>
-<p>git pull faria a busca e o merge de uma vez. Quando os dois lados têm commits próprios, ele precisa saber como combiná-los, e sem essa escolha responde “Need to specify how to reconcile divergent branches”. Grave a escolha neste repositório, com git config pull.rebase false, sem --global, para não mudar os seus outros projetos. Daí em diante, git pull junta aqui como o merge desta página.</p>
+<p>git pull faria a busca e o merge de uma vez. Quando os dois lados têm commits próprios, ele precisa saber como combiná-los, e sem essa escolha responde “Need to specify how to reconcile divergent branches”. Grave a escolha neste repositório, com git config pull.rebase false, sem <span style="white-space:nowrap">--global</span>, para não mudar os seus outros projetos. Daí em diante, git pull junta aqui como o merge desta página.</p>
 <h2>fetch, merge e pull</h2>
 <table class="t"><colgroup><col style="width:26%"><col style="width:74%"></colgroup><tr><th>Comando</th><th>O que faz</th></tr><tr><td>git fetch</td><td>Busca os commits do remoto e atualiza origin/main.</td></tr><tr><td>git merge origin/main</td><td>Junta ao seu branch o que foi buscado.</td></tr><tr><td>git pull</td><td>Os dois, em sequência.</td></tr></table>
-<div class="box"><div class="bt"><span>Nunca force</span></div><p>git push --force sobrescreve o remoto com a sua história e descarta o commit de quem enviou antes. A recusa do push é uma proteção. A resposta a ela é receber e juntar.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref1">[1]</a></span><span class="pg" aria-hidden="true">51 / 84</span></footer></section><section class="page" id="g30"><header aria-hidden="true" class="rh"><span>Git</span><b>Remotos</b></header><main><h1>Do servidor de pasta ao GitHub</h1>
+<div class="box"><div class="bt"><span>Nunca force</span></div><p>git push <span style="white-space:nowrap">--force</span> sobrescreve o remoto com a sua história e descarta o commit de quem enviou antes. A recusa do push é uma proteção. A resposta a ela é receber e juntar.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref1">[1]</a></span><span class="pg" aria-hidden="true">51 / 84</span></footer></section><section class="page" id="g30"><header aria-hidden="true" class="rh"><span>Git</span><b>Remotos</b></header><main><h1>Do servidor de pasta ao GitHub</h1>
 <p class="lead">Um serviço de hospedagem guarda o repositório compartilhado em um servidor e acrescenta contas, permissões e revisão. Os comandos do Git são os desta parte. Muda o endereço e entra a autenticação. O Git só transfere commits; quem lê, envia e junta se decide na página do serviço.</p>
 <h2>O que muda</h2>
-<table class="t"><colgroup><col style="width:30%"><col style="width:70%"></colgroup><tr><th>Aqui</th><th>Em um serviço de hospedagem</th></tr><tr><td>git init --bare em uma pasta</td><td>Você cria o repositório na página do serviço.</td></tr><tr><td>O endereço é um caminho</td><td>O endereço começa por git@ ou por https://.</td></tr></table>
-<div class="term"><div class="lab">Como ficaria · não executado na montagem</div><pre style="font-size:9.9pt">git remote add origin git@github.com:ana/feira.git
+<table class="t"><colgroup><col style="width:30%"><col style="width:70%"></colgroup><tr><th>Aqui</th><th>Em um serviço de hospedagem</th></tr><tr><td>git init <span style="white-space:nowrap">--bare</span> em uma pasta</td><td>Você cria o repositório na página do serviço.</td></tr><tr><td>O endereço é um caminho</td><td>O endereço começa por git@ ou por https://.</td></tr></table>
+<div class="term saida"><div class="lab">Como ficaria · não executado na montagem</div><pre style="font-size:9.9pt">git remote add origin git@github.com:ana/feira.git
 git push -u origin main</pre></div>
 <h2>Duas formas de provar quem você é</h2>
 <table class="t"><colgroup><col style="width:20%"><col style="width:80%"></colgroup><tr><th>Forma</th><th>Como funciona</th></tr><tr><td>SSH</td><td>Você gera um par de chaves. A privada fica no seu computador. A pública é registrada na sua conta. Depois disso não se digita usuário nem token a cada acesso [4].</td></tr><tr><td>HTTPS</td><td>O serviço pede usuário e, no lugar da senha, um token de acesso. O GitHub recomenda guardar a credencial com o GitHub CLI ou com o Git Credential Manager, que no macOS a grava nas Chaves [5].</td></tr></table>
@@ -949,14 +954,14 @@ git push -u origin main</pre></div>
 git clone https://github.com/octocat/Hello-World.git
 cd Hello-World
 git log --oneline</pre></div>
-<div class="term"><div class="lab">Exemplo de saída · obtido na montagem e repetido em um Mac, em dezembro de 2026</div><pre style="font-size:9.9pt">Cloning into 'Hello-World'...
+<div class="term saida"><div class="lab">Exemplo de saída · obtido na montagem e repetido em um Mac, em dezembro de 2026</div><pre style="font-size:9.9pt">Cloning into 'Hello-World'...
 7fd1a60 Merge pull request #6 from Spaceghost/patch-1
 7629413 New line at end of file. --Signed off by Spaceghost
 553c207 first commit</pre></div>
 <p>Os identificadores que você vir serão estes mesmos: são os commits reais, e todo clone recebe a mesma história. É a propriedade da página <a class="pr" href="#g12">23</a>.</p>
 <div class="term"><div class="lab">Terminal · de onde veio e que branches existem</div><pre style="font-size:9.9pt">git remote -v
 git branch -a</pre></div>
-<div class="term"><div class="lab">Exemplo de saída · obtido na montagem; master é o nome antigo do branch principal</div><pre style="font-size:9.9pt">origin	https://github.com/octocat/Hello-World.git (fetch)
+<div class="term saida"><div class="lab">Exemplo de saída · obtido na montagem; master é o nome antigo do branch principal</div><pre style="font-size:9.9pt">origin	https://github.com/octocat/Hello-World.git (fetch)
 origin	https://github.com/octocat/Hello-World.git (push)
 * master
   remotes/origin/HEAD -&gt; origin/master
@@ -970,7 +975,7 @@ origin	https://github.com/octocat/Hello-World.git (push)
 <div class="steps"><div class="s"><span class="n">1</span><div><b>Receba</b><br>git switch main e git pull. Comece da versão atual.</div></div><div class="s"><span class="n">2</span><div><b>Abra um branch</b><br>git switch -c assunto. Uma mudança, um branch.</div></div><div class="s"><span class="n">3</span><div><b>Trabalhe em commits pequenos</b><br>git status -s, git diff, git add, git commit -m.</div></div><div class="s"><span class="n">4</span><div><b>Receba de novo</b><br>git switch main e git pull. Outros enviaram enquanto você trabalhava.</div></div><div class="s"><span class="n">5</span><div><b>Junte</b><br>Se o projeto tem testes, rode-os; depois, git merge assunto. Resolva o conflito, se houver.</div></div><div class="s"><span class="n">6</span><div><b>Envie</b><br>git push. Se for recusado, git pull e de novo git push.</div></div><div class="s"><span class="n">7</span><div><b>Limpe</b><br>git branch -d assunto.</div></div></div>
 <p>Em equipes que usam pull request, os passos 4 a 6 mudam de lugar: você envia o branch, com git push -u origin assunto, e o merge acontece no serviço, depois da revisão.</p>
 <h2>Hábitos que evitam problemas</h2>
-<table class="t"><colgroup><col style="width:40%"><col style="width:60%"></colgroup><tr><th>Hábito</th><th>O que evita</th></tr><tr><td>Ler git status antes de cada comando que altera</td><td>Gravar no branch errado ou com arquivos a mais.</td></tr><tr><td>Ler git diff --staged antes de gravar</td><td>Commits com linhas de teste esquecidas.</td></tr><tr><td>Gravar em commits pequenos</td><td>Conflitos grandes e difíceis de ler.</td></tr><tr><td>Receber antes de começar e antes de enviar</td><td>Push recusado e merges tardios.</td></tr><tr><td>Nunca refazer commits já enviados</td><td>Histórias divergentes entre colegas.</td></tr></table>
+<table class="t"><colgroup><col style="width:40%"><col style="width:60%"></colgroup><tr><th>Hábito</th><th>O que evita</th></tr><tr><td>Ler git status antes de cada comando que altera</td><td>Gravar no branch errado ou com arquivos a mais.</td></tr><tr><td>Ler git diff <span style="white-space:nowrap">--staged</span> antes de gravar</td><td>Commits com linhas de teste esquecidas.</td></tr><tr><td>Gravar em commits pequenos</td><td>Conflitos grandes e difíceis de ler.</td></tr><tr><td>Receber antes de começar e antes de enviar</td><td>Push recusado e merges tardios.</td></tr><tr><td>Nunca refazer commits já enviados</td><td>Histórias divergentes entre colegas.</td></tr></table>
 <div class="box"><div class="bt"><span>O que vem depois</span></div><p>Os volumes seguintes da série trazem programas e laboratórios maiores. Criar um repositório na pasta de cada um, com git init, é a forma de praticar esta rotina. A página <a class="pr" href="#familia">5</a> mostra a sequência.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref1">[1]</a></span><span class="pg" aria-hidden="true">54 / 84</span></footer></section><section class="page part" id="pE2"><main><div class="pn">Parte VI</div>
 <h1>No GitHub</h1>
 <p class="lead">O Git termina no push. O que vem depois, issue, pull request, revisão e permissões, é do serviço de hospedagem. Esta parte descreve esse trabalho e o que ele pede de cuidado.</p>
@@ -979,20 +984,20 @@ origin	https://github.com/octocat/Hello-World.git (push)
 <p class="lead">Na página <a class="pr" href="#g30">52</a>, o serviço acrescentava ao Git o pull request. Em um projeto hospedado, o trabalho costuma seguir um ciclo de cinco passos, e só dois deles são comandos do Git.</p>
 <h2>O ciclo</h2>
 <div class="steps"><div class="s"><span class="n">1</span><div><b>Issue</b><br>Alguém descreve o que precisa ser feito em uma issue (tarefa): o pedido e como conferir a entrega. A issue recebe um número, como #7.</div></div><div class="s"><span class="n">2</span><div><b>Branch</b><br>Você cria um branch para a mudança, como na página <a class="pr" href="#g18">31</a>, e grava os commits nele.</div></div><div class="s"><span class="n">3</span><div><b>Envio</b><br>Você envia o branch ao servidor. O branch main continua como estava.</div></div><div class="s"><span class="n">4</span><div><b>Pull request</b><br>No site, você pede que o branch seja juntado a main. O pedido mostra as diferenças e reúne a conversa.</div></div><div class="s"><span class="n">5</span><div><b>Revisão e merge</b><br>Outra pessoa lê, comenta e aprova. O merge é feito no site, com um botão, e a issue é fechada.</div></div></div>
-<div class="term"><div class="lab">Como ficaria, para uma issue de número 7 · não executado na montagem</div><pre style="font-size:9.9pt">git switch -c sessao-de-contos
+<div class="term saida"><div class="lab">Como ficaria, para uma issue de número 7 · não executado na montagem</div><pre style="font-size:9.9pt">git switch -c sessao-de-contos
 git add agenda.txt
 git commit -m "Inclui a sessão de contos"
 git push -u origin sessao-de-contos</pre></div>
 <p>Os passos 1, 4 e 5 acontecem no navegador. Os nomes dos botões mudam com frequência, e este volume não os reproduz: ficam na documentação do serviço.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref6">[6]</a></span><span class="pg" aria-hidden="true">56 / 84</span></footer></section><section class="page" id="h1b"><header aria-hidden="true" class="rh"><span>Git</span><b>No GitHub</b></header><main><h1 class=long>A frase que liga o pull request à issue</h1>
 <p class="lead">Uma linha na descrição do pull request faz o serviço fechar a issue quando a mudança entra. É o que mantém a lista de issues igual ao estado do projeto.</p>
 <p>Na descrição do pull request, escreva uma palavra-chave seguida do número da issue:</p>
-<div class="term"><div class="lab">Na descrição do pull request</div><pre style="font-size:9.9pt">Inclui a sessão de contos na agenda.
+<div class="term saida"><div class="lab">Na descrição do pull request</div><pre style="font-size:9.9pt">Inclui a sessão de contos na agenda.
 
 Closes #7</pre></div>
 <table class="t"><colgroup><col style="width:34%"><col style="width:66%"></colgroup><tr><th>Situação</th><th>O que o GitHub faz [6]</th></tr><tr><td>O pedido é juntado ao branch principal</td><td>Fecha a issue 7 e registra nela a ligação com o pedido.</td></tr><tr><td>O pedido aponta para outro branch</td><td>Ignora a palavra-chave. A issue continua aberta.</td></tr><tr><td>Outras palavras aceitas</td><td>Fixes e Resolves, entre outras, com ou sem maiúsculas.</td></tr></table>
 <h2>Depois do merge no site</h2>
 <p>O seu repositório ainda não tem o commit de merge: ele foi criado no servidor. Volte a main e traga a novidade, como na página <a class="pr" href="#g28">48</a>.</p>
-<div class="term"><div class="lab">Como ficaria · não executado na montagem</div><pre style="font-size:9.9pt">git switch main
+<div class="term saida"><div class="lab">Como ficaria · não executado na montagem</div><pre style="font-size:9.9pt">git switch main
 git pull
 git branch -d sessao-de-contos</pre></div>
 <div class="box"><div class="bt"><span>Dois nomes parecidos</span></div><p>O pull request é uma conversa no site. O git pull é um comando que atualiza o seu repositório. Um não faz o trabalho do outro.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref6">[6]</a></span><span class="pg" aria-hidden="true">57 / 84</span></footer></section><section class="page" id="h2"><header aria-hidden="true" class="rh"><span>Git</span><b>No GitHub</b></header><main><h1 class=long>Quem revisa, e o que o serviço não impede</h1>
@@ -1014,19 +1019,19 @@ git branch -d sessao-de-contos</pre></div>
 <p>É o desenho da página <a class="pr" href="#g25">44</a>, com uma diferença: você tem um servidor seu entre o seu Mac e o projeto. Um fork é um repositório à parte, com permissões próprias; um branch vive dentro de um repositório só [9].</p>
 <h2>O percurso</h2>
 <div class="steps"><div class="s"><span class="n">1</span><div><b>Leia as regras</b><br>O arquivo de apresentação e, se existir, o CONTRIBUTING.md dizem como o projeto aceita contribuições. Procure nas issues se alguém já cuida do mesmo ponto.</div></div><div class="s"><span class="n">2</span><div><b>Crie o fork</b><br>No site, na página do projeto. A cópia aparece na sua conta.</div></div><div class="s"><span class="n">3</span><div><b>Clone o fork e crie um branch</b><br>O clone é do seu fork, e não do original.</div></div><div class="s"><span class="n">4</span><div><b>Grave e envie</b><br>O envio vai para o seu fork, onde você tem permissão.</div></div><div class="s"><span class="n">5</span><div><b>Abra o pull request</b><br>Do branch do seu fork para o branch principal do original. Quem decide é quem mantém o projeto.</div></div></div>
-<div class="term"><div class="lab">Como ficaria, para um projeto de exemplo · não executado na montagem</div><pre style="font-size:9.9pt">git clone git@github.com:ana/agenda-aberta.git
+<div class="term saida"><div class="lab">Como ficaria, para um projeto de exemplo · não executado na montagem</div><pre style="font-size:9.9pt">git clone git@github.com:ana/agenda-aberta.git
 cd agenda-aberta
 git remote add upstream https://github.com/feiras/agenda-aberta.git
 git switch -c corrige-horario</pre></div>
 <p>O clone registra o seu fork como origin. O segundo remoto, por convenção chamado upstream, aponta para o original: é de lá que você busca as novidades, com git fetch upstream, e é para origin que você envia. A sequência foi repetida na montagem com dois repositórios em pasta no lugar do original e do fork.</p>
-<div class="term"><div class="lab">Como ficaria, depois de gravar o commit · não executado na montagem</div><pre style="font-size:9.9pt">git push -u origin corrige-horario</pre></div>
+<div class="term saida"><div class="lab">Como ficaria, depois de gravar o commit · não executado na montagem</div><pre style="font-size:9.9pt">git push -u origin corrige-horario</pre></div>
 <p>Mantenha a mudança pequena e sobre um assunto só.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref9">[9]</a></span><span class="pg" aria-hidden="true">59 / 84</span></footer></section><section class="page" id="h4"><header aria-hidden="true" class="rh"><span>Git</span><b>No GitHub</b></header><main><h1>Um conflito no pull request</h1>
 <p class="lead">O conflito da página <a class="pr" href="#g22">36</a> apareceu no seu Terminal, durante um git merge. Em um projeto hospedado, ele costuma aparecer no site: dois pull requests mudaram a mesma linha, e o primeiro já entrou.</p>
 <h2>Como acontece</h2>
 <p>Ana e Bia criam branches a partir do mesmo commit de main e mudam o horário da oficina de capas, que era às 14h: Ana para as 15h, Bia para as 16h. O pedido de Ana é juntado primeiro. O pedido de Bia passa a mostrar um aviso de conflito, e o botão de merge fica bloqueado.</p>
 <h2>O que o site mostra</h2>
 <p>O editor do site apresenta o trecho com os mesmos marcadores da página <a class="pr" href="#g22">36</a>:</p>
-<div class="term"><div class="lab">Exemplo · não obtido na montagem</div><pre style="font-size:9.9pt">&lt;&lt;&lt;&lt;&lt;&lt;&lt; horario-bia
+<div class="term saida"><div class="lab">Exemplo · não obtido na montagem</div><pre style="font-size:9.9pt">&lt;&lt;&lt;&lt;&lt;&lt;&lt; horario-bia
 16h Sul Capas
 =======
 15h Sul Capas
@@ -1045,13 +1050,13 @@ git switch -c corrige-horario</pre></div>
 <div class="steps"><div class="s"><span class="n">1</span><div><b>Revogue ou troque a chave</b><br>No serviço a que ela pertence, e antes de qualquer outra coisa. Depois disso ela deixa de dar acesso, e isso pode bastar [11].</div></div><div class="s"><span class="n">2</span><div><b>Só então, remova o arquivo</b><br>Com um commit novo.</div></div><div class="s"><span class="n">3</span><div><b>Reescrever a história é outro trabalho</b><br>Exige uma ferramenta própria, muda os identificadores de todos os commits seguintes e não alcança os clones e as cópias de outras pessoas [11]. Peça ajuda a quem já fez.</div></div></div>
 <p>Apagar o arquivo sem trocar a chave deixa a chave válida na história, à vista de quem tiver um clone.</p>
 <h2>Particular não quer dizer secreto</h2>
-<table class="t"><colgroup><col style="width:40%"><col style="width:60%"></colgroup><tr><th>Fato</th><th>Consequência</th></tr><tr><td>Todo colaborador pode clonar</td><td>Remover a pessoa não apaga o clone que ela já tem.</td></tr><tr><td>Tornar público um repositório particular</td><td>Expõe a história inteira, com o que foi apagado há muito tempo.</td></tr><tr><td>O git push --force reescreve a história do servidor</td><td>Pode apagar o trabalho de outras pessoas. Não é necessário em nenhuma situação deste volume.</td></tr></table></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref11">[11]</a></span><span class="pg" aria-hidden="true">61 / 84</span></footer></section><section class="page" id="h7"><header aria-hidden="true" class="rh"><span>Git</span><b>No GitHub</b></header><main><h1>Clone o repositório da série</h1>
+<table class="t"><colgroup><col style="width:40%"><col style="width:60%"></colgroup><tr><th>Fato</th><th>Consequência</th></tr><tr><td>Todo colaborador pode clonar</td><td>Remover a pessoa não apaga o clone que ela já tem.</td></tr><tr><td>Tornar público um repositório particular</td><td>Expõe a história inteira, com o que foi apagado há muito tempo.</td></tr><tr><td>O git push <span style="white-space:nowrap">--force</span> reescreve a história do servidor</td><td>Pode apagar o trabalho de outras pessoas. Não é necessário em nenhuma situação deste volume.</td></tr></table></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref11">[11]</a></span><span class="pg" aria-hidden="true">61 / 84</span></footer></section><section class="page" id="h7"><header aria-hidden="true" class="rh"><span>Git</span><b>No GitHub</b></header><main><h1>Clone o repositório da série</h1>
 <p class="lead">Os laboratórios de todos os volumes estão num repositório público. Para baixá-lo não é preciso conta: o clone de um repositório público é anônimo.</p>
 <div class="term"><div class="lab">Terminal · clone numa pasta fora do iCloud e entre nela</div><pre style="font-size:8.0pt">mkdir -p ~/projetos
 git clone https://github.com/JQCJr/serie-como-funciona.git ~/projetos/serie-como-funciona
 cd ~/projetos/serie-como-funciona
 ls volumes | head -3</pre></div>
-<div class="term"><div class="lab">Exemplo de resposta</div><pre style="font-size:9.9pt">apoio-agentes
+<div class="term saida"><div class="lab">Exemplo de resposta</div><pre style="font-size:9.9pt">apoio-agentes
 apoio-algoritmos
 apoio-aplicacoes</pre></div>
 <p>Cada pasta de volumes é o laboratório de um volume, igual ao anexo do PDF, com o nome que o anexo tem. Na raiz, python3 conferir.py seguido do número do volume ou do nome da pasta roda os comandos dele e compara as saídas, como na Prática de cada volume; python3 conferir.py lista mostra qual pasta é de qual volume.</p>
@@ -1078,7 +1083,7 @@ dados/brutos/
 <p>No Mac, a opção do iCloud que sincroniza a Mesa e a pasta Documentos envia para a nuvem tudo o que está nelas, inclusive a pasta .git. O serviço pode retirar do disco arquivos que considera pouco usados e criar cópias duplicadas de arquivos alterados em dois aparelhos. Dentro de .git, um arquivo ausente ou duplicado corrompe o repositório.</p>
 <table class="t"><colgroup><col style="width:40%"><col style="width:60%"></colgroup><tr><th>Onde</th><th>Recomendação</th></tr><tr><td>Mesa ou Documentos, com a sincronização ligada</td><td>Evite.</td></tr><tr><td>Uma pasta direto na sua pasta pessoal, como ~/projetos</td><td>Use. É onde este volume criou ~/feira.</td></tr></table>
 <div class="term"><div class="lab">Terminal · confira onde está o repositório</div><pre style="font-size:9.9pt">pwd</pre></div>
-<div class="term"><div class="lab">Exemplo de resposta</div><pre style="font-size:9.9pt">/Users/ana/feira</pre></div>
+<div class="term saida"><div class="lab">Exemplo de resposta</div><pre style="font-size:9.9pt">/Users/ana/feira</pre></div>
 <p>Se o caminho passar por Desktop ou Documents e a sincronização estiver ligada, clone de novo em outra pasta e confira que nada ficou só na cópia antiga.</p>
 <h2>A cópia de segurança de um repositório é outro repositório</h2>
 <p>O que protege o seu trabalho é o remoto: cada git push leva a história a outro lugar, e cada clone é uma cópia completa.</p>
@@ -1105,7 +1110,7 @@ sed 's/print(horario, atividade)/print(local, horario, atividade)/' \
     boletim.py &gt; novo.py
 mv novo.py boletim.py
 python3 boletim.py Sul</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Already up to date.
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Already up to date.
 Switched to a new branch 'pavilhao'
 Sul 15h Capas
 Sul 16h Cordel
@@ -1117,7 +1122,7 @@ git merge pavilhao
 git push
 git branch -d pavilhao
 git status -sb</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt"> boletim.py | 2 +-
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt"> boletim.py | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 [pavilhao 6f1730f] Mostra o pavilhão em cada linha do boletim
  1 file changed, 1 insertion(+), 1 deletion(-)
@@ -1137,15 +1142,15 @@ Deleted branch pavilhao (was 6f1730f).
 <h2>O que você precisa descobrir</h2>
 <div class="steps"><div class="s"><span class="n">1</span><div><b>Qual é o commit</b><br>Ache o identificador pela mensagem.</div></div><div class="s"><span class="n">2</span><div><b>Qual comando serve</b><br>A tabela da página <a class="pr" href="#g17">29</a> decide: o commit já foi enviado.</div></div><div class="s"><span class="n">3</span><div><b>Como conferir</b><br>O .gitignore deve voltar a ter três linhas.</div></div></div>
 <h2>O que não serve aqui</h2>
-<table class="t"><colgroup><col style="width:34%"><col style="width:66%"></colgroup><tr><th>Caminho</th><th>Por que não</th></tr><tr><td>Editar o .gitignore e gravar</td><td>Funciona, mas a história não registra que se trata da anulação daquele commit.</td></tr><tr><td>git commit --amend</td><td>Só alcança o último commit, e este já foi enviado.</td></tr><tr><td>Apagar o commit</td><td>Bia e o servidor ficariam com um commit que você não tem mais.</td></tr></table>
-<div class="box"><div class="bt"><span>Dica</span></div><p>git log aceita --grep seguido de um trecho da mensagem. E git revert aceita qualquer identificador, não só HEAD.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">68 / 84</span></footer></section><section class="page" id="d2s"><header aria-hidden="true" class="rh"><span>Git</span><b>Desafio 2</b></header><main><h1>Desafio 2: solução</h1>
+<table class="t"><colgroup><col style="width:34%"><col style="width:66%"></colgroup><tr><th>Caminho</th><th>Por que não</th></tr><tr><td>Editar o .gitignore e gravar</td><td>Funciona, mas a história não registra que se trata da anulação daquele commit.</td></tr><tr><td>git commit <span style="white-space:nowrap">--amend</span></td><td>Só alcança o último commit, e este já foi enviado.</td></tr><tr><td>Apagar o commit</td><td>Bia e o servidor ficariam com um commit que você não tem mais.</td></tr></table>
+<div class="box"><div class="bt"><span>Dica</span></div><p>git log aceita <span style="white-space:nowrap">--grep</span> seguido de um trecho da mensagem. E git revert aceita qualquer identificador, não só HEAD.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">68 / 84</span></footer></section><section class="page" id="d2s"><header aria-hidden="true" class="rh"><span>Git</span><b>Desafio 2</b></header><main><h1>Desafio 2: solução</h1>
 <p class="lead">Achar, anular, conferir, enviar.</p>
 <div class="term"><div class="lab">Terminal · ache o commit pela mensagem</div><pre style="font-size:9.9pt">git log --oneline --grep "log"</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">e8cbc81 Ignora arquivos de log</pre></div>
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">e8cbc81 Ignora arquivos de log</pre></div>
 <div class="term"><div class="lab">Terminal · confira o que ele muda e anule só esse, pelo identificador da sua tela</div><pre style="font-size:9.9pt">git show --stat --oneline e8cbc81
 git revert --no-edit e8cbc81
 cat .gitignore</pre></div>
-<div class="term"><div class="lab">Saída conferida · o commit escolhido e, no fim, o .gitignore de três linhas, como antes</div><pre style="font-size:9.9pt">e8cbc81 Ignora arquivos de log
+<div class="term saida"><div class="lab">Saída conferida · o commit escolhido e, no fim, o .gitignore de três linhas, como antes</div><pre style="font-size:9.9pt">e8cbc81 Ignora arquivos de log
  .gitignore | 1 +
  1 file changed, 1 insertion(+)
 [main 0c850f2] Revert "Ignora arquivos de log"
@@ -1154,10 +1159,10 @@ cat .gitignore</pre></div>
 relatorios/
 notas.txt
 __pycache__/</pre></div>
-<p>Troque e8cbc81 pelo identificador da sua tela, que será outro. Uma busca por "log" pode achar mais de um commit, como um "Revisa log de testes": git show --stat mostra o que cada um alterou, e o revert recebe um identificador só, o do commit que se quer anular.</p>
+<p>Troque e8cbc81 pelo identificador da sua tela, que será outro. Uma busca por "log" pode achar mais de um commit, como um "Revisa log de testes": git show <span style="white-space:nowrap">--stat</span> mostra o que cada um alterou, e o revert recebe um identificador só, o do commit que se quer anular.</p>
 <div class="term"><div class="lab">Terminal · envie e leia o fim da história</div><pre style="font-size:9.9pt">git push
 git log --oneline -3</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">To /Users/ana/servidor/feira.git
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">To /Users/ana/servidor/feira.git
    6f1730f..0c850f2  main -&gt; main
 0c850f2 Revert "Ignora arquivos de log"
 6f1730f Mostra o pavilhão em cada linha do boletim
@@ -1181,14 +1186,14 @@ git status -s</pre></div>
 <p class="lead">Responda sem rodar nada. Depois confira na página seguinte, e só então teste no repositório da feira.</p>
 <div class="ex"><div class="bt"><span>1. Duas colunas</span></div><p>git status -s mostra a linha “MM agenda.txt”. O que aconteceu com o arquivo, em ordem? Rever a página <a class="pr" href="#g08">16</a>.</p></div>
 <div class="ex"><div class="bt"><span>2. O diff vazio</span></div><p>Você editou boletim.py, rodou git add boletim.py e depois git diff. Nada apareceu. Por quê? Que comando mostra a alteração? Rever a página <a class="pr" href="#g08">16</a>.</p></div>
-<div class="ex"><div class="bt"><span>3. Qual desfazer</span></div><p>Você gravou um commit com a mensagem errada e já rodou git push. Um colega sugere git commit --amend. O que acontece se você seguir a sugestão e tentar enviar? Rever a página <a class="pr" href="#g15">27</a>.</p></div>
+<div class="ex"><div class="bt"><span>3. Qual desfazer</span></div><p>Você gravou um commit com a mensagem errada e já rodou git push. Um colega sugere git commit <span style="white-space:nowrap">--amend</span>. O que acontece se você seguir a sugestão e tentar enviar? Rever a página <a class="pr" href="#g15">27</a>.</p></div>
 <div class="ex"><div class="bt"><span>4. O branch que não apaga</span></div><p>git branch -d rascunho responde que o branch não foi totalmente juntado. O que o Git está protegendo? Rever a página <a class="pr" href="#g20">33</a>.</p></div>
 <div class="ex"><div class="bt"><span>5. Fetch sem efeito</span></div><p>Depois de git fetch, você abre agenda.txt e a linha que a colega enviou não está lá. O fetch falhou? Rever a página <a class="pr" href="#g28">48</a>.</p></div>
 <div class="ex"><div class="bt"><span>6. Fast-forward ou não</span></div><p>Você abriu o branch capa a partir de main, gravou dois commits nele e voltou para main, onde ninguém gravou nada. git merge capa cria um commit de merge? Rever a página <a class="pr" href="#g20">33</a>.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">71 / 84</span></footer></section><section class="page" id="ex2"><header aria-hidden="true" class="rh"><span>Git</span><b>Exercícios</b></header><main><h1>Seis exercícios: respostas</h1>
 <p class="lead">Cada resposta aponta a página em que o assunto foi tratado.</p>
 <div class="ex"><div class="bt"><span>1. Duas colunas</span><span class="lk"><a class="pr" href="#g08">16</a></span></div><p>O arquivo foi modificado e preparado com git add: é o M da primeira coluna. Depois foi modificado de novo: é o M da segunda. O próximo commit levaria só a primeira alteração.</p></div>
-<div class="ex"><div class="bt"><span>2. O diff vazio</span><span class="lk"><a class="pr" href="#g08">16</a></span></div><p>git diff compara a pasta com a staging area, e depois do add as duas estão iguais. git diff --staged mostra o que está preparado.</p></div>
-<div class="ex"><div class="bt"><span>3. Qual desfazer</span><span class="lk"><a class="pr" href="#g15">27</a></span></div><p>O --amend cria um commit novo no lugar do antigo. A sua história passa a divergir da do remoto, que ainda tem o antigo, e o push é recusado. Num branch compartilhado, o que se corrige é o conteúdo, com um commit novo ou com git revert, e a mensagem errada fica. Trocar o commit no remoto exigiria reescrever a história dele, o que só cabe num branch que ninguém mais baixou; o quadro Nunca force, da página <a class="pr" href="#g29b">51</a>, diz por que este volume não faz isso.</p></div>
+<div class="ex"><div class="bt"><span>2. O diff vazio</span><span class="lk"><a class="pr" href="#g08">16</a></span></div><p>git diff compara a pasta com a staging area, e depois do add as duas estão iguais. git diff <span style="white-space:nowrap">--staged</span> mostra o que está preparado.</p></div>
+<div class="ex"><div class="bt"><span>3. Qual desfazer</span><span class="lk"><a class="pr" href="#g15">27</a></span></div><p>O <span style="white-space:nowrap">--amend</span> cria um commit novo no lugar do antigo. A sua história passa a divergir da do remoto, que ainda tem o antigo, e o push é recusado. Num branch compartilhado, o que se corrige é o conteúdo, com um commit novo ou com git revert, e a mensagem errada fica. Trocar o commit no remoto exigiria reescrever a história dele, o que só cabe num branch que ninguém mais baixou; o quadro Nunca force, da página <a class="pr" href="#g29b">51</a>, diz por que este volume não faz isso.</p></div>
 <div class="ex"><div class="bt"><span>4. O branch que não apaga</span><span class="lk"><a class="pr" href="#g20">33</a></span></div><p>Os commits que só o branch rascunho alcança. Apagado o nome, nenhum branch apontaria para eles.</p></div>
 <div class="ex"><div class="bt"><span>5. Fetch sem efeito</span><span class="lk"><a class="pr" href="#g28">48</a></span></div><p>Não. O fetch trouxe o commit e atualizou origin/main. A pasta só muda quando você junta, com git merge origin/main ou com git pull.</p></div>
 <div class="ex"><div class="bt"><span>6. Fast-forward ou não</span><span class="lk"><a class="pr" href="#g20">33</a></span></div><p>Não cria, com a configuração padrão. main não tem commit que capa não tenha, então o Git só move o nome main para a frente.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">72 / 84</span></footer></section><section class="page" id="ex3"><header aria-hidden="true" class="rh"><span>Git</span><b>Exercícios</b></header><main><h1>Mais quatro exercícios</h1>
@@ -1229,11 +1234,11 @@ git status -s</pre></div>
 <table class="t"><colgroup><col style="width:40%"><col style="width:60%"></colgroup><tr><th>O que aparece</th><th>O que fazer</th></tr><tr><td>Dois-pontos na última linha, depois de git log ou git diff</td><td>É o leitor less. Saia com q.</td></tr><tr><td>Uma tela de texto com linhas iniciadas por #</td><td>É o editor esperando a mensagem do commit. No vim: Esc, depois :q! e Return para desistir.</td></tr></table>
 <div class="box"><div class="bt"><span>A primeira providência</span></div><p>Em qualquer dúvida, git status. Ele diz em que branch você está, se há um merge pela metade e, quase sempre, o comando para sair dela.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref3">[3]</a></span><span class="pg" aria-hidden="true">78 / 84</span></footer></section><section class="page" id="cmd1"><header aria-hidden="true" class="rh"><span>Git</span><b>Consulta rápida · um repositório</b></header><main><h1 class=long>Comandos: o trabalho em um repositório</h1>
 <p class="lead">O que foi usado nas partes I a III, com a página de cada um.</p>
-<table class="t"><colgroup><col style="width:40%"><col style="width:46%"><col style="width:14%"></colgroup><tr><th>Comando</th><th>Efeito</th><th>Página</th></tr><tr><td>git config --global chave valor</td><td>Grava uma configuração do usuário</td><td><a class="pr" href="#g02">8</a></td></tr><tr><td>git init</td><td>Cria o repositório na pasta atual</td><td><a class="pr" href="#g03">9</a></td></tr><tr><td>git status, git status -s</td><td>Mostra a situação</td><td><a class="pr" href="#g04">10</a></td></tr><tr><td>git add arquivo</td><td>Prepara a alteração</td><td><a class="pr" href="#g05">11</a></td></tr><tr><td>git commit -m "frase"</td><td>Grava o que foi preparado</td><td><a class="pr" href="#g05">11</a></td></tr><tr><td>git commit -am "frase"</td><td>Prepara os acompanhados e grava</td><td><a class="pr" href="#g21">34</a></td></tr><tr><td>git diff</td><td>Pasta contra staging area</td><td><a class="pr" href="#g06">14</a></td></tr><tr><td>git diff --staged</td><td>Staging area contra último commit</td><td><a class="pr" href="#g08">16</a></td></tr><tr><td>git log --oneline</td><td>A história, uma linha por commit</td><td><a class="pr" href="#g07">15</a></td></tr><tr><td>git log --oneline -- arquivo</td><td>Só os commits que tocaram no arquivo</td><td><a class="pr" href="#g11">21</a></td></tr><tr><td>git show commit</td><td>O que um commit alterou</td><td><a class="pr" href="#g11">21</a></td></tr><tr><td>git show commit:arquivo</td><td>Um arquivo como era naquele commit</td><td><a class="pr" href="#g11">21</a></td></tr><tr><td>git restore arquivo</td><td>Copia a versão da staging area para a pasta</td><td><a class="pr" href="#g13">25</a></td></tr><tr><td>git restore --staged arquivo</td><td>Copia o último commit para a staging area; a pasta não muda</td><td><a class="pr" href="#g14">26</a></td></tr><tr><td>git restore --source=commit arquivo</td><td>Copia a versão de um commit para a pasta</td><td><a class="pr" href="#g17">29</a></td></tr><tr><td>git commit --amend</td><td>Refaz o último commit, não enviado</td><td><a class="pr" href="#g15">27</a></td></tr><tr><td>git revert commit</td><td>Grava o commit contrário</td><td><a class="pr" href="#g16">28</a></td></tr></table>
+<table class="t"><colgroup><col style="width:40%"><col style="width:46%"><col style="width:14%"></colgroup><tr><th>Comando</th><th>Efeito</th><th>Página</th></tr><tr><td>git config <span style="white-space:nowrap">--global</span> chave valor</td><td>Grava uma configuração do usuário</td><td><a class="pr" href="#g02">8</a></td></tr><tr><td>git init</td><td>Cria o repositório na pasta atual</td><td><a class="pr" href="#g03">9</a></td></tr><tr><td>git status, git status -s</td><td>Mostra a situação</td><td><a class="pr" href="#g04">10</a></td></tr><tr><td>git add arquivo</td><td>Prepara a alteração</td><td><a class="pr" href="#g05">11</a></td></tr><tr><td>git commit -m "frase"</td><td>Grava o que foi preparado</td><td><a class="pr" href="#g05">11</a></td></tr><tr><td>git commit -am "frase"</td><td>Prepara os acompanhados e grava</td><td><a class="pr" href="#g21">34</a></td></tr><tr><td>git diff</td><td>Pasta contra staging area</td><td><a class="pr" href="#g06">14</a></td></tr><tr><td>git diff <span style="white-space:nowrap">--staged</span></td><td>Staging area contra último commit</td><td><a class="pr" href="#g08">16</a></td></tr><tr><td>git log <span style="white-space:nowrap">--oneline</span></td><td>A história, uma linha por commit</td><td><a class="pr" href="#g07">15</a></td></tr><tr><td>git log <span style="white-space:nowrap">--oneline</span> -- arquivo</td><td>Só os commits que tocaram no arquivo</td><td><a class="pr" href="#g11">21</a></td></tr><tr><td>git show commit</td><td>O que um commit alterou</td><td><a class="pr" href="#g11">21</a></td></tr><tr><td>git show commit:arquivo</td><td>Um arquivo como era naquele commit</td><td><a class="pr" href="#g11">21</a></td></tr><tr><td>git restore arquivo</td><td>Copia a versão da staging area para a pasta</td><td><a class="pr" href="#g13">25</a></td></tr><tr><td>git restore <span style="white-space:nowrap">--staged</span> arquivo</td><td>Copia o último commit para a staging area; a pasta não muda</td><td><a class="pr" href="#g14">26</a></td></tr><tr><td>git restore <span style="white-space:nowrap">--source</span>=commit arquivo</td><td>Copia a versão de um commit para a pasta</td><td><a class="pr" href="#g17">29</a></td></tr><tr><td>git commit <span style="white-space:nowrap">--amend</span></td><td>Refaz o último commit, não enviado</td><td><a class="pr" href="#g15">27</a></td></tr><tr><td>git revert commit</td><td>Grava o commit contrário</td><td><a class="pr" href="#g16">28</a></td></tr></table>
 <h2>Arquivos que o Git lê</h2>
-<table class="t"><colgroup><col style="width:30%"><col style="width:70%"></colgroup><tr><th>Arquivo</th><th>Papel</th></tr><tr><td>.git/</td><td>A história e a configuração do repositório.</td></tr><tr><td>.gitignore</td><td>O que não deve ser acompanhado.</td></tr><tr><td>~/.gitconfig</td><td>A configuração do usuário, gravada com --global.</td></tr></table></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref3">[3]</a></span><span class="pg" aria-hidden="true">79 / 84</span></footer></section><section class="page" id="cmd2"><header aria-hidden="true" class="rh"><span>Git</span><b>Consulta rápida · branches e remotos</b></header><main><h1>Comandos: branches e remotos</h1>
+<table class="t"><colgroup><col style="width:30%"><col style="width:70%"></colgroup><tr><th>Arquivo</th><th>Papel</th></tr><tr><td>.git/</td><td>A história e a configuração do repositório.</td></tr><tr><td>.gitignore</td><td>O que não deve ser acompanhado.</td></tr><tr><td>~/.gitconfig</td><td>A configuração do usuário, gravada com <span style="white-space:nowrap">--global</span>.</td></tr></table></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref3">[3]</a></span><span class="pg" aria-hidden="true">79 / 84</span></footer></section><section class="page" id="cmd2"><header aria-hidden="true" class="rh"><span>Git</span><b>Consulta rápida · branches e remotos</b></header><main><h1>Comandos: branches e remotos</h1>
 <p class="lead">O que foi usado nas partes IV e V. Os dois comandos próprios de um fork estão na página <a class="pr" href="#h3">59</a>.</p>
-<table class="t"><colgroup><col style="width:40%"><col style="width:46%"><col style="width:14%"></colgroup><tr><th>Comando</th><th>Efeito</th><th>Página</th></tr><tr><td>git branch</td><td>Lista os branches</td><td><a class="pr" href="#g18">31</a></td></tr><tr><td>git switch nome</td><td>Troca de branch</td><td><a class="pr" href="#g19">32</a></td></tr><tr><td>git switch -c nome</td><td>Cria o branch e troca</td><td><a class="pr" href="#g18">31</a></td></tr><tr><td>git merge nome</td><td>Junta o branch ao atual</td><td><a class="pr" href="#g20">33</a></td></tr><tr><td>git merge --abort</td><td>Cancela um merge em conflito</td><td><a class="pr" href="#g22">36</a></td></tr><tr><td>git branch -d nome</td><td>Apaga um branch já juntado</td><td><a class="pr" href="#g20">33</a></td></tr><tr><td>git log --oneline --graph --all</td><td>A história de todos os branches, desenhada</td><td><a class="pr" href="#g19">32</a></td></tr><tr><td>git tag -a nome -m "frase"</td><td>Marca uma versão</td><td><a class="pr" href="#g24">39</a></td></tr><tr><td>git init --bare pasta</td><td>Cria um repositório só de história</td><td><a class="pr" href="#g25">44</a></td></tr><tr><td>git remote add origin endereço</td><td>Registra o remoto</td><td><a class="pr" href="#g25b">45</a></td></tr><tr><td>git push -u origin main</td><td>Envia e liga o branch ao remoto</td><td><a class="pr" href="#g26">46</a></td></tr><tr><td>git push</td><td>Envia o branch atual</td><td><a class="pr" href="#g28">48</a></td></tr><tr><td>git push origin nome-da-tag</td><td>Envia uma tag</td><td><a class="pr" href="#g26">46</a></td></tr><tr><td>git clone endereço pasta</td><td>Copia um repositório inteiro</td><td><a class="pr" href="#g27">47</a></td></tr><tr><td>git fetch</td><td>Busca sem juntar</td><td><a class="pr" href="#g28">48</a></td></tr><tr><td>git pull</td><td>Busca e junta</td><td><a class="pr" href="#g28">48</a></td></tr><tr><td>git status -sb</td><td>Situação curta, com a relação ao remoto</td><td><a class="pr" href="#g26">46</a></td></tr><tr><td>git stash, git stash pop</td><td>Guarda e devolve um trabalho pela metade</td><td><a class="pr" href="#g24c">41</a></td></tr></table>
+<table class="t"><colgroup><col style="width:40%"><col style="width:46%"><col style="width:14%"></colgroup><tr><th>Comando</th><th>Efeito</th><th>Página</th></tr><tr><td>git branch</td><td>Lista os branches</td><td><a class="pr" href="#g18">31</a></td></tr><tr><td>git switch nome</td><td>Troca de branch</td><td><a class="pr" href="#g19">32</a></td></tr><tr><td>git switch -c nome</td><td>Cria o branch e troca</td><td><a class="pr" href="#g18">31</a></td></tr><tr><td>git merge nome</td><td>Junta o branch ao atual</td><td><a class="pr" href="#g20">33</a></td></tr><tr><td>git merge <span style="white-space:nowrap">--abort</span></td><td>Cancela um merge em conflito</td><td><a class="pr" href="#g22">36</a></td></tr><tr><td>git branch -d nome</td><td>Apaga um branch já juntado</td><td><a class="pr" href="#g20">33</a></td></tr><tr><td>git log <span style="white-space:nowrap">--oneline</span> <span style="white-space:nowrap">--graph</span> <span style="white-space:nowrap">--all</span></td><td>A história de todos os branches, desenhada</td><td><a class="pr" href="#g19">32</a></td></tr><tr><td>git tag -a nome -m "frase"</td><td>Marca uma versão</td><td><a class="pr" href="#g24">39</a></td></tr><tr><td>git init <span style="white-space:nowrap">--bare</span> pasta</td><td>Cria um repositório só de história</td><td><a class="pr" href="#g25">44</a></td></tr><tr><td>git remote add origin endereço</td><td>Registra o remoto</td><td><a class="pr" href="#g25b">45</a></td></tr><tr><td>git push -u origin main</td><td>Envia e liga o branch ao remoto</td><td><a class="pr" href="#g26">46</a></td></tr><tr><td>git push</td><td>Envia o branch atual</td><td><a class="pr" href="#g28">48</a></td></tr><tr><td>git push origin nome-da-tag</td><td>Envia uma tag</td><td><a class="pr" href="#g26">46</a></td></tr><tr><td>git clone endereço pasta</td><td>Copia um repositório inteiro</td><td><a class="pr" href="#g27">47</a></td></tr><tr><td>git fetch</td><td>Busca sem juntar</td><td><a class="pr" href="#g28">48</a></td></tr><tr><td>git pull</td><td>Busca e junta</td><td><a class="pr" href="#g28">48</a></td></tr><tr><td>git status -sb</td><td>Situação curta, com a relação ao remoto</td><td><a class="pr" href="#g26">46</a></td></tr><tr><td>git stash, git stash pop</td><td>Guarda e devolve um trabalho pela metade</td><td><a class="pr" href="#g24c">41</a></td></tr></table>
 <h2>Comandos que este volume não ensina</h2>
 <table class="t"><colgroup><col style="width:30%"><col style="width:70%"></colgroup><tr><th>Comando</th><th>Por que ficou fora</th></tr><tr><td>git rebase</td><td>Reescreve commits para alinhar a história. Pede segurança com merge.</td></tr><tr><td>git reset</td><td>Move o branch e pode descartar trabalho. A página <a class="pr" href="#g17">29</a> explica.</td></tr><tr><td>git checkout</td><td>A forma antiga de git switch e git restore, em um comando só. Aparece em muitos textos.</td></tr></table></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref3">[3]</a></span><span class="pg" aria-hidden="true">80 / 84</span></footer></section><section class="page" id="gloss"><header aria-hidden="true" class="rh"><span>Git</span><b>Consulta · glossário</b></header><main><h1>Glossário</h1>
 <p class="lead">Vinte e três termos, com a página em que cada um é usado pela primeira vez.</p>

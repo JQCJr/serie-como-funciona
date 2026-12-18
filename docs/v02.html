@@ -184,6 +184,10 @@ h2{font-size:14.5pt;margin:13pt 0 5pt}
 pre{margin:0;font-family:"Mono";line-height:1.36;color:#22332c;white-space:pre;overflow:hidden}
 .term pre{color:#f1f5ee}
 .code+.term{margin-top:-4pt}
+.term.saida{background:#e8efe9;border-left:2.2pt solid var(--gd);padding-left:9.8pt}
+.term.saida .lab{color:#3d5c4c}
+.term.saida pre{color:#1d2b25}
+.term+.term.saida{margin-top:-5pt}
 .fig{padding:9pt 12pt 9pt;margin:8pt 0 11pt}
 .fig .ft{font-weight:800;font-size:9.8pt;color:var(--gd);margin-bottom:5pt}
 .fig table.t{margin:0;font-size:9.6pt}.fig table.t th{font-size:8.8pt;padding:4.5pt 9pt}.fig table.t td{padding:4.5pt 9pt}
@@ -239,6 +243,7 @@ table.serie tr.eu td{background:var(--gd);color:#fff;font-weight:700}table.serie
 .term pre .ar{display:inline-block;width:1ch;position:relative;left:-.32ch}
 
 .flow .st.on small{color:#c3dccd}
+.term.saida{padding-left:9.8pt}
 </style><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="web.css"></head><body><nav class="web" aria-label="Série"><a class="casa" href="index.html">Série Como funciona</a><span>Volume 2 de 39</span><a href="pdf/02-pyzero.pdf">PDF</a><a href="lab/apoio-python-zero.zip" download>Laboratório (.zip)</a><a href="https://github.com/JQCJr/serie-como-funciona/tree/main/volumes/apoio-python-zero">Laboratório no GitHub</a><a href="https://github.com/JQCJr/serie-como-funciona/issues/new/choose">Relatar um erro</a></nav><section class="page cover" id="capa"><div class="top">Série Como funciona &nbsp;/&nbsp; Volume 2 de 39 &nbsp;/&nbsp; Bloco A · Ferramentas<span style="float:right">Versão de 18 de dezembro de 2026</span></div>
 <h1>Python<br>do zero</h1>
 <div class="sub">Da primeira linha de código a um programa que registra e guarda seus gastos.</div>
@@ -257,7 +262,7 @@ table.serie tr.eu td{background:var(--gd);color:#fff;font-weight:700}table.serie
 <table class="t"><colgroup><col style="width:14%"><col style="width:30%"><col style="width:56%"></colgroup><tr><th>Nível</th><th>Onde aparece</th><th>O que você precisa</th></tr><tr><td><span class="lv l1">nível 1</span></td><td>Partes I a III</td><td>O volume 1. Nenhuma experiência com programação.</td></tr><tr><td><span class="lv l2">nível 2</span></td><td>Partes IV e V</td><td>As partes II e III.</td></tr><tr><td><span class="lv l3">nível 3</span></td><td>Partes VI a VIII</td><td>As aulas 1 a 28. São projeto, oficinas e soluções.</td></tr></table></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">03 / 96</span></footer></section><section class="page" id="confp"><header aria-hidden="true" class="rh"><span>Python do zero</span><b>Como usar este guia</b></header><main><h1>O que foi conferido, e onde</h1>
 <p class="lead">Um guia de programação precisa dizer quais saídas foram obtidas por execução. Neste volume, quase todas.</p>
 <h2>Como ler os quadros</h2>
-<table class="t"><colgroup><col style="width:30%"><col style="width:70%"></colgroup><tr><th>Quadro</th><th>O que traz</th></tr><tr><td>Claro, com o caminho de um arquivo</td><td>Um programa completo, igual ao arquivo de mesmo nome no anexo.</td></tr><tr><td>Escuro, rótulo Saída conferida</td><td>O que o programa escreveu quando foi executado na montagem deste PDF.</td></tr><tr><td>Escuro, rótulo iniciado por Terminal</td><td>Linhas para você digitar.</td></tr></table>
+<table class="t"><colgroup><col style="width:30%"><col style="width:70%"></colgroup><tr><th>Quadro</th><th>O que traz</th></tr><tr><td>Bege, com o caminho de um arquivo</td><td>Um programa completo, igual ao arquivo de mesmo nome no anexo.</td></tr><tr><td>Verde-claro, rótulo Saída conferida</td><td>O que o programa escreveu quando foi executado na montagem deste PDF.</td></tr><tr><td>Verde-escuro, rótulo iniciado por Terminal</td><td>Linhas para você digitar.</td></tr></table>
 <h2>As condições da execução</h2>
 <table class="t"><colgroup><col style="width:34%"><col style="width:66%"></colgroup><tr><th>Condição</th><th>Valor</th></tr><tr><td>Montagem</td><td>Python 3.13, no Linux: 81 saídas conferidas</td></tr><tr><td>Repetição em um Mac</td><td>Em 18 de dezembro de 2026, num MacBook Pro com M5 Max, macOS 27.2.1 e Python 3.15.2: 83 de 83 iguais</td></tr></table>
 <p>As mensagens de erro do Python mudam de redação entre versões. Se uma mensagem sua vier um pouco diferente da impressa, compare o tipo do erro, que é a primeira palavra da última linha.</p>
@@ -287,7 +292,7 @@ ls</pre></div>
 <h2>Escreva e rode</h2>
 <p>Na pasta do anexo, abra o arquivo com nano ola.py. Se ele já existir, o texto aparece. Se não, escreva a instrução da linha Editor da tabela, grave com Control + O e Return e feche com Control + X. Depois peça ao Python que execute o arquivo.</p>
 <div class="term"><div class="lab">Terminal · na pasta apoio-python-zero</div><pre style="font-size:9.9pt">python3 ola.py</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Olá, Python!</pre></div>
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Olá, Python!</pre></div>
 <h2>Mude a frase</h2>
 <p>Abra o arquivo de novo, troque Olá, Python! por Consegui!, grave e execute. Confira a nova saída.</p>
 <h2>O console</h2>
@@ -301,7 +306,7 @@ ls</pre></div>
 <p class="lead">Pense em um recibo com duas linhas. Como dizer ao computador o que deve aparecer primeiro? Em um arquivo Python, escreva uma instrução por linha e leia de cima para baixo.</p>
 <div class="code"><div class="lab">aulas/01_imprimir.py</div><pre style="font-size:9.9pt">print("Feira de sábado")
 print("2 maçãs")</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Feira de sábado
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Feira de sábado
 2 maçãs</pre></div>
 <div class="fig"><div class="ft">Da primeira linha à tela</div><div class="flow"><div class="st"><small>1ª instrução</small><b>print(...)</b>exibe o título</div><div class="ar">→</div><div class="st"><small>2ª instrução</small><b>print(...)</b>exibe o item</div><div class="ar">→</div><div class="st on"><small>Tela</small><b>duas linhas</b>na mesma ordem</div></div></div>
 <p>A função print recebe entre parênteses aquilo que deve exibir. As aspas delimitam os textos no código. Na tela, vemos apenas os caracteres que estão dentro delas. Cada chamada termina com uma quebra de linha.</p>
@@ -313,7 +318,7 @@ print("2 maçãs")</pre></div>
 recebidos = 2
 estoque = estoque + recebidos
 print(estoque)</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">5</pre></div>
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">5</pre></div>
 <div class="fig"><div class="ft">O que cada nome vale após a instrução?</div><table class="t"><tr><th>Linha executada</th><th>estoque</th><th>recebidos</th></tr><tr><td>estoque = 3</td><td>3</td><td>ainda sem valor</td></tr><tr><td>recebidos = 2</td><td>3</td><td>2</td></tr><tr><td>estoque = estoque + recebidos</td><td>5</td><td>2</td></tr></table></div>
 <p>O sinal = faz uma atribuição. Python calcula o lado direito usando os valores disponíveis naquele instante e associa o resultado ao nome do lado esquerdo. Assim, estoque pode aparecer dos dois lados.</p>
 <p>Escolha nomes que informem o significado e a unidade, como preco_centavos. Maiúsculas fazem diferença. Um comentário começa com # e vai até o fim da linha. Use-o para registrar uma decisão que o código sozinho deixa em aberto.</p>
@@ -325,7 +330,7 @@ centavos = 1875
 print(centavos // 100)
 print(centavos % 100)
 print(3 * (2 + 4))</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">4.5
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">4.5
 18
 75
 18</pre></div>
@@ -351,7 +356,7 @@ Convites: 4</pre></div>
 limpa = cidade.strip()
 print(limpa.lower())
 print(f"{limpa} tem {len(limpa)} letras.")</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">recife
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">recife
 Recife tem 6 letras.</pre></div>
 <div class="fig"><div class="ft">Uma string em três formas</div><div class="flow"><div class="st"><small>Original</small><b>" Recife "</b>espaços nas pontas</div><div class="ar">→</div><div class="st"><small>Após strip</small><b>"Recife"</b>6 caracteres</div><div class="ar">→</div><div class="st on"><small>Após lower</small><b>"recife"</b>minúsculas</div></div></div>
 <p>Um método é uma operação chamada a partir de um objeto. Em cidade.strip(), o ponto liga o texto ao método que remove espaços nas extremidades. Strings são imutáveis. A operação devolve outra string e o texto original continua disponível.</p>
@@ -368,7 +373,7 @@ aberta = True
 print(lugares &gt;= 4)
 print(lugares &gt;= 4 and aberta)
 print(not aberta)</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">True
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">True
 True
 False</pre></div>
 <div class="fig"><div class="ft">Quando a reserva é permitida?</div><table class="t"><tr><th>lugares</th><th>aberta</th><th>lugares &gt;= 4 and aberta</th></tr><tr><td>3</td><td>True</td><td>False</td></tr><tr><td>4</td><td>True</td><td>True</td></tr><tr><td>4</td><td>False</td><td>False</td></tr></table></div>
@@ -384,7 +389,7 @@ elif estoque &lt;= 2:
     print("Repor")
 else:
     print("Disponível")</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Repor</pre></div>
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Repor</pre></div>
 <div class="fig"><div class="ft">Qual mensagem aparece para estoque 2?</div><table class="t"><colgroup><col style="width:26%"><col style="width:37%"><col style="width:37%"></colgroup><tr><th>Pergunta, na ordem</th><th>Se for verdadeira</th><th>Se for falsa</th></tr><tr><td>estoque == 0?</td><td>exibe Esgotado e termina</td><td>passa à pergunta seguinte</td></tr><tr><td>estoque &lt;= 2?</td><td>exibe Repor e termina</td><td>exibe Disponível</td></tr></table><div class="cap">Com estoque 2, a primeira pergunta é falsa e a segunda é verdadeira.</div></div>
 <p>Python testa os branches (ramos) na ordem e executa o primeiro verdadeiro. O else cobre o que sobrou. As duas condições do exemplo supõem um estoque inteiro a partir de zero.</p>
 <p>Os dois-pontos abrem cada bloco. Recue suas linhas com quatro espaços. Uma linha que volta à margem esquerda sai do bloco. Para testar as fronteiras, execute o programa com 0, 2 e 3.</p>
@@ -395,7 +400,7 @@ else:
 compras.append("chá")
 print(compras[0], compras[-1])
 print(compras[1:3])</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">pão chá
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">pão chá
 ['leite', 'uva']</pre></div>
 <div class="fig"><div class="ft">Posições da lista depois de append</div><div class="flow"><div class="st"><small>índice 0</small><b>pão</b></div><div class="ar">→</div><div class="st"><small>índice 1</small><b>leite</b></div><div class="ar">→</div><div class="st"><small>índice 2</small><b>uva</b></div><div class="ar">→</div><div class="st on"><small>índice 3</small><b>chá</b></div></div></div>
 <p>Colchetes constroem a lista e também servem para consultar posições. O primeiro índice é 0 e o último pode ser escrito como -1. Após acrescentar chá, len(compras) vale 4 e o maior índice positivo válido é 3.</p>
@@ -409,7 +414,7 @@ compras.remove("uva")
 compras.sort()
 print(compras)
 print(len(compras), compras.index("pão"))</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">True
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">True
 ['leite', 'pão']
 2 1</pre></div>
 <div class="fig"><div class="ft">O que cada operação faz com a lista</div><table class="t"><colgroup><col style="width:26%"><col style="width:40%"><col style="width:34%"></colgroup><tr><th>Operação</th><th>Efeito</th><th>Lista depois</th></tr><tr><td>"uva" in compras</td><td>responde True ou False</td><td>["pão", "uva", "leite"]</td></tr><tr><td>compras.remove("uva")</td><td>retira a primeira uva</td><td>["pão", "leite"]</td></tr><tr><td>compras.sort()</td><td>ordena a própria lista</td><td>["leite", "pão"]</td></tr><tr><td>compras.index("pão")</td><td>devolve a posição, 1</td><td>["leite", "pão"]</td></tr></table></div>
@@ -422,7 +427,7 @@ print(len(compras), compras.index("pão"))</pre></div>
 for valor in [500, 320, 180]:
     total += valor
 print(total)</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">1000</pre></div>
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">1000</pre></div>
 <div class="fig"><div class="ft">O estado do acumulador, em centavos</div><table class="t"><tr><th>valor da vez</th><th>total antes</th><th>total depois</th></tr><tr><td>500</td><td>0</td><td>500</td></tr><tr><td>320</td><td>500</td><td>820</td></tr><tr><td>180</td><td>820</td><td>1000</td></tr></table></div>
 <p>A cada volta, valor passa a representar o próximo elemento. A escrita total += valor soma esse elemento ao total anterior. O acumulador começa em zero, fora do loop. Reiniciá-lo dentro do bloco apagaria as somas anteriores.</p>
 <p>O print está alinhado com for e roda uma vez, ao terminar. Mova-o para dentro do loop e obtenha os três totais parciais. Para gerar os números 1, 2 e 3 sem montar uma lista, use range(1, 4). O limite final fica de fora.</p>
@@ -434,7 +439,7 @@ for volta in range(1, 4):
     print("Volta", volta)
 for posicao, item in enumerate(compras, 1):
     print(posicao, item)</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Volta 1
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Volta 1
 Volta 2
 Volta 3
 1 pão
@@ -451,7 +456,7 @@ while segundos &gt; 0:
     print(segundos)
     segundos -= 1
 print("Já!")</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">3
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">3
 2
 1
 Já!</pre></div>
@@ -471,7 +476,7 @@ rascunho = original.copy()
 outro_nome.append("chá")
 print(original)
 print(rascunho)</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">['pão', 'chá']
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">['pão', 'chá']
 ['pão']</pre></div>
 <div class="fig"><div class="ft">Para onde os nomes apontam após append?</div><svg viewBox="0 0 540 132" style="width:100%;max-width:540pt;height:auto;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Figura: Para onde os nomes apontam após append?. Rótulos: original; outro_nome; rascunho; [&quot;pão&quot;, &quot;chá&quot;]; [&quot;pão&quot;]; uma lista, dois nomes; append aparece nos dois; outra lista, criada por copy(); não recebeu o chá."><rect x="20.0" y="8.0" width="92.0" height="26.0" rx="3" fill="#fdfcf7" stroke="#9eb6a3" stroke-width="0.8" /><text x="66.0" y="24.0" class="m" text-anchor="middle" >original</text><rect x="20.0" y="46.0" width="92.0" height="26.0" rx="3" fill="#fdfcf7" stroke="#9eb6a3" stroke-width="0.8" /><text x="66.0" y="62.0" class="m" text-anchor="middle" >outro_nome</text><rect x="20.0" y="96.0" width="92.0" height="26.0" rx="3" fill="#fdfcf7" stroke="#9eb6a3" stroke-width="0.8" /><text x="66.0" y="112.0" class="m" text-anchor="middle" >rascunho</text><line x1="112.0" y1="21.0" x2="231.0" y2="35.4" stroke="#1f5644" stroke-width="1.2" /><polygon points="236.0,36.0 230.7,37.9 231.3,32.9" fill="#1f5644"/><line x1="112.0" y1="59.0" x2="231.0" y2="44.6" stroke="#1f5644" stroke-width="1.2" /><polygon points="236.0,44.0 231.3,47.1 230.7,42.1" fill="#1f5644"/><line x1="112.0" y1="109.0" x2="231.0" y2="109.0" stroke="#1f5644" stroke-width="1.2" /><polygon points="236.0,109.0 231.0,111.5 231.0,106.5" fill="#1f5644"/><rect x="240.0" y="22.0" width="150.0" height="34.0" rx="3" fill="#d6e5d3" stroke="#1f5644" stroke-width="0.8" /><text x="315.0" y="43.0" class="m" text-anchor="middle" >["pão", "chá"]</text><rect x="240.0" y="92.0" width="150.0" height="34.0" rx="3" fill="#f8e6d8" stroke="#a9432a" stroke-width="0.8" /><text x="315.0" y="113.0" class="m" text-anchor="middle" >["pão"]</text><text x="402.0" y="36.0" class="s" text-anchor="start" >uma lista, dois nomes</text><text x="402.0" y="48.0" class="s" text-anchor="start" >append aparece nos dois</text><text x="402.0" y="106.0" class="s" text-anchor="start" >outra lista, criada por copy()</text><text x="402.0" y="118.0" class="s" text-anchor="start" >não recebeu o chá</text></svg></div>
 <p>Atribuir original a outro_nome associa o segundo nome ao mesmo objeto. Alterar essa lista por qualquer um dos nomes torna a mudança visível pelos dois. Na figura, siga as duas setas que chegam à mesma caixa.</p>
@@ -484,7 +489,7 @@ print(gasto["descricao"])
 gasto["centavos"] += 100
 print(gasto["centavos"])
 print(gasto.get("categoria", "geral"))</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Café
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Café
 750
 geral</pre></div>
 <div class="fig"><div class="ft">Conteúdo do registro após o acréscimo</div><table class="t"><tr><th>chave consultada</th><th>armazenado no registro</th><th>resultado da leitura</th></tr><tr><td>descricao</td><td>Café</td><td>Café</td></tr><tr><td>centavos</td><td>750</td><td>750</td></tr><tr><td>categoria</td><td>chave ausente</td><td>get devolve geral</td></tr></table></div>
@@ -508,7 +513,7 @@ print("Total:", total)
 for chave, valor in gastos[0].items():
     print(chave, "-&gt;", valor)
 print("categoria" in gastos[0])</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Café 650
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Café 650
 Ônibus 480
 Pão 350
 Total: 1480
@@ -526,7 +531,7 @@ inscritos = {"Lia", "Rui", "Lia"}
 print(x, y)
 print(len(inscritos))
 print("Rui" in inscritos)</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">3 5
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">3 5
 2
 True</pre></div>
 <div class="fig"><div class="ft">Qual pergunta você quer responder?</div><table class="t"><tr><th>coleção</th><th>pergunta típica</th><th>exemplo</th></tr><tr><td>lista</td><td>quem é o primeiro?</td><td>fila[0]</td></tr><tr><td>tupla</td><td>quais são as duas posições?</td><td>x, y = ponto</td></tr><tr><td>conjunto</td><td>este nome já apareceu?</td><td>nome in inscritos</td></tr></table></div>
@@ -541,7 +546,7 @@ True</pre></div>
 cafe = subtotal(650, 2)
 pao = subtotal(200, 3)
 print(cafe + pao)</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">1900</pre></div>
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">1900</pre></div>
 <div class="fig"><div class="ft">Siga a primeira chamada</div><div class="flow"><div class="st"><small>Argumentos</small><b>650 e 2</b>valores da compra</div><div class="ar">→</div><div class="st"><small>Cálculo</small><b>650 × 2</b>dentro de subtotal</div><div class="ar">→</div><div class="st on"><small>Retorno</small><b>1300</b>atribuído a cafe</div></div></div>
 <p>def apresenta a definição. Os nomes entre parênteses são parâmetros. Na chamada subtotal(650, 2), os argumentos são associados a esses parâmetros na ordem em que aparecem. O corpo executa quando a função é chamada.</p>
 <p>return encerra a chamada e entrega o resultado. print apenas exibe algo. Se sua função só imprimir o subtotal e chegar ao fim, ela devolverá None. O programa perderá o valor necessário para somar as duas compras.</p>
@@ -554,7 +559,7 @@ print(cafe + pao)</pre></div>
 print(subtotal(650))
 print(subtotal(300, 3))
 print(subtotal(quantidade=2, preco=480))</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">650
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">650
 900
 960</pre></div>
 <div class="fig"><div class="ft">Como cada chamada preenche os parâmetros</div><table class="t"><colgroup><col style="width:40%"><col style="width:16%"><col style="width:22%"><col style="width:22%"></colgroup><tr><th>Chamada</th><th>preco</th><th>quantidade</th><th>Retorno</th></tr><tr><td>subtotal(650)</td><td>650</td><td>1, o padrão</td><td>650</td></tr><tr><td>subtotal(300, 3)</td><td>300</td><td>3</td><td>900</td></tr><tr><td>subtotal(quantidade=2, preco=480)</td><td>480</td><td>2</td><td>960</td></tr></table></div>
@@ -570,7 +575,7 @@ print(subtotal(quantidade=2, preco=480))</pre></div>
 saldo = 20
 novo = debitar(saldo, 6)
 print(saldo, novo)</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">20 14</pre></div>
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">20 14</pre></div>
 <div class="fig"><div class="ft">Dois nomes escritos como saldo</div><table class="t"><tr><th>instante</th><th>fora da função</th><th>dentro da chamada</th></tr><tr><td>antes da chamada</td><td>saldo = 20</td><td>chamada ainda inexistente</td></tr><tr><td>após a subtração</td><td>saldo = 20</td><td>saldo = 14</td></tr><tr><td>após o retorno</td><td>saldo = 20, novo = 14</td><td>chamada encerrada</td></tr></table></div>
 <p>O parâmetro saldo é um nome local da chamada, a coluna da direita na figura; o saldo de fora é outro nome. Reatribuir o local não muda o de fora. O programa de fora pode guardar o resultado em outro nome ou escrever saldo = debitar(saldo, 6) para atualizar seu próprio saldo.</p>
 <p>Uma função também pode receber uma lista. Se chamar append nessa lista compartilhada, quem a passou verá a mudança. A distinção importante é entre reatribuir o nome local e modificar o objeto que ele identifica.</p>
@@ -600,7 +605,7 @@ compras = [
 print(total_de(compras))
 print(acima_de(compras, 400))
 print(total_de([]))</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">1480
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">1480
 ['Café', 'Ônibus']
 0</pre></div>
 <p>As duas funções seguem quatro passos: começar com um resultado vazio, percorrer, acumular e devolver. Aprender a reconhecer esse esqueleto vale mais do que decorar as duas.</p>
@@ -614,13 +619,13 @@ pessoas = 17
 por_mesa = 4
 mesas = math.ceil(pessoas / por_mesa)
 print(mesas)</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">5</pre></div>
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">5</pre></div>
 <div class="fig"><div class="ft">Da pergunta ao resultado</div><div class="flow"><div class="st"><small>Divisão</small><b>17 / 4</b>4.25 mesas</div><div class="ar">→</div><div class="st"><small>Operação</small><b>math.ceil</b>menor inteiro acima ou igual</div><div class="ar">→</div><div class="st on"><small>Resultado</small><b>5</b>mesas necessárias</div></div></div>
 <p>import carrega o módulo. Em math.ceil, math identifica o módulo e ceil identifica a função. A biblioteca padrão acompanha o Python.</p>
 <p>Agora importe em_reais do módulo regras. Na pasta projeto, o arquivo abaixo fica ao lado de regras.py. Se estiver digitando à mão, salve ali o regras.py da página <a class="pr" href="#a029">49</a>.</p>
 <div class="code"><div class="lab">projeto/testar_moeda.py</div><pre style="font-size:9.9pt">from regras import em_reais
 print(em_reais(650))</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">R$ 6,50</pre></div>
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">R$ 6,50</pre></div>
 <p>Na pasta do anexo, o comando é python3 projeto/testar_moeda.py.</p>
 <div class="ex"><div class="bt"><span>Experimente</span><span class="lk">Conferir na p. <a class="pr" href="#g19">84</a></span></div><p>Use math.ceil para calcular quantas caixas de 6 unidades são necessárias para 25 itens. Repita com 24 e verifique o caso em que a divisão é exata.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">32 / 96</span></footer></section><section class="page part" id="pE"><main><div class="pn">Parte V</div>
 <h1>Erros, arquivos e testes</h1>
@@ -655,7 +660,7 @@ for resposta in ["650", "0", "seis"]:
         print(validar_centavos(resposta))
     except ValueError as erro:
         print("Recusado:", erro)</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">650
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">650
 Recusado: Valor inválido: '0'
 Recusado: invalid literal for int() with base 10: 'seis'</pre></div>
 <div class="fig"><div class="ft">Quem levanta a exceção em cada caso?</div><table class="t"><colgroup><col style="width:16%"><col style="width:30%"><col style="width:54%"></colgroup><tr><th>Entrada</th><th>Origem do erro</th><th>Mensagem</th></tr><tr><td>"650"</td><td>nenhuma</td><td>a função devolve 650</td></tr><tr><td>"0"</td><td>o raise da função</td><td>Valor inválido: '0'</td></tr><tr><td>"seis"</td><td>a chamada int(texto)</td><td>a mensagem do Python, em inglês</td></tr></table></div>
@@ -670,7 +675,7 @@ caminho = Path("lembrete_aula.txt")
 caminho.write_text("Comprar pão", encoding="utf-8")
 texto = caminho.read_text(encoding="utf-8")
 print(texto)</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Comprar pão</pre></div>
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Comprar pão</pre></div>
 <div class="fig"><div class="ft">O texto sobrevive à execução</div><div class="flow"><div class="st"><small>Na memória</small><b>"Comprar pão"</b>uma string</div><div class="ar">→</div><div class="st"><small>No disco</small><b>lembrete_aula.txt</b>bytes em UTF-8</div><div class="ar">→</div><div class="st on"><small>Na leitura</small><b>"Comprar pão"</b>string recuperada</div></div></div>
 <p>Path representa um caminho. Neste exemplo ele é relativo à pasta de trabalho do programa. Para descobrir essa pasta, execute print(Path.cwd()) após a importação. Abra o arquivo nela e confira o acento de pão.</p>
 <p>write_text substitui o conteúdo do arquivo indicado e read_text lê o conteúdo de volta. Rode esta aula na pasta do anexo. Para ler ou escrever linha a linha em arquivos maiores, use with open(...), que fecha o arquivo ao sair do bloco.</p>
@@ -688,7 +693,7 @@ with caminho.open(encoding="utf-8") as arquivo:
     for linha in arquivo:
         print(linha.strip())
 print(arquivo.closed)</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">pão
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">pão
 leite
 True</pre></div>
 <div class="fig"><div class="ft">O que cada modo de abertura faz</div><table class="t"><colgroup><col style="width:16%"><col style="width:28%"><col style="width:28%"><col style="width:28%"></colgroup><tr><th>Modo</th><th>Operação</th><th>Se o arquivo existe</th><th>Se não existe</th></tr><tr><td>"r", o padrão</td><td>leitura</td><td>lê do início</td><td>levanta FileNotFoundError</td></tr><tr><td>"w"</td><td>escrita</td><td>apaga o conteúdo anterior</td><td>cria o arquivo</td></tr><tr><td>"a"</td><td>acréscimo</td><td>escreve depois do fim</td><td>cria o arquivo</td></tr></table></div>
@@ -704,7 +709,7 @@ texto = json.dumps(gastos, ensure_ascii=False)
 print(texto)
 recuperados = json.loads(texto)
 print(recuperados[0]["centavos"] + 50)</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">[{"descricao": "Café", "centavos": 650}]
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">[{"descricao": "Café", "centavos": 650}]
 700</pre></div>
 <div class="fig"><div class="ft">A ida e a volta de um registro</div><div class="flow"><div class="st"><small>Em Python</small><b>list</b>primeiro item é dict</div><div class="ar">→</div><div class="st"><small>Após dumps</small><b>str</b>texto em formato JSON</div><div class="ar">→</div><div class="st on"><small>Após loads</small><b>list</b>centavos volta como int</div></div></div>
 <p>dumps transforma o objeto Python em uma string no formato JSON. loads lê essa string e reconstrói os dados. ensure_ascii=False mantém os acentos legíveis no texto. Observe as aspas duplas exigidas pelo formato JSON nas chaves e nas strings.</p>
@@ -718,7 +723,7 @@ texto = '[{"centavos": 650}, {"centavos": "480"}, {"centavos": true}]'
 for item in json.loads(texto):
     valor = item["centavos"]
     print(repr(valor), isinstance(valor, int), type(valor) is int)</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">650 True True
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">650 True True
 '480' False False
 True True False</pre></div>
 <div class="fig"><div class="ft">Três valores, duas perguntas</div><table class="t"><colgroup><col style="width:22%"><col style="width:26%"><col style="width:26%"><col style="width:26%"></colgroup><tr><th>No arquivo</th><th>Em Python</th><th>isinstance(v, int)</th><th>type(v) is int</th></tr><tr><td>650</td><td>o inteiro 650</td><td>True</td><td>True</td></tr><tr><td>"480"</td><td>o texto '480'</td><td>False</td><td>False</td></tr><tr><td>true</td><td>o booleano True</td><td>True</td><td>False</td></tr></table></div>
@@ -739,7 +744,7 @@ with caminho.open(encoding="utf-8", newline="") as arquivo:
         print(linha["descricao"], "|", linha["centavos"])
         total += int(linha["centavos"])
 print(total)</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Café, pequeno | 650
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Café, pequeno | 650
 Pão | 350
 1000</pre></div>
 <div class="fig"><div class="ft">Do texto do arquivo ao dicionário</div><table class="t"><colgroup><col style="width:40%"><col style="width:60%"></colgroup><tr><th>Linha no arquivo</th><th>O que DictReader entrega</th></tr><tr><td>descricao,centavos</td><td>nada: a primeira linha fornece as chaves</td></tr><tr><td>"Café, pequeno",650</td><td>{"descricao": "Café, pequeno", "centavos": "650"}</td></tr><tr><td>Pão,350</td><td>{"descricao": "Pão", "centavos": "350"}</td></tr></table></div>
@@ -773,7 +778,7 @@ assert not tem_desconto(99)
 assert tem_desconto(100)
 assert tem_desconto(101)
 print("Três casos passaram.")</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Três casos passaram.</pre></div>
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Três casos passaram.</pre></div>
 <div class="fig"><div class="ft">Escolha casos que separem duas hipóteses</div><table class="t"><tr><th>entrada</th><th>regra correta: &gt;= 100</th><th>regra com erro: &gt; 100</th></tr><tr><td>99</td><td>False</td><td>False</td></tr><tr><td>100</td><td>True</td><td>False</td></tr><tr><td>101</td><td>True</td><td>True</td></tr></table></div>
 <p>assert verifica uma afirmação na execução normal. Quando ela é falsa, Python levanta AssertionError. Troque &gt;= por &gt; e rode novamente. A última linha da mensagem informa o tipo do erro e a linha indicada acima revela qual teste falhou. Restaure &gt;= para confirmar o reparo.</p>
 <p>Assim como no ValueError da página <a class="pr" href="#a008">13</a>, procure a última linha da mensagem e a instrução indicada acima dela. Para examinar um valor, use print ou type. Um NameError costuma indicar nome indisponível. TypeError pode indicar tipos incompatíveis. Use condições explícitas para validar entradas do usuário, pois assert pode ser desativado ao executar Python com otimização.</p>
@@ -807,7 +812,7 @@ for gasto in gastos:
 
 print(f"Total: R$ {total // 100},{total % 100:02d}")</pre></div>
 <p>Na pasta apoio-python-zero, execute python3 projeto/01_somar.py.</p>
-<div class="term"><div class="lab">Na tela</div><pre style="font-size:9.9pt">Café 650
+<div class="term saida"><div class="lab">Na tela</div><pre style="font-size:9.9pt">Café 650
 Ônibus 480
 Total: R$ 11,30</pre></div>
 <div class="fig"><div class="ft">Acompanhe o total, em centavos</div><table class="t"><tr><th>Compra</th><th>Antes</th><th>Somar</th><th>Depois</th></tr><tr><td>Café</td><td>0</td><td>650</td><td>650</td></tr><tr><td>Ônibus</td><td>650</td><td>480</td><td>1130</td></tr></table></div>
@@ -837,7 +842,7 @@ for gasto in gastos:
 
 print(f"Total: R$ {total // 100},{total % 100:02d}")</pre></div>
 <p>Execute python3 projeto/02_digitar.py. Digite as respostas na ordem abaixo.</p>
-<div class="term"><div class="lab">Sessão · na terceira descrição, pressione apenas Return</div><pre style="font-size:9.9pt">Descrição (Return para somar): Café
+<div class="term saida"><div class="lab">Sessão · na terceira descrição, pressione apenas Return</div><pre style="font-size:9.9pt">Descrição (Return para somar): Café
 Centavos: 650
 Descrição (Return para somar): Ônibus
 Centavos: 480
@@ -851,12 +856,12 @@ Total: R$ 11,30</pre></div>
 <div class="fig"><div class="ft">O menu chama as regras e o armazenamento</div><table class="t"><colgroup><col style="width:20%"><col style="width:42%"><col style="width:38%"></colgroup><tr><th>Arquivo</th><th>Papel</th><th>Página</th></tr><tr><td>gastos.py</td><td>mostra o menu e decide o que chamar</td><td><a class="pr" href="#a031">51</a></td></tr><tr><td>regras.py</td><td>valida a entrada e apresenta valores</td><td><a class="pr" href="#a029">49</a></td></tr><tr><td>arquivo.py</td><td>lê e grava o histórico em gastos.json</td><td><a class="pr" href="#a030">50</a></td></tr></table></div>
 <h2>Abra o programa</h2>
 <p>Execute python3 projeto/gastos.py. Para digitar à mão, monte regras.py, arquivo.py e gastos.py conforme as páginas seguintes.</p>
-<div class="term"><div class="lab">Primeira sessão · partindo de um histórico vazio</div><pre style="font-size:9.9pt">1 adicionar | 2 listar | 0 sair: 1
+<div class="term saida"><div class="lab">Primeira sessão · partindo de um histórico vazio</div><pre style="font-size:9.9pt">1 adicionar | 2 listar | 0 sair: 1
 Descrição: Café
 Centavos: 650
 Gasto salvo.
 1 adicionar | 2 listar | 0 sair: 0</pre></div>
-<div class="term"><div class="lab">Segunda sessão · abra o programa outra vez e digite 2</div><pre style="font-size:9.9pt">1 adicionar | 2 listar | 0 sair: 2
+<div class="term saida"><div class="lab">Segunda sessão · abra o programa outra vez e digite 2</div><pre style="font-size:9.9pt">1 adicionar | 2 listar | 0 sair: 2
 Café | R$ 6,50
 Total | R$ 6,50</pre></div>
 <div class="box"><div class="bt"><span>Complete o percurso</span></div><p>Ainda na segunda sessão, escolha 1 e registre Ônibus por 480 centavos. Digite 2 para obter o mesmo total de R$ 11,30 das etapas anteriores. Digite 0 para sair.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">48 / 96</span></footer></section><section class="page" id="a029"><header aria-hidden="true" class="rh"><span>Python do zero</span><b>Projeto</b></header><main><h1>Valide, calcule e apresente</h1>
@@ -963,7 +968,7 @@ if __name__ == "__main__":
         principal()
     except (KeyboardInterrupt, EOFError):
         print("\nAté logo.")</pre></div>
-<p>except (...) as erro associa a exceção ao nome erro. O else do try de gravação só executa se a operação tiver sucesso. gastos + [gasto] cria a lista candidata. O nome gastos só recebe essa lista depois que salvar termina. Control + C levanta KeyboardInterrupt, e o fim da entrada levanta EOFError. O último try encerra o programa com uma despedida nos dois casos. Como cada cadastro é gravado na hora, os cadastros já salvos continuam disponíveis depois que o programa termina.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">51 / 96</span></footer></section><section class="page" id="a032"><header aria-hidden="true" class="rh"><span>Python do zero</span><b>Projeto</b></header><main><h1>O percurso de uma compra</h1>
+<p>except (...) as erro associa a exceção ao nome erro. Há dois else: o recuado sob o try é da gravação e roda quando salvar termina sem exceção; o do nível do if é do menu e roda quando a opção não é 0, 2 nem 1. gastos + [gasto] cria a lista candidata. O nome gastos só recebe essa lista depois que salvar termina. Control + C levanta KeyboardInterrupt, e o fim da entrada levanta EOFError. O último try encerra o programa com uma despedida nos dois casos. Como cada cadastro é gravado na hora, os cadastros já salvos continuam disponíveis depois que o programa termina.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">51 / 96</span></footer></section><section class="page" id="a032"><header aria-hidden="true" class="rh"><span>Python do zero</span><b>Projeto</b></header><main><h1>O percurso de uma compra</h1>
 <p class="lead">Siga apenas o café de R$ 6,50. A quantidade tem representações diferentes no teclado, no registro da compra, no disco e na tela. As linhas da tabela acompanham o mesmo dado ao longo de duas execuções.</p>
 <table class="t"><colgroup><col style="width:6%"><col style="width:26%"><col style="width:30%"><col style="width:38%"></colgroup><tr><th></th><th>Momento</th><th>Como o dado aparece</th><th>Quem trabalha</th></tr><tr><td>1</td><td>Digitar no menu</td><td>"650"</td><td>input entrega uma string a gastos.py. O nome digitado é Café</td></tr><tr><td>2</td><td>Validar e montar</td><td>{"descricao": "Café", "centavos": 650}</td><td>novo_gasto converte o texto em inteiro e devolve um dicionário</td></tr><tr><td>3</td><td>Gravar em gastos.json</td><td>[{"descricao": "Café", "centavos": 650}]</td><td>salvar serializa a lista. No arquivo, 650 aparece sem aspas</td></tr><tr><td>4</td><td>Reabrir e recuperar</td><td>gastos[0]["centavos"] vale 650</td><td>carregar lê o arquivo. json.loads reconstrói a lista e o inteiro</td></tr><tr><td>5</td><td>Listar a compra</td><td>Café | R$ 6,50</td><td>exibir chama em_reais(650) e escreve a linha</td></tr></table>
 <p>Entre os passos 3 e 4 termina a primeira execução e começa a segunda.</p>
@@ -995,7 +1000,7 @@ chave = limpa.casefold()
 print(palavras)
 print(limpa)
 print(chave)</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">['Café', 'com', 'leite']
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">['Café', 'com', 'leite']
 Café com leite
 café com leite</pre></div>
 <div class="fig"><div class="ft">Como uma descrição se torna uma chave de busca</div><div class="flow"><div class="st"><small>Separar</small><b>split()</b>identifica as três palavras</div><div class="ar">→</div><div class="st"><small>Reunir</small><b>" ".join(...)</b>deixa um espaço entre elas</div><div class="ar">→</div><div class="st on"><small>Uniformizar</small><b>casefold()</b>prepara a comparação de letras</div></div></div>
@@ -1018,7 +1023,7 @@ def buscar(descricoes, termo):
 nomes = ["  CAFÉ   com leite ", "Ônibus", "Café curto"]
 print(buscar(nomes, " CAFÉ "))
 print(buscar(nomes, " "))</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">['  CAFÉ   com leite ', 'Café curto']
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">['  CAFÉ   com leite ', 'Café curto']
 []</pre></div>
 <div class="fig"><div class="ft">Preveja os casos antes de trocar o termo</div><table class="t"><tr><th>Termo digitado</th><th>Chave calculada</th><th>Quantidade de resultados</th></tr><tr><td>CAFÉ</td><td>café</td><td>2</td></tr><tr><td>ônib</td><td>ônib</td><td>1</td></tr><tr><td>cafe</td><td>cafe</td><td>0</td></tr></table></div>
 <p>O operador in entre duas strings procura um trecho em qualquer posição. A string vazia está contida em qualquer texto. O teste if procurado dá à busca em branco o comportamento que escolhemos. As aspas na primeira saída permitem enxergar os espaços do nome guardado.</p>
@@ -1033,7 +1038,7 @@ duas_casas = fracao.ljust(2, "0")
 centavos = int(reais) * 100 + int(duas_casas)
 print(duas_casas)
 print(centavos)</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">6 ',' 5
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">6 ',' 5
 50
 650</pre></div>
 <div class="fig"><div class="ft">O lugar do zero muda a quantia</div><table class="t"><tr><th>Texto</th><th>Fração escrita</th><th>Duas casas</th><th>Total em centavos</th></tr><tr><td>6,5</td><td>5</td><td>50</td><td>650</td></tr><tr><td>6,05</td><td>05</td><td>05</td><td>605</td></tr><tr><td>6,50</td><td>50</td><td>50</td><td>650</td></tr></table></div>
@@ -1055,7 +1060,7 @@ for texto in ["6", "6,5", "6,05", "6,"]:
         print(reais_para_centavos(texto))
     except ValueError as erro:
         print(erro)</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">600
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">600
 650
 605
 Use uma ou duas casas decimais.</pre></div>
@@ -1071,7 +1076,7 @@ for numero, nome in enumerate(compras, start=1):
 opcao = 2
 indice = opcao - 1
 print(f"Escolha {opcao}: {compras[indice]}")</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">1. Café
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">1. Café
 2. Ônibus
 3. Pão
 Escolha 2: Ônibus</pre></div>
@@ -1092,7 +1097,7 @@ for opcao in [0, 1, 3, 4]:
         print(opcao, "fora do menu")
     else:
         print(opcao, nome)</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">0 fora do menu
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">0 fora do menu
 1 Café
 3 Pão
 4 fora do menu</pre></div>
@@ -1111,7 +1116,7 @@ for valor in valores:
 
 print(selecionados)
 print(sum(selecionados))</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">[650]
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">[650]
 650</pre></div>
 <div class="fig"><div class="ft">Acompanhe a lista de resultados</div><table class="t"><tr><th>Valor</th><th>Maior que 480?</th><th>Lista após o teste</th></tr><tr><td>650</td><td>Sim</td><td>[650]</td></tr><tr><td>480</td><td>Não</td><td>[650]</td></tr><tr><td>350</td><td>Não</td><td>[650]</td></tr></table></div>
 <p>A lista selecionados começa vazia fora do loop e recebe apenas os valores aprovados. sum calcula o total depois que todos passaram pelo teste. Com o limite 700, a lista final fica vazia e a soma vale zero. Se o pedido fosse “a partir de R$ 4,80”, a condição seria valor &gt;= limite. Nesse caso, tanto 650 quanto 480 entrariam no resultado. O total seria 1.130 centavos.</p>
@@ -1130,7 +1135,7 @@ gastos = [{"descricao": "Café", "centavos": 650},
           {"descricao": "Pão", "centavos": 350}]
 for gasto in acima_de(gastos, 350):
     print(gasto["descricao"], gasto["centavos"])</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Café 650
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Café 650
 Ônibus 480</pre></div>
 <div class="fig"><div class="ft">Três testes que distinguem regras parecidas</div><table class="t"><tr><th>Entrada</th><th>Limite</th><th>Nomes esperados</th></tr><tr><td>Lista vazia</td><td>350</td><td>nenhum</td></tr><tr><td>Três compras do exemplo</td><td>350</td><td>Café e Ônibus</td></tr><tr><td>Três compras do exemplo</td><td>650</td><td>nenhum</td></tr></table></div>
 <p>A função cria uma lista nova em cada chamada. Os dicionários selecionados são os próprios registros da lista original, como na aula 13. Como o relatório apenas lê os campos, o histórico continua com as três compras.</p>
@@ -1146,7 +1151,7 @@ for categoria, centavos in lancamentos:
 
 for categoria in sorted(totais):
     print(categoria, totais[categoria])</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Alimentação 1000
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Alimentação 1000
 Transporte 480</pre></div>
 <div class="fig"><div class="lab">Distribuição dos 1.480 centavos</div><table class="bars"><tr><td class="nm">Alimentação</td><td><div class="tr"><i style="width:100.00%;background:#1f5644"></i></div></td><td class="vl">1000</td></tr><tr><td class="nm">Transporte</td><td><div class="tr"><i style="width:48.00%;background:#1f5644"></i></div></td><td class="vl">480</td></tr></table><div class="cap">Escala linear em centavos.</div></div>
 <p>Na primeira visita a Alimentação, a chave ainda está ausente e get devolve zero. Na segunda, recupera 650. A soma passa a 1.000. sorted(totais) percorre as chaves em ordem crescente para apresentar o resumo. As categorias fazem parte destes dados de treino. No histórico do projeto da página <a class="pr" href="#a030">50</a>, cada registro guarda descrição e centavos. O registro {"descricao": "Café", "centavos": 650} leva os mesmos dados do par ("Café", 650). Na próxima página, leia os campos pelo nome para classificar o histórico.</p>
@@ -1175,7 +1180,7 @@ if __name__ == "__main__":
     for grupo in sorted(totais):
         print(grupo, totais[grupo])
     print("Total:", sum(totais.values()))</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Alimentação 1000
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Alimentação 1000
 Outros 900
 Transporte 480
 Total: 2380</pre></div>
@@ -1228,12 +1233,12 @@ for compra in ler_compras(caminho):
     print(compra["descricao"], compra["centavos"])
     total += compra["centavos"]
 print("Total:", total)</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Café, pequeno 650
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Café, pequeno 650
 Ônibus 480
 Pão 350
 Total: 1480</pre></div>
 <p>Path(__file__).with_name(...) localiza o CSV ao lado do programa, como na aula 27. O loop recebe dicionários já validados, com os preços convertidos em inteiros. Para ver a validação agir, troque 480 por seis no CSV e execute de novo. Depois, volte a 480 antes do exercício.</p>
-<div class="term"><div class="lab">Com seis na linha 3 do CSV</div><pre style="font-size:9.9pt">ValueError: Linha 3: centavos inválidos 'seis'</pre></div>
+<div class="term saida"><div class="lab">Com seis na linha 3 do CSV</div><pre style="font-size:9.9pt">ValueError: Linha 3: centavos inválidos 'seis'</pre></div>
 <p>O programa termina com o relatório de erro do Python, e a última linha traz a nossa mensagem. A solução da página seguinte captura esse erro e mostra apenas a mensagem.</p>
 <div class="ex"><div class="bt"><span>Agora programe</span><span class="lk">Ver a solução · p. <a class="pr" href="#a045">68</a></span></div><p>Exporte as compras de pelo menos 480 centavos. Em seguida, troque 480 por seis no arquivo de entrada e repita. O CSV gerado na primeira execução deve continuar intacto. No projeto: página <a class="pr" href="#a030">50</a>.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">67 / 96</span></footer></section><section class="page" id="a045"><header aria-hidden="true" class="rh"><span>Python do zero</span><b>Prática</b></header><main><div class="kk">OFICINA 06 / SOLUÇÃO COMENTADA</div>
 <h1>Exporte depois de validar</h1>
@@ -1264,7 +1269,7 @@ with TemporaryDirectory(dir=pasta) as auxiliar:
 <p>O programa só cria o arquivo de destino depois que a leitura inteira deu certo e a escrita terminou. Até o replace, o CSV anterior continua no lugar. A página <a class="pr" href="#a045b">69</a> mostra o resultado e explica os nomes novos.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">68 / 96</span></footer></section><section class="page" id="a045b"><header aria-hidden="true" class="rh"><span>Python do zero</span><b>Prática</b></header><main><div class="kk">OFICINA 06 / SOLUÇÃO COMENTADA</div>
 <h1>Confira o arquivo exportado</h1>
 <p class="lead">Depois da primeira execução, selecionados.csv contém o cabeçalho e as duas compras de pelo menos 480 centavos. O pão, de 350, ficou de fora.</p>
-<div class="term"><div class="lab">Arquivo selecionados.csv após a primeira execução</div><pre style="font-size:9.9pt">descricao,centavos
+<div class="term saida"><div class="lab">Arquivo selecionados.csv após a primeira execução</div><pre style="font-size:9.9pt">descricao,centavos
 "Café, pequeno",650
 Ônibus,480</pre></div>
 <div class="fig"><div class="ft">Três nomes novos</div><table class="t"><colgroup><col style="width:34%"><col style="width:66%"></colgroup><tr><th>Trecho</th><th>O que faz</th></tr><tr><td>raise SystemExit(texto)</td><td>o mesmo que sys.exit(texto), da aula 27</td></tr><tr><td>TemporaryDirectory(dir=pasta)</td><td>cria uma pasta provisória e a apaga ao fim do with</td></tr><tr><td>csv.DictWriter</td><td>escreve dicionários como linhas, na ordem de fieldnames</td></tr></table></div>
@@ -1284,7 +1289,7 @@ if __name__ == "__main__":
     total, saldo = resumir(exemplo, 1000)
     print("Gasto:", total)
     print("Saldo:", saldo)</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Gasto: 1130
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Gasto: 1130
 Saldo: -130</pre></div>
 <div class="fig"><div class="ft">Teste o mesmo orçamento de 1.000 centavos</div><table class="t"><tr><th>Total gasto</th><th>Conta</th><th>Saldo</th><th>Situação</th></tr><tr><td>650</td><td>1000 - 650</td><td>350</td><td>ainda disponível</td></tr><tr><td>1000</td><td>1000 - 1000</td><td>0</td><td>limite atingido</td></tr><tr><td>1130</td><td>1000 - 1130</td><td>-130</td><td>limite ultrapassado</td></tr></table></div>
 <p>A função devolve dois valores em uma tupla. total, saldo distribui a dupla entre os dois nomes. O sinal do saldo preserva uma distinção importante para a mensagem final. -130 significa que o gasto excedeu o orçamento em 130 centavos.</p>
@@ -1312,7 +1317,7 @@ def relatar():
 
 if __name__ == "__main__":
     relatar()</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Gasto: R$ 11,30
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Gasto: R$ 11,30
 Acima do orçamento: R$ 1,30</pre></div>
 <div class="fig"><div class="ft">Do arquivo ao resultado</div><div class="flow"><div class="st"><small>Ler</small><b>carregar()</b>histórico validado</div><div class="ar">→</div><div class="st"><small>Calcular</small><b>resumir(...)</b>total e saldo em centavos</div><div class="ar">→</div><div class="st on"><small>Apresentar</small><b>em_reais(...)</b>valores legíveis em reais</div></div></div>
 <p>Na pasta apoio-python-zero, execute python3 projeto/relatorio.py. No último branch, -saldo produz a magnitude do excesso. O relatório só lê o histórico.</p>
@@ -1341,7 +1346,7 @@ if __name__ == "__main__":
     print("Unidades:", total)
     print("Média por dia com registro:", round(total / len(por_dia), 1))
     print("Melhor dia:", melhor, "com", por_dia[melhor])</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Dias com venda: 23
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Dias com venda: 23
 Unidades: 152
 Média por dia com registro: 6.6
 Melhor dia: 2026-06-27 com 12</pre></div>
@@ -1367,7 +1372,7 @@ if __name__ == "__main__":
     for evento, linhas in vezes.items():
         if len(linhas) &gt; 1:
             print(evento, "aparece nas linhas", linhas)</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Eventos diferentes: 83
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Eventos diferentes: 83
 V0001 aparece nas linhas [2, 85]</pre></div>
 <p>O arquivo tem 84 linhas de dados e 83 números diferentes. A linha 85 repete a linha 2 caractere por caractere: o caixa reenviou a primeira venda do mês. Com ela, a soma de 2026-06-01 inclui 2 unidades que não foram vendidas.</p>
 <div class="box"><div class="bt"><span>O próximo passo</span></div><p>Decidir se uma linha repetida é um reenvio ou uma segunda compra igual é a primeira tarefa do volume 18, que parte deste mesmo arquivo e encontra mais três armadilhas antes de treinar qualquer modelo.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">73 / 96</span></footer></section><section class="page part" id="pH"><main><div class="pn">Parte VIII</div>
@@ -1379,7 +1384,7 @@ V0001 aparece nas linhas [2, 85]</pre></div>
 <p>Produza uma etiqueta de duas linhas. Na primeira deve aparecer Café e na segunda, 250 g. Escreva as duas instruções antes de executá-las.</p>
 <div class="code"><div class="lab">solucoes/01_imprimir.py</div><pre style="font-size:9.9pt">print("Café")
 print("250 g")</pre></div>
-<div class="term"><div class="lab">Conferência</div><pre style="font-size:9.9pt">Café
+<div class="term saida"><div class="lab">Conferência</div><pre style="font-size:9.9pt">Café
 250 g</pre></div>
 <p>Cada chamada imprime um texto e encerra a linha. A ordem das chamadas determina a ordem da etiqueta.</p>
 <h2>02 · Dê nomes aos valores · aula na p. <a class="pr" href="#a006">11</a></h2>
@@ -1388,27 +1393,27 @@ print("250 g")</pre></div>
 passageiros = passageiros - 3
 passageiros = passageiros + 5
 print(passageiros)</pre></div>
-<div class="term"><div class="lab">Conferência</div><pre style="font-size:9.9pt">14</pre></div>
+<div class="term saida"><div class="lab">Conferência</div><pre style="font-size:9.9pt">14</pre></div>
 <p>Depois da descida, o nome vale 9. Esse é o valor usado na soma seguinte, que produz 14.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">75 / 96</span></footer></section><section class="page" id="g03"><header aria-hidden="true" class="rh"><span>Python do zero</span><b>Soluções comentadas</b></header><main><h1>Exercícios 03 e 04</h1>
 <h2>03 · Faça contas e preserve as unidades · aula na p. <a class="pr" href="#a007">12</a></h2>
 <p>Distribua 29 lápis igualmente em 6 caixas. Exiba primeiro a quantidade em cada caixa e depois quantos ficaram de fora. Reconstrua 29 a partir da resposta.</p>
 <div class="code"><div class="lab">solucoes/03_numeros.py</div><pre style="font-size:9.9pt">print(29 // 6)
 print(29 % 6)</pre></div>
-<div class="term"><div class="lab">Conferência</div><pre style="font-size:9.9pt">4
+<div class="term saida"><div class="lab">Conferência</div><pre style="font-size:9.9pt">4
 5</pre></div>
 <p>Cada caixa recebe 4 lápis e sobram 5. A conferência é 6 × 4 + 5 = 29.</p>
 <h2>04 · Converse pelo teclado · aula na p. <a class="pr" href="#a008">13</a></h2>
 <p>Leia uma quantidade de pacotes e mostre o número de cartões se cada pacote tiver 8. Para a entrada 3, a última linha deve dizer Cartões: 24.</p>
 <div class="code"><div class="lab">solucoes/04_entrada.py</div><pre style="font-size:9.9pt">pacotes = int(input("Pacotes? "))
 print("Cartões:", pacotes * 8)</pre></div>
-<div class="term"><div class="lab">Conferência · com a entrada do exercício</div><pre style="font-size:9.9pt">Pacotes? 3
+<div class="term saida"><div class="lab">Conferência · com a entrada do exercício</div><pre style="font-size:9.9pt">Pacotes? 3
 Cartões: 24</pre></div>
 <p>O produto usa a quantidade inteira. Se você multiplicar o texto "3" por 8, o Python repetirá o caractere oito vezes.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">76 / 96</span></footer></section><section class="page" id="g05"><header aria-hidden="true" class="rh"><span>Python do zero</span><b>Soluções comentadas</b></header><main><h1>Exercícios 05 e 06</h1>
 <h2>05 · Limpe e combine textos · aula na p. <a class="pr" href="#a009">14</a></h2>
 <p>Parta do texto " Ana ". Remova os espaços e produza a mensagem Olá, Ana! usando uma f-string.</p>
 <div class="code"><div class="lab">solucoes/05_texto.py</div><pre style="font-size:9.9pt">nome = " Ana ".strip()
 print(f"Olá, {nome}!")</pre></div>
-<div class="term"><div class="lab">Conferência</div><pre style="font-size:9.9pt">Olá, Ana!</pre></div>
+<div class="term saida"><div class="lab">Conferência</div><pre style="font-size:9.9pt">Olá, Ana!</pre></div>
 <p>A limpeza acontece antes da interpolação. A vírgula e a exclamação são partes fixas da mensagem.</p>
 <h2>06 · Transforme uma regra em pergunta · aula na p. <a class="pr" href="#a010">16</a></h2>
 <p>Uma entrega é grátis se o total for pelo menos 100 reais ou se houver um cupom. Para total 80, mostre o resultado sem cupom e depois com cupom.</p>
@@ -1417,7 +1422,7 @@ cupom = False
 print(total &gt;= 100 or cupom)
 cupom = True
 print(total &gt;= 100 or cupom)</pre></div>
-<div class="term"><div class="lab">Conferência</div><pre style="font-size:9.9pt">False
+<div class="term saida"><div class="lab">Conferência</div><pre style="font-size:9.9pt">False
 True</pre></div>
 <p>A primeira condição é falsa em ambos os testes. A mudança no cupom basta para o segundo resultado ser verdadeiro.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">77 / 96</span></footer></section><section class="page" id="g07"><header aria-hidden="true" class="rh"><span>Python do zero</span><b>Soluções comentadas</b></header><main><h1>Exercícios 07 e 08</h1>
 <h2>07 · Escolha um caminho com if · aula na p. <a class="pr" href="#a011">17</a></h2>
@@ -1429,7 +1434,7 @@ elif idade &lt;= 12:
     print("Infantil")
 else:
     print("Integral")</pre></div>
-<div class="term"><div class="lab">Conferência · três execuções, com 5, 12 e 13</div><pre style="font-size:9.9pt">Idade? 5
+<div class="term saida"><div class="lab">Conferência · três execuções, com 5, 12 e 13</div><pre style="font-size:9.9pt">Idade? 5
 Gratuito</pre></div>
 <div class="term"><pre style="font-size:9.9pt">Idade? 12
 Infantil</pre></div>
@@ -1443,7 +1448,7 @@ cores[1] = "rosa"
 cores.append("lilás")
 print(cores)
 print(cores[-2:])</pre></div>
-<div class="term"><div class="lab">Conferência</div><pre style="font-size:9.9pt">['azul', 'rosa', 'verde', 'lilás']
+<div class="term saida"><div class="lab">Conferência</div><pre style="font-size:9.9pt">['azul', 'rosa', 'verde', 'lilás']
 ['verde', 'lilás']</pre></div>
 <p>Na segunda linha, -2 aponta para o penúltimo item, e o slice vai até o fim.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">78 / 96</span></footer></section><section class="page" id="g09"><header aria-hidden="true" class="rh"><span>Python do zero</span><b>Soluções comentadas</b></header><main><h1>Exercícios 09 e 10</h1>
 <h2>09 · Ordene, procure e remova itens · aula na p. <a class="pr" href="#n09">19</a></h2>
@@ -1454,7 +1459,7 @@ if "chá" in itens:
 itens.sort()
 print(itens)
 print(itens.count("chá"))</pre></div>
-<div class="term"><div class="lab">Conferência</div><pre style="font-size:9.9pt">['chá', 'pão', 'uva']
+<div class="term saida"><div class="lab">Conferência</div><pre style="font-size:9.9pt">['chá', 'pão', 'uva']
 1</pre></div>
 <p>remove tira apenas a primeira ocorrência, por isso um chá permanece. O método count devolve quantas vezes o valor aparece. O teste com in evita o ValueError que remove levantaria se o item não existisse.</p>
 <h2>10 · Percorra os dados com for · aula na p. <a class="pr" href="#a013">20</a></h2>
@@ -1464,7 +1469,7 @@ for n in [3, 4, 7, 8]:
     if n % 2 == 0:
         soma += n
 print(soma)</pre></div>
-<div class="term"><div class="lab">Conferência</div><pre style="font-size:9.9pt">12</pre></div>
+<div class="term saida"><div class="lab">Conferência</div><pre style="font-size:9.9pt">12</pre></div>
 <p>Os valores aceitos são 4 e 8. Ao visitar o 7, a condição é falsa e a soma permanece 4.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">79 / 96</span></footer></section><section class="page" id="g11"><header aria-hidden="true" class="rh"><span>Python do zero</span><b>Soluções comentadas</b></header><main><h1>Exercícios 11 e 12</h1>
 <h2>11 · Conte as voltas com range · aula na p. <a class="pr" href="#n11">21</a></h2>
 <p>Mostre a tabuada do 7, de 1 a 5, no formato 7 x 1 = 7. Depois numere a partir de 1 os nomes da lista ["Ana", "Lia"].</p>
@@ -1472,7 +1477,7 @@ print(soma)</pre></div>
     print("7 x", n, "=", 7 * n)
 for posicao, nome in enumerate(["Ana", "Lia"], 1):
     print(posicao, nome)</pre></div>
-<div class="term"><div class="lab">Conferência</div><pre style="font-size:9.9pt">7 x 1 = 7
+<div class="term saida"><div class="lab">Conferência</div><pre style="font-size:9.9pt">7 x 1 = 7
 7 x 2 = 14
 7 x 3 = 21
 7 x 4 = 28
@@ -1488,7 +1493,7 @@ while saldo &gt;= 5:
     saldo -= 5
     viagens += 1
 print(viagens, saldo)</pre></div>
-<div class="term"><div class="lab">Conferência</div><pre style="font-size:9.9pt">3 2</pre></div>
+<div class="term saida"><div class="lab">Conferência</div><pre style="font-size:9.9pt">3 2</pre></div>
 <p>O saldo percorre 17, 12, 7 e 2. O teste falha em 2, depois da terceira viagem.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">80 / 96</span></footer></section><section class="page" id="g13"><header aria-hidden="true" class="rh"><span>Python do zero</span><b>Soluções comentadas</b></header><main><h1>Exercícios 13 e 14</h1>
 <h2>13 · Descubra quem vê uma mudança · aula na p. <a class="pr" href="#a015">24</a></h2>
 <p>Crie base = [2, 4], faça uma cópia independente da lista e altere o primeiro item da cópia para 9. Exiba as duas listas para demonstrar a diferença.</p>
@@ -1497,7 +1502,7 @@ copia = base.copy()
 copia[0] = 9
 print(base)
 print(copia)</pre></div>
-<div class="term"><div class="lab">Conferência</div><pre style="font-size:9.9pt">[2, 4]
+<div class="term saida"><div class="lab">Conferência</div><pre style="font-size:9.9pt">[2, 4]
 [9, 4]</pre></div>
 <p>A atribuição por índice modifica apenas a lista à qual copia dá acesso. A primeira posição de base continua sendo 2.</p>
 <h2>14 · Encontre valores pelo nome · aula na p. <a class="pr" href="#a016">25</a></h2>
@@ -1506,7 +1511,7 @@ print(copia)</pre></div>
 for nome in ["Ana", "Bia", "Ana"]:
     placar[nome] = placar.get(nome, 0) + 1
 print(placar["Ana"])</pre></div>
-<div class="term"><div class="lab">Conferência</div><pre style="font-size:9.9pt">2</pre></div>
+<div class="term saida"><div class="lab">Conferência</div><pre style="font-size:9.9pt">2</pre></div>
 <p>O primeiro voto parte do padrão 0. No terceiro passo, a chave Ana já contém 1 e passa a conter 2.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">81 / 96</span></footer></section><section class="page" id="g15"><header aria-hidden="true" class="rh"><span>Python do zero</span><b>Soluções comentadas</b></header><main><h1>Exercícios 15 e 16</h1>
 <h2>15 · Escolha uma coleção para a tarefa · aula na p. <a class="pr" href="#a017">27</a></h2>
 <p>A lista de visitantes é ["Ivo", "Lia", "Ivo", "Bia"]. Calcule o número de pessoas distintas e verifique se Eva visitou. Faça sua solução funcionar com a lista vazia.</p>
@@ -1514,7 +1519,7 @@ print(placar["Ana"])</pre></div>
 pessoas = set(visitas)
 print(len(pessoas))
 print("Eva" in pessoas)</pre></div>
-<div class="term"><div class="lab">Conferência</div><pre style="font-size:9.9pt">3
+<div class="term saida"><div class="lab">Conferência</div><pre style="font-size:9.9pt">3
 False</pre></div>
 <p>set reúne as duas ocorrências de Ivo. Com uma lista vazia, o comprimento é zero e o teste de pertencimento continua válido.</p>
 <h2>16 · Escreva uma função reutilizável · aula na p. <a class="pr" href="#a018">28</a></h2>
@@ -1523,7 +1528,7 @@ False</pre></div>
     return 2 * numero
 
 print(dobro(4) + dobro(7))</pre></div>
-<div class="term"><div class="lab">Conferência</div><pre style="font-size:9.9pt">22</pre></div>
+<div class="term saida"><div class="lab">Conferência</div><pre style="font-size:9.9pt">22</pre></div>
 <p>As chamadas produzem 8 e 14. Como os valores foram devolvidos, o operador + pode combiná-los.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">82 / 96</span></footer></section><section class="page" id="g17"><header aria-hidden="true" class="rh"><span>Python do zero</span><b>Soluções comentadas</b></header><main><h1>Exercícios 17 e 18</h1>
 <h2>17 · Dê um valor padrão a um parâmetro · aula na p. <a class="pr" href="#n17">29</a></h2>
 <p>Escreva com_taxa(valor, taxa=10), que devolve o valor acrescido da taxa em porcentagem. Trabalhe em centavos inteiros, com //. Teste 1000 com a taxa padrão e com taxa=5.</p>
@@ -1532,7 +1537,7 @@ print(dobro(4) + dobro(7))</pre></div>
 
 print(com_taxa(1000))
 print(com_taxa(1000, taxa=5))</pre></div>
-<div class="term"><div class="lab">Conferência</div><pre style="font-size:9.9pt">1100
+<div class="term saida"><div class="lab">Conferência</div><pre style="font-size:9.9pt">1100
 1050</pre></div>
 <p>Na primeira chamada, taxa assume o padrão 10. Na segunda, o argumento nomeado substitui o padrão. A divisão inteira mantém o resultado em centavos, sem casas decimais.</p>
 <h2>18 · Acompanhe um nome dentro da função · aula na p. <a class="pr" href="#a019">30</a></h2>
@@ -1544,7 +1549,7 @@ pontos = 30
 print(pontos)
 pontos = aumentar(pontos)
 print(pontos)</pre></div>
-<div class="term"><div class="lab">Conferência</div><pre style="font-size:9.9pt">30
+<div class="term saida"><div class="lab">Conferência</div><pre style="font-size:9.9pt">30
 40</pre></div>
 <p>A chamada devolve 40. A atribuição na penúltima linha dá esse valor ao nome externo.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">83 / 96</span></footer></section><section class="page" id="g19"><header aria-hidden="true" class="rh"><span>Python do zero</span><b>Soluções comentadas</b></header><main><h1>Exercícios 19 e 20</h1>
 <h2>19 · Use código de outro módulo · aula na p. <a class="pr" href="#a020">32</a></h2>
@@ -1553,7 +1558,7 @@ print(pontos)</pre></div>
 
 for itens in [25, 24]:
     print(math.ceil(itens / 6))</pre></div>
-<div class="term"><div class="lab">Conferência</div><pre style="font-size:9.9pt">5
+<div class="term saida"><div class="lab">Conferência</div><pre style="font-size:9.9pt">5
 4</pre></div>
 <p>Um único item excedente exige a quinta caixa. Para 24, o quociente já é inteiro e o teto permanece 4.</p>
 <h2>20 · Recupere-se de uma entrada inválida · aula na p. <a class="pr" href="#a021">34</a></h2>
@@ -1568,7 +1573,7 @@ else:
         print("Valor inválido")
     else:
         print("Aceito")</pre></div>
-<div class="term"><div class="lab">Conferência · com a entrada do exercício</div><pre style="font-size:9.9pt">Quantidade? três
+<div class="term saida"><div class="lab">Conferência · com a entrada do exercício</div><pre style="font-size:9.9pt">Quantidade? três
 Formato inválido</pre></div>
 <p>A conversão escolhe o primeiro caminho. O teste n &lt;= 0 só acontece depois que há um inteiro para comparar.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">84 / 96</span></footer></section><section class="page" id="g21"><header aria-hidden="true" class="rh"><span>Python do zero</span><b>Soluções comentadas</b></header><main><h1>Exercício 21</h1>
 <h2>21 · Recuse um valor com raise · aula na p. <a class="pr" href="#n21">35</a></h2>
@@ -1587,7 +1592,7 @@ for resposta in ["650", " 7 ", "seis"]:
         print(validar_centavos(resposta))
     except ValueError as erro:
         print("Recusado:", erro)</pre></div>
-<div class="term"><div class="lab">Conferência</div><pre style="font-size:9.9pt">650
+<div class="term saida"><div class="lab">Conferência</div><pre style="font-size:9.9pt">650
 7
 Recusado: Valor inválido: 'seis'</pre></div>
 <p>int aceita espaços em volta do número, por isso " 7 " vira 7. Para seis, o except interno troca a mensagem em inglês pela nossa. from None evita que o relatório de erro mostre as duas exceções encadeadas. O 3 usa o oposto, from erro, quando a causa original ajuda a diagnosticar.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">85 / 96</span></footer></section><section class="page" id="g22"><header aria-hidden="true" class="rh"><span>Python do zero</span><b>Soluções comentadas</b></header><main><h1>Exercícios 22 e 23</h1>
@@ -1599,7 +1604,7 @@ nota = Path("nota_aula.txt")
 nota.write_text("manhã", encoding="utf-8")
 texto = nota.read_text(encoding="utf-8")
 print(len(texto))</pre></div>
-<div class="term"><div class="lab">Conferência</div><pre style="font-size:9.9pt">5</pre></div>
+<div class="term saida"><div class="lab">Conferência</div><pre style="font-size:9.9pt">5</pre></div>
 <p>A contagem usa a string decodificada. O ã pré-composto deste exemplo ocupa um caractere, ainda que use dois bytes em UTF-8.</p>
 <h2>23 · Abra um arquivo com with · aula na p. <a class="pr" href="#n23">37</a></h2>
 <p>Grave pão e leite em lista_aula.txt, uma palavra por linha. Depois acrescente uva com o modo "a", sem apagar o que existe. Conte as linhas do arquivo com um loop.</p>
@@ -1615,7 +1620,7 @@ with caminho.open(encoding="utf-8") as arquivo:
     for linha in arquivo:
         linhas += 1
 print(linhas)</pre></div>
-<div class="term"><div class="lab">Conferência</div><pre style="font-size:9.9pt">3</pre></div>
+<div class="term saida"><div class="lab">Conferência</div><pre style="font-size:9.9pt">3</pre></div>
 <p>O modo "a" posiciona a escrita no fim do arquivo. Com "w", as duas primeiras linhas seriam apagadas e a contagem daria 1. O segundo with abre para leitura, que é o modo padrão.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">86 / 96</span></footer></section><section class="page" id="g24"><header aria-hidden="true" class="rh"><span>Python do zero</span><b>Soluções comentadas</b></header><main><h1>Exercícios 24 e 25</h1>
 <h2>24 · Guarde dados estruturados com JSON · aula na p. <a class="pr" href="#a023">38</a></h2>
 <p>Converta a lista [2, 5, 8] em texto JSON e recupere-a. Calcule a soma usando sum na lista recuperada. Qual seria o tipo de dado logo após dumps?</p>
@@ -1624,7 +1629,7 @@ print(linhas)</pre></div>
 texto = json.dumps([2, 5, 8])
 numeros = json.loads(texto)
 print(sum(numeros))</pre></div>
-<div class="term"><div class="lab">Conferência</div><pre style="font-size:9.9pt">15</pre></div>
+<div class="term saida"><div class="lab">Conferência</div><pre style="font-size:9.9pt">15</pre></div>
 <p>Após dumps há uma string. Depois de loads, sum recebe uma lista de inteiros e calcula 2 + 5 + 8.</p>
 <h2>25 · Confira o tipo do que foi lido · aula na p. <a class="pr" href="#n25">39</a></h2>
 <p>Escreva preco_valido(valor), que devolve True apenas para um inteiro positivo que não seja booleano. Teste com 650, "650", True e 0.</p>
@@ -1633,7 +1638,7 @@ print(sum(numeros))</pre></div>
 
 for caso in [650, "650", True, 0]:
     print(repr(caso), preco_valido(caso))</pre></div>
-<div class="term"><div class="lab">Conferência</div><pre style="font-size:9.9pt">650 True
+<div class="term saida"><div class="lab">Conferência</div><pre style="font-size:9.9pt">650 True
 '650' False
 True False
 0 False</pre></div>
@@ -1653,7 +1658,7 @@ with caminho.open("w", encoding="utf-8", newline="") as arquivo:
 print(caminho.read_text(encoding="utf-8").strip())
 with caminho.open(encoding="utf-8", newline="") as arquivo:
     print(len(list(csv.DictReader(arquivo))))</pre></div>
-<div class="term"><div class="lab">Conferência</div><pre style="font-size:9.9pt">descricao,centavos
+<div class="term saida"><div class="lab">Conferência</div><pre style="font-size:9.9pt">descricao,centavos
 "Suco, laranja",700
 Pão,350
 2</pre></div>
@@ -1665,7 +1670,7 @@ Pão,350
 if len(sys.argv) != 3:
     sys.exit("Uso: python3 solucoes/27_argumentos.py A B")
 print(int(sys.argv[1]) + int(sys.argv[2]))</pre></div>
-<div class="term"><div class="lab">Conferência</div><pre style="font-size:9.9pt">1130</pre></div>
+<div class="term saida"><div class="lab">Conferência</div><pre style="font-size:9.9pt">1130</pre></div>
 <p>A lista tem três itens: o caminho do programa e os dois argumentos. Cada argumento é convertido antes da soma. Sem a conversão, o operador + juntaria os textos e produziria 650480.</p>
 <h2>28 · Encontre a causa de um erro · aula na p. <a class="pr" href="#a024">42</a></h2>
 <p>Crie pode_entrar(idade), que devolve verdadeiro a partir dos 16 anos. Escreva testes para 15, 16 e 17. Faça o programa exibir OK apenas depois dos três testes.</p>
@@ -1676,7 +1681,7 @@ assert not pode_entrar(15)
 assert pode_entrar(16)
 assert pode_entrar(17)
 print("OK")</pre></div>
-<div class="term"><div class="lab">Conferência</div><pre style="font-size:9.9pt">OK</pre></div>
+<div class="term saida"><div class="lab">Conferência</div><pre style="font-size:9.9pt">OK</pre></div>
 <p>O teste com 16 detecta uma troca acidental de &gt;= por &gt;. Os vizinhos cobrem um valor abaixo e outro acima da fronteira.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">89 / 96</span></footer></section><section class="page part" id="pI"><main><div class="pn">Parte IX</div>
 <h1>Consulta</h1>
 <p class="lead">Diagnóstico de erros comuns, vocabulário, a ponte para os laboratórios dos outros volumes e as páginas da documentação oficial.</p>
@@ -1735,7 +1740,7 @@ print("OK")</pre></div>
 <div class="term"><div class="lab">Terminal · laboratório do volume 7</div><pre style="font-size:9.9pt">python3 lab_eletronica.py divider
 python3 lab_eletronica.py rc --r 5000 --c 2e-6
 python3 lab_eletronica.py --help</pre></div>
-<p>A primeira linha calcula um divisor de tensão. A segunda refaz uma conta com outros valores: o que vem depois de --r e --c substitui os valores padrão, como na aula 17. A terceira lista as contas disponíveis.</p>
+<p>A primeira linha calcula um divisor de tensão. A segunda refaz uma conta com outros valores: o que vem depois de <span style="white-space:nowrap">--r</span> e <span style="white-space:nowrap">--c</span> substitui os valores padrão, como na aula 17. A terceira lista as contas disponíveis.</p>
 <h2>O que você vai reconhecer no código</h2>
 <table class="t"><colgroup><col style="width:34%"><col style="width:36%"><col style="width:30%"></colgroup><tr><th>No laboratório</th><th>O que é</th><th>Onde está</th></tr><tr><td>def, for, if, listas e dicionários</td><td>o conteúdo deste volume</td><td>páginas <a class="pr" href="#a011">17</a> a <a class="pr" href="#a020">32</a></td></tr><tr><td>import math</td><td>funções matemáticas da biblioteca padrão</td><td>página <a class="pr" href="#a020">32</a></td></tr><tr><td>f"{valor:.3f}"</td><td>f-string com três casas decimais</td><td>página <a class="pr" href="#a009">14</a></td></tr><tr><td>import argparse</td><td>leitura de comandos e opções do terminal</td><td>volume 3</td></tr><tr><td>random.Random(11)</td><td>sorteio que se repete a cada execução</td><td>volume 3</td></tr></table>
 <div class="box"><div class="bt"><span>Como ler um arquivo de 300 linhas</span></div><p>Comece pelo fim. A função principal mostra quais comandos existem e qual função cada um chama. Escolha um comando, encontre a função dele e siga as chamadas, uma por vez.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">95 / 96</span></footer></section><section class="page" id="a060"><header aria-hidden="true" class="rh"><span>Python do zero</span><b>Consulta</b></header><main><h1>Para continuar estudando</h1>

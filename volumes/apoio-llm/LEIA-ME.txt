@@ -11,6 +11,8 @@ Usa só a biblioteca padrão do Python 3.
 A pasta referencia traz a saída obtida na montagem do PDF.
 
 extras/modelo_real.py roda um modelo de linguagem pronto, o Qwen2.5-0.5B-Instruct:
-    python3 -m pip install torch transformers
+    python3 -m pip install torch==2.16.0 transformers==5.27.1
     python3 extras/modelo_real.py
 Na primeira vez, baixa cerca de 1 GB.
+
+extras/ollama-comandos.txt traz os comandos do Ollama da página 101, para copiar.

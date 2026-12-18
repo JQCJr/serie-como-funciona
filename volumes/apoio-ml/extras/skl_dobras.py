@@ -1,4 +1,4 @@
-"""Cross-validation por cliente com cross_val_score (página 84)."""
+"""Cross-validation por cliente com cross_val_score (página 85)."""
 from sklearn.compose import ColumnTransformer
 from sklearn.linear_model import LinearRegression
 from sklearn.model_selection import GroupKFold, cross_val_score

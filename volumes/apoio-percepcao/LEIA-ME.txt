@@ -11,15 +11,15 @@ O que é preciso
 Os comandos, na ordem do volume
   python3 hub.py cache e offline                       páginas 8 e 13
   python3 pixels.py show e prep                         páginas 9 e 10
-  python3 detectar.py raw, run, match e eval            páginas 13 a 18
+  python3 detectar.py raw, run, match e eval            páginas 13 a 19
   python3 detectar.py draw --photo sala                 grava saida/sala-deteccao.png
-  python3 segmentar.py labels, run e eval               páginas 21 a 24
+  python3 segmentar.py labels, run e eval               páginas 22 a 25
   python3 segmentar.py draw --photo quarto              grava saida/quarto-segmentacao.png
-  python3 fala.py show, mel, one, run, norm, lang e noise   páginas 27 a 35
-  python3 feira.py photos e speech                      páginas 37 e 38
-  python3 meu_mac.py photo e voice (no Mac; pip install opencv-python sounddevice)  página 41
-  python3 meu_mac.py audio fala/leitura1.wav            página 41
-  python3 conferir.py                                   página 44
+  python3 fala.py show, mel, one, run, norm, lang e noise   páginas 28 a 36
+  python3 feira.py photos e speech                      páginas 38 e 39
+  python3 meu_mac.py photo e voice (no Mac; pip install opencv-python sounddevice)  página 42
+  python3 meu_mac.py audio fala/leitura1.wav            página 42
+  python3 conferir.py                                   página 45
 
 As fotos (--photo): quarto, gato-mesa, sala, sala-de-aula, escritorio, gato-livros.
 As leituras (--clip): 1 a 8. Os modelos de fala (--model): tiny e base.

@@ -1072,15 +1072,13 @@ section.part .lst.xdense+.niv{margin-top:16pt}
 <!--b-->
 <div class="calc"><div class="lab">Comando</div><div class="f">system_profiler SPHardwareDataType</div><p>Mostra o modelo, o chip, os núcleos e a memória. Leva um segundo.</p></div>
 <!--b-->
-<div class="calc"><div class="lab">Exemplo de resposta num MacBook Pro, trecho</div><p>Model Name: MacBook Pro Chip: Apple M4 Pro Total Number of Cores: 14 (10 performance and 4 efficiency) Memory: 24 GB</p></div>
-<!--b-->
-<h2>O que cada linha é neste volume</h2>
-<!--b-->
-<table class="t"><colgroup><col style="width:34%"><col style="width:66%"></colgroup><tr><th>Linha</th><th>Onde aparece no volume</th></tr><tr><td>Chip</td><td>O processador, a GPU e a memória num mesmo pacote, página <a class="pr" href="#chip">20</a>. Nos chips da Apple, eles ficam lado a lado.</td></tr><tr><td>Núcleos de desempenho e de eficiência</td><td>O revezamento do experimento 5: o sistema reparte os programas entre núcleos rápidos e núcleos econômicos.</td></tr><tr><td>Memory</td><td>A memória principal, página <a class="pr" href="#ram">23</a>. No chip da Apple ela é a mesma para o processador e para a GPU, o que o volume 9 explica.</td></tr></table>
+<table class="t"><colgroup><col style="width:44%"><col style="width:56%"></colgroup><tr><th>Exemplo de resposta, num MacBook Pro</th><th>O que é neste volume</th></tr><tr><td>Model Name: MacBook Pro</td><td>O modelo do Mac, que não decide nada sozinho.</td></tr><tr><td>Chip: Apple M4 Pro</td><td>O processador, a GPU e a memória num mesmo pacote, página <a class="pr" href="#chip">20</a>.</td></tr><tr><td>Total Number of Cores: 14 (10 performance and 4 efficiency)</td><td>Núcleos rápidos e econômicos: o revezamento do experimento 5.</td></tr><tr><td>Memory: 24 GB</td><td>A memória principal, página <a class="pr" href="#ram">23</a>; no chip da Apple, a mesma para o processador e a GPU, volume 9.</td></tr></table>
 <!--b-->
 <h2>O Monitor de Atividade</h2>
 <!--b-->
-<p>Abra-o pelo Spotlight. A aba CPU mostra quanto cada programa usa dos núcleos; a aba Memória, a pressão de memória, que fica verde enquanto o que está aberto cabe na memória; a aba Disco, quanto foi lido e gravado. Os volumes 9 e 23 voltam a essa janela.</p>
+<table class="t"><colgroup><col style="width:18%"><col style="width:46%"><col style="width:36%"></colgroup><tr><th>Aba</th><th>O que mostra</th><th>Onde volta</th></tr><tr><td>CPU</td><td>Quanto cada programa usa dos núcleos</td><td>O experimento 5</td></tr><tr><td>Memória</td><td>A pressão de memória: verde enquanto o que está aberto cabe</td><td>Volumes 9 e 23</td></tr><tr><td>Disco</td><td>Quanto foi lido e gravado</td><td>Volume 9</td></tr></table>
+<!--b-->
+<p>Abra-o pelo Spotlight, digitando Monitor de Atividade.</p>
 <!--b-->
 <div class="box"><div class="bt">O que não foi conferido</div><p>A resposta acima é um exemplo: o comando só existe no macOS e não roda na montagem. No seu Mac, os números serão os do seu chip.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">60 / 75</span></footer></section><section class="page" id="lablimites"><header aria-hidden="true" class="rh"><span>Como funciona um computador?</span><b>Laboratório reproduzível</b></header><main><!--b-->
 <h1>O que o laboratório deixa de fora</h1>

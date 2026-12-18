@@ -184,6 +184,10 @@ h2{font-size:14.5pt;margin:13pt 0 5pt}
 pre{margin:0;font-family:"Mono";line-height:1.36;color:#22332c;white-space:pre;overflow:hidden}
 .term pre{color:#f1f5ee}
 .code+.term{margin-top:-4pt}
+.term.saida{background:#e8efe9;border-left:2.2pt solid var(--gd);padding-left:9.8pt}
+.term.saida .lab{color:#3d5c4c}
+.term.saida pre{color:#1d2b25}
+.term+.term.saida{margin-top:-5pt}
 .fig{padding:9pt 12pt 9pt;margin:8pt 0 11pt}
 .fig .ft{font-weight:800;font-size:9.8pt;color:var(--gd);margin-bottom:5pt}
 .fig table.t{margin:0;font-size:9.6pt}.fig table.t th{font-size:8.8pt;padding:4.5pt 9pt}.fig table.t td{padding:4.5pt 9pt}
@@ -239,6 +243,7 @@ table.serie tr.eu td{background:var(--gd);color:#fff;font-weight:700}table.serie
 .term pre .ar{display:inline-block;width:1ch;position:relative;left:-.32ch}
 
 .flow .st.on small{color:#c3dccd}
+.term.saida{padding-left:9.8pt}
 </style><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="web.css"></head><body><nav class="web" aria-label="Série"><a class="casa" href="index.html">Série Como funciona</a><span>Volume 13 de 39</span><a href="pdf/13-bancos.pdf">PDF</a><a href="lab/apoio-bancos.zip" download>Laboratório (.zip)</a><a href="https://github.com/JQCJr/serie-como-funciona/tree/main/volumes/apoio-bancos">Laboratório no GitHub</a><a href="https://github.com/JQCJr/serie-como-funciona/issues/new/choose">Relatar um erro</a></nav><section class="page cover" id="capa"><div class="top">Série Como funciona &nbsp;/&nbsp; Volume 13 de 39 &nbsp;/&nbsp; Bloco C · Rede, dados e segurança<span style="float:right">Versão de 18 de dezembro de 2026</span></div>
 <h1><span style="font-size:33pt">Bancos de dados e SQL</span></h1>
 <div class="sub">Da tabela à consulta em Python, com a feira de livros guardada em um banco de verdade.</div>
@@ -257,7 +262,7 @@ table.serie tr.eu td{background:var(--gd);color:#fff;font-weight:700}table.serie
 <table class="t"><colgroup><col style="width:14%"><col style="width:30%"><col style="width:56%"></colgroup><tr><th>Nível</th><th>Onde aparece</th><th>O que você precisa</th></tr><tr><td><span class="lv l1">nível 1</span></td><td>Partes I a III</td><td>Os volumes 1 e 2.</td></tr><tr><td><span class="lv l2">nível 2</span></td><td>Parte IV</td><td>As partes I a III.</td></tr><tr><td><span class="lv l3">nível 3</span></td><td>Partes V e VI</td><td>Tudo o que veio antes e o volume 3.</td></tr></table></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">03 / 66</span></footer></section><section class="page" id="confp"><header aria-hidden="true" class="rh"><span>Bancos de dados e SQL</span><b>Como usar este guia</b></header><main><h1>O que foi conferido, e onde</h1>
 <p class="lead">Um guia de comandos precisa dizer quais saídas foram obtidas por execução. Neste volume, quase todas.</p>
 <h2>Como ler os quadros</h2>
-<table class="t"><colgroup><col style="width:30%"><col style="width:70%"></colgroup><tr><th>Quadro</th><th>O que traz</th></tr><tr><td>Escuro, rótulo iniciado por Terminal</td><td>Linhas para você digitar. Um comando de SQL entre aspas pode ocupar várias linhas: digite até fechar as aspas.</td></tr><tr><td>Escuro, rótulo Saída conferida</td><td>O que os comandos do quadro anterior escreveram quando foram executados na montagem deste PDF.</td></tr><tr><td>Escuro, rótulo Exemplo de resposta</td><td>Uma saída que depende da versão de um programa, escrita como ilustração.</td></tr><tr><td>Claro</td><td>O conteúdo de um arquivo do anexo.</td></tr></table>
+<table class="t"><colgroup><col style="width:30%"><col style="width:70%"></colgroup><tr><th>Quadro</th><th>O que traz</th></tr><tr><td>Verde-escuro, rótulo iniciado por Terminal</td><td>Linhas para você digitar. Um comando de SQL entre aspas pode ocupar várias linhas: digite até fechar as aspas.</td></tr><tr><td>Verde-claro, rótulo Saída conferida</td><td>O que os comandos do quadro anterior escreveram quando foram executados na montagem deste PDF.</td></tr><tr><td>Verde-claro, rótulo Exemplo de resposta</td><td>Uma saída que depende da versão de um programa, escrita como ilustração.</td></tr><tr><td>Bege</td><td>O conteúdo de um arquivo do anexo.</td></tr></table>
 <h2>As condições da execução</h2>
 <table class="t"><colgroup><col style="width:34%"><col style="width:66%"></colgroup><tr><th>Condição</th><th>Valor</th></tr><tr><td>Sistema e shell</td><td>Linux, bash, e uma repetição em um Mac, em zsh, descrita na página <a class="pr" href="#refs2">66</a></td></tr><tr><td>Python</td><td>3.13, só com a biblioteca padrão</td></tr><tr><td>SQLite</td><td>3.53, a versão embutida nesse Python</td></tr><tr><td>Programa</td><td>sql.py, do anexo, com as chaves estrangeiras ligadas</td></tr></table>
 <p>O texto das mensagens de erro vem do SQLite e muda um pouco entre versões; o significado, não.</p>
@@ -294,7 +299,7 @@ table.serie tr.eu td{background:var(--gd);color:#fff;font-weight:700}table.serie
 <p>O programa sql.py, do anexo, recebe um comando de SQL, roda no arquivo feira.db da pasta atual e mostra o resultado em colunas.</p>
 <div class="term"><div class="lab">Terminal · entre na pasta do anexo e faça uma conta</div><pre style="font-size:9.9pt">cd ~/Downloads/apoio-bancos
 python3 sql.py "SELECT 1 + 1 AS soma, 'feira' AS nome;"</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">soma  nome
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">soma  nome
 ----  -----
 2     feira</pre></div>
 <h2>O que há no comando</h2>
@@ -308,7 +313,7 @@ python3 sql.py "SELECT 1 + 1 AS soma, 'feira' AS nome;"</pre></div>
     vagas    INTEGER
 );"
 python3 sql.py "SELECT name FROM sqlite_master WHERE type = 'table';"</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">name
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">name
 ----------
 atividades</pre></div>
 <p>O primeiro comando não mostra nada; o segundo consulta a lista de tabelas do SQLite.</p>
@@ -324,7 +329,7 @@ python3 sql.py "INSERT INTO atividades (hora, pavilhao, titulo, vagas)
                 VALUES ('10h', 'Sul', 'Troca', 50),
                        ('11h', 'Norte', 'Oficina de zines', NULL);"
 python3 sql.py "SELECT * FROM atividades;"</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">(1 linha afetada)
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">(1 linha afetada)
 (2 linhas afetadas)
 id  hora  pavilhao  titulo            vagas
 --  ----  --------  ----------------  -----
@@ -337,7 +342,7 @@ id  hora  pavilhao  titulo            vagas
 <p>Um arquivo de SQL é um texto com comandos, um depois do outro. O anexo traz sql/agenda.sql, que apaga a tabela com as linhas de experiência, cria de novo e insere as oito atividades.</p>
 <div class="term"><div class="lab">Terminal · rode o arquivo e conte as linhas</div><pre style="font-size:9.9pt">python3 sql.py -f sql/agenda.sql
 python3 sql.py "SELECT count(*) FROM atividades;"</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">(8 linhas afetadas)
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">(8 linhas afetadas)
 count(*)
 --------
 8</pre></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref3">[3]</a></span><span class="pg" aria-hidden="true">11 / 66</span></footer></section><section class="page" id="b06"><header aria-hidden="true" class="rh"><span>Bancos de dados e SQL</span><b>Da lista à tabela</b></header><main><h1>O programa sqlite3</h1>
@@ -346,7 +351,7 @@ count(*)
 .tables
 SELECT titulo FROM atividades WHERE hora = '10h';
 .quit</pre></div>
-<div class="term"><div class="lab">Respostas obtidas em um Mac, com o sqlite3 3.54, sem os prompts</div><pre style="font-size:9.9pt">atividades
+<div class="term saida"><div class="lab">Respostas obtidas em um Mac, com o sqlite3 3.54, sem os prompts</div><pre style="font-size:9.9pt">atividades
 Poesia
 Troca</pre></div>
 <p>Antes de cada linha que você digita, o programa mostra um prompt, cujo texto muda com a versão. Em uma sessão digitada nesse Mac, ele trouxe a versão e o nome do arquivo, e o resultado veio em uma moldura.</p>
@@ -363,7 +368,7 @@ Troca</pre></div>
 <div class="niv">Antes de seguir: que número o SQLite dá ao id de uma linha nova? Resposta na página <a class="pr" href="#passr">58</a>.</div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">13 / 66</span></footer></section><section class="page" id="q01"><header aria-hidden="true" class="rh"><span>Bancos de dados e SQL</span><b>Consultar</b></header><main><h1>SELECT: escolher colunas</h1>
 <p class="lead">A forma mínima de uma consulta: que colunas, de que tabela.</p>
 <div class="term"><div class="lab">Terminal · duas colunas</div><pre style="font-size:9.9pt">python3 sql.py "SELECT titulo, hora FROM atividades;"</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">titulo            hora
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">titulo            hora
 ----------------  ----
 Poesia            10h
 Troca             10h
@@ -378,7 +383,7 @@ Oficina de zines  11h</pre></div>
 <div class="term"><div class="lab">Terminal · um texto montado e uma conta</div><pre style="font-size:9.9pt">python3 sql.py "SELECT titulo || ' (' || pavilhao || ')' AS onde,
                        vagas * 2 AS dobro
                 FROM atividades WHERE id &lt;= 3;"</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">onde             dobro
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">onde             dobro
 ---------------  -----
 Poesia (Norte)   60
 Troca (Sul)      100
@@ -389,7 +394,7 @@ Autores (Norte)  80</pre></div>
 <p class="lead">WHERE traz uma condição. Só as linhas em que ela é verdadeira entram no resultado.</p>
 <div class="term"><div class="lab">Terminal · no Sul, com pelo menos 25 vagas</div><pre style="font-size:9.9pt">python3 sql.py "SELECT titulo, vagas FROM atividades
                 WHERE pavilhao = 'Sul' AND vagas &gt;= 25;"</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">titulo        vagas
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">titulo        vagas
 ------------  -----
 Troca         50
 Capas         25
@@ -398,7 +403,7 @@ Encerramento  100</pre></div>
 <table class="t"><colgroup><col style="width:34%"><col style="width:66%"></colgroup><tr><th>Operador</th><th>Verdadeiro quando</th></tr><tr><td>=, &lt;&gt;, &lt;, &lt;=, &gt;, &gt;=</td><td>Igual, diferente, menor e os demais. A igualdade usa um sinal só.</td></tr><tr><td>AND, OR, NOT</td><td>As duas condições valem, uma delas vale, a condição não vale.</td></tr><tr><td>hora IN ('10h', '11h')</td><td>O valor é um dos da lista.</td></tr><tr><td>vagas BETWEEN 20 AND 30</td><td>O valor está entre os dois, incluídos os extremos [5].</td></tr><tr><td>titulo LIKE 'C%'</td><td>O texto segue o molde. % vale por qualquer sequência, e _ por um caractere.</td></tr></table>
 <div class="term"><div class="lab">Terminal · de manhã, ou com título iniciado por C</div><pre style="font-size:9.9pt">python3 sql.py "SELECT hora, titulo FROM atividades
                 WHERE hora IN ('10h', '11h') OR titulo LIKE 'C%';"</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">hora  titulo
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">hora  titulo
 ----  ----------------
 10h   Poesia
 10h   Troca
@@ -410,14 +415,14 @@ Encerramento  100</pre></div>
 <p class="lead">Sem ORDER BY, a ordem das linhas de um resultado não é garantida. Quem precisa de ordem pede.</p>
 <div class="term"><div class="lab">Terminal · por vagas, da maior para a menor, só as três primeiras</div><pre style="font-size:9.9pt">python3 sql.py "SELECT titulo, vagas FROM atividades
                 ORDER BY vagas DESC LIMIT 3;"</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">titulo        vagas
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">titulo        vagas
 ------------  -----
 Encerramento  100
 Troca         50
 Autores       40</pre></div>
 <div class="term"><div class="lab">Terminal · por pavilhão e, dentro de cada um, por horário</div><pre style="font-size:9.9pt">python3 sql.py "SELECT pavilhao, hora, titulo FROM atividades
                 ORDER BY pavilhao, hora;"</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">pavilhao  hora  titulo
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">pavilhao  hora  titulo
 --------  ----  ----------------
 Norte     10h   Poesia
 Norte     11h   Oficina de zines
@@ -435,7 +440,7 @@ Sul       19h   Encerramento</pre></div>
 <div class="term"><div class="lab">Terminal · um resumo da agenda</div><pre style="font-size:9.9pt">python3 sql.py "SELECT count(*) AS atividades, sum(vagas) AS vagas,
                        min(vagas) AS menor, max(vagas) AS maior
                 FROM atividades;"</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">atividades  vagas  menor  maior
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">atividades  vagas  menor  maior
 ----------  -----  -----  -----
 8           295    20     100</pre></div>
 <table class="t"><colgroup><col style="width:22%"><col style="width:78%"></colgroup><tr><th>Função</th><th>Devolve</th></tr><tr><td>count(*)</td><td>O número de linhas.</td></tr><tr><td>count(coluna)</td><td>O número de linhas em que a coluna tem valor [6].</td></tr><tr><td>sum(coluna)</td><td>A soma dos valores.</td></tr><tr><td>avg(coluna)</td><td>A média, sem as linhas sem valor, como no 16. O resultado tem casas decimais, e round as limita.</td></tr><tr><td>min, max</td><td>O menor e o maior valor.</td></tr></table>
@@ -443,7 +448,7 @@ Sul       19h   Encerramento</pre></div>
 <h2>Valores sem repetição</h2>
 <p>DISTINCT elimina as linhas repetidas do resultado.</p>
 <div class="term"><div class="lab">Terminal · que horários a agenda tem</div><pre style="font-size:9.9pt">python3 sql.py "SELECT DISTINCT hora FROM atividades ORDER BY hora;"</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">hora
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">hora
 ----
 10h
 11h
@@ -454,27 +459,27 @@ Sul       19h   Encerramento</pre></div>
 <p>O filtro age antes: a função resume só as linhas que passaram.</p>
 <div class="term"><div class="lab">Terminal · só o pavilhão Norte</div><pre style="font-size:9.9pt">python3 sql.py "SELECT count(*) AS atividades, round(avg(vagas), 1) AS media
                 FROM atividades WHERE pavilhao = 'Norte';"</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">atividades  media
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">atividades  media
 ----------  -----
 4           33.3</pre></div>
 <p>DISTINCT também vale dentro de uma contagem.</p>
 <div class="term"><div class="lab">Terminal · quantos horários diferentes</div><pre style="font-size:9.3pt">python3 sql.py "SELECT count(DISTINCT hora) AS horarios, count(*) AS atividades
                 FROM atividades;"</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">horarios  atividades
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">horarios  atividades
 --------  ----------
 5         8</pre></div>
 <div class="box"><div class="bt"><span>Resumo e lista não se misturam</span></div><p>Uma consulta com função de resumo e sem GROUP BY devolve uma linha só. A página seguinte mostra como resumir por grupo.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref6">[6]</a></span><span class="pg" aria-hidden="true">18 / 66</span></footer></section><section class="page" id="q05"><header aria-hidden="true" class="rh"><span>Bancos de dados e SQL</span><b>Consultar</b></header><main><h1>GROUP BY: um resumo por grupo</h1>
 <p class="lead">GROUP BY separa as linhas em grupos, pelo valor de uma coluna, e as funções de resumo passam a valer para cada grupo. É o subtotal de compras do 3, feito no banco.</p>
 <div class="term"><div class="lab">Terminal · atividades e vagas por pavilhão</div><pre style="font-size:9.9pt">python3 sql.py "SELECT pavilhao, count(*) AS atividades, sum(vagas) AS vagas
                 FROM atividades GROUP BY pavilhao;"</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">pavilhao  atividades  vagas
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">pavilhao  atividades  vagas
 --------  ----------  -----
 Norte     4           100
 Sul       4           195</pre></div>
 <p>As oito linhas viraram dois grupos, e cada grupo, uma linha.</p>
 <div class="term"><div class="lab">Terminal · por horário, do mais cheio ao mais vazio</div><pre style="font-size:9.9pt">python3 sql.py "SELECT hora, count(*) AS atividades FROM atividades
                 GROUP BY hora ORDER BY atividades DESC, hora;"</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">hora  atividades
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">hora  atividades
 ----  ----------
 10h   2
 14h   2
@@ -493,7 +498,7 @@ Sul       4           195</pre></div>
                 GROUP BY hora
                 HAVING count(*) &gt; 1
                 ORDER BY hora;"</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">hora  atividades
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">hora  atividades
 ----  ----------
 10h   2
 14h   2
@@ -505,7 +510,7 @@ Sul       4           195</pre></div>
 <p class="lead">NULL não é zero nem texto vazio. É a marca de que não há valor, e toda comparação com ele dá um terceiro resultado: nem verdadeiro, nem falso.</p>
 <div class="term"><div class="lab">Terminal · quem tem mais de 30 vagas, e quem tem 30 ou menos</div><pre style="font-size:9.3pt">python3 sql.py "SELECT count(*) AS mais_de_30 FROM atividades WHERE vagas &gt; 30;
                 SELECT count(*) AS ate_30 FROM atividades WHERE vagas &lt;= 30;"</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">mais_de_30
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">mais_de_30
 ----------
 3
 
@@ -515,7 +520,7 @@ ate_30
 <p>Três mais quatro são sete, e a tabela tem oito linhas. A oficina de zines não está em nenhum dos dois resultados. Com vagas ausente, as duas comparações dão NULL, e WHERE só deixa passar o que é verdadeiro [5].</p>
 <div class="term"><div class="lab">Terminal · procurar o valor ausente: o jeito errado e o certo</div><pre style="font-size:9.9pt">python3 sql.py "SELECT titulo FROM atividades WHERE vagas = NULL;
                 SELECT titulo FROM atividades WHERE vagas IS NULL;"</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">titulo
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">titulo
 ------
 (nenhuma linha)
 
@@ -528,7 +533,7 @@ Oficina de zines</pre></div></main><footer class="rf"><span><a class="sm" href="
 <p>A função coalesce devolve o primeiro argumento que não é NULL. Serve para mostrar um valor no lugar da ausência.</p>
 <div class="term"><div class="lab">Terminal · um texto no lugar do ausente, só na apresentação</div><pre style="font-size:8.7pt">python3 sql.py "SELECT titulo, coalesce(vagas, 'sem limite') AS vagas FROM atividades
                 WHERE hora = '11h';"</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">titulo            vagas
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">titulo            vagas
 ----------------  ----------
 Oficina de zines  sem limite</pre></div>
 <div class="box"><div class="bt"><span>Quando usar NULL</span></div><p>NULL diz que o valor não existe ou não se sabe. Não use zero nem texto vazio para isso. Aqui, vagas é o limite de inscrições: zero diria que ninguém pode se inscrever, e NULL, que a atividade não tem limite próprio. As vagas restantes são o limite menos as inscrições: o Cordel do desafio 2 tem limite 3 e nenhuma restante. A capacidade do pavilhão é outra regra, que este volume não aplica às inscrições.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref4">[4]</a> <a href="#ref5">[5]</a> <a href="#ref6">[6]</a> <a href="#ref7">[7]</a></span><span class="pg" aria-hidden="true">22 / 66</span></footer></section><section class="page part" id="pC"><main><div class="pn">Parte III</div>
@@ -540,7 +545,7 @@ Oficina de zines  sem limite</pre></div>
 <p class="lead">UPDATE muda valores nas linhas que passam em um WHERE. O WHERE é o mesmo das consultas.</p>
 <div class="term"><div class="lab">Terminal · o cordel ganha cinco vagas</div><pre style="font-size:9.3pt">python3 sql.py "UPDATE atividades SET vagas = vagas + 5 WHERE titulo = 'Cordel';"
 python3 sql.py "SELECT titulo, vagas FROM atividades WHERE titulo = 'Cordel';"</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">(1 linha afetada)
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">(1 linha afetada)
 titulo  vagas
 ------  -----
 Cordel  25</pre></div>
@@ -549,7 +554,7 @@ Cordel  25</pre></div>
 <div class="term"><div class="lab">Terminal · as atividades das 14h passam para as 15h, com 10 vagas a mais</div><pre style="font-size:9.3pt">python3 sql.py "UPDATE atividades SET hora = '15h', vagas = vagas + 10
                 WHERE hora = '14h';"
 python3 sql.py "SELECT hora, titulo, vagas FROM atividades WHERE hora = '15h';"</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">(2 linhas afetadas)
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">(2 linhas afetadas)
 hora  titulo   vagas
 ----  -------  -----
 15h   Autores  50
@@ -561,7 +566,7 @@ hora  titulo   vagas
 <div class="term"><div class="lab">Terminal · veja o que vai sair, e então apague</div><pre style="font-size:9.9pt">python3 sql.py "SELECT id, titulo FROM atividades WHERE id = 8;"
 python3 sql.py "DELETE FROM atividades WHERE id = 8;"
 python3 sql.py "SELECT count(*) AS restam FROM atividades;"</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">id  titulo
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">id  titulo
 --  ----------------
 8   Oficina de zines
 (1 linha afetada)
@@ -573,7 +578,7 @@ restam
 <div class="term"><div class="lab">Terminal · uma atividade nova, sem informar o id</div><pre style="font-size:9.9pt">python3 sql.py "INSERT INTO atividades (hora, pavilhao, titulo)
                 VALUES ('20h', 'Norte', 'Sarau');"
 python3 sql.py "SELECT id, titulo FROM atividades ORDER BY id DESC LIMIT 2;"</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">(1 linha afetada)
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">(1 linha afetada)
 id  titulo
 --  ------------
 8   Sarau
@@ -589,7 +594,7 @@ UPDATE atividades SET pavilhao = 'Norte' WHERE titulo = 'Troca';
 COMMIT;
 SELECT titulo, pavilhao FROM atividades WHERE hora = '10h';</pre></div>
 <div class="term"><div class="lab">Terminal · rode a troca</div><pre style="font-size:9.9pt">python3 sql.py -f sql/troca.sql</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">(1 linha afetada)
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">(1 linha afetada)
 (1 linha afetada)
 
 titulo  pavilhao
@@ -609,7 +614,7 @@ SELECT count(*) AS restam FROM atividades;
 ROLLBACK;
 SELECT count(*) AS restam FROM atividades;</pre></div>
 <div class="term"><div class="lab">Terminal · apague metade da agenda, olhe e desista</div><pre style="font-size:9.9pt">python3 sql.py -f sql/desistir.sql</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">(4 linhas afetadas)
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">(4 linhas afetadas)
 
 restam
 ------
@@ -626,11 +631,11 @@ restam
 <p>ROLLBACK só desfaz o que ainda está pendente. Uma alteração gravada só se corrige com outra alteração, ou com a cópia de segurança.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref8">[8]</a></span><span class="pg" aria-hidden="true">27 / 66</span></footer></section><section class="page" id="u05"><header aria-hidden="true" class="rh"><span>Bancos de dados e SQL</span><b>Alterar</b></header><main><h1>Restrições: o banco recusa</h1>
 <p class="lead">As regras declaradas no CREATE TABLE valem para todo programa que grava na tabela. Um dado errado não entra, venha de onde vier.</p>
 <div class="term"><div class="lab">Terminal · uma atividade sem pavilhão</div><pre style="font-size:9.3pt">python3 sql.py "INSERT INTO atividades (hora, titulo) VALUES ('21h', 'Baile');"</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Erro: NOT NULL constraint failed: atividades.pavilhao</pre></div>
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Erro: NOT NULL constraint failed: atividades.pavilhao</pre></div>
 <p>A coluna pavilhao foi declarada NOT NULL. O INSERT não informou o pavilhão, o valor seria NULL, e o banco recusou a linha inteira.</p>
 <div class="term"><div class="lab">Terminal · um id que já existe</div><pre style="font-size:9.9pt">python3 sql.py "INSERT INTO atividades (id, hora, pavilhao, titulo)
                 VALUES (1, '21h', 'Sul', 'Baile');"</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Erro: UNIQUE constraint failed: atividades.id</pre></div>
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Erro: UNIQUE constraint failed: atividades.id</pre></div>
 <h2>As restrições</h2>
 <table class="t"><colgroup><col style="width:26%"><col style="width:74%"></colgroup><tr><th>Restrição</th><th>Garante</th></tr><tr><td>PRIMARY KEY</td><td>O valor identifica a linha e não se repete. Uma tabela tem uma só chave primária [2].</td></tr><tr><td>NOT NULL</td><td>A coluna sempre tem valor.</td></tr><tr><td>UNIQUE</td><td>O valor não se repete na tabela: um e-mail, um nome de pavilhão.</td></tr><tr><td>CHECK (condição)</td><td>A condição vale em toda linha: CHECK (vagas &gt;= 0).</td></tr><tr><td>DEFAULT valor</td><td>Não recusa nada: dá um valor à coluna quando o INSERT não informa.</td></tr><tr><td>REFERENCES</td><td>O valor existe em outra tabela. É a chave estrangeira da página <a class="pr" href="#j03">32</a>.</td></tr></table>
 <h2>Por que no banco, e não no programa</h2>
@@ -665,7 +670,7 @@ CREATE TABLE atividades (
 );</pre></div>
 <div class="term"><div class="lab">Terminal · crie o banco novo e veja os pavilhões</div><pre style="font-size:9.9pt">python3 sql.py -f sql/criar_feira.sql
 python3 sql.py "SELECT * FROM pavilhoes;"</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">(3 linhas afetadas)
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">(3 linhas afetadas)
 (8 linhas afetadas)
 (5 linhas afetadas)
 (9 linhas afetadas)
@@ -679,15 +684,15 @@ id  nome   capacidade
 <p class="lead">Uma chave estrangeira é uma coluna cujo valor aponta para a chave primária de outra tabela. O banco garante que o alvo existe.</p>
 <div class="term"><div class="lab">Terminal · uma atividade em um pavilhão que não existe</div><pre style="font-size:9.9pt">python3 sql.py "INSERT INTO atividades (hora, pavilhao_id, titulo)
                 VALUES ('20h', 9, 'Sarau');"</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Erro: FOREIGN KEY constraint failed</pre></div>
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Erro: FOREIGN KEY constraint failed</pre></div>
 <div class="term"><div class="lab">Terminal · apagar um pavilhão que tem atividades</div><pre style="font-size:9.9pt">python3 sql.py "DELETE FROM pavilhoes WHERE id = 1;"</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Erro: FOREIGN KEY constraint failed</pre></div>
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Erro: FOREIGN KEY constraint failed</pre></div>
 <p>A regra vale nos dois sentidos. Não entra uma atividade que aponte para um pavilhão inexistente, e não sai um pavilhão para o qual alguma atividade aponta.</p>
 <h2>As outras regras, em ação</h2>
 <div class="term"><div class="lab">Terminal · vagas negativas, e um e-mail repetido</div><pre style="font-size:9.9pt">python3 sql.py "UPDATE atividades SET vagas = -5 WHERE id = 1;"
 python3 sql.py "INSERT INTO pessoas (nome, email)
                 VALUES ('Ana L.', 'ana@exemplo.com');"</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Erro: CHECK constraint failed: vagas &gt;= 0
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Erro: CHECK constraint failed: vagas &gt;= 0
 Erro: UNIQUE constraint failed: pessoas.email</pre></div>
 <div class="box"><div class="bt"><span>No SQLite, é preciso ligar</span></div><p>Por compatibilidade com versões antigas, o SQLite não confere chaves estrangeiras a menos que cada conexão peça, com o comando PRAGMA foreign_keys = ON; [9]. O programa sql.py faz isso ao abrir o banco. No sqlite3 e em um programa em Python, é você quem deve fazer. Outros bancos conferem sempre.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref9">[9]</a></span><span class="pg" aria-hidden="true">32 / 66</span></footer></section><section class="page" id="j04"><header aria-hidden="true" class="rh"><span>Bancos de dados e SQL</span><b>Várias tabelas</b></header><main><h1>JOIN: juntar duas tabelas</h1>
 <p class="lead">A atividade guarda o número do pavilhão. Para mostrar o nome, a consulta junta as duas tabelas, casando esse número com o id.</p>
@@ -697,7 +702,7 @@ Erro: UNIQUE constraint failed: pessoas.email</pre></div>
                 JOIN pavilhoes AS p ON p.id = a.pavilhao_id
                 WHERE a.hora &gt;= '14h'
                 ORDER BY a.hora, p.nome;"</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">hora  titulo        pavilhao
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">hora  titulo        pavilhao
 ----  ------------  --------
 14h   Autores       Norte
 14h   Capas         Sul
@@ -713,7 +718,7 @@ Erro: UNIQUE constraint failed: pessoas.email</pre></div>
                        ON a.pavilhao_id = p.id AND a.hora &lt; '12h'
                 WHERE p.capacidade &lt; 100
                 ORDER BY p.id, a.hora;"</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">nome   titulo
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">nome   titulo
 -----  ----------------
 Norte  Poesia
 Norte  Oficina de zines
@@ -724,7 +729,7 @@ Leste  NULL</pre></div>
                 FROM pavilhoes AS p
                 LEFT JOIN atividades AS a ON a.pavilhao_id = p.id
                 GROUP BY p.id ORDER BY p.nome;"</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">nome   atividades
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">nome   atividades
 -----  ----------
 Leste  0
 Norte  4
@@ -743,7 +748,7 @@ Sul    4</pre></div>
                 JOIN atividades AS a ON a.id = i.atividade_id
                 WHERE a.titulo = 'Cordel'
                 ORDER BY p.nome;"</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">nome       email
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">nome       email
 ---------  ---------------
 Ana Lima   ana@exemplo.com
 Bia Souza  bia@exemplo.com
@@ -756,7 +761,7 @@ Léo Dias   leo@exemplo.com</pre></div>
                 JOIN atividades AS a ON a.id = i.atividade_id
                 WHERE p.email = 'ana@exemplo.com'
                 ORDER BY a.hora;"</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">hora  titulo
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">hora  titulo
 ----  ------
 10h   Poesia
 14h   Capas
@@ -772,7 +777,7 @@ Léo Dias   leo@exemplo.com</pre></div>
                 LEFT JOIN inscricoes AS i ON i.atividade_id = a.id
                 GROUP BY a.id
                 ORDER BY inscritos DESC, a.titulo;"</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">titulo            inscritos
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">titulo            inscritos
 ----------------  ---------
 Cordel            3
 Poesia            3
@@ -791,20 +796,20 @@ Troca             0</pre></div>
                 JOIN inscricoes AS i ON i.pessoa_id = p.id
                 GROUP BY p.id
                 HAVING count(*) &gt; 2;"</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">nome      inscricoes
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">nome      inscricoes
 --------  ----------
 Ana Lima  3</pre></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref4">[4]</a></span><span class="pg" aria-hidden="true">37 / 66</span></footer></section><section class="page" id="j08"><header aria-hidden="true" class="rh"><span>Bancos de dados e SQL</span><b>Várias tabelas</b></header><main><h1>Subconsultas</h1>
 <p class="lead">O resultado de um SELECT pode ser usado dentro de outro: como uma lista, em IN, ou como um valor.</p>
 <div class="term"><div class="lab">Terminal · quem não se inscreveu em nada</div><pre style="font-size:9.9pt">python3 sql.py "SELECT nome FROM pessoas
                 WHERE id NOT IN (SELECT pessoa_id FROM inscricoes);"</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">nome
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">nome
 ---------
 Caio Melo</pre></div>
 <p>A consulta de dentro devolve a lista dos números de quem tem inscrição. A de fora fica com as pessoas cujo id não está nela.</p>
 <div class="term"><div class="lab">Terminal · atividades com mais vagas que a média</div><pre style="font-size:9.9pt">python3 sql.py "SELECT titulo, vagas FROM atividades
                 WHERE vagas &gt; (SELECT avg(vagas) FROM atividades)
                 ORDER BY vagas;"</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">titulo        vagas
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">titulo        vagas
 ------------  -----
 Autores       40
 Troca         50
@@ -818,7 +823,7 @@ Encerramento  100</pre></div>
 python3 sql.py "CREATE INDEX por_titulo ON atividades (titulo);"
 python3 sql.py "EXPLAIN QUERY PLAN
                 SELECT * FROM atividades WHERE titulo = 'Cordel';"</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">plano
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">plano
 ---------------
 SCAN atividades
 plano
@@ -857,7 +862,7 @@ total = con.execute("SELECT count(*) FROM atividades").fetchone()[0]
 print(total, "atividades")
 con.close()</pre></div>
 <div class="term"><div class="lab">Terminal · rode o programa</div><pre style="font-size:9.9pt">python3 exemplos/primeiro.py</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">[('10h', 'Troca'), ('14h', 'Autores'), ('19h', 'Encerramento')]
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">[('10h', 'Troca'), ('14h', 'Autores'), ('19h', 'Encerramento')]
 10h Poesia
 10h Troca
 8 atividades</pre></div>
@@ -881,7 +886,7 @@ print("parâmetro:", len(con.execute(sql, (digitado,)).fetchall()), "linhas")
 print(con.execute(sql, ("Ana Lima",)).fetchall())
 con.close()</pre></div>
 <div class="term"><div class="lab">Terminal · o mesmo valor, dos dois jeitos</div><pre style="font-size:9.9pt">python3 exemplos/parametros.py</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">SELECT nome, email FROM pessoas WHERE nome = 'nada' OR '1'='1'
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">SELECT nome, email FROM pessoas WHERE nome = 'nada' OR '1'='1'
 colado:    5 linhas
 SELECT nome, email FROM pessoas WHERE nome = ?
 parâmetro: 0 linhas
@@ -917,7 +922,7 @@ with con:
 print("id criado:", cursor.lastrowid, "| agora:", quantas())
 con.close()</pre></div>
 <div class="term"><div class="lab">Terminal · duas pessoas, a segunda com e-mail repetido</div><pre style="font-size:9.9pt">python3 exemplos/gravar.py</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">antes: 5
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">antes: 5
 recusado: UNIQUE constraint failed: pessoas.email
 depois do bloco recusado: 5
 id criado: 6 | agora: 6</pre></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref14">[14]</a></span><span class="pg" aria-hidden="true">44 / 66</span></footer></section><section class="page" id="p03b"><header aria-hidden="true" class="rh"><span>Bancos de dados e SQL</span><b>SQL em Python</b></header><main><h1>O que o bloco with fez</h1>
@@ -948,7 +953,7 @@ atividades = [dict(linha) for linha in con.execute(sql, ("Norte",))]
 print(json.dumps(atividades[:1], ensure_ascii=False, indent=2))
 con.close()</pre></div>
 <div class="term"><div class="lab">Terminal · rode o programa</div><pre style="font-size:9.9pt">python3 exemplos/linhas.py</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Cordel 16h ['id', 'hora', 'titulo']
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Cordel 16h ['id', 'hora', 'titulo']
 [
   {
     "id": 1,
@@ -979,7 +984,7 @@ con.close()</pre></div>
         raise Recusa(frase) from None
     return cursor.lastrowid</pre></div>
 <div class="term"><div class="lab">Terminal · um programa que usa as funções</div><pre style="font-size:9.9pt">python3 exemplos/usar_agenda.py</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">8 atividades, 4 no Sul
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">8 atividades, 4 no Sul
 criada a atividade 9
 recusa: Já existe Sarau às 17h no pavilhão Leste.
 recusa: Não há pavilhão chamado Oeste.
@@ -1013,7 +1018,7 @@ with open("relatorio.csv", "w", newline="", encoding="utf-8") as arquivo:
 con.close()</pre></div>
 <div class="term"><div class="lab">Terminal · importe três pessoas e veja o começo do relatório</div><pre style="font-size:9.9pt">python3 exemplos/csv_banco.py
 head -4 relatorio.csv</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">importadas: 3
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">importadas: 3
 nome,inscricoes
 Ana Lima,3
 Bia Souza,2
@@ -1030,7 +1035,7 @@ Léo Dias,2</pre></div>
 <p class="lead">SQL responde a perguntas sobre valores: igual, maior, contém, soma. Não responde a perguntas sobre sentido. Quem procura onde aprender a desenhar não sabe que a resposta se chama Capas ou zines.</p>
 <div class="term"><div class="lab">Terminal · procure desenho nos títulos</div><pre style="font-size:9.9pt">python3 sql.py "SELECT hora, titulo FROM atividades
                 WHERE titulo LIKE '%desenh%';"</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">hora  titulo
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">hora  titulo
 ----  ------
 (nenhuma linha)</pre></div>
 <p>Nenhuma linha. LIKE compara letras: acha "desenho" só onde essas letras estão escritas. As oficinas de capas e de zines têm desenho, mas a palavra não está nos títulos.</p>
@@ -1062,7 +1067,7 @@ WHERE a.vagas IS NOT NULL
 GROUP BY a.id
 ORDER BY livres, a.titulo;</pre></div>
 <div class="term"><div class="lab">Terminal · rode a solução do anexo</div><pre style="font-size:9.9pt">python3 sql.py -f sql/ocupacao.sql</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">titulo        inscritos  vagas  livres
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">titulo        inscritos  vagas  livres
 ------------  ---------  -----  ------
 Cordel        3          3      0
 Capas         1          25     24
@@ -1083,7 +1088,7 @@ Encerramento  1          100    99</pre></div>
 <table class="t"><colgroup><col style="width:50%"><col style="width:50%"></colgroup><tr><th>Comando</th><th>Resposta</th></tr><tr><td>inscrever.py caio@exemplo.com Cordel</td><td>Atividade lotada.</td></tr><tr><td>inscrever.py caio@exemplo.com Poesia</td><td>Inscrição feita, 4 no total.</td></tr><tr><td>O mesmo comando, de novo</td><td>Já estava inscrita.</td></tr></table>
 <div class="box"><div class="bt"><span>Dica</span></div><p>Inserir e contar dentro do mesmo with con. Se a contagem passar do limite, levantar uma exceção dentro do bloco: o with desfaz o INSERT, como na página <a class="pr" href="#p03">44</a>. A inscrição repetida, quem recusa é a chave primária da tabela.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">54 / 66</span></footer></section><section class="page" id="d2s"><header aria-hidden="true" class="rh"><span>Bancos de dados e SQL</span><b>Desafio 2</b></header><main><h1>Desafio 2: solução</h1>
 <p class="lead">Inserir primeiro e conferir depois, dentro de uma transação.</p>
-<div class="code"><div class="lab">solucoes/inscrever.py · linhas 6 a 34 de 41</div><pre style="font-size:8.7pt">
+<div class="code"><div class="lab">solucoes/inscrever.py · linhas 6 a 35 de 42</div><pre style="font-size:8.7pt">
 def inscrever(con, email, titulo):
     pessoa = con.execute("SELECT id FROM pessoas WHERE email = ?", (email,)).fetchone()
     atividades = con.execute(
@@ -1095,7 +1100,7 @@ def inscrever(con, email, titulo):
         return f"há {len(atividades)} sessões com esse título"
     atividade = atividades[0]
     try:
-        with con:
+        with con:  # a transação começa: o que vem abaixo vale junto, ou nada
             con.execute(
                 "INSERT INTO inscricoes VALUES (?, ?)", (pessoa[0], atividade[0])
             )
@@ -1105,6 +1110,7 @@ def inscrever(con, email, titulo):
             ).fetchone()[0]
             if atividade[1] is not None and feitas &gt; atividade[1]:
                 raise ValueError("atividade lotada")
+        # a transação acabou: com uma exceção acima, o with desfez o INSERT
     except sqlite3.IntegrityError as erro:
         if "FOREIGN KEY" in str(erro):  # a pessoa ou a atividade sumiu no meio
             return "pessoa ou atividade não existe mais"
@@ -1115,7 +1121,7 @@ def inscrever(con, email, titulo):
 <div class="term"><div class="lab">Terminal · lotada, feita e repetida</div><pre style="font-size:9.9pt">python3 solucoes/inscrever.py caio@exemplo.com Cordel
 python3 solucoes/inscrever.py caio@exemplo.com Poesia
 python3 solucoes/inscrever.py caio@exemplo.com Poesia</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">atividade lotada
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">atividade lotada
 inscrição feita, 4 no total
 já estava inscrita</pre></div>
 <p>Inserir antes de contar fecha uma brecha: entre uma contagem e o INSERT, outro programa poderia inscrever alguém. Na transação, a contagem depois do INSERT é a que vale; se passou, o bloco desfaz.</p>
@@ -1156,7 +1162,7 @@ já estava inscrita</pre></div>
 <h2>Não deu erro, e o resultado está errado</h2>
 <table class="t"><colgroup><col style="width:40%"><col style="width:60%"></colgroup><tr><th>Sintoma</th><th>Causa provável</th></tr><tr><td>Faltam linhas em uma comparação</td><td>NULL na coluna. Página <a class="pr" href="#q07">21</a>.</td></tr><tr><td>Sumiu quem não tem par</td><td>JOIN no lugar de LEFT JOIN, ou condição no WHERE em vez de no ON. Página <a class="pr" href="#j05">34</a>.</td></tr><tr><td>Contagem com 1 onde deveria ser 0</td><td>count(*) depois de LEFT JOIN.</td></tr><tr><td>A alteração feita em Python não ficou</td><td>Faltou o commit. Página <a class="pr" href="#p03">44</a>.</td></tr></table></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref2">[2]</a> <a href="#ref9">[9]</a></span><span class="pg" aria-hidden="true">60 / 66</span></footer></section><section class="page" id="sqlf"><header aria-hidden="true" class="rh"><span>Bancos de dados e SQL</span><b>Consulta rápida · SQL</b></header><main><h1>A folha do SQL</h1>
 <p class="lead">Os comandos deste volume, na ordem em que as cláusulas são escritas.</p>
-<div class="term"><div class="lab">A forma de uma consulta</div><pre style="font-size:9.9pt">SELECT colunas, funções AS nome
+<div class="term saida"><div class="lab">A forma de uma consulta</div><pre style="font-size:9.9pt">SELECT colunas, funções AS nome
 FROM tabela AS a
 JOIN outra AS b ON b.id = a.outra_id
 WHERE condição sobre linhas

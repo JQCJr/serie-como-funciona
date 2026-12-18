@@ -33,32 +33,32 @@ Sem o mapa
    python3 qlearning.py learn --slip 0.2                    33
 
 Política direta
-   python3 politica.py learn                                38
-   python3 politica.py learn --baseline                     38
-   python3 politica.py compare                              39
+   python3 politica.py learn                                39
+   python3 politica.py learn --baseline                     39
+   python3 politica.py compare                              40
 
 Reforço e modelos de linguagem
-   python3 preferencia.py compare                           51
-   python3 preferencia.py reward                            52
-   python3 preferencia.py policy                            53
-   python3 preferencia.py policy --seed 8                   53
-   python3 preferencia.py reward --bias 0.8                 54
-   python3 preferencia.py policy --bias 0.8                 54
+   python3 preferencia.py compare                           52
+   python3 preferencia.py reward                            53
+   python3 preferencia.py policy                            54
+   python3 preferencia.py policy --seed 8                   54
+   python3 preferencia.py reward --bias 0.8                 55
+   python3 preferencia.py policy --bias 0.8                 55
 
 A rede no lugar da tabela, com o PyTorch (python3 -m pip install torch)
-   python3 extras/q_torch.py same                           46
-   python3 extras/q_torch.py dqn                            47
-   python3 extras/q_torch.py seeds                          48
+   python3 extras/q_torch.py same                           47
+   python3 extras/q_torch.py dqn                            48
+   python3 extras/q_torch.py seeds                          49
 
 Quando a recompensa engana
-   python3 recompensa.py right                              57
-   python3 recompensa.py skewed                             57
-   python3 recompensa.py fix                                59
+   python3 recompensa.py right                              58
+   python3 recompensa.py skewed                             58
+   python3 recompensa.py fix                                60
 
 Prática
-   python3 conferir.py                                      62
-   python3 corredor.py --cells 5                            63
-   python3 qlearning.py learn --epsilon 0 --episodes 100    63
+   python3 conferir.py                                      63
+   python3 corredor.py --cells 5                            64
+   python3 qlearning.py learn --epsilon 0 --episodes 100    64
 
 Convenções
 O estado é um par (linha, coluna), com (0, 0) no canto de cima à

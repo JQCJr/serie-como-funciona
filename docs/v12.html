@@ -184,6 +184,10 @@ h2{font-size:14.5pt;margin:13pt 0 5pt}
 pre{margin:0;font-family:"Mono";line-height:1.36;color:#22332c;white-space:pre;overflow:hidden}
 .term pre{color:#f1f5ee}
 .code+.term{margin-top:-4pt}
+.term.saida{background:#e8efe9;border-left:2.2pt solid var(--gd);padding-left:9.8pt}
+.term.saida .lab{color:#3d5c4c}
+.term.saida pre{color:#1d2b25}
+.term+.term.saida{margin-top:-5pt}
 .fig{padding:9pt 12pt 9pt;margin:8pt 0 11pt}
 .fig .ft{font-weight:800;font-size:9.8pt;color:var(--gd);margin-bottom:5pt}
 .fig table.t{margin:0;font-size:9.6pt}.fig table.t th{font-size:8.8pt;padding:4.5pt 9pt}.fig table.t td{padding:4.5pt 9pt}
@@ -239,6 +243,7 @@ table.serie tr.eu td{background:var(--gd);color:#fff;font-weight:700}table.serie
 .term pre .ar{display:inline-block;width:1ch;position:relative;left:-.32ch}
 
 .flow .st.on small{color:#c3dccd}
+.term.saida{padding-left:9.8pt}
 </style><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="web.css"></head><body><nav class="web" aria-label="Série"><a class="casa" href="index.html">Série Como funciona</a><span>Volume 12 de 39</span><a href="pdf/12-redes.pdf">PDF</a><a href="lab/apoio-redes.zip" download>Laboratório (.zip)</a><a href="https://github.com/JQCJr/serie-como-funciona/tree/main/volumes/apoio-redes">Laboratório no GitHub</a><a href="https://github.com/JQCJr/serie-como-funciona/issues/new/choose">Relatar um erro</a></nav><section class="page cover" id="capa"><div class="top">Série Como funciona &nbsp;/&nbsp; Volume 12 de 39 &nbsp;/&nbsp; Bloco C · Rede, dados e segurança<span style="float:right">Versão de 18 de dezembro de 2026</span></div>
 <h1>Redes, HTTP e APIs</h1>
 <div class="sub">Do endereço ao cliente de um serviço, com a agenda de uma feira de livros atrás de uma API.</div>
@@ -258,7 +263,7 @@ table.serie tr.eu td{background:var(--gd);color:#fff;font-weight:700}table.serie
 <div class="box"><div class="bt"><span>O servidor não sai do seu computador</span></div><p>O servidor de estudo atende só a pedidos feitos na mesma máquina. Nenhum comando deste guia envia dados para fora dela.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">03 / 79</span></footer></section><section class="page" id="confp"><header aria-hidden="true" class="rh"><span>Redes, HTTP e APIs</span><b>Como usar este guia</b></header><main><h1>O que foi conferido, e onde</h1>
 <p class="lead">Um guia de comandos precisa dizer quais saídas foram obtidas por execução. Neste volume, quase todas.</p>
 <h2>Como ler os quadros</h2>
-<table class="t"><colgroup><col style="width:30%"><col style="width:70%"></colgroup><tr><th>Quadro</th><th>O que traz</th></tr><tr><td>Escuro, rótulo iniciado por Terminal</td><td>Linhas para você digitar na janela 2, uma por vez. Uma barra invertida no fim da linha continua o comando na linha de baixo.</td></tr><tr><td>Escuro, rótulo Saída conferida</td><td>O que os comandos do quadro anterior escreveram quando foram executados na montagem deste PDF.</td></tr><tr><td>Escuro, rótulo Exemplo de resposta</td><td>Uma saída que depende da máquina, da versão do curl ou da rede, escrita como ilustração.</td></tr><tr><td>Claro</td><td>O conteúdo de um arquivo do anexo.</td></tr></table>
+<table class="t"><colgroup><col style="width:30%"><col style="width:70%"></colgroup><tr><th>Quadro</th><th>O que traz</th></tr><tr><td>Verde-escuro, rótulo iniciado por Terminal</td><td>Linhas para você digitar na janela 2, uma por vez. Uma barra invertida no fim da linha continua o comando na linha de baixo.</td></tr><tr><td>Verde-claro, rótulo Saída conferida</td><td>O que os comandos do quadro anterior escreveram quando foram executados na montagem deste PDF.</td></tr><tr><td>Verde-claro, rótulo Exemplo de resposta</td><td>Uma saída que depende da máquina, da versão do curl ou da rede, escrita como ilustração.</td></tr><tr><td>Bege</td><td>O conteúdo de um arquivo do anexo.</td></tr></table>
 <h2>As condições da execução</h2>
 <table class="t"><colgroup><col style="width:34%"><col style="width:66%"></colgroup><tr><th>Condição</th><th>Valor</th></tr><tr><td>Sistema e shell</td><td>Linux e bash; repetido em um Mac, em zsh, página <a class="pr" href="#refs2">79</a>.</td></tr><tr><td>curl</td><td>8.5, com o medidor de progresso desligado por um arquivo de configuração.</td></tr><tr><td>Python</td><td>3.13, só com a biblioteca padrão</td></tr><tr><td>Servidor</td><td>feira_api.py, do anexo, iniciado uma vez e mantido até o fim</td></tr></table>
 <p>As respostas do servidor não trazem data nem versão de programa, para que cada uma possa ser comparada com a sua, letra por letra.</p>
@@ -297,7 +302,7 @@ print(partes.fragment)
 print(parse_qs(partes.query))</pre></div>
 <div class="term"><div class="lab">Terminal · entre na pasta do anexo e rode</div><pre style="font-size:9.9pt">cd ~/Downloads/apoio-redes
 python3 exemplos/partes_url.py</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">http localhost 8011
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">http localhost 8011
 /atividades
 pavilhao=Sul&amp;hora=14h
 lista
@@ -308,7 +313,7 @@ lista
 <h2>Do nome ao endereço</h2>
 <p>A tradução de nomes em endereços é o trabalho do DNS, o sistema de nomes de domínio. Um programa chamado resolvedor faz a pergunta a servidores de nomes, que guardam os registros de cada trecho da árvore de nomes [9]. Para quem escreve um cliente, isso acontece dentro de uma chamada de função.</p>
 <div class="term"><div class="lab">Terminal · pergunte o endereço de um nome</div><pre style="font-size:9.9pt">python3 -c "import socket; print(socket.gethostbyname('localhost'))"</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">127.0.0.1</pre></div>
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">127.0.0.1</pre></div>
 <h2>localhost</h2>
 <p>O nome localhost é reservado: a norma pede que ele leve sempre ao endereço de retorno, que aponta para a própria máquina [10]. Na versão 4 do IP, é 127.0.0.1. Um pedido para localhost não sai pelo Wi‑Fi nem pelo cabo.</p>
 <h2>Portas</h2>
@@ -327,7 +332,7 @@ lista
 python3 feira_api.py</pre></div>
 <p>O programa escreve uma linha, API da feira em http://localhost:8011/, e o prompt não volta: ele está em execução, à espera. Deixe a janela como está. O servidor local do volume 11 entregava arquivos. Este responde com dados.</p>
 <div class="term"><div class="lab">Terminal, janela 2 · faça o primeiro pedido</div><pre style="font-size:9.9pt">curl http://localhost:8011/</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">{
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">{
   "servico": "API da feira",
   "versao": 1,
   "recursos": [
@@ -340,7 +345,7 @@ python3 feira_api.py</pre></div>
 <div class="box"><div class="bt"><span>Um servidor de estudo</span></div><p>O módulo http.server do Python não é recomendado para uso em produção: ele faz só verificações básicas de segurança [14]. Para aprender o protocolo, tem a vantagem de já estar instalado e de caber em um arquivo que você pode ler.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref14">[14]</a></span><span class="pg" aria-hidden="true">11 / 79</span></footer></section><section class="page" id="r06"><header aria-hidden="true" class="rh"><span>Redes, HTTP e APIs</span><b>Do endereço ao servidor</b></header><main><h1>Quando a conexão falha</h1>
 <p class="lead">Antes de qualquer resposta do servidor, três coisas podem dar errado. O curl diz qual foi, com uma frase e um código de saída.</p>
 <table class="t"><colgroup><col style="width:30%"><col style="width:44%"><col style="width:26%"></colgroup><tr><th>O que houve</th><th>Mensagem do curl, que varia com a versão</th><th>Código de saída</th></tr><tr><td>O nome não existe</td><td>Could not resolve host</td><td>6</td></tr><tr><td>Ninguém espera na porta</td><td>Failed to connect to localhost port 8011</td><td>7</td></tr><tr><td>A resposta demorou além do limite</td><td>Operation timed out</td><td>28</td></tr></table>
-<div class="term"><div class="lab">Exemplo de resposta · o servidor está desligado</div><pre style="font-size:9.9pt">curl: (7) Failed to connect to localhost port 8011 after 0 ms:
+<div class="term saida"><div class="lab">Exemplo de resposta · o servidor está desligado</div><pre style="font-size:9.9pt">curl: (7) Failed to connect to localhost port 8011 after 0 ms:
 Couldn't connect to server</pre></div>
 <p>O número entre parênteses é o código de saída [16], guardado em $?, e não um status HTTP.</p>
 <h2>Falha de conexão e resposta de erro são coisas diferentes</h2>
@@ -349,7 +354,7 @@ Couldn't connect to server</pre></div>
 <h2>Um limite de tempo</h2>
 <p>A opção -m dá ao curl um número máximo de segundos para o pedido inteiro. Sem ela, um servidor que aceita a conexão e não responde deixa o comando parado. O endereço /lento do servidor de estudo demora o tempo pedido na consulta.</p>
 <div class="term"><div class="lab">Terminal · um endereço que demora 3 segundos, com limite de 1</div><pre style="font-size:9.9pt">curl -m 1 "http://localhost:8011/lento?s=3"</pre></div>
-<div class="term"><div class="lab">Exemplo de resposta</div><pre style="font-size:9.9pt">curl: (28) Operation timed out after 1002 milliseconds with 0 bytes
+<div class="term saida"><div class="lab">Exemplo de resposta</div><pre style="font-size:9.9pt">curl: (28) Operation timed out after 1002 milliseconds with 0 bytes
 received</pre></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref16">[16]</a></span><span class="pg" aria-hidden="true">12 / 79</span></footer></section><section class="page part" id="pB"><main><div class="pn">Parte II</div>
 <h1>O pedido e a resposta</h1>
 <p class="lead">No HTTP/1.1, a linha inicial e os cabeçalhos das duas mensagens são texto; o corpo pode trazer bytes quaisquer. Esta parte lê cada linha: o método, o status, os cabeçalhos e a consulta.</p>
@@ -376,7 +381,7 @@ with socket.create_connection(("localhost", 8011), timeout=5) as conexao:
 print(resposta.decode("utf-8").replace("\r\n", "\n").rstrip())</pre></div>
 <p>O programa abre uma conexão TCP com a porta 8011, envia quatro linhas e lê o que voltar. Não usa nenhuma biblioteca de HTTP.</p>
 <div class="term"><div class="lab">Terminal · envie o pedido escrito à mão</div><pre style="font-size:9.9pt">python3 exemplos/pedido_bruto.py</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">HTTP/1.1 200 OK
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">HTTP/1.1 200 OK
 Content-Type: application/json; charset=utf-8
 Content-Length: 76
 
@@ -396,7 +401,7 @@ Content-Length: 76
 <table class="t"><colgroup><col style="width:40%"><col style="width:60%"></colgroup><tr><th>Linha</th><th>Significado</th></tr><tr><td>HTTP/1.1 200 OK</td><td>A linha de status: a versão, um código de três dígitos e uma frase. O programa decide pelo código. A frase é opcional e existe para pessoas [2].</td></tr><tr><td>Content-Type: application/json; charset=utf-8</td><td>O corpo é JSON, codificado em UTF-8.</td></tr><tr><td>Content-Length: 76</td><td>O corpo tem 76 bytes. É assim que o cliente sabe onde a resposta acaba [2].</td></tr><tr><td>Uma linha vazia e o corpo</td><td>Como no pedido: a linha vazia encerra os cabeçalhos.</td></tr></table></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref2">[2]</a></span><span class="pg" aria-hidden="true">15 / 79</span></footer></section><section class="page" id="h02b"><header aria-hidden="true" class="rh"><span>Redes, HTTP e APIs</span><b>O pedido e a resposta</b></header><main><h1>Olhar a resposta com o curl</h1>
 <p class="lead">Sem opções, o curl mostra só o corpo. Para ver o status e os cabeçalhos, é preciso pedir.</p>
 <div class="term"><div class="lab">Terminal · a resposta inteira, com -i</div><pre style="font-size:9.9pt">curl -i http://localhost:8011/atividades/1</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">HTTP/1.1 200 OK
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">HTTP/1.1 200 OK
 Content-Type: application/json; charset=utf-8
 Content-Length: 76
 
@@ -419,7 +424,7 @@ Content-Length: 76
 <div class="term"><div class="lab">Terminal · três endereços, três códigos</div><pre style="font-size:9.9pt">curl -s -o /dev/null -w "%{http_code}\n" http://localhost:8011/atividades/1
 curl -s -o /dev/null -w "%{http_code}\n" http://localhost:8011/atividades/99
 curl -s -o /dev/null -w "%{http_code}\n" http://localhost:8011/nada</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">200
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">200
 404
 404</pre></div>
 <p>A atividade 1 existe. A 99 não existe, e o caminho /nada não leva a recurso nenhum. O servidor respondeu aos três pedidos: nos dois últimos, com um status da família do erro do cliente.</p>
@@ -437,7 +442,7 @@ curl -s -o /dev/null -w "%{http_code}\n" http://localhost:8011/nada</pre></div>
 <p>A diferença decide o que fazer quando a conexão cai antes de a resposta chegar. Se o método é idempotente, o cliente pode repetir. Se é POST, repetir pode duplicar: a norma diz que um cliente não deve repetir sozinho um pedido não idempotente [1].</p>
 <h2>Quando o endereço não aceita o método</h2>
 <div class="term"><div class="lab">Terminal · escolha o método com -X</div><pre style="font-size:9.9pt">curl -i -X PATCH http://localhost:8011/atividades/1</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">HTTP/1.1 405 Method Not Allowed
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">HTTP/1.1 405 Method Not Allowed
 Content-Type: application/json; charset=utf-8
 Content-Length: 94
 Allow: GET, PUT, DELETE
@@ -453,7 +458,7 @@ Allow: GET, PUT, DELETE
 <h2>Enviar um cabeçalho com o curl</h2>
 <p>A opção -H acrescenta um cabeçalho ao pedido e pode ser repetida [16]. O valor vai entre aspas, junto com o nome.</p>
 <div class="term"><div class="lab">Terminal · peça a resposta em JSON, de forma explícita</div><pre style="font-size:9.9pt">curl -H "Accept: application/json" http://localhost:8011/atividades/2</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">{
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">{
   "id": 2,
   "hora": "10h",
   "pavilhao": "Sul",
@@ -462,7 +467,7 @@ Allow: GET, PUT, DELETE
 <p>O servidor da feira só sabe responder em JSON e ignora o cabeçalho Accept. Em serviços que oferecem mais de um formato, é ele que escolhe. A opção -H volta em todos os pedidos que enviam dados ou uma chave, a partir da página <a class="pr" href="#a04">35</a>.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref1">[1]</a> <a href="#ref16">[16]</a></span><span class="pg" aria-hidden="true">20 / 79</span></footer></section><section class="page" id="h05b"><header aria-hidden="true" class="rh"><span>Redes, HTTP e APIs</span><b>O pedido e a resposta</b></header><main><h1>A conversa inteira, com -v</h1>
 <p class="lead">A opção -v mostra o que o curl enviou, o que recebeu e o que fez no caminho. É a primeira ferramenta quando um pedido não se comporta como esperado.</p>
 <div class="term"><div class="lab">Terminal · veja o pedido e a resposta</div><pre style="font-size:9.9pt">curl -v http://localhost:8011/atividades/2</pre></div>
-<div class="term"><div class="lab">Exemplo de resposta · curl 8.5, com o corpo omitido</div><pre style="font-size:9.9pt">* Host localhost:8011 was resolved.
+<div class="term saida"><div class="lab">Exemplo de resposta · curl 8.5, com o corpo omitido</div><pre style="font-size:9.9pt">* Host localhost:8011 was resolved.
 * IPv6: ::1
 * IPv4: 127.0.0.1
 *   Trying 127.0.0.1:8011...
@@ -482,7 +487,7 @@ Allow: GET, PUT, DELETE
 <div class="box"><div class="bt"><span>Cuidado ao compartilhar</span></div><p>A saída de -v mostra os cabeçalhos enviados, inclusive Authorization. Antes de colar essa saída em uma mensagem, apague a chave.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref16">[16]</a></span><span class="pg" aria-hidden="true">21 / 79</span></footer></section><section class="page" id="h06"><header aria-hidden="true" class="rh"><span>Redes, HTTP e APIs</span><b>O pedido e a resposta</b></header><main><h1>A consulta na URL</h1>
 <p class="lead">Depois do ponto de interrogação vêm os filtros. A consulta é a forma usual de dizer a um GET qual parte de uma lista se quer.</p>
 <div class="term"><div class="lab">Terminal · só as atividades do pavilhão Sul às 14h</div><pre style="font-size:9.9pt">curl "http://localhost:8011/atividades?pavilhao=Sul&amp;hora=14h"</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">[
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">[
   {
     "id": 4,
     "hora": "14h",
@@ -493,7 +498,7 @@ Allow: GET, PUT, DELETE
 <p>Dois filtros, ligados por &amp;, e a resposta traz só o que passa nos dois. É o mesmo trecho de endereço que um formulário com method="get" monta, no volume 11, a partir dos campos com name. Quem decide que nomes a consulta aceita é a API. A agenda do volume 11 usava q e turno; a API da feira entende pavilhao e hora, e ignora os outros. Antes de enviar ?q=capas, preveja a resposta: o filtro desconhecido não filtra nada, e voltam as quatro atividades.</p>
 <h2>Sempre entre aspas</h2>
 <p>No zsh, o ponto de interrogação e o &amp; têm significado próprio: o primeiro é um curinga de nomes de arquivo, como no volume 1, e o segundo manda o comando para o segundo plano. Sem aspas, o shell interpreta a URL antes de o curl recebê-la.</p>
-<div class="term"><div class="lab">Exemplo de resposta · uma URL com consulta e sem aspas, no zsh</div><pre style="font-size:9.9pt">zsh: no matches found: http://localhost:8011/atividades?pavilhao=Sul</pre></div>
+<div class="term saida"><div class="lab">Exemplo de resposta · uma URL com consulta e sem aspas, no zsh</div><pre style="font-size:9.9pt">zsh: no matches found: http://localhost:8011/atividades?pavilhao=Sul</pre></div>
 <h2>Consulta ou caminho</h2>
 <table class="t"><colgroup><col style="width:30%"><col style="width:70%"></colgroup><tr><th>Vai no</th><th>O quê</th></tr><tr><td>Caminho</td><td>A identidade do recurso: /atividades/3 é uma atividade determinada.</td></tr><tr><td>Consulta</td><td>Filtros, ordem e opções sobre uma lista: ?pavilhao=Sul.</td></tr></table>
 <div class="box"><div class="bt"><span>O que não pôr na consulta</span></div><p>A URL inteira costuma ser gravada em registros do servidor e em históricos. Senhas e chaves não vão na consulta. Vão em um cabeçalho, como na página <a class="pr" href="#k01">52</a>.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref3">[3]</a></span><span class="pg" aria-hidden="true">22 / 79</span></footer></section><section class="page" id="h06b"><header aria-hidden="true" class="rh"><span>Redes, HTTP e APIs</span><b>O pedido e a resposta</b></header><main><h1 class=long>Caracteres que não cabem em uma URL</h1>
@@ -504,7 +509,7 @@ Allow: GET, PUT, DELETE
 print(quote("Ação e poesia"))
 print(urlencode({"pavilhao": "Sul", "titulo": "Ação e poesia"}))</pre></div>
 <div class="term"><div class="lab">Terminal · codifique um título com acento e espaços</div><pre style="font-size:9.9pt">python3 exemplos/codificar.py</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">A%C3%A7%C3%A3o%20e%20poesia
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">A%C3%A7%C3%A3o%20e%20poesia
 pavilhao=Sul&amp;titulo=A%C3%A7%C3%A3o+e+poesia</pre></div>
 <table class="t"><colgroup><col style="width:24%"><col style="width:76%"></colgroup><tr><th>Função</th><th>Uso</th></tr><tr><td>quote</td><td>Codifica um trecho. Espaço vira %20. O ç ocupa dois bytes em UTF-8, e por isso vira %C3%A7.</td></tr><tr><td>urlencode</td><td>Monta a consulta inteira a partir de um dicionário. Espaço vira +, que é a convenção dos formulários do volume 11 [20].</td></tr></table>
 <h2>Por que codificar</h2>
@@ -526,7 +531,7 @@ pavilhao=Sul&amp;titulo=A%C3%A7%C3%A3o+e+poesia</pre></div>
 <div class="niv">Ao fim desta parte, você saberá converter entre JSON e Python e localizar um erro de sintaxe.</div>
 <div class="niv">Antes de seguir: que método pode ser repetido sem risco de duplicar, PUT ou POST? Resposta na página <a class="pr" href="#passr">71</a>.</div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">25 / 79</span></footer></section><section class="page" id="j01"><header aria-hidden="true" class="rh"><span>Redes, HTTP e APIs</span><b>JSON</b></header><main><h1>Seis tipos de valor</h1>
 <p class="lead">JSON é texto. Descreve dados com seis tipos, e qualquer linguagem consegue ler e escrever.</p>
-<div class="term"><div class="lab">Um documento JSON</div><pre style="font-size:9.9pt">{
+<div class="term saida"><div class="lab">Um documento JSON</div><pre style="font-size:9.9pt">{
   "id": 4,
   "titulo": "Capas",
   "preco": 12.5,
@@ -552,7 +557,7 @@ print(json.dumps(nova))
 print(json.dumps(nova, ensure_ascii=False))
 print(json.dumps(nova, ensure_ascii=False, indent=2))</pre></div>
 <div class="term"><div class="lab">Terminal · rode o programa</div><pre style="font-size:9.9pt">python3 exemplos/ler_json.py</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">dict Capas False None
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">dict Capas False None
 {"hora": "16h", "titulo": "A\u00e7\u00e3o e poesia", "lotada": true}
 {"hora": "16h", "titulo": "Ação e poesia", "lotada": true}
 {
@@ -577,7 +582,7 @@ for ruim in (
     except json.JSONDecodeError as erro:
         print(f"{ruim:&lt;18} inválido na posição {erro.pos}")</pre></div>
 <div class="term"><div class="lab">Terminal · quatro documentos inválidos</div><pre style="font-size:9.9pt">python3 exemplos/json_ruim.py</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">{"hora": "16h",}   inválido na posição 14
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">{"hora": "16h",}   inválido na posição 14
 {'hora': '16h'}    inválido na posição 1
 {"hora": 16h}      inválido na posição 11
 {"ok": True}       inválido na posição 7</pre></div>
@@ -587,11 +592,11 @@ for ruim in (
 <p>Em uma API, um corpo com JSON inválido é recusado com o status 400. A página <a class="pr" href="#a06">38</a> mostra a resposta da feira nesse caso.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref4">[4]</a> <a href="#ref15">[15]</a></span><span class="pg" aria-hidden="true">28 / 79</span></footer></section><section class="page" id="j03b"><header aria-hidden="true" class="rh"><span>Redes, HTTP e APIs</span><b>JSON</b></header><main><h1>Conferir e indentar</h1>
 <p class="lead">O módulo json também funciona como comando. Ele lê um documento, confere a sintaxe e o escreve de volta, com um campo por linha.</p>
 <div class="term"><div class="lab">Terminal · confira e indente um documento</div><pre style="font-size:9.9pt">echo '{"id":4,"titulo":"Ação"}' | python3 -m json.tool --no-ensure-ascii</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">{
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">{
     "id": 4,
     "titulo": "Ação"
 }</pre></div>
-<p>O comando confere só a sintaxe: um JSON válido sem o campo título passa. Os campos obrigatórios são a API que confere. A barra vertical, do volume 1, entrega a saída do echo ao comando seguinte. A opção --no-ensure-ascii mantém os acentos como são [15].</p>
+<p>O comando confere só a sintaxe: um JSON válido sem o campo título passa. Os campos obrigatórios são a API que confere. A barra vertical, do volume 1, entrega a saída do echo ao comando seguinte. A opção <span style="white-space:nowrap">--no-ensure-ascii</span> mantém os acentos como são [15].</p>
 <h2>Três usos</h2>
 <div class="term"><div class="lab">Os comandos</div><pre style="font-size:9.9pt">python3 -m json.tool arquivo.json
 curl -s URL | python3 -m json.tool
@@ -607,7 +612,7 @@ print(dados)
 print(dados.decode("utf-8"))
 print(dados.decode("latin-1"))</pre></div>
 <div class="term"><div class="lab">Terminal · do texto aos bytes e de volta</div><pre style="font-size:9.9pt">python3 exemplos/bytes.py</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">4 caracteres, 6 bytes
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">4 caracteres, 6 bytes
 b'A\xc3\xa7\xc3\xa3o'
 Ação
 AÃ§Ã£o</pre></div>
@@ -632,7 +637,7 @@ AÃ§Ã£o</pre></div>
 <p>Esse padrão, um endereço por recurso e o método dizendo a ação, é parte do que se chama REST.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref1">[1]</a></span><span class="pg" aria-hidden="true">32 / 79</span></footer></section><section class="page" id="a02"><header aria-hidden="true" class="rh"><span>Redes, HTTP e APIs</span><b>A API da feira</b></header><main><h1>Listar</h1>
 <p class="lead">O primeiro pedido a qualquer API costuma ser uma lista. Ela mostra a forma dos dados.</p>
 <div class="term"><div class="lab">Terminal · todas as atividades</div><pre style="font-size:9.9pt">curl http://localhost:8011/atividades</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">[
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">[
   {
     "id": 1,
     "hora": "10h",
@@ -660,18 +665,18 @@ AÃ§Ã£o</pre></div>
 ]</pre></div>
 <p>Uma lista de objetos com os mesmos quatro campos. O id é atribuído pelo servidor.</p>
 <div class="term"><div class="lab">Terminal · um filtro que não encontra nada</div><pre style="font-size:9.9pt">curl "http://localhost:8011/atividades?pavilhao=Leste"</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">[]</pre></div>
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">[]</pre></div>
 <p>Um filtro que não encontra nada devolve 200 e uma lista vazia, escrita []. Não é um erro: a pergunta foi entendida, e a resposta é que não há itens.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref1">[1]</a></span><span class="pg" aria-hidden="true">33 / 79</span></footer></section><section class="page" id="a03"><header aria-hidden="true" class="rh"><span>Redes, HTTP e APIs</span><b>A API da feira</b></header><main><h1>Buscar uma atividade</h1>
 <p class="lead">O número de identificação vai no caminho. Se ele não existe, a resposta é 404, com um corpo que explica.</p>
 <div class="term"><div class="lab">Terminal · a atividade 3</div><pre style="font-size:9.9pt">curl http://localhost:8011/atividades/3</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">{
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">{
   "id": 3,
   "hora": "14h",
   "pavilhao": "Norte",
   "titulo": "Autores"
 }</pre></div>
 <div class="term"><div class="lab">Terminal · uma atividade que não existe, com -i</div><pre style="font-size:9.9pt">curl -i http://localhost:8011/atividades/99</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">HTTP/1.1 404 Not Found
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">HTTP/1.1 404 Not Found
 Content-Type: application/json; charset=utf-8
 Content-Length: 79
 
@@ -686,7 +691,7 @@ Content-Length: 79
 <p>Compare com a lista vazia da página anterior. Um filtro sem resultado é 200: a lista existe. Um número que não existe é 404: o recurso pedido não existe.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref1">[1]</a></span><span class="pg" aria-hidden="true">34 / 79</span></footer></section><section class="page" id="a04"><header aria-hidden="true" class="rh"><span>Redes, HTTP e APIs</span><b>A API da feira</b></header><main><h1>Criar</h1>
 <p class="lead">Criar é enviar um corpo com POST ao endereço da lista. Sem chave, o servidor recusa antes de olhar o corpo.</p>
 <div class="term"><div class="lab">Terminal · primeiro, sem chave</div><pre style="font-size:9.9pt">curl -X POST http://localhost:8011/atividades</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">{
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">{
   "erro": "sem_chave",
   "detalhe": "Envie o cabeçalho Authorization: Bearer seguido da chave."
 }</pre></div>
@@ -694,7 +699,7 @@ Content-Length: 79
      -H "Authorization: Bearer feira-escrita-123" \
      -H "Content-Type: application/json" \
      -d '{"hora": "16h", "pavilhao": "Sul", "titulo": "Cordel"}'</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">HTTP/1.1 201 Created
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">HTTP/1.1 201 Created
 Content-Type: application/json; charset=utf-8
 Content-Length: 74
 Location: /atividades/5
@@ -718,7 +723,7 @@ Location: /atividades/5
      -H "Authorization: Bearer feira-escrita-123" \
      -H "Content-Type: application/json" \
      -d '{"hora": "17h", "pavilhao": "Sul", "titulo": "Cordel"}'</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">{
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">{
   "id": 5,
   "hora": "17h",
   "pavilhao": "Sul",
@@ -727,19 +732,19 @@ Location: /atividades/5
 <p>O corpo de um PUT traz o recurso completo, e não só o campo que mudou.</p>
 <div class="term"><div class="lab">Terminal · apague, com -i</div><pre style="font-size:9.9pt">curl -i -X DELETE http://localhost:8011/atividades/5 \
      -H "Authorization: Bearer feira-escrita-123"</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">HTTP/1.1 204 No Content</pre></div>
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">HTTP/1.1 204 No Content</pre></div>
 <p>O status 204 diz que deu certo e que não há corpo. Por isso a resposta não leva Content-Length, nem com zero [1].</p>
 <div class="term"><div class="lab">Terminal · apague de novo, e veja só o código</div><pre style="font-size:9.9pt">curl -s -o /dev/null -w "%{http_code}\n" -X DELETE \
      -H "Authorization: Bearer feira-escrita-123" \
      http://localhost:8011/atividades/5</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">404</pre></div>
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">404</pre></div>
 <h2>Idempotente não quer dizer mesma resposta</h2>
 <p>O segundo DELETE recebeu 404, e não 204. Mesmo assim o método é idempotente: a definição fala do efeito no servidor, que ficou no mesmo estado depois de um pedido ou de dois. O servidor não reaproveita o número 5: a próxima atividade criada será a 6.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref1">[1]</a></span><span class="pg" aria-hidden="true">37 / 79</span></footer></section><section class="page" id="a06"><header aria-hidden="true" class="rh"><span>Redes, HTTP e APIs</span><b>A API da feira</b></header><main><h1>Os erros da API</h1>
 <p class="lead">A família 4xx diz que o problema está no pedido. O código diz de que tipo, e o corpo diz qual.</p>
 <div class="term"><div class="lab">Terminal · um corpo que não é JSON</div><pre style="font-size:9.9pt">curl http://localhost:8011/atividades \
      -H "Authorization: Bearer feira-escrita-123" \
      -d 'hora=16h'</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">{
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">{
   "erro": "json_invalido",
   "detalhe": "O corpo do pedido não é JSON válido."
 }</pre></div>
@@ -747,7 +752,7 @@ Location: /atividades/5
      -H "Authorization: Bearer feira-escrita-123" \
      -H "Content-Type: application/json" \
      -d '{"hora": "16h", "pavilhao": "Sul"}'</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">HTTP/1.1 400 Bad Request
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">HTTP/1.1 400 Bad Request
 Content-Type: application/json; charset=utf-8
 Content-Length: 99
 
@@ -812,7 +817,7 @@ with urllib.request.urlopen(
 for a in atividades:
     print(a["hora"], a["titulo"])</pre></div>
 <div class="term"><div class="lab">Terminal · rode o programa</div><pre style="font-size:9.9pt">python3 exemplos/primeiro_pedido.py</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">200 application/json; charset=utf-8
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">200 application/json; charset=utf-8
 10h Troca
 14h Capas</pre></div>
 <h2>O que cada parte faz</h2>
@@ -839,7 +844,7 @@ with urllib.request.urlopen(pedido, timeout=5) as resposta:
     print(json.loads(resposta.read().decode("utf-8")))</pre></div>
 <div class="term"><div class="lab">Terminal · guarde a chave em uma variável de ambiente e rode</div><pre style="font-size:9.9pt">export FEIRA_CHAVE=feira-escrita-123
 python3 exemplos/criar.py</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">201 /atividades/6
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">201 /atividades/6
 {'id': 6, 'hora': '16h', 'pavilhao': 'Sul', 'titulo': 'Cordel'}</pre></div>
 <h2>Os argumentos de Request</h2>
 <table class="t"><colgroup><col style="width:20%"><col style="width:80%"></colgroup><tr><th>Argumento</th><th>Conteúdo</th></tr><tr><td>data</td><td>O corpo, em bytes: o dicionário passa por json.dumps e por encode.</td></tr><tr><td>headers</td><td>Um dicionário de cabeçalhos.</td></tr><tr><td>method</td><td>O método. Sem este argumento, Request usa GET quando não há corpo e POST quando há [12].</td></tr></table>
@@ -865,7 +870,7 @@ for url in enderecos:
     except urllib.error.URLError as erro:
         print("---", "URLError: sem conexão |", type(erro.reason).__name__)</pre></div>
 <div class="term"><div class="lab">Terminal · três endereços, três desfechos</div><pre style="font-size:9.9pt">python3 exemplos/erros.py</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">404 HTTPError: houve resposta, com status de erro
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">404 HTTPError: houve resposta, com status de erro
 --- TimeoutError: a resposta não chegou a tempo
 --- URLError: sem conexão | ConnectionRefusedError</pre></div>
 <h2>As exceções</h2>
@@ -888,7 +893,7 @@ for limite in (3, 0.4):
         print(f"limite {limite} s:", falha)
     print("   esperou menos de 1 s:", time.monotonic() - inicio &lt; 1)</pre></div>
 <div class="term"><div class="lab">Terminal · o mesmo pedido, com dois limites</div><pre style="font-size:9.9pt">python3 exemplos/tempo.py</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">limite 3 s: 200 {'esperou': 1.0}
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">limite 3 s: 200 {'esperou': 1.0}
    esperou menos de 1 s: False
 limite 0.4 s: O servidor não respondeu em 0.4 s.
    esperou menos de 1 s: True</pre></div>
@@ -918,7 +923,7 @@ try:
 except Falha as falha:
     print("uma tentativa:  ", falha)</pre></div>
 <div class="term"><div class="lab">Terminal · com três tentativas e com uma</div><pre style="font-size:9.9pt">python3 exemplos/tentativas.py</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">três tentativas: 200 {'tentativa': 3, 'situacao': 'ok'}
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">três tentativas: 200 {'tentativa': 3, 'situacao': 'ok'}
 uma tentativa:   O servidor respondeu 503: Serviço ocupado. Tente de novo.</pre></div>
 <p>A primeira chamada falhou duas vezes e acertou na terceira, sem que o programa principal soubesse. A segunda, com uma tentativa só, recebeu o 503 e o transformou em Falha.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref1">[1]</a></span><span class="pg" aria-hidden="true">47 / 79</span></footer></section><section class="page" id="c05b"><header aria-hidden="true" class="rh"><span>Redes, HTTP e APIs</span><b>Clientes em Python</b></header><main><h1>O loop e as quatro regras</h1>
 <p class="lead">Repetir é um loop (laço) de poucas linhas. O difícil é decidir o que pode ser repetido.</p>
@@ -940,7 +945,7 @@ uma tentativa:   O servidor respondeu 503: Serviço ocupado. Tente de novo.</pre
 python3 cliente.py criar 19h Sul Encerramento
 python3 cliente.py listar --pavilhao Sul
 python3 cliente.py apagar 7</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt"> 1  10h  Norte  Poesia
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt"> 1  10h  Norte  Poesia
  2  10h  Sul    Troca
  3  14h  Norte  Autores
  4  14h  Sul    Capas
@@ -954,10 +959,10 @@ python3 cliente.py apagar 7</pre></div>
 4 atividades
 204: atividade 7 apagada</pre></div>
 <div class="term"><div class="lab">Terminal · sem a chave, só neste comando</div><pre style="font-size:9.9pt">FEIRA_CHAVE= python3 cliente.py criar 20h Sul Sarau</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Erro: Defina a variável FEIRA_CHAVE com a chave de escrita.</pre></div>
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Erro: Defina a variável FEIRA_CHAVE com a chave de escrita.</pre></div>
 <p>Com FEIRA_CHAVE= vazia, o programa não envia o pedido e sai com código 1.</p>
 <h2>Os subcomandos</h2>
-<table class="t"><colgroup><col style="width:40%"><col style="width:60%"></colgroup><tr><th>Linha de comando</th><th>Pedido que faz</th></tr><tr><td>cliente.py listar</td><td>GET /atividades</td></tr><tr><td>cliente.py listar --pavilhao Sul</td><td>GET /atividades?pavilhao=Sul</td></tr><tr><td>cliente.py criar hora pavilhão título</td><td>POST /atividades, com a chave de FEIRA_CHAVE</td></tr><tr><td>cliente.py apagar número</td><td>DELETE /atividades/número, com a chave</td></tr></table></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref12">[12]</a></span><span class="pg" aria-hidden="true">49 / 79</span></footer></section><section class="page" id="c06b"><header aria-hidden="true" class="rh"><span>Redes, HTTP e APIs</span><b>Clientes em Python</b></header><main><h1>Por dentro do cliente</h1>
+<table class="t"><colgroup><col style="width:40%"><col style="width:60%"></colgroup><tr><th>Linha de comando</th><th>Pedido que faz</th></tr><tr><td>cliente.py listar</td><td>GET /atividades</td></tr><tr><td>cliente.py listar <span style="white-space:nowrap">--pavilhao</span> Sul</td><td>GET /atividades?pavilhao=Sul</td></tr><tr><td>cliente.py criar hora pavilhão título</td><td>POST /atividades, com a chave de FEIRA_CHAVE</td></tr><tr><td>cliente.py apagar número</td><td>DELETE /atividades/número, com a chave</td></tr></table></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref12">[12]</a></span><span class="pg" aria-hidden="true">49 / 79</span></footer></section><section class="page" id="c06b"><header aria-hidden="true" class="rh"><span>Redes, HTTP e APIs</span><b>Clientes em Python</b></header><main><h1>Por dentro do cliente</h1>
 <p class="lead">O arquivo cliente.py tem três camadas. Só uma delas sabe que existe uma rede.</p>
 <h2>A função de um subcomando</h2>
 <div class="code"><div class="lab">cliente.py · linhas 73 a 80 de 130</div><pre style="font-size:9.3pt">def listar(args):
@@ -988,7 +993,7 @@ python3 cliente.py apagar 7</pre></div>
 <div class="box"><div class="bt"><span>Outras formas de identificação</span></div><p>Há serviços que pedem usuário e senha, e outros em que um primeiro pedido troca credenciais por uma chave de curta duração. Em todos, o resultado é um cabeçalho enviado em cada pedido. Este guia usa a forma mais simples: uma chave fixa.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref5">[5]</a></span><span class="pg" aria-hidden="true">52 / 79</span></footer></section><section class="page" id="k01b"><header aria-hidden="true" class="rh"><span>Redes, HTTP e APIs</span><b>Chaves e limites</b></header><main><h1>401 e 403</h1>
 <p class="lead">Dois códigos para duas recusas diferentes: faltam credenciais válidas, ou estas não bastam. Na feira, o 403 vem da chave de leitura tentando escrever.</p>
 <div class="term"><div class="lab">Terminal · sem chave, com -i</div><pre style="font-size:9.9pt">curl -i -X DELETE http://localhost:8011/atividades/1</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">HTTP/1.1 401 Unauthorized
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">HTTP/1.1 401 Unauthorized
 Content-Type: application/json; charset=utf-8
 Content-Length: 101
 WWW-Authenticate: Bearer
@@ -999,7 +1004,7 @@ WWW-Authenticate: Bearer
 }</pre></div>
 <div class="term"><div class="lab">Terminal · com a chave de leitura</div><pre style="font-size:9.9pt">curl -X DELETE http://localhost:8011/atividades/1 \
      -H "Authorization: Bearer feira-leitura-456"</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">{
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">{
   "erro": "sem_permissao",
   "detalhe": "Esta chave só permite leitura."
 }</pre></div>
@@ -1011,7 +1016,7 @@ WWW-Authenticate: Bearer
 echo ${#FEIRA_CHAVE}
 curl -X POST http://localhost:8011/reiniciar \
      -H "Authorization: Bearer $FEIRA_CHAVE"</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">17
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">17
 {
   "situacao": "dados de volta ao início"
 }</pre></div>
@@ -1023,11 +1028,11 @@ curl -X POST http://localhost:8011/reiniciar \
 <div class="box"><div class="bt"><span>As chaves deste guia</span></div><p>As duas chaves do servidor de estudo estão impressas porque não protegem nada: o servidor só atende à sua máquina e os dados são de exemplo. Trate qualquer chave de serviço real de outro modo, desde o primeiro uso.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref5">[5]</a></span><span class="pg" aria-hidden="true">54 / 79</span></footer></section><section class="page" id="kkc"><header aria-hidden="true" class="rh"><span>Redes, HTTP e APIs</span><b>Chaves e limites</b></header><main><h1>A chave no Keychain do Mac</h1>
 <p class="lead">O export da página anterior fica no histórico do shell, em ~/.zsh_history, com a chave escrita. O Mac tem um cofre para segredos curtos, o Keychain, que guarda senhas, chaves e tokens cifrados [25]. O comando security fala com ele pelo Terminal.</p>
 <div class="term"><div class="lab">Terminal · guarde a chave uma vez</div><pre style="font-size:9.9pt">security add-generic-password -a "$USER" -s feira-chave -w</pre></div>
-<div class="term"><div class="lab">Exemplo de resposta · macOS; digite a chave duas vezes, sem eco</div><pre style="font-size:9.9pt">password data for new item:
+<div class="term saida"><div class="lab">Exemplo de resposta · macOS; digite a chave duas vezes, sem eco</div><pre style="font-size:9.9pt">password data for new item:
 retype password for new item:</pre></div>
 <div class="term"><div class="lab">Terminal · em cada sessão, leve a chave do Keychain para a variável</div><pre style="font-size:9.3pt">export FEIRA_CHAVE=$(security find-generic-password -a "$USER" -s feira-chave -w)
 echo ${#FEIRA_CHAVE}</pre></div>
-<div class="term"><div class="lab">Exemplo de resposta</div><pre style="font-size:9.9pt">17</pre></div>
+<div class="term saida"><div class="lab">Exemplo de resposta</div><pre style="font-size:9.9pt">17</pre></div>
 <p>A chave foi digitada no pedido do security, que não a mostra nem a grava no histórico. O histórico guarda o segundo comando como está escrito, com $( ) e sem a chave. O programa continua lendo FEIRA_CHAVE do ambiente, sem mudança.</p>
 <table class="t"><colgroup><col style="width:40%"><col style="width:60%"></colgroup><tr><th>Opção</th><th>Significado</th></tr><tr><td>-a "$USER"</td><td>a conta: o seu nome de usuário no Mac</td></tr><tr><td>-s feira-chave</td><td>o serviço: um nome à sua escolha, para achar o item depois</td></tr><tr><td>-w</td><td>no add, pede a senha; no find, escreve só a senha</td></tr><tr><td>-U</td><td>no add, atualiza um item que já existe</td></tr></table>
 <p>Para apagar o item: security delete-generic-password -a "$USER" -s feira-chave. O aplicativo Acesso às Chaves mostra o mesmo item, com o nome feira-chave.</p>
@@ -1040,7 +1045,7 @@ echo ${#FEIRA_CHAVE}</pre></div>
      -d '{"model": "ensaio-1", "max_tokens": 40,
           "messages": [{"role": "user",
                         "content": "O que há no pavilhão Sul?"}]}'</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">{
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">{
   "id": "msg_0001",
   "type": "message",
   "role": "assistant",
@@ -1097,7 +1102,7 @@ for pergunta, limite in [("O que há no pavilhão Sul?", 40), ("O que há na fei
         uso["output_tokens"],
     )</pre></div>
 <div class="term"><div class="lab">Terminal · duas perguntas, a segunda com limite de 6 tokens</div><pre style="font-size:9.9pt">python3 exemplos/modelo.py</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">O que há no pavilhão Sul?
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">O que há no pavilhão Sul?
    A agenda tem 2 atividades para essa pergunta: Troca, Capas.
    end_turn | entrada 6 | saída 10
 O que há na feira?
@@ -1133,7 +1138,7 @@ for numero in range(1, 8):
         print(numero, erro.code, "| o servidor pede", espera, "s de espera")
         break</pre></div>
 <div class="term"><div class="lab">Terminal · peça até o servidor recusar</div><pre style="font-size:9.9pt">python3 exemplos/limite.py</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">1 200
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">1 200
 2 200
 3 429 | o servidor pede 30 s de espera</pre></div>
 <p>Os dois primeiros pedidos completaram os cinco permitidos. O terceiro foi recusado, e o programa leu no cabeçalho Retry-After quanto o servidor pede de espera.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref6">[6]</a> <a href="#ref19">[19]</a></span><span class="pg" aria-hidden="true">59 / 79</span></footer></section><section class="page" id="k05b"><header aria-hidden="true" class="rh"><span>Redes, HTTP e APIs</span><b>Chaves e limites</b></header><main><h1 class=long>A resposta 429, e o que fazer com ela</h1>
@@ -1143,7 +1148,7 @@ for numero in range(1, 8):
      -H "Content-Type: application/json" \
      -d '{"model": "ensaio-1", "max_tokens": 5,
           "messages": [{"role": "user", "content": "Oi"}]}'</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">HTTP/1.1 429 Too Many Requests
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">HTTP/1.1 429 Too Many Requests
 Content-Type: application/json; charset=utf-8
 Content-Length: 88
 Retry-After: 30
@@ -1159,7 +1164,7 @@ Retry-After: 30
 <p>No ensaio, esperar não adianta: só o reinício abaixo zera a conta.</p>
 <div class="term"><div class="lab">Terminal · devolva o servidor ao estado inicial</div><pre style="font-size:9.9pt">curl -X POST http://localhost:8011/reiniciar \
      -H "Authorization: Bearer $FEIRA_CHAVE"</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">{
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">{
   "situacao": "dados de volta ao início"
 }</pre></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref6">[6]</a> <a href="#ref19">[19]</a></span><span class="pg" aria-hidden="true">60 / 79</span></footer></section><section class="page" id="kstr"><header aria-hidden="true" class="rh"><span>Redes, HTTP e APIs</span><b>Chaves e limites</b></header><main><h1>Resposta em pedaços</h1>
 <p class="lead">Um modelo gera o texto um token de cada vez. Em vez de esperar o fim, o serviço pode mandar cada pedaço assim que ele sai. O pedido é o mesmo, com "stream": true no corpo.</p>
@@ -1169,7 +1174,7 @@ Retry-After: 30
      -d '{"model": "ensaio-1", "max_tokens": 2, "stream": true,
           "messages": [{"role": "user",
                         "content": "O que há no pavilhão Sul?"}]}'</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:8.0pt">event: message_start
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:8.0pt">event: message_start
 data: {"type":"message_start"}
 
 event: content_block_delta
@@ -1218,7 +1223,7 @@ with urllib.request.urlopen(pedido, timeout=10) as resposta:
 print()
 print(f"{pedacos} pedaços | {parada}")</pre></div>
 <div class="term"><div class="lab">Terminal · a resposta inteira, montada pedaço por pedaço</div><pre style="font-size:9.9pt">python3 exemplos/pedacos.py</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">A agenda tem 2 atividades para essa pergunta: Troca, Capas.
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">A agenda tem 2 atividades para essa pergunta: Troca, Capas.
 10 pedaços | end_turn</pre></div>
 <p>Na tela, as palavras aparecem uma a uma: o servidor espera 50 ms entre os eventos, e print com flush=True escreve cada pedaço sem esperar o fim da linha. O texto final é o mesmo da página <a class="pr" href="#k04b">58</a>. O motivo da parada chega no evento message_delta, perto do fim.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref12">[12]</a> <a href="#ref24">[24]</a></span><span class="pg" aria-hidden="true">62 / 79</span></footer></section><section class="page" id="k06"><header aria-hidden="true" class="rh"><span>Redes, HTTP e APIs</span><b>Chaves e limites</b></header><main><h1>Do ensaio ao serviço real</h1>
 <p class="lead">O que muda quando o endereço deixa de ser localhost. A comparação usa a documentação pública de um fornecedor, consultada em dezembro de 2026. Os nomes mudam de um fornecedor para outro e com o tempo.</p>
@@ -1262,8 +1267,8 @@ for campo in ("pavilhao", "hora"):
     for valor in sorted(contagem):
         print(f"{campo:&lt;9}{valor:&lt;6}{contagem[valor]}")
 print("total", len(atividades))</pre></div>
-<div class="term"><div class="lab">Terminal · rode a solução do anexo</div><pre style="font-size:9.9pt">python3 solucoes/resumo.py</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">pavilhao Norte 2
+<div class="term"><div class="lab">Terminal, janela 2 · rode a solução do anexo</div><pre style="font-size:9.9pt">python3 solucoes/resumo.py</pre></div>
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">pavilhao Norte 2
 pavilhao Sul   2
 hora     10h   2
 hora     14h   2
@@ -1274,7 +1279,7 @@ total 4</pre></div>
 <p class="lead">A organização mandou um arquivo com quatro atividades. Algumas já estão na agenda. O programa deve criar só as que faltam, e pode ser rodado duas vezes sem duplicar nada.</p>
 <h2>O pedido</h2>
 <p>O anexo traz agenda_extra.txt, no formato do volume 1: horário, pavilhão e título em cada linha.</p>
-<div class="term"><div class="lab">agenda_extra.txt</div><pre style="font-size:9.9pt">16h Sul Cordel
+<div class="term saida"><div class="lab">agenda_extra.txt</div><pre style="font-size:9.9pt">16h Sul Cordel
 16h Norte Contos
 14h Sul Capas
 19h Sul Encerramento</pre></div>
@@ -1314,10 +1319,10 @@ total 4</pre></div>
             existentes.add((hora, pavilhao, titulo))
             criadas += 1
     print(f"criadas {criadas}, já existiam {puladas}, recusadas {recusadas}")</pre></div>
-<div class="term"><div class="lab">Terminal · rode duas vezes e liste o pavilhão Norte</div><pre style="font-size:9.9pt">python3 solucoes/importar.py
+<div class="term"><div class="lab">Terminal, janela 2 · rode duas vezes e liste o pavilhão Norte</div><pre style="font-size:9.9pt">python3 solucoes/importar.py
 python3 solucoes/importar.py
 python3 cliente.py listar --pavilhao Norte</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">criadas 3, já existiam 1, recusadas 0
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">criadas 3, já existiam 1, recusadas 0
 criadas 0, já existiam 4, recusadas 0
  1  10h  Norte  Poesia
  3  14h  Norte  Autores
@@ -1361,7 +1366,7 @@ criadas 0, já existiam 4, recusadas 0
 <p class="lead">As opções usadas neste volume, com a página de cada uma, e algumas que valem conhecer.</p>
 <table class="t"><colgroup><col style="width:30%"><col style="width:56%"><col style="width:14%"></colgroup><tr><th>Opção</th><th>Efeito</th><th>Página</th></tr><tr><td>curl URL</td><td>GET, e o corpo da resposta na tela</td><td><a class="pr" href="#r05">11</a></td></tr><tr><td>-i</td><td>Mostra também a linha de status e os cabeçalhos da resposta</td><td><a class="pr" href="#h02b">16</a></td></tr><tr><td>-v</td><td>Mostra o pedido enviado, a resposta e as etapas da conexão</td><td><a class="pr" href="#h05b">21</a></td></tr><tr><td>-X MÉTODO</td><td>Troca a palavra do método</td><td><a class="pr" href="#h04">19</a></td></tr><tr><td>-H "Nome: valor"</td><td>Acrescenta um cabeçalho. Pode ser repetida</td><td><a class="pr" href="#h05">20</a></td></tr><tr><td>-d 'corpo'</td><td>Envia um corpo, com POST</td><td><a class="pr" href="#a04">35</a></td></tr><tr><td>-s</td><td>Sem medidor de progresso e sem mensagens de erro</td><td><a class="pr" href="#h03">17</a></td></tr><tr><td>-o arquivo</td><td>Grava o corpo em um arquivo</td><td><a class="pr" href="#h03">17</a></td></tr><tr><td>-w "%{http_code}\n"</td><td>Escreve o código de status ao final</td><td><a class="pr" href="#h03">17</a></td></tr><tr><td>-m segundos</td><td>Tempo máximo para o pedido inteiro</td><td><a class="pr" href="#r06">12</a></td></tr><tr><td>-f</td><td>Sai com código 22 quando o status é 400 ou maior</td><td><a class="pr" href="#r06">12</a></td></tr></table>
 <h2>Outras opções</h2>
-<table class="t"><colgroup><col style="width:30%"><col style="width:70%"></colgroup><tr><th>Opção</th><th>Efeito</th></tr><tr><td>-L</td><td>Segue redirecionamentos, as respostas da família 3xx.</td></tr><tr><td>--json 'corpo'</td><td>Envia o corpo com POST e acrescenta os cabeçalhos Content-Type e Accept para JSON. Existe desde o curl 7.82 [16].</td></tr><tr><td>--retry n</td><td>Tenta de novo em falhas temporárias, como 429 e 503 [16].</td></tr></table>
+<table class="t"><colgroup><col style="width:30%"><col style="width:70%"></colgroup><tr><th>Opção</th><th>Efeito</th></tr><tr><td>-L</td><td>Segue redirecionamentos, as respostas da família 3xx.</td></tr><tr><td><span style="white-space:nowrap">--json</span> 'corpo'</td><td>Envia o corpo com POST e acrescenta os cabeçalhos Content-Type e Accept para JSON. Existe desde o curl 7.82 [16].</td></tr><tr><td><span style="white-space:nowrap">--retry</span> n</td><td>Tenta de novo em falhas temporárias, como 429 e 503 [16].</td></tr></table>
 <h2>Três cuidados com o shell</h2>
 <table class="t"><colgroup><col style="width:34%"><col style="width:66%"></colgroup><tr><th>Cuidado</th><th>Motivo</th></tr><tr><td>URL com ? ou &amp; entre aspas</td><td>O zsh interpreta os dois sinais.</td></tr><tr><td>JSON entre aspas simples</td><td>Dentro delas o shell não toca nas aspas duplas.</td></tr><tr><td>Variável entre aspas duplas</td><td>"$FEIRA_CHAVE" é trocada pelo valor. Entre aspas simples, não seria.</td></tr></table></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref16">[16]</a></span><span class="pg" aria-hidden="true">74 / 79</span></footer></section><section class="page" id="pyf"><header aria-hidden="true" class="rh"><span>Redes, HTTP e APIs</span><b>Consulta rápida · Python</b></header><main><h1>A folha do cliente em Python</h1>
 <p class="lead">O que a parte V usou, em uma página.</p>

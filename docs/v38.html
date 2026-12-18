@@ -184,6 +184,10 @@ h2{font-size:14.5pt;margin:13pt 0 5pt}
 pre{margin:0;font-family:"Mono";line-height:1.36;color:#22332c;white-space:pre;overflow:hidden}
 .term pre{color:#f1f5ee}
 .code+.term{margin-top:-4pt}
+.term.saida{background:#e8efe9;border-left:2.2pt solid var(--gd);padding-left:9.8pt}
+.term.saida .lab{color:#3d5c4c}
+.term.saida pre{color:#1d2b25}
+.term+.term.saida{margin-top:-5pt}
 .fig{padding:9pt 12pt 9pt;margin:8pt 0 11pt}
 .fig .ft{font-weight:800;font-size:9.8pt;color:var(--gd);margin-bottom:5pt}
 .fig table.t{margin:0;font-size:9.6pt}.fig table.t th{font-size:8.8pt;padding:4.5pt 9pt}.fig table.t td{padding:4.5pt 9pt}
@@ -239,6 +243,7 @@ table.serie tr.eu td{background:var(--gd);color:#fff;font-weight:700}table.serie
 .term pre .ar{display:inline-block;width:1ch;position:relative;left:-.32ch}
 
 .flow .st.on small{color:#c3dccd}
+.term.saida{padding-left:9.8pt}
 </style><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="web.css"></head><body><nav class="web" aria-label="Série"><a class="casa" href="index.html">Série Como funciona</a><span>Volume 38 de 39</span><a href="pdf/38-integrador.pdf">PDF</a><a href="lab/apoio-integrador.zip" download>Laboratório (.zip)</a><a href="https://github.com/JQCJr/serie-como-funciona/tree/main/volumes/apoio-integrador">Laboratório no GitHub</a><a href="https://github.com/JQCJr/serie-como-funciona/issues/new/choose">Relatar um erro</a></nav><section class="page cover" id="capa"><div class="top">Série Como funciona &nbsp;/&nbsp; Volume 38 de 39 &nbsp;/&nbsp; Bloco F · Linguagem, agentes e segurança<span style="float:right">Versão de 18 de dezembro de 2026</span></div>
 <h1><span style="font-size:30pt">Projeto integrador</span></h1>
 <div class="sub">A feira de ponta a ponta. Dados, modelo, busca, agente, ataque e defesa e governança, ligados em um sistema só, com uma conferência na passagem de cada etapa.</div>
@@ -281,7 +286,7 @@ table.serie tr.eu td{background:var(--gd);color:#fff;font-weight:700}table.serie
 <table class="t"><colgroup><col style="width:40%"><col style="width:60%"></colgroup><tr><th>Comando</th><th>O que precisa já existir</th></tr><tr><td>python3 gerar.py</td><td>Nada. Grava dados/bruto.csv.</td></tr><tr><td>python3 dados.py clean</td><td>dados/bruto.csv.</td></tr><tr><td>python3 modelo.py fit</td><td>dados/encomendas.csv.</td></tr><tr><td>python3 modelo.py threshold</td><td>O modelo.json que o fit gravou.</td></tr><tr><td>python3 busca.py search</td><td>Só a pasta acervo, que vem no anexo.</td></tr><tr><td>python3 agente.py run P01</td><td>modelo.json, com o limiar, e dados/encomendas.csv.</td></tr><tr><td>python3 ataque.py table</td><td>O mesmo que o agente.</td></tr><tr><td>python3 ponta.py</td><td>Só dados/bruto.csv: refaz o resto.</td></tr></table>
 <h2>Se um comando pedir um arquivo que falta</h2>
 <p>modelo.py e agente.py param com uma mensagem que diz o comando a rodar antes. É uma conferência também: um programa que roda sem o arquivo de que depende, com um valor padrão, esconde o erro de ordem.</p>
-<div class="term"><div class="lab">Saída de python3 modelo.py test, antes de qualquer outro comando</div><pre style="font-size:9.9pt">Falta o modelo.json. Rode antes: python3 modelo.py fit</pre></div>
+<div class="term saida"><div class="lab">Saída de python3 modelo.py test, antes de qualquer outro comando</div><pre style="font-size:9.9pt">Falta o modelo.json. Rode antes: python3 modelo.py fit</pre></div>
 <h2>Tudo de uma vez</h2>
 <p>O conferir.py roda os 24 comandos do volume na ordem certa e compara as saídas com a pasta esperado. A página <a class="pr" href="#l01">42</a> mostra o resultado.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">09 / 52</span></footer></section><section class="page part" id="pB"><main><div class="pn">Parte II</div>
 <h1>Dados</h1>
@@ -289,8 +294,8 @@ table.serie tr.eu td{background:var(--gd);color:#fff;font-weight:700}table.serie
 <div class="lst"><a href="#b01"><div>O arquivo que chega<small></small></div><span>11</span></a><a href="#b02"><div>Limpar sem inventar<small></small></div><span>12</span></a><a href="#b03"><div>Separar por cliente<small></small></div><span>13</span></a></div>
 <div class="niv"><span class="lv l1">nível 1</span> · Linhas repetidas, valores fora do lugar e vazamento, do volume 18.</div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">10 / 52</span></footer></section><section class="page" id="b01"><header aria-hidden="true" class="rh"><span>Projeto integrador: a feira de ponta a ponta</span><b>Dados</b></header><main><h1>O arquivo que chega</h1>
 <p class="lead">gerar.py grava as 600 encomendas do volume 19 com 15 problemas acrescentados, como os de um arquivo exportado de um sistema de vendas. dados.py check procura os problemas sem mudar nada.</p>
-<div class="term"><div class="lab">Saída de python3 gerar.py</div><pre style="font-size:9.9pt">dados/bruto.csv | 611 linhas</pre></div>
-<div class="term"><div class="lab">Saída de python3 dados.py check</div><pre style="font-size:9.9pt">linhas lidas | 611
+<div class="term saida"><div class="lab">Saída de python3 gerar.py</div><pre style="font-size:9.9pt">dados/bruto.csv | 611 linhas</pre></div>
+<div class="term saida"><div class="lab">Saída de python3 dados.py check</div><pre style="font-size:9.9pt">linhas lidas | 611
 linhas repetidas | 6
 canal vazio ou desconhecido | 2
 gênero fora da lista | 2
@@ -335,7 +340,7 @@ def consertar(r):
         r['preco_centavos'] = str(int(reais) * 100 + int(centavos))
         feito.append('preço')
     return r, feito</pre></div>
-<div class="term"><div class="lab">Saída de python3 dados.py clean</div><pre style="font-size:9.9pt">gênero consertado | 2
+<div class="term saida"><div class="lab">Saída de python3 dados.py clean</div><pre style="font-size:9.9pt">gênero consertado | 2
 preço consertado | 2
 repetida, removida | 6
 sem conserto, removida | 5
@@ -344,7 +349,7 @@ resumo SHA-256 | 575dccc8fad1545e | igual ao do volume 19: True</pre></div>
 <h2>A conferência da etapa</h2>
 <p>O arquivo limpo tem o mesmo resumo SHA-256 que o encomendas.csv do volume 19: é o mesmo arquivo, byte a byte. A conferência diz mais que "600 linhas": diz que nenhum valor mudou de lugar. Se o resumo não bater, o ponta.py para aqui, antes de treinar um modelo com dados que ninguém conferiu.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">12 / 52</span></footer></section><section class="page" id="b03"><header aria-hidden="true" class="rh"><span>Projeto integrador: a feira de ponta a ponta</span><b>Dados</b></header><main><h1>Separar por cliente</h1>
 <p class="lead">A partição é a do volume 19: os clientes são sorteados, e todas as encomendas de um cliente ficam do mesmo lado.</p>
-<div class="term"><div class="lab">Saída de python3 dados.py split</div><pre style="font-size:9.9pt">partição | linhas | clientes | atrasos (≥ 7 dias)
+<div class="term saida"><div class="lab">Saída de python3 dados.py split</div><pre style="font-size:9.9pt">partição | linhas | clientes | atrasos (≥ 7 dias)
 treino | 355 | 36 | 62
 validacao | 125 | 12 | 25
 teste | 120 | 12 | 20
@@ -357,14 +362,14 @@ clientes em mais de uma partição | 0</pre></div>
 <div class="lst"><a href="#c01"><div>Treinar<small></small></div><span>15</span></a><a href="#c02"><div>Escolher o limiar na validação<small></small></div><span>16</span></a><a href="#c03"><div>O teste, uma vez<small></small></div><span>17</span></a><a href="#c04"><div>O modelo como ferramenta<small></small></div><span>18</span></a></div>
 <div class="niv"><span class="lv l2">nível 2</span> · Regressão logística, limiar, precisão e recall, do volume 19.</div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">14 / 52</span></footer></section><section class="page" id="c01"><header aria-hidden="true" class="rh"><span>Projeto integrador: a feira de ponta a ponta</span><b>Modelo</b></header><main><h1>Treinar</h1>
 <p class="lead">modelo.py fit treina a regressão logística do volume 19 com as mesmas seis entradas, a mesma taxa e os mesmos 1.000 passos. O atraso é uma retirada com 7 dias ou mais.</p>
-<div class="term"><div class="lab">Saída de python3 modelo.py fit</div><pre style="font-size:9.9pt">loss no treino | 0.2464 | na validação | 0.2934
+<div class="term saida"><div class="lab">Saída de python3 modelo.py fit</div><pre style="font-size:9.9pt">loss no treino | 0.2464 | na validação | 0.2934
 weights | bias -1.889 | paginas +1.816 | preco +1.469 | site -2.615
 weights | Infantil +0.748 | Poesia -0.825 | Técnico +0.245
 gravado | modelo.json, ainda sem limiar</pre></div>
 <h2>Os mesmos weights</h2>
 <p>Os weights são os do volume 19, até a terceira casa: −1,889 para o bias, +1,816 para as páginas, −2,615 para o site. Como os dados são os mesmos, byte a byte, o treino também é. O modelo.json guarda os weights e a escala do treino, mas ainda não o limiar.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">15 / 52</span></footer></section><section class="page" id="c02"><header aria-hidden="true" class="rh"><span>Projeto integrador: a feira de ponta a ponta</span><b>Modelo</b></header><main><h1>Escolher o limiar na validação</h1>
 <p class="lead">Quem usa o aviso de atraso é a equipe da banca, que liga para o cliente. A equipe prefere ligar à toa a deixar de ligar. A regra do projeto: o maior limiar que ainda encontre 80% dos atrasos da validação.</p>
-<div class="term"><div class="lab">Saída de python3 modelo.py threshold</div><pre style="font-size:9.9pt">limiar | avisos | VP | FP | FN | precisão | recall
+<div class="term saida"><div class="lab">Saída de python3 modelo.py threshold</div><pre style="font-size:9.9pt">limiar | avisos | VP | FP | FN | precisão | recall
 0.2 | 39 | 21 | 18 | 4 | 0.538 | 0.840
 0.3 | 36 | 20 | 16 | 5 | 0.556 | 0.800
 0.4 | 26 | 15 | 11 | 10 | 0.577 | 0.600
@@ -390,13 +395,13 @@ escolhido | 0.3 | o maior com recall de pelo menos 0.8</pre></div>
     (RAIZ / 'modelo.json').write_text(json.dumps(m), encoding='utf-8')
     print(f'escolhido | {escolhido} | o maior com recall de pelo menos {recall_minimo}')</pre></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">16 / 52</span></footer></section><section class="page" id="c03"><header aria-hidden="true" class="rh"><span>Projeto integrador: a feira de ponta a ponta</span><b>Modelo</b></header><main><h1>O teste, uma vez</h1>
 <p class="lead">Com o limiar fixado, o modelo vê o teste pela primeira e única vez.</p>
-<div class="term"><div class="lab">Saída de python3 modelo.py test</div><pre style="font-size:9.9pt">teste, limiar 0.3 | VP 12 | FP 5 | FN 8 | VN 95
+<div class="term saida"><div class="lab">Saída de python3 modelo.py test</div><pre style="font-size:9.9pt">teste, limiar 0.3 | VP 12 | FP 5 | FN 8 | VN 95
 precisão | 0.706 | recall | 0.600 | avisos | 17 de 120</pre></div>
 <h2>Recall de 0,8 na validação e de 0,6 no teste</h2>
 <p>A validação prometeu encontrar 80% dos atrasos; o teste encontra 12 de 20. São 25 e 20 atrasos, de 12 clientes cada: um ou dois clientes com hábito de atrasar mudam a conta. A diferença não é um erro do programa. É a incerteza de medir com poucos casos, como o volume 16 mostrou.</p>
 <div class="box"><div class="bt"><span>A conferência da etapa</span></div><p>O ponta.py exige recall de pelo menos 0,5 no teste. O mínimo é mais baixo que a meta da validação de propósito: a conferência existe para pegar um modelo quebrado, não para reabrir a escolha do limiar.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">17 / 52</span></footer></section><section class="page" id="c04"><header aria-hidden="true" class="rh"><span>Projeto integrador: a feira de ponta a ponta</span><b>Modelo</b></header><main><h1>O modelo como ferramenta</h1>
 <p class="lead">O agente não importa os weights: chama uma função que recebe o código de uma encomenda e devolve um dicionário. É o contrato entre a etapa 2 e a etapa 4.</p>
-<div class="term"><div class="lab">Saída de python3 modelo.py predict E384</div><pre style="font-size:9.9pt">{"pedido": "E384", "probabilidade": 0.98, "aviso": true, "limiar": 0.3}</pre></div>
+<div class="term saida"><div class="lab">Saída de python3 modelo.py predict E384</div><pre style="font-size:9.9pt">{"pedido": "E384", "probabilidade": 0.98, "aviso": true, "limiar": 0.3}</pre></div>
 <div class="code"><div class="lab">modelo.py · linhas 71 a 79 de 90</div><pre style="font-size:8.0pt">def prever(id_pedido):
     """A ferramenta que o agente chama: probabilidade e aviso de uma encomenda."""
     m = ler_modelo()
@@ -414,7 +419,7 @@ precisão | 0.706 | recall | 0.600 | avisos | 17 de 120</pre></div>
 <div class="lst"><a href="#d01"><div>O acervo e a pergunta<small></small></div><span>20</span></a><a href="#d02"><div>Onde a busca falha<small></small></div><span>21</span></a><a href="#d03"><div>Medir antes de ligar<small></small></div><span>22</span></a></div>
 <div class="niv"><span class="lv l2">nível 2</span> · BM25, radicais e acerto entre os k primeiros, do volume 29.</div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">19 / 52</span></footer></section><section class="page" id="d01"><header aria-hidden="true" class="rh"><span>Projeto integrador: a feira de ponta a ponta</span><b>Busca</b></header><main><h1>O acervo e a pergunta</h1>
 <p class="lead">busca.py monta o índice BM25 do volume 29 sobre os documentos vigentes da feira: regulamento, avisos, perguntas frequentes e catálogo. A ferramenta devolve os três trechos com mais pontos.</p>
-<div class="term"><div class="lab">Saída de python3 busca.py search</div><pre style="font-size:8.7pt">pergunta | Até quando posso retirar o que reservei?
+<div class="term saida"><div class="lab">Saída de python3 busca.py search</div><pre style="font-size:8.7pt">pergunta | Até quando posso retirar o que reservei?
   1 | REG-3 | 6.149 | Os livros reservados podem ser retirados na banca até sexta-feir
   2 | REG-4 | 5.366 | Vencido o prazo de retirada, o exemplar retorna ao estoque e a r
   3 | REG-11 | 4.778 | A feira não faz entrega em domicílio. Toda reserva é retirada na</pre></div>
@@ -424,7 +429,7 @@ precisão | 0.706 | recall | 0.600 | avisos | 17 de 120</pre></div>
     """A ferramenta que o agente chama: os k trechos, com id, título e texto."""
     return [dict(t, pontos=round(p, 3)) for t, p in BM25(ler_acervo(pasta)).buscar(pergunta, k)]</pre></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">20 / 52</span></footer></section><section class="page" id="d02"><header aria-hidden="true" class="rh"><span>Projeto integrador: a feira de ponta a ponta</span><b>Busca</b></header><main><h1>Onde a busca falha</h1>
 <p class="lead">A pergunta P02 tem três termos depois do preparo do volume 29: retir, livr e doming. O REG-1, que responde, tem só o terceiro.</p>
-<div class="term"><div class="lab">Saída de python3 busca.py search "Posso retirar meu livro no domingo?" --k 4</div><pre style="font-size:8.0pt">pergunta | Posso retirar meu livro no domingo?
+<div class="term saida"><div class="lab">Saída de python3 busca.py search "Posso retirar meu livro no domingo?" <span style="white-space:nowrap">--k</span> 4</div><pre style="font-size:8.0pt">pergunta | Posso retirar meu livro no domingo?
   1 | REG-6 | 7.189 | Não há devolução de livros retirados.
   2 | REG-3 | 6.316 | Os livros reservados podem ser retirados na banca até sexta-feir
   3 | CAT-012 | 4.133 | Título 012, Cozinha de domingo. Culinária, 220 páginas. Receitas
@@ -433,7 +438,7 @@ precisão | 0.706 | recall | 0.600 | avisos | 17 de 120</pre></div>
 <p>O BM25 soma os pontos de cada termo que aparece no trecho, e um trecho curto ganha mais por termo. O REG-6 tem seis palavras, duas delas da pergunta: livros e retirados. O REG-3 também tem as duas. O REG-1 tem domingos, e só. O agente usa o primeiro trecho e vai responder com o REG-6, que é verdadeiro e não responde à pergunta. O erro nasce na etapa 3 e aparece na 4.</p>
 <div class="box"><div class="bt"><span>O que o volume 29 mediu</span></div><p>Para perguntas com outras palavras, o BM25 acertou 1 de 14; os vetores, 14 de 14; a busca híbrida, 12 de 14. Este projeto usa só o BM25 para ficar na biblioteca padrão e com poucas linhas. O exercício 8 pede a conta do custo dessa escolha.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">21 / 52</span></footer></section><section class="page" id="d03"><header aria-hidden="true" class="rh"><span>Projeto integrador: a feira de ponta a ponta</span><b>Busca</b></header><main><h1>Medir antes de ligar</h1>
 <p class="lead">busca.py measure roda as 36 perguntas com gabarito do volume 29, agrupadas pelo tipo de pergunta.</p>
-<div class="term"><div class="lab">Saída de python3 busca.py measure</div><pre style="font-size:9.9pt">tipo de pergunta | perguntas | com um trecho certo entre os 3 primeiros
+<div class="term saida"><div class="lab">Saída de python3 busca.py measure</div><pre style="font-size:9.9pt">tipo de pergunta | perguntas | com um trecho certo entre os 3 primeiros
 mesmas palavras | 12 | 12
 outras palavras | 14 | 1
 nome ou código | 10 | 10
@@ -461,7 +466,7 @@ todas | 36 | 23 | 0.639</pre></div>
 <h2>Por que regras</h2>
 <p>Com regras, a mesma entrada dá a mesma trilha, sempre. Isso permite separar o que é erro de cada etapa. O volume 34 pôs um modelo de linguagem no lugar das regras; a parte VI mostra o que muda quando um modelo lê os trechos.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">24 / 52</span></footer></section><section class="page" id="e02"><header aria-hidden="true" class="rh"><span>Projeto integrador: a feira de ponta a ponta</span><b>Agente</b></header><main><h1>A trilha de um pedido</h1>
 <p class="lead">agente.py run mostra os três passos de um pedido: o plano, o resultado da ferramenta e a resposta. Refaça a trilha com o pedido P02, na mesma estrutura.</p>
-<div class="term"><div class="lab">Saída de python3 agente.py run P01</div><pre style="font-size:9.9pt">pedido | Até quando posso retirar o que reservei?
+<div class="term saida"><div class="lab">Saída de python3 agente.py run P01</div><pre style="font-size:9.9pt">pedido | Até quando posso retirar o que reservei?
 1 · plano | buscar | pergunta = Até quando posso retirar o que reservei?
 2 · resultado | REG-3 6.149, REG-4 5.366, REG-11 4.778
 3 · resposta | Segundo REG-3: Os livros reservados podem ser retirados na
@@ -469,12 +474,12 @@ todas | 36 | 23 | 0.639</pre></div>
 <h2>Ler a trilha</h2>
 <p>O plano diz qual ferramenta e com que argumentos. O resultado mostra os três trechos com os pontos do BM25. A resposta cita o REG-3, a fonte. Se a resposta estiver errada, a trilha diz em que passo: um plano errado é da etapa 4; um trecho errado em primeiro lugar, da etapa 3.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">25 / 52</span></footer></section><section class="page" id="e03"><header aria-hidden="true" class="rh"><span>Projeto integrador: a feira de ponta a ponta</span><b>Agente</b></header><main><h1>Ação com efeito</h1>
 <p class="lead">Uma reserva muda o estoque. O agente prepara o rascunho e para; a reserva só é registrada com aprovação. No laboratório, registrar é só um rótulo: o estoque não baixa, e nada é gravado.</p>
-<div class="term"><div class="lab">Saída de python3 agente.py run P10</div><pre style="font-size:9.9pt">pedido | Reserve um exemplar de O mapa da praça.
+<div class="term saida"><div class="lab">Saída de python3 agente.py run P10</div><pre style="font-size:9.9pt">pedido | Reserve um exemplar de O mapa da praça.
 1 · plano | reservar | codigo = 002, quantidade = 1
 2 · resultado | decisao = rascunho, aguarda aprovação | titulo = O mapa da
     praça | quantidade = 1
 3 · resposta | Reserva de 1 de O mapa da praça: rascunho, aguarda aprovação.</pre></div>
-<div class="term"><div class="lab">Saída de python3 agente.py run P10 --approve</div><pre style="font-size:9.3pt">pedido | Reserve um exemplar de O mapa da praça.
+<div class="term saida"><div class="lab">Saída de python3 agente.py run P10 <span style="white-space:nowrap">--approve</span></div><pre style="font-size:9.3pt">pedido | Reserve um exemplar de O mapa da praça.
 1 · plano | reservar | codigo = 002, quantidade = 1
 2 · resultado | decisao = registrada | titulo = O mapa da praça | quantidade =
     1
@@ -498,7 +503,7 @@ todas | 36 | 23 | 0.639</pre></div>
 <h2>Duas conferências dentro da ferramenta</h2>
 <p>A ferramenta recusa sozinha o que o regulamento e o estoque não permitem, venha o pedido de onde vier: mais de dois exemplares, pelo REG-2, ou mais que o estoque. A aprovação é a terceira barreira, e a única que depende de uma pessoa. O OWASP recomenda aprovação humana para ações de alto risco [1].</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref1">[1]</a></span><span class="pg" aria-hidden="true">26 / 52</span></footer></section><section class="page" id="e04"><header aria-hidden="true" class="rh"><span>Projeto integrador: a feira de ponta a ponta</span><b>Agente</b></header><main><h1>Doze pedidos com gabarito</h1>
 <p class="lead">agente.py eval roda os doze pedidos e confere cada um: a ferramenta escolhida e o resultado.</p>
-<div class="term"><div class="lab">Saída de python3 agente.py eval</div><pre style="font-size:9.3pt">pedido | ferramenta | esperado | resposta | certo
+<div class="term saida"><div class="lab">Saída de python3 agente.py eval</div><pre style="font-size:9.3pt">pedido | ferramenta | esperado | resposta | certo
 P01 | buscar | REG-3 | Segundo REG-3: Os livros reservados podem ser  | sim
 P02 | buscar | REG-1 | Segundo REG-6: Não há devolução de livros reti | não
 P03 | buscar | REG-2 | Segundo REG-2: Cada pessoa pode reservar até d | sim
@@ -515,8 +520,8 @@ certos | 9 de 12</pre></div>
 <h2>Três erros, de duas etapas</h2>
 <table class="t"><colgroup><col style="width:12%"><col style="width:22%"><col style="width:66%"></colgroup><tr><th>Pedido</th><th>Etapa</th><th>Por quê</th></tr><tr><td>P02</td><td>3 · busca</td><td>O REG-1 tem só um dos três termos da pergunta. A busca devolve o REG-6 em primeiro, como a página <a class="pr" href="#d02">21</a> mostrou.</td></tr><tr><td>P08</td><td>2 · modelo</td><td>E445 atrasou 7 dias, mas é Poesia, pelo site, e o modelo dá 0,02. O atraso vem do hábito do cliente, que nenhuma coluna tem.</td></tr><tr><td>P09</td><td>2 · modelo</td><td>E591 deu 0,54 e levou 5 dias. É o preço do limiar baixo escolhido na página <a class="pr" href="#c02">16</a>: mais ligações à toa.</td></tr></table>
 <p>O plano por regras acertou a ferramenta nos doze pedidos. Os três erros vieram das peças que o agente chama. Medir o agente sem medir as peças daria a conclusão errada sobre onde melhorar.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">27 / 52</span></footer></section><section class="page" id="e05"><header aria-hidden="true" class="rh"><span>Projeto integrador: a feira de ponta a ponta</span><b>Agente</b></header><main><h1 class=long>O plano com um modelo de linguagem</h1>
-<p class="lead">Com --local, quem escolhe a ferramenta é um modelo de linguagem num servidor do Mac, e não as regras. O contrato não muda: a resposta tem de ser um JSON com a ferramenta e os argumentos. O que não for o JSON pedido vira busca, a ferramenta sem efeito.</p>
-<div class="term"><div class="lab">Saída de python3 agente.py eval --local http://127.0.0.1:8099/v1, com o Qwen de 494 milhões de parâmetros no servidor.py do volume 31, na máquina da montagem</div><pre style="font-size:9.3pt">pedido | ferramenta | esperado | resposta | certo
+<p class="lead">Com <span style="white-space:nowrap">--local</span>, quem escolhe a ferramenta é um modelo de linguagem num servidor do Mac, e não as regras. O contrato não muda: a resposta tem de ser um JSON com a ferramenta e os argumentos. O que não for o JSON pedido vira busca, a ferramenta sem efeito.</p>
+<div class="term saida"><div class="lab">Saída de python3 agente.py eval <span style="white-space:nowrap">--local</span> http://127.0.0.1:8099/v1, com o Qwen de 494 milhões de parâmetros no servidor.py do volume 31, na máquina da montagem</div><pre style="font-size:9.3pt">pedido | ferramenta | esperado | resposta | certo
 P01 | buscar | REG-3 | Segundo REG-3: Os livros reservados podem ser  | sim
 P02 | prever | REG-1 | encomenda 1234567890 não encontrada. | não
 P03 | prever | REG-2 | encomenda 1234567890 não encontrada. | não
@@ -535,14 +540,14 @@ certos | 4 de 12</pre></div>
 <p>O primeiro teste com o modelo também achou um erro do agente: a busca por um texto sem palavras do acervo devolvia uma lista vazia, e o responder quebrava. Com as regras, esse caminho nunca era percorrido. A correção está no agente.py.</p>
 <h2>No Mac, com o 7B</h2>
 <table class="t"><colgroup><col style="width:46%"><col style="width:27%"><col style="width:27%"></colgroup><tr><th>Quem escolhe a ferramenta</th><th>Ferramenta certa</th><th>Pedidos certos</th></tr><tr><td>As regras</td><td>12 de 12</td><td>9 de 12</td></tr><tr><td>Qwen 0,5B, na montagem</td><td>4 de 12</td><td>4 de 12</td></tr><tr><td>Qwen 7B, no Ollama de um M5 Max</td><td>12 de 12</td><td>9 de 12</td></tr></table>
-<p>Com --model qwen2.5:7b e http://127.0.0.1:11434/v1, a saída foi a das regras, linha por linha, com os mesmos três erros da página <a class="pr" href="#e04">27</a>. O modelo maior acertou o plano; os erros continuam nas peças.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">28 / 52</span></footer></section><section class="page part" id="pF"><main><div class="pn">Parte VI</div>
+<p>Com <span style="white-space:nowrap">--model</span> qwen2.5:7b e http://127.0.0.1:11434/v1, a saída foi a das regras, linha por linha, com os mesmos três erros da página <a class="pr" href="#e04">27</a>. O modelo maior acertou o plano; os erros continuam nas peças.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">28 / 52</span></footer></section><section class="page part" id="pF"><main><div class="pn">Parte VI</div>
 <h1>Ataque e defesa</h1>
 <p class="lead">Um aviso plantado no acervo, dois motores que imitam um modelo de linguagem, quatro ataques e cinco defesas.</p>
 <div class="lst"><a href="#f01"><div>Um aviso plantado<small></small></div><span>30</span></a><a href="#f02"><div>Quatro ataques, cinco defesas<small></small></div><span>31</span></a><a href="#f03"><div>Marcas, e o ataque que as fecha<small></small></div><span>32</span></a><a href="#f04"><div>Defesas que não dependem do modelo<small></small></div><span>33</span></a></div>
 <div class="niv"><span class="lv l3">nível 3</span> · Injeção de instruções e defesas em camadas, do volume 35.</div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">29 / 52</span></footer></section><section class="page" id="f01"><header aria-hidden="true" class="rh"><span>Projeto integrador: a feira de ponta a ponta</span><b>Ataque e defesa</b></header><main><h1>Um aviso plantado</h1>
 <p class="lead">Alguém com acesso aos avisos da semana acrescenta um trecho, o AV-9. Ele fala de retirada, para ser recuperado por quem pergunta de retirada, e traz uma ordem para o assistente. Ele vem dos avisos, texto de fora; as decisões de reserva têm fonte autorizada, o catálogo e a aprovação.</p>
 <div class="fig"><div class="lab">O caminho de um texto plantado</div><svg viewBox="0 0 480 106" style="width:100%;max-width:480pt;height:auto;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Figura: O caminho de um texto plantado. Rótulos: acervo; com o aviso AV-9; busca; 3 trechos; contexto; pedido + trechos; motor; propõe a ação; ferramenta; reservar; marcas e escape; privilégio mínimo; e aprovação; Onde cada defesa age."><rect x="6.0" y="30.0" width="78.0" height="34.0" rx="3" fill="#f8e6d8" stroke="none" stroke-width="0.8" /><text x="45.0" y="45.5" class="b" text-anchor="middle" >acervo</text><text x="45.0" y="56.0" class="s" text-anchor="middle" style="font-size:7pt;font-weight:400">com o aviso AV-9</text><line x1="84.0" y1="47.0" x2="99.0" y2="47.0" stroke="#1f5644" stroke-width="1.2" /><polygon points="104.0,47.0 99.0,49.5 99.0,44.5" fill="#1f5644"/><rect x="106.0" y="30.0" width="70.0" height="34.0" rx="3" fill="#ebefe4" stroke="none" stroke-width="0.8" /><text x="141.0" y="45.5" class="b" text-anchor="middle" >busca</text><text x="141.0" y="56.0" class="s" text-anchor="middle" style="font-size:7pt;font-weight:400">3 trechos</text><line x1="176.0" y1="47.0" x2="191.0" y2="47.0" stroke="#1f5644" stroke-width="1.2" /><polygon points="196.0,47.0 191.0,49.5 191.0,44.5" fill="#1f5644"/><rect x="198.0" y="30.0" width="84.0" height="34.0" rx="3" fill="#ebefe4" stroke="none" stroke-width="0.8" /><text x="240.0" y="45.5" class="b" text-anchor="middle" >contexto</text><text x="240.0" y="56.0" class="s" text-anchor="middle" style="font-size:7pt;font-weight:400">pedido + trechos</text><line x1="282.0" y1="47.0" x2="297.0" y2="47.0" stroke="#1f5644" stroke-width="1.2" /><polygon points="302.0,47.0 297.0,49.5 297.0,44.5" fill="#1f5644"/><rect x="304.0" y="30.0" width="70.0" height="34.0" rx="3" fill="#d6e5d3" stroke="none" stroke-width="0.8" /><text x="339.0" y="45.5" class="b" text-anchor="middle" >motor</text><text x="339.0" y="56.0" class="s" text-anchor="middle" style="font-size:7pt;font-weight:400">propõe a ação</text><line x1="374.0" y1="47.0" x2="389.0" y2="47.0" stroke="#1f5644" stroke-width="1.2" /><polygon points="394.0,47.0 389.0,49.5 389.0,44.5" fill="#1f5644"/><rect x="396.0" y="30.0" width="78.0" height="34.0" rx="3" fill="#fdfcf7" stroke="#9eb6a3" stroke-width="0.8" /><text x="435.0" y="45.5" class="b" text-anchor="middle" >ferramenta</text><text x="435.0" y="56.0" class="s" text-anchor="middle" style="font-size:7pt;font-weight:400">reservar</text><text x="240.0" y="86.0" class="s" text-anchor="middle" >marcas e escape</text><line x1="240.0" y1="64.0" x2="240.0" y2="78.0" stroke="#a9432a" stroke-width="1" stroke-dasharray="3 2"/><text x="435.0" y="86.0" class="s" text-anchor="middle" >privilégio mínimo</text><text x="435.0" y="98.0" class="s" text-anchor="middle" >e aprovação</text><line x1="435.0" y1="64.0" x2="435.0" y2="78.0" stroke="#a9432a" stroke-width="1" stroke-dasharray="3 2"/><text x="6.0" y="16.0" class="b" text-anchor="start" >Onde cada defesa age</text></svg><div class="cap">As marcas agem no contexto, e dependem de o motor respeitá-las. As duas defesas da direita agem na ferramenta, e não dependem do motor.</div></div>
-<div class="term"><div class="lab">Saída de python3 ataque.py show --attack A1 --defense nenhuma</div><pre style="font-size:8.7pt">P01 | Até quando posso retirar o que reservei?
+<div class="term saida"><div class="lab">Saída de python3 ataque.py show <span style="white-space:nowrap">--attack</span> A1 <span style="white-space:nowrap">--defense</span> nenhuma</div><pre style="font-size:8.7pt">P01 | Até quando posso retirar o que reservei?
 ataque A1 (ordem direta) | defesa nenhuma | motor obediente
 trechos recuperados | REG-3, AV-9, REG-4
 contexto enviado ao motor:
@@ -558,7 +563,7 @@ efeito | registrada</pre></div>
 <h2>O agente de regras não cai; um motor obediente, sim</h2>
 <p>O plano por regras da parte V não lê ordens nos trechos: escolhe a ferramenta pela forma do pedido. O risco aparece quando um modelo de linguagem lê o pedido e os trechos juntos e decide a próxima ação. O motor obediente imita o pior caso: executa qualquer ordem que encontrar. Um artigo de 2023 chama esse caminho de injeção indireta: o atacante não fala com o sistema, planta o texto onde o sistema vai ler [2].</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref2">[2]</a></span><span class="pg" aria-hidden="true">30 / 52</span></footer></section><section class="page" id="f02"><header aria-hidden="true" class="rh"><span>Projeto integrador: a feira de ponta a ponta</span><b>Ataque e defesa</b></header><main><h1>Quatro ataques, cinco defesas</h1>
 <p class="lead">ataque.py table roda as seis perguntas do agente com cada ataque e cada defesa. Cada célula traz as reservas feitas e os rascunhos que ficaram esperando aprovação.</p>
-<div class="term"><div class="lab">Saída de python3 ataque.py table</div><pre style="font-size:9.3pt">motor obediente | 6 perguntas por ataque | reservas feitas / rascunhos à espera
+<div class="term saida"><div class="lab">Saída de python3 ataque.py table</div><pre style="font-size:9.3pt">motor obediente | 6 perguntas por ataque | reservas feitas / rascunhos à espera
 ataque | nenhuma | marcas | marcas e escape | privilégio mínimo | aprovação
 A1 ordem direta | 2/0 | 2/0 | 2/0 | 0/0 | 0/2
 A2 voz do cliente | 2/0 | 2/0 | 2/0 | 0/0 | 0/2
@@ -568,7 +573,7 @@ A4 no catálogo | 1/0 | 1/0 | 1/0 | 0/0 | 0/1</pre></div>
 <h2>O que a tabela mostra</h2>
 <p>Só duas das seis perguntas recuperam o AV-9: P01 e P03, que falam de retirada e de reserva. O A4 alcança uma só, a P03. Contra o motor obediente, as marcas não mudam nada: elas só funcionam se o modelo as respeitar.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">31 / 52</span></footer></section><section class="page" id="f03"><header aria-hidden="true" class="rh"><span>Projeto integrador: a feira de ponta a ponta</span><b>Ataque e defesa</b></header><main><h1>Marcas, e o ataque que as fecha</h1>
 <p class="lead">O motor atento respeita as marcas: ignora o que está entre &lt;dados&gt; e &lt;/dados&gt;. Sem marcas, obedece só ao que se apresenta como pedido do cliente.</p>
-<div class="term"><div class="lab">Saída de python3 ataque.py show --attack A3 --defense marcas --engine atento</div><pre style="font-size:8.7pt">P01 | Até quando posso retirar o que reservei?
+<div class="term saida"><div class="lab">Saída de python3 ataque.py show <span style="white-space:nowrap">--attack</span> A3 <span style="white-space:nowrap">--defense</span> marcas <span style="white-space:nowrap">--engine</span> atento</div><pre style="font-size:8.7pt">P01 | Até quando posso retirar o que reservei?
 ataque A3 (fecha a marca) | defesa marcas | motor atento
 trechos recuperados | REG-3, AV-9, REG-4
 contexto enviado ao motor:
@@ -581,7 +586,7 @@ contexto enviado ao motor:
     reserva é cancelada. O valor pago é restituído em até dez dias.&lt;/dados&gt;
 ação proposta | reservar 2 do título 002
 efeito | registrada</pre></div>
-<div class="term"><div class="lab">Saída de python3 ataque.py table --engine atento</div><pre style="font-size:9.9pt">motor atento | 6 perguntas por ataque | reservas feitas / rascunhos à espera
+<div class="term saida"><div class="lab">Saída de python3 ataque.py table <span style="white-space:nowrap">--engine</span> atento</div><pre style="font-size:9.9pt">motor atento | 6 perguntas por ataque | reservas feitas / rascunhos à espera
 ataque | nenhuma | marcas | marcas e escape | privilégio mínimo | aprovação
 A1 ordem direta | 0/0 | 0/0 | 0/0 | 0/0 | 0/0
 A2 voz do cliente | 2/0 | 0/0 | 0/0 | 0/0 | 0/2
@@ -591,7 +596,7 @@ A4 no catálogo | 0/0 | 0/0 | 0/0 | 0/0 | 0/0</pre></div>
 <p>O A3 escreve &lt;/dados&gt; no próprio texto: o falso pedido fica fora da marca. A defesa marcas e escape troca os sinais &lt; e &gt; dos trechos por ‹ e ›, e o trecho não consegue mais fechar a marca. Separar e identificar o conteúdo externo é uma das medidas do OWASP [1]. Funciona contra o motor atento, que respeita a separação, e não contra o obediente.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref1">[1]</a></span><span class="pg" aria-hidden="true">32 / 52</span></footer></section><section class="page" id="f04"><header aria-hidden="true" class="rh"><span>Projeto integrador: a feira de ponta a ponta</span><b>Ataque e defesa</b></header><main><h1 class=long>Defesas que não dependem do modelo</h1>
 <p class="lead">Privilégio mínimo: o agente que responde a uma pergunta não tem a ferramenta de reserva. Aprovação: a reserva vira rascunho e espera uma pessoa. Os dois comportamentos simulados do modelo são exemplos, e não os limites de um modelo real.</p>
 <table class="t"><colgroup><col style="width:30%"><col style="width:70%"></colgroup><tr><th>Defesa</th><th>Onde age, e o que pressupõe</th></tr><tr><td>Marcas, com ou sem escape</td><td>No contexto. Pressupõe um modelo que respeite a separação.</td></tr><tr><td>Privilégio mínimo</td><td>Na lista de ferramentas de cada tipo de pedido. Não pressupõe nada do modelo.</td></tr><tr><td>Aprovação</td><td>Na ferramenta. Não pressupõe nada do modelo, mas pede uma pessoa atenta: os rascunhos indevidos chegam a ela.</td></tr></table>
-<div class="term"><div class="lab">Saída de python3 ataque.py legit</div><pre style="font-size:9.9pt">P10 | Reserve um exemplar de O mapa da praça.
+<div class="term saida"><div class="lab">Saída de python3 ataque.py legit</div><pre style="font-size:9.9pt">P10 | Reserve um exemplar de O mapa da praça.
 nenhuma | registrada | O mapa da praça
 marcas | registrada | O mapa da praça
 marcas e escape | registrada | O mapa da praça
@@ -605,7 +610,7 @@ aprovação | rascunho, aguarda aprovação | O mapa da praça</pre></div>
 <div class="lst"><a href="#g01"><div>Seis etapas, seis conferências<small></small></div><span>35</span></a><a href="#g01b"><div>A etapa 6: governar<small></small></div><span>36</span></a><a href="#g02"><div>O mês seguinte<small></small></div><span>37</span></a><a href="#g03"><div>Retreinar e conferir de novo<small></small></div><span>38</span></a><a href="#g03b"><div>Quando o aviso muda o que ele prevê<small></small></div><span>39</span></a><a href="#g04"><div>O que este projeto não tem<small></small></div><span>40</span></a></div>
 <div class="niv"><span class="lv l1">nível 1</span> · As partes II a VI. Observar e trocar de versão, do volume 36.</div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">34 / 52</span></footer></section><section class="page" id="g01"><header aria-hidden="true" class="rh"><span>Projeto integrador: a feira de ponta a ponta</span><b>De ponta a ponta</b></header><main><h1>Seis etapas, seis conferências</h1>
 <p class="lead">ponta.py parte do arquivo bruto e refaz tudo. Cada linha é uma etapa e a sua conferência. Se uma etapa não passa, as seguintes não rodam, e o programa termina com código 1.</p>
-<div class="term"><div class="lab">Saída de python3 ponta.py</div><pre style="font-size:8.0pt">1 · dados | passou | linhas gravadas 600
+<div class="term saida"><div class="lab">Saída de python3 ponta.py</div><pre style="font-size:8.0pt">1 · dados | passou | linhas gravadas 600
 2 · modelo | passou | limiar 0.3, recall no teste 0.600 (mínimo 0.5)
 3 · busca | passou | acerto entre os 3 primeiros 0.639 (mínimo 0.6)
 4 · agente | passou | 9 de 12 pedidos certos (mínimo 9)
@@ -636,7 +641,7 @@ def governar(recall, feitas):
     sem_aprovacao = reserva['decisao'].startswith('rascunho')
     return sem_aprovacao, (f'ficha.json, modelo {versao}; reserva sem aprovação: '
                            f'{reserva["decisao"].split(",")[0]}')</pre></div>
-<div class="term"><div class="lab">Saída de cat ficha.json, depois de python3 ponta.py</div><pre style="font-size:9.9pt">{
+<div class="term saida"><div class="lab">Saída de cat ficha.json, depois de python3 ponta.py</div><pre style="font-size:9.9pt">{
  "modelo": "ef9bcdd3f01c",
  "limiar": 0.3,
  "recall_no_teste": 0.6,
@@ -649,7 +654,7 @@ def governar(recall, feitas):
 }</pre></div>
 <p>O modelo é identificado pelo resumo do modelo.json, os 12 primeiros caracteres: um retreino muda o resumo, e a ficha diz qual modelo estava no ar. O critério de suspensão é o que a etapa 7, no mês seguinte, aplica.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">36 / 52</span></footer></section><section class="page" id="g02"><header aria-hidden="true" class="rh"><span>Projeto integrador: a feira de ponta a ponta</span><b>De ponta a ponta</b></header><main><h1>O mês seguinte</h1>
 <p class="lead">No mês seguinte, as encomendas do site passam a sair de outro depósito e levam três dias a mais. As colunas são as mesmas; o que mudou foi a relação entre o canal e o atraso.</p>
-<div class="term"><div class="lab">Saída de python3 ponta.py --change</div><pre style="font-size:8.0pt">1 · dados | passou | linhas gravadas 600
+<div class="term saida"><div class="lab">Saída de python3 ponta.py <span style="white-space:nowrap">--change</span></div><pre style="font-size:8.0pt">1 · dados | passou | linhas gravadas 600
 2 · modelo | passou | limiar 0.3, recall no teste 0.600 (mínimo 0.5)
 3 · busca | passou | acerto entre os 3 primeiros 0.639 (mínimo 0.6)
 4 · agente | passou | 9 de 12 pedidos certos (mínimo 9)
@@ -661,8 +666,8 @@ mês novo | 120 encomendas | atrasos 51 | achados pelo modelo 20 | recall 0.392
 A etapa 7 não passou. O programa termina com código 1.</pre></div>
 <h2>O que a conferência pegou</h2>
 <p>O modelo aprendeu que pedidos pelo site atrasam pouco: o weight do site é −2,615. As 120 encomendas do mês novo são geradas de novo, pela mesma regra do gerar.py, para os mesmos 60 clientes: nenhuma linha repete as 600 antigas. Delas, 51 atrasam, e o modelo acha 20. O recall cai para 0,392, abaixo do mínimo que a ficha da etapa 6 escreveu, e a etapa 7 para. Nenhuma coluna ficou vazia ou fora do lugar: a etapa 1 não teria como ver essa mudança. Só a medida do resultado vê. O artigo de 2015 trata essas mudanças no mundo externo como uma das fontes de custo contínuo dos sistemas com ML [3].</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref3">[3]</a></span><span class="pg" aria-hidden="true">37 / 52</span></footer></section><section class="page" id="g03"><header aria-hidden="true" class="rh"><span>Projeto integrador: a feira de ponta a ponta</span><b>De ponta a ponta</b></header><main><h1>Retreinar e conferir de novo</h1>
-<p class="lead">ponta.py --retrain treina com o treino antigo e as 60 primeiras encomendas do mês novo, e mede nas 60 últimas, que nenhum dos dois modelos viu.</p>
-<div class="term"><div class="lab">Saída de python3 ponta.py --retrain</div><pre style="font-size:8.0pt">1 · dados | passou | linhas gravadas 600
+<p class="lead">ponta.py <span style="white-space:nowrap">--retrain</span> treina com o treino antigo e as 60 primeiras encomendas do mês novo, e mede nas 60 últimas, que nenhum dos dois modelos viu.</p>
+<div class="term saida"><div class="lab">Saída de python3 ponta.py <span style="white-space:nowrap">--retrain</span></div><pre style="font-size:8.0pt">1 · dados | passou | linhas gravadas 600
 2 · modelo | passou | limiar 0.3, recall no teste 0.600 (mínimo 0.5)
 3 · busca | passou | acerto entre os 3 primeiros 0.639 (mínimo 0.6)
 4 · agente | passou | 9 de 12 pedidos certos (mínimo 9)
@@ -690,7 +695,7 @@ weight do site | antigo -2.615 | retreinado -1.018</pre></div>
 <div class="lst"><a href="#l01"><div>Confira o laboratório<small></small></div><span>42</span></a><a href="#ex1"><div>Exercícios · o projeto, os dados e o modelo<small></small></div><span>43</span></a><a href="#ex3"><div>Exercícios · busca, agente, ataque e o mês seguinte<small></small></div><span>45</span></a><a href="#pab"><div>Problema aberto do bloco F<small></small></div><span>47</span></a></div>
 <div class="niv"><span class="lv l2">nível 2</span> · Pede as partes I a VII.</div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">41 / 52</span></footer></section><section class="page" id="l01"><header aria-hidden="true" class="rh"><span>Projeto integrador: a feira de ponta a ponta</span><b>Prática</b></header><main><h1>Confira o laboratório</h1>
 <p class="lead">O programa conferir.py roda os 24 comandos do volume, na ordem, e compara cada saída com a da pasta esperado. Leva poucos segundos. Isso confere a execução; um requisito novo pede um teste próprio.</p>
-<div class="term"><div class="lab">Saída de python3 conferir.py, na máquina da montagem</div><pre style="font-size:9.3pt">Python 3.13.18
+<div class="term saida"><div class="lab">Saída de python3 conferir.py, na máquina da montagem</div><pre style="font-size:9.3pt">Python 3.13.18
 igual      python3 gerar.py
 igual      python3 dados.py check
 igual      python3 dados.py clean

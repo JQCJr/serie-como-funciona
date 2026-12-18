@@ -1,4 +1,4 @@
-"""A busca em grade da página 73, com GridSearchCV (página 85)."""
+"""A busca em grade da página 73, com GridSearchCV (página 86)."""
 from sklearn.model_selection import GridSearchCV
 from sklearn.tree import DecisionTreeRegressor
 

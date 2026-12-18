@@ -184,6 +184,10 @@ h2{font-size:14.5pt;margin:13pt 0 5pt}
 pre{margin:0;font-family:"Mono";line-height:1.36;color:#22332c;white-space:pre;overflow:hidden}
 .term pre{color:#f1f5ee}
 .code+.term{margin-top:-4pt}
+.term.saida{background:#e8efe9;border-left:2.2pt solid var(--gd);padding-left:9.8pt}
+.term.saida .lab{color:#3d5c4c}
+.term.saida pre{color:#1d2b25}
+.term+.term.saida{margin-top:-5pt}
 .fig{padding:9pt 12pt 9pt;margin:8pt 0 11pt}
 .fig .ft{font-weight:800;font-size:9.8pt;color:var(--gd);margin-bottom:5pt}
 .fig table.t{margin:0;font-size:9.6pt}.fig table.t th{font-size:8.8pt;padding:4.5pt 9pt}.fig table.t td{padding:4.5pt 9pt}
@@ -239,6 +243,7 @@ table.serie tr.eu td{background:var(--gd);color:#fff;font-weight:700}table.serie
 .term pre .ar{display:inline-block;width:1ch;position:relative;left:-.32ch}
 
 .flow .st.on small{color:#c3dccd}
+.term.saida{padding-left:9.8pt}
 </style><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="web.css"></head><body><nav class="web" aria-label="Série"><a class="casa" href="index.html">Série Como funciona</a><span>Volume 4 de 39</span><a href="pdf/04-algoritmos.pdf">PDF</a><a href="lab/apoio-algoritmos.zip" download>Laboratório (.zip)</a><a href="https://github.com/JQCJr/serie-como-funciona/tree/main/volumes/apoio-algoritmos">Laboratório no GitHub</a><a href="https://github.com/JQCJr/serie-como-funciona/issues/new/choose">Relatar um erro</a></nav><section class="page cover" id="capa"><div class="top">Série Como funciona &nbsp;/&nbsp; Volume 4 de 39 &nbsp;/&nbsp; Bloco A · Ferramentas<span style="float:right">Versão de 18 de dezembro de 2026</span></div>
 <h1><span style="font-size:36pt">Algoritmos e<br>estruturas de dados</span></h1>
 <div class="sub">Quanto custa achar, ordenar e guardar. O catálogo de 20.000 títulos que abastece a feira, a busca binária, as tabelas de dispersão, os heaps, as árvores, os grafos e a conta que vai reaparecer na atenção e nos índices de vetores.</div>
@@ -273,7 +278,7 @@ table.serie tr.eu td{background:var(--gd);color:#fff;font-weight:700}table.serie
 <table class="t"><colgroup><col style="width:28%"><col style="width:72%"></colgroup><tr><th>Termo</th><th>O que é</th></tr><tr><td>Algoritmo</td><td>Uma sequência de passos que resolve um problema para qualquer entrada do tipo certo: ordenar qualquer lista, achar qualquer código.</td></tr><tr><td>Estrutura de dados</td><td>Um jeito de guardar os dados que torna algumas operações baratas. Uma lista em ordem torna barata a busca; um dicionário torna barata a busca por chave.</td></tr><tr><td>Custo</td><td>Quantos passos o algoritmo dá em função do tamanho da entrada, n. O volume conta comparações, multiplicações e itens movidos [1].</td></tr></table>
 <h2>O catálogo</h2>
 <p>O catalogo.py gera os 20.000 títulos sempre iguais, a partir de uma semente. Nenhum programa grava arquivo: cada um gera o catálogo de novo, em uma fração de segundo.</p>
-<div class="term"><div class="lab">Saída de python3 catalogo.py</div><pre style="font-size:8.0pt">títulos | 20000
+<div class="term saida"><div class="lab">Saída de python3 catalogo.py</div><pre style="font-size:8.0pt">títulos | 20000
 os três primeiros a chegar:
   L31244 | Quintal, rio e porto | Iara Teixeira | Culinária | 2008 | 37.10 | 58 vendas
   L34901 | Porto, quintal e janela | Sara Rocha | Culinária | 1964 | 45.90 | 116 vendas
@@ -297,7 +302,7 @@ vendas somadas | 5177382</pre></div></main><footer class="rf"><span><a class="sm
 <h2>O tamanho da entrada</h2>
 <p>O custo é dado em função de n, o número de itens. A pergunta útil não é quanto custa para 20.000, e sim como o custo cresce quando n dobra: dobra também? Quadruplica? Quase não muda?</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">10 / 101</span></footer></section><section class="page" id="b02"><header aria-hidden="true" class="rh"><span>Algoritmos e estruturas de dados</span><b>Medir o custo</b></header><main><h1>A notação O</h1>
 <p class="lead">O(n) quer dizer que, para n grande, o número de passos cresce no máximo na proporção de n, a menos de um fator constante: é um limite superior. Quando o crescimento é exatamente dessa ordem, a notação precisa é Θ(n); como é costume, o volume usa O para a forma do crescimento.</p>
-<div class="term"><div class="lab">Saída de python3 custo.py grow</div><pre style="font-size:9.9pt">n | log2 n | n | n·log2 n | n²
+<div class="term saida"><div class="lab">Saída de python3 custo.py grow</div><pre style="font-size:9.9pt">n | log2 n | n | n·log2 n | n²
 10 | 3.3 | 10 | 33 | 100
 1000 | 10.0 | 1000 | 9966 | 1000000
 20000 | 14.3 | 20000 | 285754 | 400000000
@@ -306,7 +311,7 @@ vendas somadas | 5177382</pre></div></main><footer class="rf"><span><a class="sm
 <h2>O logaritmo</h2>
 <p>log2 n é quantas vezes dá para dividir n ao meio até chegar a 1: 10 vezes para mil, 20 para um milhão. Multiplicar n por mil soma só 10 ao logaritmo. Por isso um algoritmo O(log n) quase não sente o tamanho do catálogo, e um O(n²) passa de cem para um trilhão de passos entre 10 e um milhão de itens.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref1">[1]</a></span><span class="pg" aria-hidden="true">11 / 101</span></footer></section><section class="page" id="b03"><header aria-hidden="true" class="rh"><span>Algoritmos e estruturas de dados</span><b>Medir o custo</b></header><main><h1>Os segundos</h1>
 <p class="lead">Na mesma máquina, os segundos confirmam as contas. Entre estruturas, mostram também o fator constante que a notação O deixa de fora.</p>
-<div class="term"><div class="lab">Saída de python3 custo.py time, na máquina da montagem</div><pre style="font-size:9.9pt">operação | microssegundos
+<div class="term saida"><div class="lab">Saída de python3 custo.py time, na máquina da montagem</div><pre style="font-size:9.9pt">operação | microssegundos
 busca linear, último código | 142.33
 busca binária | 1.25
 set | 0.03
@@ -315,7 +320,7 @@ sorted de 20.000 títulos | 4985.68</pre></div>
 <p>A busca linear, mesmo escrita em C pelo operador in da lista, leva cerca de cem vezes mais que a busca binária escrita em Python, porque faz 20.000 comparações contra no máximo 15: a diferença vem do algoritmo, e não da linguagem. O set, que também é escrito em C e compara uma vez, leva centésimos de microssegundo. Duas buscas O(1) ou O(log n) podem diferir por um fator de 40 só por estarem em Python ou em C.</p>
 <div class="box"><div class="bt"><span>Este comando não é conferido</span></div><p>Os microssegundos mudam de uma máquina para outra e de uma execução para outra. O conferir.py roda o comando e mostra a saída, sem comparar. As contagens do resto do volume são as mesmas em qualquer máquina.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref1">[1]</a></span><span class="pg" aria-hidden="true">12 / 101</span></footer></section><section class="page" id="b04"><header aria-hidden="true" class="rh"><span>Algoritmos e estruturas de dados</span><b>Medir o custo</b></header><main><h1>O custo amortizado</h1>
 <p class="lead">Um append quase sempre só escreve no fim da lista. De vez em quando, o bloco de memória reservado enche, e a lista copia tudo para um bloco maior. O custo amortizado divide essas cópias por todos os appends.</p>
-<div class="term"><div class="lab">Saída de python3 custo.py append</div><pre style="font-size:9.9pt">appends | regra | trocas de bloco | itens copiados | cópias por append
+<div class="term saida"><div class="lab">Saída de python3 custo.py append</div><pre style="font-size:9.9pt">appends | regra | trocas de bloco | itens copiados | cópias por append
 1000 | um lugar a mais | 1000 | 499500 | 499.50
 1000 | o dobro | 11 | 1023 | 1.02
 1000 | a regra do CPython | 28 | 7556 | 7.56
@@ -339,7 +344,7 @@ sorted de 20.000 títulos | 4985.68</pre></div>
         if t['codigo'] == codigo:
             return i, comparacoes
     return None, comparacoes</pre></div>
-<div class="term"><div class="lab">Saídas de python3 busca.py linear, para dois códigos</div><pre style="font-size:8.7pt">L71630 | Jardim, barco e praça | Rui Teixeira | Ficção | 2026 | 105.90 | 230 vendas
+<div class="term saida"><div class="lab">Saídas de python3 busca.py linear, para dois códigos</div><pre style="font-size:8.7pt">L71630 | Jardim, barco e praça | Rui Teixeira | Ficção | 2026 | 105.90 | 230 vendas
 posição na ordem de chegada | 14001 | 14001 comparações</pre></div>
 <p>O código L75870 chegou em terceiro e sai em 3 comparações. O L71630 chegou em 14.001º e custa 14.001. O custo depende de onde o código está, e no pior caso, um código que não existe, a busca lê a lista inteira: O(n).</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">15 / 101</span></footer></section><section class="page" id="c02"><header aria-hidden="true" class="rh"><span>Algoritmos e estruturas de dados</span><b>Busca e ordenação</b></header><main><h1>Busca binária</h1>
 <p class="lead">Com os códigos em ordem, cada comparação com o código do meio descarta metade do que resta.</p>
@@ -356,12 +361,12 @@ posição na ordem de chegada | 14001 | 14001 comparações</pre></div>
         else:
             fim = meio - 1
     return None, comparacoes</pre></div>
-<div class="term"><div class="lab">Saída de python3 busca.py binary L71630</div><pre style="font-size:8.7pt">L71630 | Jardim, barco e praça | Rui Teixeira | Ficção | 2026 | 105.90 | 230 vendas
+<div class="term saida"><div class="lab">Saída de python3 busca.py binary L71630</div><pre style="font-size:8.7pt">L71630 | Jardim, barco e praça | Rui Teixeira | Ficção | 2026 | 105.90 | 230 vendas
 posição na ordem dos códigos | 13612 | 10 comparações</pre></div>
 <div class="fig"><div class="lab">Busca binária</div><svg viewBox="0 0 480 195.5" style="width:100%;max-width:480pt;height:auto;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Figura: Busca binária. Rótulos: A faixa que resta depois de cada comparação, para 20.000 códigos em ordem; Na comparação 14 resta um código: log2 de 20.000 é 14,3.."><text x="6.0" y="12.0" class="b" text-anchor="start" >A faixa que resta depois de cada comparação, para 20.000 códigos em ordem</text><rect x="34.0" y="24.0" width="380.0" height="7.0" rx="1" fill="#1f5644" stroke="none" stroke-width="0.8" /><text x="28.0" y="30.5" class="s" text-anchor="end" >0</text><text x="420.0" y="30.5" class="s" text-anchor="start" >20.000</text><rect x="34.0" y="34.5" width="190.0" height="7.0" rx="1" fill="#1f5644" stroke="none" stroke-width="0.8" /><text x="28.0" y="41.0" class="s" text-anchor="end" >1</text><text x="230.0" y="41.0" class="s" text-anchor="start" >10.000</text><rect x="34.0" y="45.0" width="95.0" height="7.0" rx="1" fill="#1f5644" stroke="none" stroke-width="0.8" /><text x="28.0" y="51.5" class="s" text-anchor="end" >2</text><text x="135.0" y="51.5" class="s" text-anchor="start" >5.000</text><rect x="34.0" y="55.5" width="47.5" height="7.0" rx="1" fill="#1f5644" stroke="none" stroke-width="0.8" /><text x="28.0" y="62.0" class="s" text-anchor="end" >3</text><text x="87.5" y="62.0" class="s" text-anchor="start" >2.500</text><rect x="34.0" y="66.0" width="23.8" height="7.0" rx="1" fill="#1f5644" stroke="none" stroke-width="0.8" /><text x="28.0" y="72.5" class="s" text-anchor="end" >4</text><text x="63.8" y="72.5" class="s" text-anchor="start" >1.250</text><rect x="34.0" y="76.5" width="11.9" height="7.0" rx="1" fill="#1f5644" stroke="none" stroke-width="0.8" /><text x="28.0" y="83.0" class="s" text-anchor="end" >5</text><text x="51.9" y="83.0" class="s" text-anchor="start" >625</text><rect x="34.0" y="87.0" width="5.9" height="7.0" rx="1" fill="#1f5644" stroke="none" stroke-width="0.8" /><text x="28.0" y="93.5" class="s" text-anchor="end" >6</text><text x="45.9" y="93.5" class="s" text-anchor="start" >312</text><rect x="34.0" y="97.5" width="3.0" height="7.0" rx="1" fill="#1f5644" stroke="none" stroke-width="0.8" /><text x="28.0" y="104.0" class="s" text-anchor="end" >7</text><text x="43.0" y="104.0" class="s" text-anchor="start" >156</text><rect x="34.0" y="108.0" width="2.0" height="7.0" rx="1" fill="#1f5644" stroke="none" stroke-width="0.8" /><text x="28.0" y="114.5" class="s" text-anchor="end" >8</text><text x="42.0" y="114.5" class="s" text-anchor="start" >78</text><rect x="34.0" y="118.5" width="2.0" height="7.0" rx="1" fill="#1f5644" stroke="none" stroke-width="0.8" /><text x="28.0" y="125.0" class="s" text-anchor="end" >9</text><text x="42.0" y="125.0" class="s" text-anchor="start" >39</text><rect x="34.0" y="129.0" width="2.0" height="7.0" rx="1" fill="#1f5644" stroke="none" stroke-width="0.8" /><text x="28.0" y="135.5" class="s" text-anchor="end" >10</text><text x="42.0" y="135.5" class="s" text-anchor="start" >19</text><rect x="34.0" y="139.5" width="2.0" height="7.0" rx="1" fill="#1f5644" stroke="none" stroke-width="0.8" /><text x="28.0" y="146.0" class="s" text-anchor="end" >11</text><text x="42.0" y="146.0" class="s" text-anchor="start" >9</text><rect x="34.0" y="150.0" width="2.0" height="7.0" rx="1" fill="#1f5644" stroke="none" stroke-width="0.8" /><text x="28.0" y="156.5" class="s" text-anchor="end" >12</text><text x="42.0" y="156.5" class="s" text-anchor="start" >4</text><rect x="34.0" y="160.5" width="2.0" height="7.0" rx="1" fill="#1f5644" stroke="none" stroke-width="0.8" /><text x="28.0" y="167.0" class="s" text-anchor="end" >13</text><text x="42.0" y="167.0" class="s" text-anchor="start" >2</text><rect x="34.0" y="171.0" width="2.0" height="7.0" rx="1" fill="#a9432a" stroke="none" stroke-width="0.8" /><text x="28.0" y="177.5" class="s" text-anchor="end" >14</text><text x="42.0" y="177.5" class="s" text-anchor="start" >1</text><text x="34.0" y="190.5" class="s" text-anchor="start" >Na comparação 14 resta um código: log2 de 20.000 é 14,3.</text></svg></div>
 <p>O contador soma um por posição examinada, embora cada uma possa pedir dois testes, de igualdade e de ordem. Depois de k comparações, restam no máximo n/2ᵏ códigos. Com 20.000, a faixa chega a um código em 15 passos ou menos: O(log n). O preço é manter a lista em ordem, que custa uma ordenação e torna caro inserir no meio.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">16 / 101</span></footer></section><section class="page" id="c03"><header aria-hidden="true" class="rh"><span>Algoritmos e estruturas de dados</span><b>Busca e ordenação</b></header><main><h1>Presente e ausente</h1>
 <p class="lead">Mil códigos que existem e mil que não existem, procurados das duas formas.</p>
-<div class="term"><div class="lab">Saída de python3 busca.py missing</div><pre style="font-size:9.9pt">consultas | 1000 presentes | 1000 ausentes
+<div class="term saida"><div class="lab">Saída de python3 busca.py missing</div><pre style="font-size:9.9pt">consultas | 1000 presentes | 1000 ausentes
 busca | código presente | código ausente
 linear | 10069.0 | 20000.0
 binária | 13.4 | 14.4
@@ -376,7 +381,7 @@ títulos | 20000 | log2 de 20000 | 14.29</pre></div>
     if not vendas:                       # caso-base: a lista vazia soma 0
         return 0
     return vendas[0] + soma(vendas[1:])  # passo: um problema menor</pre></div>
-<div class="term"><div class="lab">Saída de python3 recursao.py trace, que anota cada chamada e cada volta</div><pre style="font-size:9.9pt">soma([230, 105, 41])
+<div class="term saida"><div class="lab">Saída de python3 recursao.py trace, que anota cada chamada e cada volta</div><pre style="font-size:9.9pt">soma([230, 105, 41])
   soma([105, 41])
     soma([41])
       soma([]) <span class="ar">→</span> 0, caso-base
@@ -388,7 +393,7 @@ resultado | 376</pre></div>
 <p>O caso-base responde sem chamar ninguém: a soma de uma lista vazia é 0. O passo recursivo resolve um problema menor e completa a resposta: 230 mais a soma de [105, 41]. Cada chamada encolhe a lista em um item e, por isso, a sequência sempre chega à lista vazia. Sem caso-base, ou com um passo que não encolhe o problema, as chamadas não terminam.</p>
 <div class="box"><div class="bt"><span>Laço ou recursão</span></div><p>Esta soma fica mais simples com um laço, ou com o sum. A recursão compensa quando o problema se divide em partes do mesmo tipo, como as duas metades da intercalação ou os galhos de uma árvore.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">18 / 101</span></footer></section><section class="page" id="c04b"><header aria-hidden="true" class="rh"><span>Algoritmos e estruturas de dados</span><b>Busca e ordenação</b></header><main><h1>A pilha de chamadas</h1>
 <p class="lead">Enquanto soma([105, 41]) não volta, soma([230, 105, 41]) espera, com a sua parte da conta guardada. O Python empilha as chamadas abertas e tira cada uma quando ela devolve o resultado.</p>
-<div class="term"><div class="lab">Saída de python3 recursao.py depth</div><pre style="font-size:9.9pt">intercalação | chamadas ao todo | abertas ao mesmo tempo, no máximo
+<div class="term saida"><div class="lab">Saída de python3 recursao.py depth</div><pre style="font-size:9.9pt">intercalação | chamadas ao todo | abertas ao mesmo tempo, no máximo
 8 títulos | 15 | 4
 1000 títulos | 1999 | 11
 20000 títulos | 39999 | 16
@@ -432,7 +437,7 @@ def intercalacao(itens):
             saida.append(dir_[j])
             j += 1
     return saida + esq[i:] + dir_[j:], comparacoes</pre></div>
-<div class="term"><div class="lab">Saída de python3 ordenar.py compare</div><pre style="font-size:9.9pt">títulos | inserção | intercalação | n²/4 | n·log2 n
+<div class="term saida"><div class="lab">Saída de python3 ordenar.py compare</div><pre style="font-size:9.9pt">títulos | inserção | intercalação | n²/4 | n·log2 n
 500 | 60359 | 3858 | 62500 | 4483
 1000 | 246962 | 8692 | 250000 | 9966
 2000 | 1000851 | 19418 | 1000000 | 21932
@@ -441,13 +446,13 @@ def intercalacao(itens):
 <p class="lead">Nenhuma ordenação que só compare pares pode, no pior caso, gastar menos que log2(n!) comparações.</p>
 <h2>Por quê</h2>
 <p>Há n! ordens possíveis para n títulos, e só uma está certa. Cada comparação responde sim ou não, e no melhor caso divide ao meio as ordens que ainda podem ser a certa. Para chegar a uma, são precisas pelo menos log2(n!) respostas, e log2(n!) cresce como n·log2 n.</p>
-<div class="term"><div class="lab">Saída de python3 ordenar.py bound</div><pre style="font-size:9.9pt">títulos | log2(n!) | intercalação | a mais
+<div class="term saida"><div class="lab">Saída de python3 ordenar.py bound</div><pre style="font-size:9.9pt">títulos | log2(n!) | intercalação | a mais
 100 | 525 | 550 | 4.8%
 1000 | 8530 | 8692 | 1.9%
 20000 | 256909 | 260984 | 1.6%</pre></div>
 <p>A intercalação gasta menos de 5% acima do limite. Outras ordenações O(n·log n), como o quicksort, chegam perto do limite em média; o quicksort, no pior caso, gasta n²/2 [3]. Ordenações que não comparam, como contar quantas vezes aparece cada valor, escapam do limite quando os valores são poucos e conhecidos.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">21 / 101</span></footer></section><section class="page" id="c06"><header aria-hidden="true" class="rh"><span>Algoritmos e estruturas de dados</span><b>Busca e ordenação</b></header><div class="dt">Conferido em dezembro de 2026 · atualizações no caderno <a href="https://jqcjr.github.io/serie-como-funciona/estado-da-arte.html">Estado da arte</a></div><main><h1>O sorted do Python</h1>
 <p class="lead">O sorted e o list.sort usam uma ordenação por intercalação que aproveita trechos que já estão em ordem, e é estável: itens empatados mantêm a ordem que tinham [2].</p>
-<div class="term"><div class="lab">Saída de python3 ordenar.py keys</div><pre style="font-size:8.7pt">L39008 | Ponte, quintal e farol | Fábio Faria | Culinária | 1961 | 16.80 | 1994 vendas
+<div class="term saida"><div class="lab">Saída de python3 ordenar.py keys</div><pre style="font-size:8.7pt">L39008 | Ponte, quintal e farol | Fábio Faria | Culinária | 1961 | 16.80 | 1994 vendas
 L87050 | Livro, ponte e nuvem | Elisa Souza | Culinária | 1977 | 100.10 | 1992 vendas
 L52591 | Ponte, sal e rio | Rui Queiroz | Culinária | 1990 | 20.90 | 1991 vendas
 L60067 | Estrada, mar e janela | Lia Rocha | Culinária | 1994 | 96.90 | 1985 vendas
@@ -455,7 +460,7 @@ duas ordenações estáveis = uma com chave dupla | True</pre></div>
 <h2>Chave e estabilidade</h2>
 <p>A chave (gênero, −vendas, título) ordena por gênero, depois pelos mais vendidos, depois pelo nome. Por ser estável, ordenar primeiro pelo título e depois pelo gênero dá o mesmo que a chave dupla (gênero, título), como o programa confere. A chave tripla pede três passadas, da última chave para a primeira: título, vendas decrescentes e gênero.</p>
 <h2>Lista já em ordem</h2>
-<div class="term"><div class="lab">Saída de python3 ordenar.py sorted, no Python 3.13 da montagem</div><pre style="font-size:9.9pt">títulos | sorted, em ordem de chegada | já em ordem | ao contrário
+<div class="term saida"><div class="lab">Saída de python3 ordenar.py sorted, no Python 3.13 da montagem</div><pre style="font-size:9.9pt">títulos | sorted, em ordem de chegada | já em ordem | ao contrário
 1000 | 8673 | 999 | 999
 20000 | 260377 | 19999 | 19999</pre></div>
 <p>Numa lista já em ordem, ou ao contrário, o sorted compara cada vizinho uma vez: n − 1. Em ordem de chegada, fica perto do limite log2(n!). A primeira coluna muda com a versão do Python: a forma de escolher o tamanho dos trechos ordenados por inserção mudou em 2025 [2]. Por isso o conferir.py não compara este comando.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref2">[2]</a></span><span class="pg" aria-hidden="true">22 / 101</span></footer></section><section class="page" id="c07"><header aria-hidden="true" class="rh"><span>Algoritmos e estruturas de dados</span><b>Busca e ordenação</b></header><main><h1>Uma faixa de preço</h1>
@@ -471,7 +476,7 @@ duas ordenações estáveis = uma com chave dupla | True</pre></div>
     print('os três primeiros:')
     for t in livros[ini:min(fim, ini + 3)]:
         print(' ', catalogo.linha(t))</pre></div>
-<div class="term"><div class="lab">Saída de python3 busca.py range 30 35</div><pre style="font-size:8.7pt">preço de 30.00 a 35.00 | 1016 títulos
+<div class="term saida"><div class="lab">Saída de python3 busca.py range 30 35</div><pre style="font-size:8.7pt">preço de 30.00 a 35.00 | 1016 títulos
 posições na lista ordenada | 2926 a 3941
 os três primeiros:
   L45171 | Janela, areia e tempo | Rui Vidal | Técnico | 2018 | 30.00 | 21 vendas
@@ -492,14 +497,14 @@ os três primeiros:
         h = (h * 16777619) &amp; 0xFFFFFFFF
     return h</pre></div>
 <div class="fig"><div class="lab">Tabela de dispersão</div><svg viewBox="0 0 480 160" style="width:100%;max-width:480pt;height:auto;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Figura: Tabela de dispersão. Rótulos: A função transforma o código num número; o resto da divisão escolhe o balde; L71630; fnv1a = 2744895720; balde 2280; L31244; fnv1a = 2419239867; balde 11195; L34901; fnv1a = 3746032412; balde 11036; L75870; fnv1a = 2750122182; balde 2246; 16.384 baldes para 20.000 códigos: em média 1,22 código por balde. Dois códigos no mesmo balde; são uma colisão, e a busca compara os dois.."><text x="6.0" y="12.0" class="b" text-anchor="start" >A função transforma o código num número; o resto da divisão escolhe o balde</text><rect x="8.0" y="30.0" width="62.0" height="18.0" rx="3" fill="#d6e5d3" stroke="none" stroke-width="0.8" /><text x="39.0" y="42.0" class="b" text-anchor="middle" >L71630</text><line x1="72.0" y1="39.0" x2="103.0" y2="39.0" stroke="#1f5644" stroke-width="1.2" /><polygon points="108.0,39.0 103.0,41.5 103.0,36.5" fill="#1f5644"/><text x="112.0" y="42.0" class="s" text-anchor="start" >fnv1a = 2744895720</text><line x1="220.0" y1="39.0" x2="251.0" y2="39.0" stroke="#1f5644" stroke-width="1.2" /><polygon points="256.0,39.0 251.0,41.5 251.0,36.5" fill="#1f5644"/><text x="260.0" y="42.0" class="b" text-anchor="start" >balde 2280</text><rect x="8.0" y="56.0" width="62.0" height="18.0" rx="3" fill="#d6e5d3" stroke="none" stroke-width="0.8" /><text x="39.0" y="68.0" class="b" text-anchor="middle" >L31244</text><line x1="72.0" y1="65.0" x2="103.0" y2="65.0" stroke="#1f5644" stroke-width="1.2" /><polygon points="108.0,65.0 103.0,67.5 103.0,62.5" fill="#1f5644"/><text x="112.0" y="68.0" class="s" text-anchor="start" >fnv1a = 2419239867</text><line x1="220.0" y1="65.0" x2="251.0" y2="65.0" stroke="#1f5644" stroke-width="1.2" /><polygon points="256.0,65.0 251.0,67.5 251.0,62.5" fill="#1f5644"/><text x="260.0" y="68.0" class="b" text-anchor="start" >balde 11195</text><rect x="8.0" y="82.0" width="62.0" height="18.0" rx="3" fill="#d6e5d3" stroke="none" stroke-width="0.8" /><text x="39.0" y="94.0" class="b" text-anchor="middle" >L34901</text><line x1="72.0" y1="91.0" x2="103.0" y2="91.0" stroke="#1f5644" stroke-width="1.2" /><polygon points="108.0,91.0 103.0,93.5 103.0,88.5" fill="#1f5644"/><text x="112.0" y="94.0" class="s" text-anchor="start" >fnv1a = 3746032412</text><line x1="220.0" y1="91.0" x2="251.0" y2="91.0" stroke="#1f5644" stroke-width="1.2" /><polygon points="256.0,91.0 251.0,93.5 251.0,88.5" fill="#1f5644"/><text x="260.0" y="94.0" class="b" text-anchor="start" >balde 11036</text><rect x="8.0" y="108.0" width="62.0" height="18.0" rx="3" fill="#d6e5d3" stroke="none" stroke-width="0.8" /><text x="39.0" y="120.0" class="b" text-anchor="middle" >L75870</text><line x1="72.0" y1="117.0" x2="103.0" y2="117.0" stroke="#1f5644" stroke-width="1.2" /><polygon points="108.0,117.0 103.0,119.5 103.0,114.5" fill="#1f5644"/><text x="112.0" y="120.0" class="s" text-anchor="start" >fnv1a = 2750122182</text><line x1="220.0" y1="117.0" x2="251.0" y2="117.0" stroke="#1f5644" stroke-width="1.2" /><polygon points="256.0,117.0 251.0,119.5 251.0,114.5" fill="#1f5644"/><text x="260.0" y="120.0" class="b" text-anchor="start" >balde 2246</text><text x="8.0" y="142.0" class="s" text-anchor="start" >16.384 baldes para 20.000 códigos: em média 1,22 código por balde. Dois códigos no mesmo balde</text><text x="8.0" y="152.0" class="s" text-anchor="start" >são uma colisão, e a busca compara os dois.</text></svg></div>
-<div class="term"><div class="lab">Saída de python3 dispersao.py table</div><pre style="font-size:8.7pt">L71630 | Jardim, barco e praça | Rui Teixeira | Ficção | 2026 | 105.90 | 230 vendas
+<div class="term saida"><div class="lab">Saída de python3 dispersao.py table</div><pre style="font-size:8.7pt">L71630 | Jardim, barco e praça | Rui Teixeira | Ficção | 2026 | 105.90 | 230 vendas
 comparações para achar L71630 | 2
 fnv1a("L71630") | 2744895720 | balde 2280
 baldes | 16384 | vazios 4834 | maior balde 7
 comparações em média | presente 1.61 | ausente 1.23</pre></div>
 <p>O L71630 está no balde 2.280, que guarda mais um código antes dele: 2 comparações. Em média, um código presente custa 1,61 comparação, e um ausente, 1,23. Nenhum dos dois números depende de quantos títulos o catálogo tem; depende de quantos códigos há por balde.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">25 / 101</span></footer></section><section class="page" id="d02"><header aria-hidden="true" class="rh"><span>Algoritmos e estruturas de dados</span><b>Tabelas de dispersão</b></header><main><h1>Carga e colisões</h1>
 <p class="lead">A carga é o número de chaves dividido pelo número de baldes. Se as chaves se espalham bem, ela, e não o tamanho do catálogo, decide quantas comparações cada busca custa. A página <a class="pr" href="#d03">27</a> mostra o contrário.</p>
-<div class="term"><div class="lab">Saída de python3 dispersao.py load</div><pre style="font-size:9.9pt">baldes | carga | vazios | maior balde | comparações, presente | ausente
+<div class="term saida"><div class="lab">Saída de python3 dispersao.py load</div><pre style="font-size:9.9pt">baldes | carga | vazios | maior balde | comparações, presente | ausente
 2048 | 9.77 | 0.0% | 23 | 5.96 | 10.11
 8192 | 2.44 | 9.0% | 10 | 2.22 | 2.47
 16384 | 1.22 | 29.5% | 7 | 1.61 | 1.23
@@ -510,14 +515,14 @@ comparações em média | presente 1.61 | ausente 1.23</pre></div>
 <h2>Crescer</h2>
 <p>O dict e o set do Python aumentam a tabela quando a carga passa de um limite e redistribuem todas as chaves. Uma inserção, de vez em quando, custa O(n); na média de muitas, custa O(1) [1].</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">26 / 101</span></footer></section><section class="page" id="d03"><header aria-hidden="true" class="rh"><span>Algoritmos e estruturas de dados</span><b>Tabelas de dispersão</b></header><main><h1>Uma função ruim</h1>
 <p class="lead">A tabela só é rápida se a função espalhar as chaves pelos baldes. Somar os códigos das letras espalha mal.</p>
-<div class="term"><div class="lab">Saída de python3 dispersao.py bad, com os títulos como chave</div><pre style="font-size:9.9pt">função | baldes usados | maior balde | comparações, presente
+<div class="term saida"><div class="lab">Saída de python3 dispersao.py bad, com os títulos como chave</div><pre style="font-size:9.9pt">função | baldes usados | maior balde | comparações, presente
 soma das letras | 1608 | 57 | 11.7
 fnv1a | 11525 | 7 | 1.6
 maior soma de letras de um título | 3145</pre></div>
 <p>A soma das letras de um título fica entre 773 e 3.145. Dos 16.384 baldes, só os de número baixo recebem títulos, e "Chuva e mar" e "Mar e chuva" caem sempre no mesmo. A busca passa de 1,6 para 11,7 comparações. A FNV-1a mistura os bits a cada letra, e títulos parecidos vão para baldes distantes.</p>
 <div class="box"><div class="bt"><span>O pior caso</span></div><p>Se todas as chaves caírem no mesmo balde, a tabela vira uma lista, e cada busca custa O(n). Quem conhece a função de dispersão pode escolher chaves que colidem de propósito e travar um servidor. A página <a class="pr" href="#d04">28</a> mostra a defesa do Python.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">27 / 101</span></footer></section><section class="page" id="d04"><header aria-hidden="true" class="rh"><span>Algoritmos e estruturas de dados</span><b>Tabelas de dispersão</b></header><div class="dt">Conferido em dezembro de 2026 · atualizações no caderno <a href="https://jqcjr.github.io/serie-como-funciona/estado-da-arte.html">Estado da arte</a></div><main><h1>O set e o dict do Python</h1>
 <p class="lead">O set e o dict são tabelas de dispersão escritas em C. A busca compara o hash guardado antes de comparar a chave, e por isso quase nunca chama a comparação de igualdade à toa.</p>
-<div class="term"><div class="lab">Saída de python3 dispersao.py set</div><pre style="font-size:9.9pt">estrutura | comparações por busca, presente | ausente
+<div class="term saida"><div class="lab">Saída de python3 dispersao.py set</div><pre style="font-size:9.9pt">estrutura | comparações por busca, presente | ausente
 list | 9951.0 | 20000.00
 set | 1.0 | 0.00</pre></div>
 <p>A classe Chave do programa conta cada chamada de __eq__. Na lista, o operador in compara item por item. No set, um código presente é comparado uma vez, para confirmar; um ausente, nenhuma: o hash não bate com nenhum guardado.</p>
@@ -543,7 +548,7 @@ set | 1.0 | 0.00</pre></div>
     def talvez(self, texto):
         return all(self.bits[p // 8] &gt;&gt; (p % 8) &amp; 1
                    for p in self.posicoes(texto))</pre></div>
-<div class="term"><div class="lab">Saída de python3 dispersao.py bloom</div><pre style="font-size:9.9pt">bits por título | k | bytes | falsos positivos, medidos | pela fórmula
+<div class="term saida"><div class="lab">Saída de python3 dispersao.py bloom</div><pre style="font-size:9.9pt">bits por título | k | bytes | falsos positivos, medidos | pela fórmula
 4 | 3 | 10000 | 15.88% | 14.69%
 8 | 6 | 20000 | 2.28% | 2.16%
 16 | 11 | 40000 | 0.06% | 0.05%
@@ -565,12 +570,12 @@ títulos testados que não existem | 20000</pre></div>
     if pilha:
         return False, f'&lt;{pilha[-1]}&gt; ficou aberta'
     return True, 'ok'</pre></div>
-<div class="term"><div class="lab">Saída de python3 filas.py stack</div><pre style="font-size:8.0pt">certa  | ok | &lt;ul&gt;&lt;li&gt;&lt;b&gt;Chuva e vento&lt;/b&gt;&lt;/li&gt;&lt;li&gt;Porto e mapa&lt;/li&gt;&lt;/ul&gt;
+<div class="term saida"><div class="lab">Saída de python3 filas.py stack</div><pre style="font-size:8.0pt">certa  | ok | &lt;ul&gt;&lt;li&gt;&lt;b&gt;Chuva e vento&lt;/b&gt;&lt;/li&gt;&lt;li&gt;Porto e mapa&lt;/li&gt;&lt;/ul&gt;
 errada | &lt;/li&gt; fecha o que não abriu por último | &lt;ul&gt;&lt;li&gt;&lt;b&gt;Chuva e vento&lt;/li&gt;&lt;/b&gt;&lt;/ul&gt;
 errada | &lt;/p&gt; fecha o que não abriu por último | &lt;p&gt;Feira de domingo &lt;i&gt;e de sábado&lt;/p&gt;</pre></div>
 <p>Cada tag que abre vai para o topo; cada tag que fecha tem de ser a do topo. Na segunda ficha, o &lt;/li&gt; chega quando o topo é b. É a regra de aninhamento do volume 11, para elementos que fecham; um elemento vazio, como br, ficaria de fora desta versão simplificada. O mesmo mecanismo guarda as chamadas de função em andamento, e por isso uma recursão funda demais esgota a pilha.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">31 / 101</span></footer></section><section class="page" id="e02"><header aria-hidden="true" class="rh"><span>Algoritmos e estruturas de dados</span><b>Pilha, fila e heap</b></header><main><h1 class=long>Fila: o primeiro a entrar sai primeiro</h1>
 <p class="lead">Os pedidos da feira são atendidos na ordem de chegada. Tirar do começo de uma lista custa caro; o deque tira em O(1).</p>
-<div class="term"><div class="lab">Saída de python3 filas.py queue</div><pre style="font-size:9.9pt">primeiros atendidos | L31244 L34901 L75870
+<div class="term saida"><div class="lab">Saída de python3 filas.py queue</div><pre style="font-size:9.9pt">primeiros atendidos | L31244 L34901 L75870
 pedidos | 20000
 list.pop(0) | itens deslocados 199990000
 deque.popleft() | itens deslocados 0</pre></div>
@@ -587,7 +592,7 @@ deque.popleft() | itens deslocados 0</pre></div>
             h[0] = x
             descer(h, 0)
     return sorted(h, reverse=True)</pre></div>
-<div class="term"><div class="lab">Saída de python3 filas.py top</div><pre style="font-size:8.0pt">os 10 mais vendidos:
+<div class="term saida"><div class="lab">Saída de python3 filas.py top</div><pre style="font-size:8.0pt">os 10 mais vendidos:
   L39008 | Ponte, quintal e farol | Fábio Faria | Culinária | 1961 | 16.80 | 1994 vendas
   L38297 | Areia, praça e inverno | Lia Rocha | História | 1960 | 39.80 | 1993 vendas
   L87050 | Livro, ponte e nuvem | Elisa Souza | Culinária | 1977 | 100.10 | 1992 vendas
@@ -626,7 +631,7 @@ mesmo resultado do heapq.nlargest | True</pre></div>
                 atrasadas += 1
                 horas += hora - limite
         print(f'{nome} | {atrasadas} | {horas}')</pre></div>
-<div class="term"><div class="lab">Saída de python3 filas.py priority</div><pre style="font-size:9.9pt">ordem | atrasadas | horas de atraso somadas
+<div class="term saida"><div class="lab">Saída de python3 filas.py priority</div><pre style="font-size:9.9pt">ordem | atrasadas | horas de atraso somadas
 chegada | 7 | 39
 prazo | 0 | 0</pre></div>
 <p>A mesma rotina, com a mesma fila de prioridade, atende por ordem de chegada quando a chave é a hora de chegada, e pelo prazo quando a chave é chegada mais prazo. Na ordem de chegada, 7 encomendas atrasam; pelo prazo, nenhuma. Pôr e tirar do heap custam O(log n) cada.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">34 / 101</span></footer></section><section class="page part" id="pF"><main><div class="pn">Parte VI</div>
@@ -635,7 +640,7 @@ prazo | 0 | 0</pre></div>
 <div class="lst"><a href="#f01"><div>Árvore de busca<small></small></div><span>36</span></a><a href="#f02"><div>Trie: completar o título<small></small></div><span>37</span></a><a href="#f03"><div>Índice invertido<small></small></div><span>38</span></a><a href="#f04"><div>Distância de edição<small></small></div><span>39</span></a></div>
 <div class="niv"><span class="lv l2">nível 2</span> · Classes do volume 3.</div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">35 / 101</span></footer></section><section class="page" id="f01"><header aria-hidden="true" class="rh"><span>Algoritmos e estruturas de dados</span><b>Árvores e índices</b></header><main><h1>Árvore de busca</h1>
 <p class="lead">Cada nó guarda um código; os menores ficam à esquerda, os maiores à direita. Buscar é descer da raiz até achar ou cair fora, e o custo é a altura da árvore. A função inserir do arvores.py desce com um laço, sem recursão, porque uma árvore torta pode ter milhares de níveis.</p>
-<div class="term"><div class="lab">Saída de python3 arvores.py bst</div><pre style="font-size:9.9pt">títulos | inseridos em | altura | altura mínima
+<div class="term saida"><div class="lab">Saída de python3 arvores.py bst</div><pre style="font-size:9.9pt">títulos | inseridos em | altura | altura mínima
 1000 | ordem de chegada | 24 | 10
 1000 | ordem crescente | 1000 | 10
 4000 | ordem de chegada | 30 | 12
@@ -669,7 +674,7 @@ def completar(raiz, prefixo, limite=5):
             achados.append(no['$'])
         pilha += [no[k] for k in sorted(no, reverse=True) if k != '$']
     return achados, passos</pre></div>
-<div class="term"><div class="lab">Saída de python3 arvores.py trie "Chuva, v"</div><pre style="font-size:9.9pt">nós da trie | 105514 | letras dos 20.000 títulos | 398859
+<div class="term saida"><div class="lab">Saída de python3 arvores.py trie "Chuva, v"</div><pre style="font-size:9.9pt">nós da trie | 105514 | letras dos 20.000 títulos | 398859
 "Chuva, v" | 8 passos até o prefixo | 26 títulos
   Chuva, vento e areia
   Chuva, vento e café
@@ -700,7 +705,7 @@ def index(termos):
     for i in sorted(resultado)[:3]:
         print(' ', catalogo.linha(livros[i]))
     print('palavras no índice |', len(indice))</pre></div>
-<div class="term"><div class="lab">Saída de python3 arvores.py index chuva farol</div><pre style="font-size:8.7pt">"chuva" | 1523 títulos
+<div class="term saida"><div class="lab">Saída de python3 arvores.py index chuva farol</div><pre style="font-size:8.7pt">"chuva" | 1523 títulos
 "farol" | 1441 títulos
 nos dois | 71 títulos | itens lidos do índice 2964
 varrendo o catálogo | títulos lidos 20000
@@ -721,7 +726,7 @@ palavras no índice | 41</pre></div>
             atual[j] = min(ant[j] + 1, atual[j - 1] + 1, troca)
         ant = atual
     return ant[-1], len(a) * len(b)</pre></div>
-<div class="term"><div class="lab">Saída de python3 arvores.py edit "Chuva, vneto e farol"</div><pre style="font-size:9.9pt">"Porto" e "Ponto" | 1
+<div class="term saida"><div class="lab">Saída de python3 arvores.py edit "Chuva, vneto e farol"</div><pre style="font-size:9.9pt">"Porto" e "Ponto" | 1
 "farol" e "faro" | 1
 todos | 20000 títulos | 7977180 células
 com uma palavra da consulta | 2893 títulos | 1155820 células
@@ -735,7 +740,7 @@ com uma palavra da consulta | 2893 títulos | 1155820 células
 <div class="niv"><span class="lv l2">nível 2</span> · Dicionários de listas e a fila da página <a class="pr" href="#e02">32</a>.</div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">40 / 101</span></footer></section><section class="page" id="g01"><header aria-hidden="true" class="rh"><span>Algoritmos e estruturas de dados</span><b>Grafos</b></header><main><h1>O mapa da feira</h1>
 <p class="lead">30 pontos, de A1 a F5, ligados por 42 trechos de corredor. A entrada fica em A1, e a banca de livros raros, em A5, no fim do corredor de entrada, sempre lotado.</p>
 <div class="fig"><div class="lab">O mapa da feira como grafo</div><svg viewBox="0 0 500 148" style="width:100%;max-width:500pt;height:auto;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Figura: O mapa da feira como grafo. Rótulos: Pontos da feira e trechos; o corredor de entrada, de A1 a A4, está lotado; A1; B1; A2; B2; A3; B3; A4; B4; A5; B5; C1; C2; C3; C4; C5; D1; D3; D5; E1; D2; E2; E3; D4; E4; E5; F1; F2; F3; F4; F5; vermelho: largura,; 4 trechos, 128 m; verde: Dijkstra,; 8 trechos, 80 m; laranja: lotado,; 40 m em vez de 8."><text x="6.0" y="12.0" class="b" text-anchor="start" >Pontos da feira e trechos; o corredor de entrada, de A1 a A4, está lotado</text><line x1="40.0" y1="30.0" x2="104.0" y2="30.0" stroke="#9eb6a3" stroke-width="1.2" /><line x1="40.0" y1="30.0" x2="40.0" y2="56.0" stroke="#d99a4e" stroke-width="3" /><line x1="104.0" y1="30.0" x2="168.0" y2="30.0" stroke="#9eb6a3" stroke-width="1.2" /><line x1="104.0" y1="30.0" x2="104.0" y2="56.0" stroke="#9eb6a3" stroke-width="1.2" /><line x1="40.0" y1="56.0" x2="104.0" y2="56.0" stroke="#9eb6a3" stroke-width="1.2" /><line x1="40.0" y1="56.0" x2="40.0" y2="82.0" stroke="#d99a4e" stroke-width="3" /><line x1="104.0" y1="56.0" x2="168.0" y2="56.0" stroke="#9eb6a3" stroke-width="1.2" /><line x1="40.0" y1="82.0" x2="104.0" y2="82.0" stroke="#9eb6a3" stroke-width="1.2" /><line x1="40.0" y1="82.0" x2="40.0" y2="108.0" stroke="#d99a4e" stroke-width="3" /><line x1="104.0" y1="82.0" x2="168.0" y2="82.0" stroke="#9eb6a3" stroke-width="1.2" /><line x1="104.0" y1="82.0" x2="104.0" y2="108.0" stroke="#9eb6a3" stroke-width="1.2" /><line x1="40.0" y1="108.0" x2="104.0" y2="108.0" stroke="#9eb6a3" stroke-width="1.2" /><line x1="40.0" y1="108.0" x2="40.0" y2="134.0" stroke="#9eb6a3" stroke-width="1.2" /><line x1="104.0" y1="108.0" x2="168.0" y2="108.0" stroke="#9eb6a3" stroke-width="1.2" /><line x1="104.0" y1="108.0" x2="104.0" y2="134.0" stroke="#9eb6a3" stroke-width="1.2" /><line x1="40.0" y1="134.0" x2="104.0" y2="134.0" stroke="#9eb6a3" stroke-width="1.2" /><line x1="104.0" y1="134.0" x2="168.0" y2="134.0" stroke="#9eb6a3" stroke-width="1.2" /><line x1="168.0" y1="30.0" x2="232.0" y2="30.0" stroke="#9eb6a3" stroke-width="1.2" /><line x1="168.0" y1="30.0" x2="168.0" y2="56.0" stroke="#9eb6a3" stroke-width="1.2" /><line x1="168.0" y1="56.0" x2="168.0" y2="82.0" stroke="#9eb6a3" stroke-width="1.2" /><line x1="168.0" y1="82.0" x2="232.0" y2="82.0" stroke="#9eb6a3" stroke-width="1.2" /><line x1="168.0" y1="108.0" x2="168.0" y2="134.0" stroke="#9eb6a3" stroke-width="1.2" /><line x1="168.0" y1="134.0" x2="232.0" y2="134.0" stroke="#9eb6a3" stroke-width="1.2" /><line x1="232.0" y1="30.0" x2="296.0" y2="30.0" stroke="#9eb6a3" stroke-width="1.2" /><line x1="232.0" y1="82.0" x2="296.0" y2="82.0" stroke="#9eb6a3" stroke-width="1.2" /><line x1="232.0" y1="82.0" x2="232.0" y2="108.0" stroke="#9eb6a3" stroke-width="1.2" /><line x1="232.0" y1="134.0" x2="296.0" y2="134.0" stroke="#9eb6a3" stroke-width="1.2" /><line x1="296.0" y1="30.0" x2="360.0" y2="30.0" stroke="#9eb6a3" stroke-width="1.2" /><line x1="296.0" y1="30.0" x2="296.0" y2="56.0" stroke="#9eb6a3" stroke-width="1.2" /><line x1="232.0" y1="56.0" x2="296.0" y2="56.0" stroke="#9eb6a3" stroke-width="1.2" /><line x1="296.0" y1="56.0" x2="360.0" y2="56.0" stroke="#9eb6a3" stroke-width="1.2" /><line x1="296.0" y1="56.0" x2="296.0" y2="82.0" stroke="#9eb6a3" stroke-width="1.2" /><line x1="296.0" y1="82.0" x2="360.0" y2="82.0" stroke="#9eb6a3" stroke-width="1.2" /><line x1="232.0" y1="108.0" x2="296.0" y2="108.0" stroke="#9eb6a3" stroke-width="1.2" /><line x1="232.0" y1="108.0" x2="232.0" y2="134.0" stroke="#9eb6a3" stroke-width="1.2" /><line x1="296.0" y1="108.0" x2="360.0" y2="108.0" stroke="#9eb6a3" stroke-width="1.2" /><line x1="296.0" y1="108.0" x2="296.0" y2="134.0" stroke="#9eb6a3" stroke-width="1.2" /><line x1="296.0" y1="134.0" x2="360.0" y2="134.0" stroke="#9eb6a3" stroke-width="1.2" /><line x1="360.0" y1="30.0" x2="360.0" y2="56.0" stroke="#9eb6a3" stroke-width="1.2" /><line x1="360.0" y1="56.0" x2="360.0" y2="82.0" stroke="#9eb6a3" stroke-width="1.2" /><line x1="360.0" y1="82.0" x2="360.0" y2="108.0" stroke="#9eb6a3" stroke-width="1.2" /><line x1="360.0" y1="108.0" x2="360.0" y2="134.0" stroke="#9eb6a3" stroke-width="1.2" /><line x1="37.0" y1="27.0" x2="37.0" y2="53.0" stroke="#a9432a" stroke-width="2" /><line x1="37.0" y1="53.0" x2="37.0" y2="79.0" stroke="#a9432a" stroke-width="2" /><line x1="37.0" y1="79.0" x2="37.0" y2="105.0" stroke="#a9432a" stroke-width="2" /><line x1="37.0" y1="105.0" x2="37.0" y2="131.0" stroke="#a9432a" stroke-width="2" /><line x1="43.0" y1="33.0" x2="107.0" y2="33.0" stroke="#1f5644" stroke-width="2" /><line x1="107.0" y1="33.0" x2="107.0" y2="59.0" stroke="#1f5644" stroke-width="2" /><line x1="107.0" y1="59.0" x2="171.0" y2="59.0" stroke="#1f5644" stroke-width="2" /><line x1="171.0" y1="59.0" x2="171.0" y2="85.0" stroke="#1f5644" stroke-width="2" /><line x1="171.0" y1="85.0" x2="107.0" y2="85.0" stroke="#1f5644" stroke-width="2" /><line x1="107.0" y1="85.0" x2="107.0" y2="111.0" stroke="#1f5644" stroke-width="2" /><line x1="107.0" y1="111.0" x2="107.0" y2="137.0" stroke="#1f5644" stroke-width="2" /><line x1="107.0" y1="137.0" x2="43.0" y2="137.0" stroke="#1f5644" stroke-width="2" /><circle cx="40" cy="30" r="3.2" fill="#18382e"/><text x="45.0" y="26.0" class="s" text-anchor="start" >A1</text><circle cx="104" cy="30" r="3.2" fill="#18382e"/><text x="109.0" y="26.0" class="s" text-anchor="start" >B1</text><circle cx="40" cy="56" r="3.2" fill="#18382e"/><text x="45.0" y="52.0" class="s" text-anchor="start" >A2</text><circle cx="104" cy="56" r="3.2" fill="#18382e"/><text x="109.0" y="52.0" class="s" text-anchor="start" >B2</text><circle cx="40" cy="82" r="3.2" fill="#18382e"/><text x="45.0" y="78.0" class="s" text-anchor="start" >A3</text><circle cx="104" cy="82" r="3.2" fill="#18382e"/><text x="109.0" y="78.0" class="s" text-anchor="start" >B3</text><circle cx="40" cy="108" r="3.2" fill="#18382e"/><text x="45.0" y="104.0" class="s" text-anchor="start" >A4</text><circle cx="104" cy="108" r="3.2" fill="#18382e"/><text x="109.0" y="104.0" class="s" text-anchor="start" >B4</text><circle cx="40" cy="134" r="3.2" fill="#18382e"/><text x="45.0" y="130.0" class="s" text-anchor="start" >A5</text><circle cx="104" cy="134" r="3.2" fill="#18382e"/><text x="109.0" y="130.0" class="s" text-anchor="start" >B5</text><circle cx="168" cy="30" r="3.2" fill="#18382e"/><text x="173.0" y="26.0" class="s" text-anchor="start" >C1</text><circle cx="168" cy="56" r="3.2" fill="#18382e"/><text x="173.0" y="52.0" class="s" text-anchor="start" >C2</text><circle cx="168" cy="82" r="3.2" fill="#18382e"/><text x="173.0" y="78.0" class="s" text-anchor="start" >C3</text><circle cx="168" cy="108" r="3.2" fill="#18382e"/><text x="173.0" y="104.0" class="s" text-anchor="start" >C4</text><circle cx="168" cy="134" r="3.2" fill="#18382e"/><text x="173.0" y="130.0" class="s" text-anchor="start" >C5</text><circle cx="232" cy="30" r="3.2" fill="#18382e"/><text x="237.0" y="26.0" class="s" text-anchor="start" >D1</text><circle cx="232" cy="82" r="3.2" fill="#18382e"/><text x="237.0" y="78.0" class="s" text-anchor="start" >D3</text><circle cx="232" cy="134" r="3.2" fill="#18382e"/><text x="237.0" y="130.0" class="s" text-anchor="start" >D5</text><circle cx="296" cy="30" r="3.2" fill="#18382e"/><text x="301.0" y="26.0" class="s" text-anchor="start" >E1</text><circle cx="232" cy="56" r="3.2" fill="#18382e"/><text x="237.0" y="52.0" class="s" text-anchor="start" >D2</text><circle cx="296" cy="56" r="3.2" fill="#18382e"/><text x="301.0" y="52.0" class="s" text-anchor="start" >E2</text><circle cx="296" cy="82" r="3.2" fill="#18382e"/><text x="301.0" y="78.0" class="s" text-anchor="start" >E3</text><circle cx="232" cy="108" r="3.2" fill="#18382e"/><text x="237.0" y="104.0" class="s" text-anchor="start" >D4</text><circle cx="296" cy="108" r="3.2" fill="#18382e"/><text x="301.0" y="104.0" class="s" text-anchor="start" >E4</text><circle cx="296" cy="134" r="3.2" fill="#18382e"/><text x="301.0" y="130.0" class="s" text-anchor="start" >E5</text><circle cx="360" cy="30" r="3.2" fill="#18382e"/><text x="365.0" y="26.0" class="s" text-anchor="start" >F1</text><circle cx="360" cy="56" r="3.2" fill="#18382e"/><text x="365.0" y="52.0" class="s" text-anchor="start" >F2</text><circle cx="360" cy="82" r="3.2" fill="#18382e"/><text x="365.0" y="78.0" class="s" text-anchor="start" >F3</text><circle cx="360" cy="108" r="3.2" fill="#18382e"/><text x="365.0" y="104.0" class="s" text-anchor="start" >F4</text><circle cx="360" cy="134" r="3.2" fill="#18382e"/><text x="365.0" y="130.0" class="s" text-anchor="start" >F5</text><text x="392.0" y="40.0" class="s" text-anchor="start" >vermelho: largura,</text><text x="392.0" y="50.0" class="s" text-anchor="start" >4 trechos, 128 m</text><text x="392.0" y="66.0" class="s" text-anchor="start" >verde: Dijkstra,</text><text x="392.0" y="76.0" class="s" text-anchor="start" >8 trechos, 80 m</text><text x="392.0" y="92.0" class="s" text-anchor="start" >laranja: lotado,</text><text x="392.0" y="102.0" class="s" text-anchor="start" >40 m em vez de 8</text></svg></div>
-<div class="term"><div class="lab">Saída de python3 grafos.py bfs</div><pre style="font-size:9.9pt">pontos | 30 | trechos | 42
+<div class="term saida"><div class="lab">Saída de python3 grafos.py bfs</div><pre style="font-size:9.9pt">pontos | 30 | trechos | 42
 A1 &gt; A2 &gt; A3 &gt; A4 &gt; A5
 trechos | 4 | metros | 128 | pontos visitados | 14</pre></div>
 <h2>Busca em largura</h2>
@@ -757,7 +762,7 @@ trechos | 4 | metros | 128 | pontos visitados | 14</pre></div>
                 dist[v], anterior[v] = d + m, p
                 heapq.heappush(heap, (d + m, v))
     return caminho(anterior, fim), len(fechados)</pre></div>
-<div class="term"><div class="lab">Saída de python3 grafos.py dijkstra</div><pre style="font-size:9.9pt">A1 &gt; B1 &gt; B2 &gt; C2 &gt; C3 &gt; B3 &gt; B4 &gt; B5 &gt; A5
+<div class="term saida"><div class="lab">Saída de python3 grafos.py dijkstra</div><pre style="font-size:9.9pt">A1 &gt; B1 &gt; B2 &gt; C2 &gt; C3 &gt; B3 &gt; B4 &gt; B5 &gt; A5
 trechos | 8 | metros | 80 | pontos visitados | 26</pre></div>
 <p>O caminho de Dijkstra dá a volta pelas colunas B e C: 8 trechos, 80 metros, contra 128 do corredor lotado. Com o heap, o custo é O((pontos + trechos)·log pontos). O algoritmo exige comprimentos não negativos. Aplicativos de mapas e roteadores de rede resolvem variações desse problema.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref10">[10]</a></span><span class="pg" aria-hidden="true">42 / 101</span></footer></section><section class="page part" id="pI"><main><div class="pn">Parte VIII</div>
 <h1>Programação dinâmica</h1>
@@ -786,7 +791,7 @@ def maneiras_memoria(valor, contador, memoria):
                 for v in VALES if v &lt;= valor)
     memoria[valor] = r
     return r</pre></div>
-<div class="term"><div class="lab">Saída de python3 dinamica.py ways</div><pre style="font-size:9.3pt">valor | maneiras | chamadas sem memória | chamadas com memória | casas da tabela
+<div class="term saida"><div class="lab">Saída de python3 dinamica.py ways</div><pre style="font-size:9.3pt">valor | maneiras | chamadas sem memória | chamadas com memória | casas da tabela
 20 reais | 33 | 164 | 41 | 21
 40 reais | 4646 | 21439 | 101 | 41
 60 reais | 595641 | 2762084 | 161 | 61
@@ -813,7 +818,7 @@ def maneiras_memoria(valor, contador, memoria):
 <h2>Quem entrou</h2>
 <p>A tabela guarda somas, não escolhas. Para saber quem entrou, o programa volta da última casa: se o valor muda da linha de um título para a de cima, aquele título entrou, e a coluna recua a largura dele. A distância de edição da página <a class="pr" href="#f04">39</a> é uma tabela do mesmo tipo, com cada casa saindo de três vizinhas.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref15">[15]</a></span><span class="pg" aria-hidden="true">45 / 101</span></footer></section><section class="page" id="i03"><header aria-hidden="true" class="rh"><span>Algoritmos e estruturas de dados</span><b>Programação dinâmica</b></header><main><h1>Tabela, força bruta e guloso</h1>
 <p class="lead">A mesma vitrine resolvida de três jeitos: testando todos os subconjuntos, pela tabela e pegando primeiro quem vende mais por centímetro.</p>
-<div class="term"><div class="lab">Saída de python3 dinamica.py shelf</div><pre style="font-size:9.9pt">vitrine | 100 cm | os títulos vão de frente, de 12 a 24 cm cada
+<div class="term saida"><div class="lab">Saída de python3 dinamica.py shelf</div><pre style="font-size:9.9pt">vitrine | 100 cm | os títulos vão de frente, de 12 a 24 cm cada
 candidatos | método | combinações ou casas | vendas dos escolhidos
 16 | todos os subconjuntos | 65536 | 3837
 16 | tabela | 1616 | 3837
@@ -846,7 +851,7 @@ escolhidos entre os 16:
             mult += len(a)
         tabela.append(linha)
     return tabela, mult</pre></div>
-<div class="term"><div class="lab">Saída de python3 escala.py attention</div><pre style="font-size:9.9pt">tokens | escores | multiplicações contadas | n² × d
+<div class="term saida"><div class="lab">Saída de python3 escala.py attention</div><pre style="font-size:9.9pt">tokens | escores | multiplicações contadas | n² × d
 32 | 1024 | 16384 | 16384
 64 | 4096 | 65536 | 65536
 128 | 16384 | 262144 | 262144
@@ -876,7 +881,7 @@ def com_indice(base, centros, membros, q, sondas, k=10):
     perto = sorted(range(len(centros)), key=lambda c: dist2(q, centros[c]))
     candidatos = [i for c in perto[:sondas] for i in membros[c]]
     return sorted(candidatos, key=lambda i: dist2(base[i], q))[:k]</pre></div>
-<div class="term"><div class="lab">Saída de python3 escala.py knn</div><pre style="font-size:9.9pt">vetores | 4000 | números por vetor | 16
+<div class="term saida"><div class="lab">Saída de python3 escala.py knn</div><pre style="font-size:9.9pt">vetores | 4000 | números por vetor | 16
 busca | multiplicações por consulta | recall@10
 exata, todos os vetores | 64000 | 1.000
 20 grupos, olhando 1 | 3778 | 0.518
@@ -894,7 +899,7 @@ vetores por grupo | menor 15 | maior 356</pre></div>
 <div class="lst"><a href="#l01"><div>Confira o laboratório<small></small></div><span>52</span></a><a href="#ex1"><div>Exercícios · partes II a IV<small></small></div><span>53</span></a><a href="#ex2"><div>Exercícios · partes V, VI, VII e IX<small></small></div><span>54</span></a><a href="#ex2b"><div>Exercícios · partes II, III, VII e VIII<small></small></div><span>55</span></a></div>
 <div class="niv"><span class="lv l3">nível 3</span> · Pede as partes I a IX.</div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">51 / 101</span></footer></section><section class="page" id="l01"><header aria-hidden="true" class="rh"><span>Algoritmos e estruturas de dados</span><b>Prática</b></header><main><h1>Confira o laboratório</h1>
 <p class="lead">O programa conferir.py roda os 32 comandos comparados, na ordem, e confere cada saída com a da pasta esperado. Depois mostra, sem comparar, os dois comandos que dependem da máquina ou da versão do Python.</p>
-<div class="term"><div class="lab">Saída de python3 conferir.py, na máquina da montagem, até o resumo</div><pre style="font-size:9.2pt">Python 3.13.18
+<div class="term saida"><div class="lab">Saída de python3 conferir.py, na máquina da montagem, até o resumo</div><pre style="font-size:9.2pt">Python 3.13.18
 igual      python3 catalogo.py
 igual      python3 custo.py grow
 igual      python3 custo.py append
@@ -1004,7 +1009,7 @@ comandos: 32 | iguais 32 | diferentes 0</pre></div>
 <p>6. A casa 14 soma as casas 11 e 10, que valem 3 cada. São as seis ordens de dois vales de 3 e dois de 4.</p>
 <h2>17 · Um trecho com desconto</h2>
 <p>O mais barato é A, C, B: 5 − 4 = 1. A função devolve A, B, com custo 2: ela fecha B ao tirá-lo da fila, com 2, antes de examinar o trecho C a B, e para ali. O Dijkstra supõe que nenhum trecho diminui o custo acumulado; com custos negativos, o algoritmo de Bellman-Ford refaz as contas até nada mudar. Com mão dupla, como no mapa da página <a class="pr" href="#g02">42</a>, ir e voltar entre B e C baixaria o custo em 8 a cada volta, sem fim: não haveria caminho mais barato.</p>
-<div class="term"><div class="lab">Saída de python3 -c com o mapa do exercício</div><pre style="font-size:9.9pt">(['A', 'B'], 2)</pre></div>
+<div class="term saida"><div class="lab">Saída de python3 -c com o mapa do exercício</div><pre style="font-size:9.9pt">(['A', 'B'], 2)</pre></div>
 <p>O segundo número é a quantidade de pontos fechados, e não o custo: a função devolve o caminho.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">58 / 101</span></footer></section><section class="page part" id="pY"><main><div class="pn">Parte XI</div>
 <h1>Por dentro do laboratório</h1>
 <p class="lead">Os onze programas, inteiros. O conferir.py, igual ao dos outros volumes, fica de fora.</p>

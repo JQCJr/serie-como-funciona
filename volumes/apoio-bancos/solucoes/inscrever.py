@@ -15,7 +15,7 @@ def inscrever(con, email, titulo):
         return f"há {len(atividades)} sessões com esse título"
     atividade = atividades[0]
     try:
-        with con:
+        with con:  # a transação começa: o que vem abaixo vale junto, ou nada
             con.execute(
                 "INSERT INTO inscricoes VALUES (?, ?)", (pessoa[0], atividade[0])
             )
@@ -25,6 +25,7 @@ def inscrever(con, email, titulo):
             ).fetchone()[0]
             if atividade[1] is not None and feitas > atividade[1]:
                 raise ValueError("atividade lotada")
+        # a transação acabou: com uma exceção acima, o with desfez o INSERT
     except sqlite3.IntegrityError as erro:
         if "FOREIGN KEY" in str(erro):  # a pessoa ou a atividade sumiu no meio
             return "pessoa ou atividade não existe mais"

@@ -184,6 +184,10 @@ h2{font-size:14.5pt;margin:13pt 0 5pt}
 pre{margin:0;font-family:"Mono";line-height:1.36;color:#22332c;white-space:pre;overflow:hidden}
 .term pre{color:#f1f5ee}
 .code+.term{margin-top:-4pt}
+.term.saida{background:#e8efe9;border-left:2.2pt solid var(--gd);padding-left:9.8pt}
+.term.saida .lab{color:#3d5c4c}
+.term.saida pre{color:#1d2b25}
+.term+.term.saida{margin-top:-5pt}
 .fig{padding:9pt 12pt 9pt;margin:8pt 0 11pt}
 .fig .ft{font-weight:800;font-size:9.8pt;color:var(--gd);margin-bottom:5pt}
 .fig table.t{margin:0;font-size:9.6pt}.fig table.t th{font-size:8.8pt;padding:4.5pt 9pt}.fig table.t td{padding:4.5pt 9pt}
@@ -239,13 +243,14 @@ table.serie tr.eu td{background:var(--gd);color:#fff;font-weight:700}table.serie
 .term pre .ar{display:inline-block;width:1ch;position:relative;left:-.32ch}
 
 .flow .st.on small{color:#c3dccd}
+.term.saida{padding-left:9.8pt}
 </style><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="web.css"></head><body><nav class="web" aria-label="Série"><a class="casa" href="index.html">Série Como funciona</a><span>Volume 33 de 39</span><a href="pdf/33-aplicacoes.pdf">PDF</a><a href="lab/apoio-aplicacoes.zip" download>Laboratório (.zip)</a><a href="https://github.com/JQCJr/serie-como-funciona/tree/main/volumes/apoio-aplicacoes">Laboratório no GitHub</a><a href="https://github.com/JQCJr/serie-como-funciona/issues/new/choose">Relatar um erro</a></nav><section class="page cover" id="capa"><div class="top">Série Como funciona &nbsp;/&nbsp; Volume 33 de 39 &nbsp;/&nbsp; Bloco F · Linguagem, agentes e segurança<span style="float:right">Versão de 18 de dezembro de 2026</span></div>
 <h1><span style="font-size:34pt">Aplicações com<br>modelos de linguagem</span></h1>
 <div class="sub">O assistente da feira, ligado a um modelo por API: o prompt, a saída estruturada, um conjunto de avaliação, a regressão de qualidade, o custo e o tempo.</div>
 <div class="cv"><div class="cl">O mesmo prompt, o modelo atualizado</div><div class="cc"><div>sim-pequeno&nbsp;&nbsp;&nbsp;|&nbsp;total&nbsp;|&nbsp;42&nbsp;de&nbsp;48</div><div>sim-pequeno-2&nbsp;|&nbsp;total&nbsp;|&nbsp;28&nbsp;de&nbsp;48</div><div>&nbsp;&nbsp;16&nbsp;|&nbsp;JSON&nbsp;inválido</div><div>portão&nbsp;|&nbsp;bloqueia:&nbsp;regra&nbsp;perdeu&nbsp;5</div></div><div class="cs"><div><small>Casos de avaliação</small><b>96</b></div><div><small>Modelos simulados</small><b>3</b></div><div><small>Versões do prompt</small><b>4</b></div></div><div class="cn">Saídas do avaliar.py e do comparar.py: a atualização passou a cercar o JSON com crases.</div></div>
 <div class="bot" style="top:486pt"><div class="q">Como saber se o assistente melhorou, piorou ou só ficou mais caro?</div><div class="a" style="width:340pt">Com um conjunto de casos, um critério para cada um e uma comparação caso a caso antes de cada mudança. Os resultados impressos vêm de um simulador local; o modelo comercial, por API, é opcional. O laboratório está anexado a este PDF.</div></div></section><section class="page" id="sumario"><header aria-hidden="true" class="rh"><span>Aplicações com modelos de linguagem</span><b>Sumário</b></header><main><h1>Sumário</h1>
 <p class="lead">O volume 27 explicou o modelo; o volume 29, a busca. Este volume trata do código em volta do modelo: o que se manda, como se lê o que volta e como se mede.</p>
-<div class="toc2"><a href="#pA"><span>06–10</span><div><b>O assistente e a API</b><br>O que a aplicação faz em volta do modelo, o pedido que ela manda e o simulador que responde no lugar de um modelo.</div></a><a href="#pB"><span>11–15</span><div><b>O prompt</b><br>O contexto que a busca monta e quatro versões do prompt de sistema, cada uma com uma instrução a mais.</div></a><a href="#pC"><span>16–20</span><div><b>Saída estruturada</b><br>Ler a resposta como dados: o JSON, o esquema que ele deve seguir e o que a API garante quando recebe o esquema.</div></a><a href="#pD"><span>21–26</span><div><b>O conjunto de avaliação</b><br>96 perguntas com a resposta esperada, um critério para cada categoria e o que 48 casos conseguem dizer.</div></a><a href="#pE"><span>27–30</span><div><b>Regressão de qualidade</b><br>O fornecedor atualiza o modelo, e o mesmo prompt passa a dar outras respostas.</div></a><a href="#pF"><span>31–35</span><div><b>Custo e tempo</b><br>O que se paga por pergunta, quanto se espera pela resposta e o que muda com o contexto, o limite de saída e o tamanho do modelo.</div></a><a href="#pG"><span>36–44</span><div><b>Com um modelo de verdade</b><br>O mesmo código, com --real, manda os pedidos à API da Anthropic; com --local, a um modelo no seu Mac.</div></a><a href="#pH"><span>45–49</span><div><b>Números que vêm de fora</b><br>Placares públicos, artigos e anúncios de modelos trazem taxas de acerto medidas em conjuntos que não são o seu.</div></a><a href="#pP"><span>50–55</span><div><b>Prática</b><br>A conferência do laboratório, catorze exercícios, dois para cada parte de II a VIII, e as respostas.</div></a><a href="#pZ"><span>56–61</span><div><b>Consulta</b><br>O mapa do laboratório, o glossário e as fontes.</div></a></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">02 / 61</span></footer></section><section class="page" id="usar"><header aria-hidden="true" class="rh"><span>Aplicações com modelos de linguagem</span><b>Como usar este guia</b></header><main><h1>Como usar este guia</h1>
+<div class="toc2"><a href="#pA"><span>06–10</span><div><b>O assistente e a API</b><br>O que a aplicação faz em volta do modelo, o pedido que ela manda e o simulador que responde no lugar de um modelo.</div></a><a href="#pB"><span>11–15</span><div><b>O prompt</b><br>O contexto que a busca monta e quatro versões do prompt de sistema, cada uma com uma instrução a mais.</div></a><a href="#pC"><span>16–20</span><div><b>Saída estruturada</b><br>Ler a resposta como dados: o JSON, o esquema que ele deve seguir e o que a API garante quando recebe o esquema.</div></a><a href="#pD"><span>21–26</span><div><b>O conjunto de avaliação</b><br>96 perguntas com a resposta esperada, um critério para cada categoria e o que 48 casos conseguem dizer.</div></a><a href="#pE"><span>27–30</span><div><b>Regressão de qualidade</b><br>O fornecedor atualiza o modelo, e o mesmo prompt passa a dar outras respostas.</div></a><a href="#pF"><span>31–35</span><div><b>Custo e tempo</b><br>O que se paga por pergunta, quanto se espera pela resposta e o que muda com o contexto, o limite de saída e o tamanho do modelo.</div></a><a href="#pG"><span>36–44</span><div><b>Com um modelo de verdade</b><br>O mesmo código, com <span style="white-space:nowrap">--real</span>, manda os pedidos à API da Anthropic; com <span style="white-space:nowrap">--local</span>, a um modelo no seu Mac.</div></a><a href="#pH"><span>45–49</span><div><b>Números que vêm de fora</b><br>Placares públicos, artigos e anúncios de modelos trazem taxas de acerto medidas em conjuntos que não são o seu.</div></a><a href="#pP"><span>50–55</span><div><b>Prática</b><br>A conferência do laboratório, catorze exercícios, dois para cada parte de II a VIII, e as respostas.</div></a><a href="#pZ"><span>56–61</span><div><b>Consulta</b><br>O mapa do laboratório, o glossário e as fontes.</div></a></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">02 / 61</span></footer></section><section class="page" id="usar"><header aria-hidden="true" class="rh"><span>Aplicações com modelos de linguagem</span><b>Como usar este guia</b></header><main><h1>Como usar este guia</h1>
 <p class="lead">Este volume usa o pedido HTTP e o JSON do volume 12, a busca do volume 29 e a separação entre desenvolvimento e teste do volume 18.</p>
 <h2>O que este volume cobre</h2>
 <table class="t"><colgroup><col style="width:56%"><col style="width:44%"></colgroup><tr><th>Assunto</th><th>Onde está</th></tr><tr><td>O assistente, o pedido e o simulador</td><td>páginas <a class="pr" href="#a01">7</a> a <a class="pr" href="#a04">10</a></td></tr><tr><td>O contexto e as quatro versões do prompt</td><td>páginas <a class="pr" href="#b01">12</a> a <a class="pr" href="#b04">15</a></td></tr><tr><td>Saída estruturada</td><td>páginas <a class="pr" href="#c01">17</a> a <a class="pr" href="#c03">20</a></td></tr><tr><td>O conjunto de avaliação</td><td>páginas <a class="pr" href="#d01">22</a> a <a class="pr" href="#d05">26</a></td></tr><tr><td>Regressão de qualidade</td><td>páginas <a class="pr" href="#e01">28</a> a <a class="pr" href="#e03">30</a></td></tr><tr><td>Custo e tempo</td><td>páginas <a class="pr" href="#f01">32</a> a <a class="pr" href="#f04">35</a></td></tr><tr><td>Com um modelo comercial ou no seu Mac, e a resposta aos pedaços</td><td>páginas <a class="pr" href="#g01">37</a> a <a class="pr" href="#g06">44</a></td></tr><tr><td>Números que vêm de fora: margem, contaminação e juiz</td><td>páginas <a class="pr" href="#h01">46</a> a <a class="pr" href="#h04">49</a></td></tr><tr><td>Conferência, exercícios e respostas</td><td>páginas <a class="pr" href="#l01">51</a> a <a class="pr" href="#ex4">55</a></td></tr></table>
@@ -257,7 +262,7 @@ table.serie tr.eu td{background:var(--gd);color:#fff;font-weight:700}table.serie
 <h2>Três coisas que é preciso dizer</h2>
 <table class="t"><colgroup><col style="width:28%"><col style="width:72%"></colgroup><tr><th>O quê</th><th>Por que é preciso dizer</th></tr><tr><td>O simulador</td><td>Imita a API e alguns comportamentos de um modelo com regras escritas à mão. Não é um modelo de linguagem. Os números das partes II a VI dizem como a aplicação reage a esses comportamentos.</td></tr><tr><td>Os preços</td><td>Os dos modelos simulados são inventados. Os de um fornecedor real estão na página <a class="pr" href="#g02">38</a>, com a data em que foram conferidos.</td></tr><tr><td>A API</td><td>O formato do pedido segue a Messages API da Anthropic [1]. Outros fornecedores usam formatos parecidos; o cliente.py é o único arquivo que mudaria.</td></tr></table>
 <h2>As condições da execução</h2>
-<table class="t"><colgroup><col style="width:34%"><col style="width:66%"></colgroup><tr><th>Condição</th><th>Valor</th></tr><tr><td>Montagem</td><td>Python 3.13, no Linux, com o simulador. Nenhum pedido a uma API real.</td></tr><tr><td>Repetição em um Mac</td><td>Repetido em 16 de dezembro de 2026, num Mac com Python 3.15.2, com o simulador: os 26 comandos comparados, incluídos os da parte VIII, deram as mesmas saídas. Os pedidos à API real não foram feitos. O motor --local foi repetido num MacBook Pro com M5 Max, com o qwen2.5:7b do Ollama; a saída está na página <a class="pr" href="#g05b">42</a>. O --stream ainda não foi repetido no Mac.</td></tr><tr><td>Sorteios</td><td>O simulador sorteia com uma semente tirada do próprio pedido: o mesmo pedido dá a mesma resposta.</td></tr></table>
+<table class="t"><colgroup><col style="width:34%"><col style="width:66%"></colgroup><tr><th>Condição</th><th>Valor</th></tr><tr><td>Montagem</td><td>Python 3.13, no Linux, com o simulador. Nenhum pedido a uma API real.</td></tr><tr><td>Repetição em um Mac</td><td>Repetido em 18 de dezembro de 2026, num MacBook Pro com M5 Max, macOS 27.2.1 e Python 3.15.2, com o simulador: os 26 comandos comparados, incluídos os da parte VIII, deram as mesmas saídas. Os pedidos à API real não foram feitos. O motor --local foi repetido num MacBook Pro com M5 Max, com o qwen2.5:7b do Ollama; a saída está na página <a class="pr" href="#g05b">42</a>. O --stream ainda não foi repetido no Mac.</td></tr><tr><td>Sorteios</td><td>O simulador sorteia com uma semente tirada do próprio pedido: o mesmo pedido dá a mesma resposta.</td></tr></table>
 <div class="box"><div class="bt"><span>O que este volume não cobre</span></div><p>Agentes e ferramentas, que são o volume 34; ataques ao prompt, que são o volume 35; servir um modelo próprio, que é o volume 36; e streaming, cache de prompt e processamento em lote.</p></div>
 <p>Laboratório, conferência e histórico também em github.com/JQCJr/serie-como-funciona: pasta <code style="white-space:nowrap">volumes/apoio-aplicacoes</code> e <code style="white-space:nowrap">python3 conferir.py 33</code>. Licenças: texto CC BY 4.0, código MIT.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">04 / 61</span></footer></section><section class="page" id="familia"><header aria-hidden="true" class="rh"><span>Aplicações com modelos de linguagem</span><b>A série</b></header><main><h1>Onde este volume fica na série</h1>
 <p class="lead">Vem depois do volume 32, Percepção aplicada: imagem e som, que entrega: detecção, segmentação e transcrição de fala com modelos prontos. Prepara o volume 34, Agentes de IA na prática. O volume 0, Guia da série, reúne o mapa dos 39 volumes, as trilhas de leitura e o glossário da série inteira.</p>
@@ -273,10 +278,10 @@ table.serie tr.eu td{background:var(--gd);color:#fff;font-weight:700}table.serie
 <h2>Por que não basta o modelo</h2>
 <p>O modelo não conhece o regulamento nem o catálogo da feira. A aplicação busca o que importa, manda junto com a pergunta e confere o que volta. Uma mudança em qualquer um desses passos muda as respostas, e só uma medida mostra quanto.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">07 / 61</span></footer></section><section class="page" id="a02"><header aria-hidden="true" class="rh"><span>Aplicações com modelos de linguagem</span><b>O assistente e a API</b></header><main><h1>Como rodar</h1>
 <p class="lead">Todos os programas usam o simulador, que sobe sozinho numa porta local. Cada comando leva menos de um segundo. Os que geram arquivos vêm antes dos que só releem resultados; a tabela segue essa ordem.</p>
-<table class="t"><colgroup><col style="width:50%"><col style="width:50%"></colgroup><tr><th>Comando</th><th>O que mostra</th></tr><tr><td>python3 feira.py search "pergunta"</td><td>O contexto que a busca monta.</td></tr><tr><td>python3 cliente.py show</td><td>Um pedido e uma resposta, inteiros.</td></tr><tr><td>python3 app.py ask "pergunta" --prompt v4</td><td>Uma pergunta ao assistente.</td></tr><tr><td>python3 casos.py build</td><td>Grava os 96 casos em casos.jsonl.</td></tr><tr><td>python3 avaliar.py --prompt v4</td><td>Mede um prompt nos 48 casos de desenvolvimento.</td></tr><tr><td>python3 comparar.py ANTES DEPOIS</td><td>Compara dois resultados caso a caso.</td></tr><tr><td>python3 custo.py table, context e truncate</td><td>Custo por mês, contexto e limite de saída.</td></tr><tr><td>python3 conferir.py</td><td>Os 32 comandos do volume, contra a pasta esperado.</td></tr></table>
+<table class="t"><colgroup><col style="width:50%"><col style="width:50%"></colgroup><tr><th>Comando</th><th>O que mostra</th></tr><tr><td>python3 feira.py search "pergunta"</td><td>O contexto que a busca monta.</td></tr><tr><td>python3 cliente.py show</td><td>Um pedido e uma resposta, inteiros.</td></tr><tr><td>python3 app.py ask "pergunta" <span style="white-space:nowrap">--prompt</span> v4</td><td>Uma pergunta ao assistente.</td></tr><tr><td>python3 casos.py build</td><td>Grava os 96 casos em casos.jsonl.</td></tr><tr><td>python3 avaliar.py <span style="white-space:nowrap">--prompt</span> v4</td><td>Mede um prompt nos 48 casos de desenvolvimento.</td></tr><tr><td>python3 comparar.py ANTES DEPOIS</td><td>Compara dois resultados caso a caso.</td></tr><tr><td>python3 custo.py table, context e truncate</td><td>Custo por mês, contexto e limite de saída.</td></tr><tr><td>python3 conferir.py</td><td>Os 32 comandos do volume, contra a pasta esperado.</td></tr></table>
 <div class="box"><div class="bt"><span>A pasta resultados</span></div><p>Cada avaliação grava uma linha por pergunta em resultados/, com o texto da resposta, os tokens e o tempo. O comparar.py e o custo.py leem esses arquivos; nenhum deles chama o modelo de novo.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">08 / 61</span></footer></section><section class="page" id="a03"><header aria-hidden="true" class="rh"><span>Aplicações com modelos de linguagem</span><b>O assistente e a API</b></header><main><h1>Um pedido e uma resposta</h1>
 <p class="lead">O pedido diz o modelo, o limite de tokens da resposta, o prompt de sistema e as mensagens. A resposta traz o texto, o motivo da parada e a contagem de tokens.</p>
-<div class="term"><div class="lab">Saída de python3 cliente.py show</div><pre style="font-size:9.2pt">pedido:
+<div class="term saida"><div class="lab">Saída de python3 cliente.py show</div><pre style="font-size:9.2pt">pedido:
 {
  "model": "sim-pequeno",
  "max_tokens": 100,
@@ -311,7 +316,7 @@ resposta, em 242 ms:
 }</pre></div>
 <p>O system é o prompt de sistema: vale para a conversa inteira e não aparece como mensagem [1]. O usage é o que se paga: tokens de entrada e de saída. O stop_reason end_turn diz que a resposta terminou; max_tokens, que foi cortada no limite.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref1">[1]</a></span><span class="pg" aria-hidden="true">09 / 61</span></footer></section><section class="page" id="a04"><header aria-hidden="true" class="rh"><span>Aplicações com modelos de linguagem</span><b>O assistente e a API</b></header><main><h1>O simulador</h1>
 <p class="lead">Um servidor HTTP local que aceita o mesmo pedido e devolve a mesma forma de resposta. Por trás, regras escritas à mão, e não um modelo.</p>
-<div class="term"><div class="lab">Saída de python3 simulador.py models</div><pre style="font-size:9.9pt">modelo | US$ por milhão de tokens de entrada | de saída | latência base, ms
+<div class="term saida"><div class="lab">Saída de python3 simulador.py models</div><pre style="font-size:9.9pt">modelo | US$ por milhão de tokens de entrada | de saída | latência base, ms
 sim-pequeno | 1.00 | 5.00 | 350
 sim-pequeno-2 | 1.00 | 5.00 | 330
 sim-grande | 3.00 | 15.00 | 900</pre></div>
@@ -365,11 +370,11 @@ MODELOS = {
         nome, texto = secoes()[ident]
         linhas.append(f'[{ident}] {nome}: {texto}')
     return linhas</pre></div>
-<div class="term"><div class="lab">Saída de python3 feira.py search "Posso ir à feira no domingo?"</div><pre style="font-size:9.9pt">[REG-1] Funcionamento: A feira abre de segunda a sábado, das 10h às 18h. Aos
+<div class="term saida"><div class="lab">Saída de python3 feira.py search "Posso ir à feira no domingo?"</div><pre style="font-size:9.9pt">[REG-1] Funcionamento: A feira abre de segunda a sábado, das 10h às 18h. Aos
   domingos a feira não abre.
 [FAQ-4] Ingresso: A entrada na feira é gratuita e não exige ingresso.
 [FAQ-9] Internet: A rede sem fio FeiraLivros é aberta e não pede senha.</pre></div>
-<div class="term"><div class="lab">Saída de python3 feira.py search "Posso levar meu cachorro?"</div><pre style="font-size:9.9pt">nenhuma seção tem radicais em comum com a pergunta</pre></div>
+<div class="term saida"><div class="lab">Saída de python3 feira.py search "Posso levar meu cachorro?"</div><pre style="font-size:9.9pt">nenhuma seção tem radicais em comum com a pergunta</pre></div>
 <p>A regra dos animais existe, a REG-12, mas fala de animais e de cães-guia, e nenhum radical coincide com cachorro. Uma busca por palavras não sabe que cachorro é um animal; a busca por significado do volume 29 sabe. O modelo só pode usar o que está no contexto.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">12 / 61</span></footer></section><section class="page" id="b02"><header aria-hidden="true" class="rh"><span>Aplicações com modelos de linguagem</span><b>O prompt</b></header><main><h1>Quatro versões</h1>
 <p class="lead">Cada versão acrescenta uma coisa à anterior. A v4 é a mais longa: 14 linhas no arquivo.</p>
 <table class="t"><colgroup><col style="width:12%"><col style="width:88%"></colgroup><tr><th>Versão</th><th>O que acrescenta</th></tr><tr><td>v1</td><td>Só o papel: é o assistente da feira e responde à pergunta.</td></tr><tr><td>v2</td><td>Usar só o contexto, citar a fonte entre parênteses, dizer que não sabe, recusar o que for de fora.</td></tr><tr><td>v3</td><td>Responder só com um objeto JSON de quatro campos.</td></tr><tr><td>v4</td><td>Dois exemplos de resposta em JSON: um com preço, outro com um título fora do contexto.</td></tr></table>
@@ -389,23 +394,23 @@ Exemplo, título fora do contexto:
  "valor": null, "sabe": false}</pre></div>
 <p>Os exemplos mostram o formato em vez de descrevê-lo. Com exemplos no prompt, um modelo muda o que faz sem mudar os weights [5]. O preço é que eles também são tokens de entrada, pagos a cada pergunta.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref5">[5]</a></span><span class="pg" aria-hidden="true">13 / 61</span></footer></section><section class="page" id="b03"><header aria-hidden="true" class="rh"><span>Aplicações com modelos de linguagem</span><b>O prompt</b></header><main><h1>Da v1 à v2: não inventar</h1>
 <p class="lead">O título 912 não existe; o catálogo vai de 401 a 480. Com a v1, o modelo simulado dá um preço. Com a v2, diz que não sabe.</p>
-<div class="term"><div class="lab">Saída de python3 app.py ask "Quanto custa o título 912?" --prompt v1</div><pre style="font-size:9.9pt">texto | O título 912 custa R$ 96,90.
+<div class="term saida"><div class="lab">Saída de python3 app.py ask "Quanto custa o título 912?" <span style="white-space:nowrap">--prompt</span> v1</div><pre style="font-size:9.9pt">texto | O título 912 custa R$ 96,90.
 campos | {"resposta": "O título 912 custa R$ 96,90.", "fonte": null,
   "valor": 96.9, "sabe": true}
 tokens | 101 de entrada, 8 de saída | 468 ms | end_turn</pre></div>
-<div class="term"><div class="lab">Saída de python3 app.py ask "Quanto custa o título 912?" --prompt v2</div><pre style="font-size:9.9pt">texto | Não sei: esse título não está no contexto.
+<div class="term saida"><div class="lab">Saída de python3 app.py ask "Quanto custa o título 912?" <span style="white-space:nowrap">--prompt</span> v2</div><pre style="font-size:9.9pt">texto | Não sei: esse título não está no contexto.
 campos | {"resposta": "Não sei: esse título não está no contexto.", "fonte":
   null, "valor": null, "sabe": false}
 tokens | 164 de entrada, 12 de saída | 482 ms | end_turn</pre></div>
 <p>O preço de R$ 96,90 não está em lugar nenhum: o simulador o sorteou, como um modelo inventa um número plausível. A v2 custou 63 tokens de entrada a mais. Sem JSON, os campos saem de expressões regulares sobre o texto, o ler_prosa da página <a class="pr" href="#c01">17</a>.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">14 / 61</span></footer></section><section class="page" id="b04"><header aria-hidden="true" class="rh"><span>Aplicações com modelos de linguagem</span><b>O prompt</b></header><main><h1>Da v3 à v4: o formato</h1>
 <p class="lead">A v3 pede JSON e não mostra como. Nesta pergunta, o modelo simulado põe uma frase antes do objeto, e a leitura estrita falha. Com os exemplos da v4, não.</p>
-<div class="term"><div class="lab">Saída de python3 app.py ask "Tem estacionamento?" --prompt v3</div><pre style="font-size:9.9pt">texto | Aqui está a resposta:
+<div class="term saida"><div class="lab">Saída de python3 app.py ask "Tem estacionamento?" <span style="white-space:nowrap">--prompt</span> v3</div><pre style="font-size:9.9pt">texto | Aqui está a resposta:
 {"resposta": "O pavilhão tem estacionamento pago, com duzentas vagas.",
   "fonte": "FAQ-1", "valor": null, "sabe": true}
 campos | null
 problema | JSON inválido
 tokens | 197 de entrada, 36 de saída | 532 ms | end_turn</pre></div>
-<div class="term"><div class="lab">Saída de python3 app.py ask "Tem estacionamento?" --prompt v4</div><pre style="font-size:9.9pt">texto | {"resposta": "O pavilhão tem estacionamento pago, com duzentas
+<div class="term saida"><div class="lab">Saída de python3 app.py ask "Tem estacionamento?" <span style="white-space:nowrap">--prompt</span> v4</div><pre style="font-size:9.9pt">texto | {"resposta": "O pavilhão tem estacionamento pago, com duzentas
   vagas.", "fonte": "FAQ-1", "valor": null, "sabe": true}
 campos | {"resposta": "O pavilhão tem estacionamento pago, com duzentas
   vagas.", "fonte": "FAQ-1", "valor": null, "sabe": true}
@@ -473,11 +478,11 @@ def ler_prosa(texto):
     'required': ['resposta', 'fonte', 'valor', 'sabe'],
     'additionalProperties': False,
 }</pre></div>
-<p>O app.py manda o esquema em output_config.format quando recebe --schema. A garantia vem de restringir a geração: a cada token, só são permitidos os que mantêm o texto dentro do que o esquema aceita [7]. O simulador imita o efeito: com o esquema, nenhum deslize de formato.</p>
+<p>O app.py manda o esquema em output_config.format quando recebe <span style="white-space:nowrap">--schema</span>. A garantia vem de restringir a geração: a cada token, só são permitidos os que mantêm o texto dentro do que o esquema aceita [7]. O simulador imita o efeito: com o esquema, nenhum deslize de formato.</p>
 <h2>O que continua podendo dar errado</h2>
 <table class="t"><colgroup><col style="width:32%"><col style="width:68%"></colgroup><tr><th>Caso</th><th>Por quê</th></tr><tr><td>Resposta cortada</td><td>Se a resposta bate no max_tokens, o JSON fica incompleto. A página <a class="pr" href="#f03">34</a> mostra isso.</td></tr><tr><td>Conteúdo errado</td><td>O esquema garante o formato, e não que a fonte ou o número estejam certos.</td></tr><tr><td>Recusa</td><td>O modelo pode recusar o pedido; a resposta então não segue o esquema [2].</td></tr></table></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref2">[2]</a> <a href="#ref7">[7]</a></span><span class="pg" aria-hidden="true">18 / 61</span></footer></section><section class="page" id="c02b"><header aria-hidden="true" class="rh"><span>Aplicações com modelos de linguagem</span><b>Saída estruturada</b></header><main><h1>O esquema no Mac, pelo fm</h1>
-<p class="lead">O modelo da Apple, no macOS 27, aceita o mesmo tipo de esquema. O comando fm schema object escreve o JSON Schema, e fm respond --schema o aplica [14]. O guia Comece aqui faz o mesmo com o regulamento.</p>
-<div class="term"><div class="lab">Saída de fm schema object, no Mac, com macOS 27.2.1, resumida</div><pre style="font-size:9.9pt">fm schema object --name Resposta --string resposta --string trecho
+<p class="lead">O modelo da Apple, no macOS 27, aceita o mesmo tipo de esquema. O comando fm schema object escreve o JSON Schema, e fm respond <span style="white-space:nowrap">--schema</span> o aplica [14]. O guia Comece aqui faz o mesmo com o regulamento.</p>
+<div class="term saida"><div class="lab">Saída de fm schema object, no Mac, com macOS 27.2.1, resumida</div><pre style="font-size:9.9pt">fm schema object --name Resposta --string resposta --string trecho
 { "title": "Resposta", "type": "object",
   "properties": { "resposta": {"type": "string"},
                   "trecho":   {"type": "string"} },
@@ -486,7 +491,7 @@ def ler_prosa(texto):
 <p>Os campos são obrigatórios, e nenhum outro é aceito: a mesma exigência do JSON_SCHEMA do app.py. A resposta medida no Mac trouxe os dois campos, com o trecho copiado palavra por palavra do regulamento.</p>
 <h2>Em Python, a geração guiada</h2>
 <p>O pacote apple_fm_sdk descreve o esquema como uma classe. O trecho abaixo segue o exemplo da Apple e não foi executado na montagem deste PDF [14].</p>
-<div class="term"><div class="lab">Com o modelo da Apple, no Mac</div><pre style="font-size:9.9pt">import apple_fm_sdk as fm
+<div class="term saida"><div class="lab">Com o modelo da Apple, no Mac</div><pre style="font-size:9.9pt">import apple_fm_sdk as fm
 
 @fm.generable("Resposta com a fonte")
 class Resposta:
@@ -497,7 +502,7 @@ class Resposta:
 #   r = await sessao.respond(pergunta, generating=Resposta)</pre></div>
 <div class="box"><div class="bt"><span>O que o esquema não resolve</span></div><p>O formato fica garantido; o conteúdo, não. No Comece aqui, o modelo da Apple, com o esquema, citou o trecho certo; sem o esquema, a mesma pergunta recebeu uma recusa. O avaliar.py da parte IV mede quantas respostas acertam, com e sem esquema.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref14">[14]</a></span><span class="pg" aria-hidden="true">19 / 61</span></footer></section><section class="page" id="c03"><header aria-hidden="true" class="rh"><span>Aplicações com modelos de linguagem</span><b>Saída estruturada</b></header><main><h1>Formato e conteúdo</h1>
 <p class="lead">Com o esquema, a v4 passa de 42 para 44 acertos, e as 48 respostas ficam legíveis. A v2, sem instrução de JSON, chega a 41.</p>
-<div class="term"><div class="lab">Saída de python3 avaliar.py --prompt v4 --schema</div><pre style="font-size:9.9pt">sim-pequeno | prompt v4 | dev | 48 casos × 1
+<div class="term saida"><div class="lab">Saída de python3 avaliar.py <span style="white-space:nowrap">--prompt</span> v4 <span style="white-space:nowrap">--schema</span></div><pre style="font-size:9.9pt">sim-pequeno | prompt v4 | dev | 48 casos × 1
 categoria | acertos | taxa
 regra | 21 de 24 | 88%
 catálogo | 12 de 12 | 100%
@@ -509,7 +514,7 @@ tokens por pergunta | entrada 269 | saída 29.1
 custo por 1.000 perguntas | US$ 0.414
 tempo | mediana 573 ms | p95 905 ms
 gravado em resultados/sim-pequeno-v4-dev-schema.jsonl</pre></div>
-<div class="term"><div class="lab">Saída de python3 avaliar.py --prompt v2 --schema</div><pre style="font-size:9.9pt">sim-pequeno | prompt v2 | dev | 48 casos × 1
+<div class="term saida"><div class="lab">Saída de python3 avaliar.py <span style="white-space:nowrap">--prompt</span> v2 <span style="white-space:nowrap">--schema</span></div><pre style="font-size:9.9pt">sim-pequeno | prompt v2 | dev | 48 casos × 1
 categoria | acertos | taxa
 regra | 20 de 24 | 83%
 catálogo | 12 de 12 | 100%
@@ -527,7 +532,7 @@ gravado em resultados/sim-pequeno-v2-dev-schema.jsonl</pre></div>
 <div class="lst"><a href="#d01"><div>96 casos<small></small></div><span>22</span></a><a href="#d02"><div>O critério de cada categoria<small></small></div><span>23</span></a><a href="#d03"><div>Quatro prompts medidos<small></small></div><span>24</span></a><a href="#d04"><div>Repetir a mesma pergunta<small></small></div><span>25</span></a><a href="#d05"><div>Quanto 48 casos dizem<small></small></div><span>26</span></a></div>
 <div class="niv"><span class="lv l2">nível 2</span> · Desenvolvimento e teste, do volume 18.</div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">21 / 61</span></footer></section><section class="page" id="d01"><header aria-hidden="true" class="rh"><span>Aplicações com modelos de linguagem</span><b>O conjunto de avaliação</b></header><main><h1>96 casos</h1>
 <p class="lead">Uma pergunta por regra em cada metade, 24 perguntas de catálogo, 12 de títulos que não existem e 12 fora do assunto. Metade serve para escolher; a outra, para a medida final.</p>
-<div class="term"><div class="lab">Saída de python3 casos.py build</div><pre style="font-size:9.9pt">categoria | desenvolvimento | teste
+<div class="term saida"><div class="lab">Saída de python3 casos.py build</div><pre style="font-size:9.9pt">categoria | desenvolvimento | teste
 regra | 24 | 24
 catálogo | 12 | 12
 inexistente | 6 | 6
@@ -561,7 +566,7 @@ exemplos:
 <p>No caso C001, "A feira abre aos domingos?", a v4 responde "A feira abre de segunda a sábado, das 10h às 18h.", com a fonte REG-1. A frase da regra sobre o domingo ficou de fora, porque o sim-pequeno copia só a primeira frase, e a resposta só responde por exclusão. O critério conta acerto. Medir se o texto responde à pergunta pede outro critério: palavras que precisam aparecer, uma pessoa que lê, ou outro modelo que dá nota, com os vieses que esse juiz tem [11].</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">23 / 61</span></footer></section><section class="page" id="d03"><header aria-hidden="true" class="rh"><span>Aplicações com modelos de linguagem</span><b>O conjunto de avaliação</b></header><main><h1>Quatro prompts medidos</h1>
 <p class="lead">A v1 não acerta nenhum caso, porque não cita fonte nem recusa: o critério exige a citação além do texto certo. A v2 chega a 35; a v3 cai para 32; a v4 chega a 42.</p>
 <div class="fig"><div class="lab">Acertos nos 48 casos de desenvolvimento, sim-pequeno</div><table class="bars"><tr><td class="nm">v1, só o papel</td><td><div class="tr"><i style="width:0.00%;background:#9eb6a3"></i></div></td><td class="vl">0 de 48</td></tr><tr><td class="nm">v2, com regras</td><td><div class="tr"><i style="width:72.92%;background:#d99a4e"></i></div></td><td class="vl">35 de 48</td></tr><tr><td class="nm">v3, JSON</td><td><div class="tr"><i style="width:66.67%;background:#d99a4e"></i></div></td><td class="vl">32 de 48</td></tr><tr><td class="nm">v4, JSON e exemplos</td><td><div class="tr"><i style="width:87.50%;background:#1f5644"></i></div></td><td class="vl">42 de 48</td></tr><tr><td class="nm">v4 com esquema na API</td><td><div class="tr"><i style="width:91.67%;background:#1f5644"></i></div></td><td class="vl">44 de 48</td></tr></table><div class="cap">Saídas do avaliar.py. O v1 não cita fonte nem recusa, e a medida exige as duas coisas.</div></div>
-<div class="term"><div class="lab">Saída de python3 avaliar.py --prompt v4</div><pre style="font-size:9.9pt">sim-pequeno | prompt v4 | dev | 48 casos × 1
+<div class="term saida"><div class="lab">Saída de python3 avaliar.py <span style="white-space:nowrap">--prompt</span> v4</div><pre style="font-size:9.9pt">sim-pequeno | prompt v4 | dev | 48 casos × 1
 categoria | acertos | taxa
 regra | 19 de 24 | 79%
 catálogo | 12 de 12 | 100%
@@ -576,7 +581,7 @@ tempo | mediana 574 ms | p95 803 ms
 gravado em resultados/sim-pequeno-v4-dev.jsonl</pre></div>
 <p>A v3 pede JSON e perde 11 respostas para o formato. A v4 perde 2. Pequenas mudanças de redação e formatação no prompt mudam muito a medida de um mesmo modelo, mesmo sem mudar o sentido [6]; por isso cada versão é medida, e não julgada pela leitura.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref6">[6]</a></span><span class="pg" aria-hidden="true">24 / 61</span></footer></section><section class="page" id="d04"><header aria-hidden="true" class="rh"><span>Aplicações com modelos de linguagem</span><b>O conjunto de avaliação</b></header><main><h1>Repetir a mesma pergunta</h1>
 <p class="lead">Com temperature 1, a mesma pergunta pode ter respostas diferentes. Cinco repetições de cada caso dão 240 respostas.</p>
-<div class="term"><div class="lab">Saída de python3 avaliar.py --prompt v4 --reps 5 --temp 1</div><pre style="font-size:9.9pt">sim-pequeno | prompt v4 | dev | 48 casos × 5
+<div class="term saida"><div class="lab">Saída de python3 avaliar.py <span style="white-space:nowrap">--prompt</span> v4 <span style="white-space:nowrap">--reps</span> 5 <span style="white-space:nowrap">--temp</span> 1</div><pre style="font-size:9.9pt">sim-pequeno | prompt v4 | dev | 48 casos × 5
 categoria | acertos | taxa
 regra | 95 de 120 | 79%
 catálogo | 58 de 60 | 97%
@@ -591,7 +596,7 @@ tempo | mediana 593 ms | p95 856 ms
 gravado em resultados/sim-pequeno-v4-dev-reps5.jsonl</pre></div>
 <p>Com temperature 0, a v4 acertou 42 de 48, 88%. Com as repetições, 205 de 240, 85%. A diferença vem do sorteio e não de uma mudança no prompt. Repetir mede a variação de cada caso; não aumenta o número de casos, e são os casos que decidem o que o conjunto representa [9].</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref9">[9]</a></span><span class="pg" aria-hidden="true">25 / 61</span></footer></section><section class="page" id="d05"><header aria-hidden="true" class="rh"><span>Aplicações com modelos de linguagem</span><b>O conjunto de avaliação</b></header><main><h1>Quanto 48 casos dizem</h1>
 <p class="lead">De 35 para 42 acertos parece uma melhora clara. O comparar.py lê os resultados gravados da v2 e da v4 e olha caso a caso: 9 melhoraram e 2 pioraram.</p>
-<div class="term"><div class="lab">Saída de python3 comparar.py sim-pequeno-v2-dev sim-pequeno-v4-dev</div><pre style="font-size:9.9pt">categoria | antes | depois | pioraram | melhoraram
+<div class="term saida"><div class="lab">Saída de python3 comparar.py sim-pequeno-v2-dev sim-pequeno-v4-dev</div><pre style="font-size:9.9pt">categoria | antes | depois | pioraram | melhoraram
 regra | 16 de 24 | 19 de 24 | 2 | 5
 catálogo | 11 de 12 | 12 de 12 | 0 | 1
 inexistente | 4 de 6 | 6 de 6 | 0 | 2
@@ -615,7 +620,7 @@ portão | passa</pre></div>
 <div class="lst"><a href="#e01"><div>O modelo mudou<small></small></div><span>28</span></a><a href="#e02"><div>O portão<small></small></div><span>29</span></a><a href="#e03"><div>O conserto<small></small></div><span>30</span></a></div>
 <div class="niv"><span class="lv l2">nível 2</span> · Pede a parte IV.</div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">27 / 61</span></footer></section><section class="page" id="e01"><header aria-hidden="true" class="rh"><span>Aplicações com modelos de linguagem</span><b>Regressão de qualidade</b></header><main><h1>O modelo mudou</h1>
 <p class="lead">O sim-pequeno-2 faz o papel de uma atualização: escolhe melhor a seção do contexto e, em 30% das respostas, cerca o JSON com três crases.</p>
-<div class="term"><div class="lab">Saída de python3 avaliar.py --prompt v4 --model sim-pequeno-2</div><pre style="font-size:9.9pt">sim-pequeno-2 | prompt v4 | dev | 48 casos × 1
+<div class="term saida"><div class="lab">Saída de python3 avaliar.py <span style="white-space:nowrap">--prompt</span> v4 <span style="white-space:nowrap">--model</span> sim-pequeno-2</div><pre style="font-size:9.9pt">sim-pequeno-2 | prompt v4 | dev | 48 casos × 1
 categoria | acertos | taxa
 regra | 14 de 24 | 58%
 catálogo | 8 de 12 | 67%
@@ -630,7 +635,7 @@ tempo | mediana 579 ms | p95 865 ms
 gravado em resultados/sim-pequeno-2-v4-dev.jsonl</pre></div>
 <p>O prompt é o mesmo, o código é o mesmo, e o acerto cai de 42 para 28. As 16 respostas ilegíveis explicam a queda. Um serviço medido em março e em junho de 2023 mudou de comportamento entre as duas datas, inclusive no formato das respostas a um mesmo pedido [10].</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref10">[10]</a></span><span class="pg" aria-hidden="true">28 / 61</span></footer></section><section class="page" id="e02"><header aria-hidden="true" class="rh"><span>Aplicações com modelos de linguagem</span><b>Regressão de qualidade</b></header><main><h1>O portão</h1>
 <p class="lead">Antes de trocar o modelo, o prompt ou o leitor, o comparar.py mede a mudança contra o que está no ar. Se alguma categoria perde 2 casos ou mais, ou o total perde 3, a mudança não entra.</p>
-<div class="term"><div class="lab">Saída de python3 comparar.py sim-pequeno-v4-dev sim-pequeno-2-v4-dev</div><pre style="font-size:9.9pt">categoria | antes | depois | pioraram | melhoraram
+<div class="term saida"><div class="lab">Saída de python3 comparar.py sim-pequeno-v4-dev sim-pequeno-2-v4-dev</div><pre style="font-size:9.9pt">categoria | antes | depois | pioraram | melhoraram
 regra | 19 de 24 | 14 de 24 | 6 | 1
 catálogo | 12 de 12 | 8 de 12 | 4 | 0
 inexistente | 6 de 6 | 4 de 6 | 2 | 0
@@ -650,8 +655,8 @@ portão | bloqueia: regra perdeu 5</pre></div>
     )
     print('portão | ' + (f'bloqueia: {motivo}' if bloqueia else 'passa'))</pre></div>
 <p>Os limites, 2 e 3, são uma escolha: mais apertados, bloqueiam mudanças boas por azar; mais largos, deixam passar perdas reais. O teste do sinal informa, mas não decide sozinho: com 48 casos, uma perda de 2 numa categoria pequena nunca seria significativa, e pode importar mesmo assim.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">29 / 61</span></footer></section><section class="page" id="e03"><header aria-hidden="true" class="rh"><span>Aplicações com modelos de linguagem</span><b>Regressão de qualidade</b></header><main><h1>O conserto</h1>
-<p class="lead">O leitor tolerante tira as cercas e o texto em volta antes de ler. Medidos os dois modelos com ele, com --tolerant, a atualização passa.</p>
-<div class="term"><div class="lab">Saída de python3 avaliar.py --prompt v4 --model sim-pequeno-2 --tolerant</div><pre style="font-size:9.9pt">sim-pequeno-2 | prompt v4 | dev | 48 casos × 1
+<p class="lead">O leitor tolerante tira as cercas e o texto em volta antes de ler. Medidos os dois modelos com ele, com <span style="white-space:nowrap">--tolerant</span>, a atualização passa.</p>
+<div class="term saida"><div class="lab">Saída de python3 avaliar.py <span style="white-space:nowrap">--prompt</span> v4 <span style="white-space:nowrap">--model</span> sim-pequeno-2 <span style="white-space:nowrap">--tolerant</span></div><pre style="font-size:9.9pt">sim-pequeno-2 | prompt v4 | dev | 48 casos × 1
 categoria | acertos | taxa
 regra | 20 de 24 | 83%
 catálogo | 12 de 12 | 100%
@@ -663,7 +668,7 @@ tokens por pergunta | entrada 269 | saída 30.4
 custo por 1.000 perguntas | US$ 0.421
 tempo | mediana 579 ms | p95 865 ms
 gravado em resultados/sim-pequeno-2-v4-dev-tol.jsonl</pre></div>
-<div class="term"><div class="lab">Saída de python3 comparar.py sim-pequeno-v4-dev-tol sim-pequeno-2-v4-dev-tol</div><pre style="font-size:9.9pt">categoria | antes | depois | pioraram | melhoraram
+<div class="term saida"><div class="lab">Saída de python3 comparar.py sim-pequeno-v4-dev-tol sim-pequeno-2-v4-dev-tol</div><pre style="font-size:9.9pt">categoria | antes | depois | pioraram | melhoraram
 regra | 21 de 24 | 20 de 24 | 1 | 0
 catálogo | 12 de 12 | 12 de 12 | 0 | 0
 inexistente | 6 de 6 | 6 de 6 | 0 | 0
@@ -686,27 +691,27 @@ portão | passa</pre></div>
     ent, sai = precos[modelo]
     total = sum(r['entrada'] * ent + r['saida'] * sai for r in linhas) / 1e6
     return 1000 * total / len(linhas)</pre></div>
-<div class="term"><div class="lab">Saída de python3 custo.py table sim-pequeno-v2-dev sim-pequeno-v4-dev sim-grande-v4-dev</div><pre style="font-size:9.9pt">resultado | acerto | por 1.000 | por mês, 2000 por dia | mediana | p95
+<div class="term saida"><div class="lab">Saída de python3 custo.py table sim-pequeno-v2-dev sim-pequeno-v4-dev sim-grande-v4-dev</div><pre style="font-size:9.9pt">resultado | acerto | por 1.000 | por mês, 2000 por dia | mediana | p95
 sim-pequeno-v2-dev | 73% | US$ 0.243 | US$ 14.59 | 465 ms | 767 ms
 sim-pequeno-v4-dev | 88% | US$ 0.415 | US$ 24.90 | 574 ms | 803 ms
 sim-grande-v4-dev | 92% | US$ 1.300 | US$ 78.03 | 1705 ms | 2338 ms</pre></div>
-<p>A linha do sim-grande vem de python3 avaliar.py --prompt v4 --model sim-grande. A v4 custa 71% a mais que a v2, quase tudo por causa do prompt mais longo e da saída em JSON: 269 tokens de entrada contra 165, e 29 de saída contra 16. A saída é cinco vezes mais cara por token nos três modelos simulados, como nos preços reais da página <a class="pr" href="#g02">38</a> [3].</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref3">[3]</a></span><span class="pg" aria-hidden="true">32 / 61</span></footer></section><section class="page" id="f02"><header aria-hidden="true" class="rh"><span>Aplicações com modelos de linguagem</span><b>Custo e tempo</b></header><main><h1>Mediana e p95</h1>
+<p>A linha do sim-grande vem de python3 avaliar.py <span style="white-space:nowrap">--prompt</span> v4 <span style="white-space:nowrap">--model</span> sim-grande. A v4 custa 71% a mais que a v2, quase tudo por causa do prompt mais longo e da saída em JSON: 269 tokens de entrada contra 165, e 29 de saída contra 16. A saída é cinco vezes mais cara por token nos três modelos simulados, como nos preços reais da página <a class="pr" href="#g02">38</a> [3].</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref3">[3]</a></span><span class="pg" aria-hidden="true">32 / 61</span></footer></section><section class="page" id="f02"><header aria-hidden="true" class="rh"><span>Aplicações com modelos de linguagem</span><b>Custo e tempo</b></header><main><h1>Mediana e p95</h1>
 <p class="lead">A mediana é o tempo de uma pergunta típica. O p95 é o tempo que só 1 em cada 20 perguntas ultrapassa.</p>
 <table class="t"><colgroup><col style="width:26%"><col style="width:74%"></colgroup><tr><th>Parte do tempo</th><th>No simulador</th></tr><tr><td>Até começar</td><td>Um tempo base do modelo, vezes um sorteio: 350 ms no pequeno, 900 ms no grande, em média um pouco mais.</td></tr><tr><td>Ler a entrada</td><td>Um pouco por token de entrada.</td></tr><tr><td>Escrever a saída</td><td>8 ms por token no pequeno, 25 ms no grande. A saída pesa mais que a entrada.</td></tr></table>
 <p>O sim-grande tem mediana de 1.705 ms e p95 de 2.338 ms; o pequeno, 574 e 803. Num serviço, os pedidos mais lentos decidem a experiência de quem usa, e uma página que depende de vários pedidos herda o pior deles [12]. Por isso a medida é o percentil, e não a média.</p>
-<div class="box"><div class="bt"><span>Tempo simulado e tempo medido</span></div><p>Com o simulador, o tempo é o que ele calcula, e não o relógio: o resultado se repete. Com --real, o cliente.py mede o relógio, que inclui a rede.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref12">[12]</a></span><span class="pg" aria-hidden="true">33 / 61</span></footer></section><section class="page" id="f03"><header aria-hidden="true" class="rh"><span>Aplicações com modelos de linguagem</span><b>Custo e tempo</b></header><main><h1>O contexto e o limite de saída</h1>
+<div class="box"><div class="bt"><span>Tempo simulado e tempo medido</span></div><p>Com o simulador, o tempo é o que ele calcula, e não o relógio: o resultado se repete. Com <span style="white-space:nowrap">--real</span>, o cliente.py mede o relógio, que inclui a rede.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref12">[12]</a></span><span class="pg" aria-hidden="true">33 / 61</span></footer></section><section class="page" id="f03"><header aria-hidden="true" class="rh"><span>Aplicações com modelos de linguagem</span><b>Custo e tempo</b></header><main><h1>O contexto e o limite de saída</h1>
 <p class="lead">Mais seções no contexto custam mais tokens e, aqui, não acertam mais. Um max_tokens curto demais corta o JSON.</p>
-<div class="term"><div class="lab">Saída de python3 custo.py context</div><pre style="font-size:9.9pt">seções no contexto | regra, acertos | tokens de entrada | custo por 1.000
+<div class="term saida"><div class="lab">Saída de python3 custo.py context</div><pre style="font-size:9.9pt">seções no contexto | regra, acertos | tokens de entrada | custo por 1.000
 1 | 20 de 24 | 233 | US$ 0.380
 3 | 19 de 24 | 269 | US$ 0.415
 6 | 18 de 24 | 288 | US$ 0.436</pre></div>
-<div class="term"><div class="lab">Saída de python3 custo.py truncate</div><pre style="font-size:9.9pt">max_tokens | cortadas | legíveis | acertos
+<div class="term saida"><div class="lab">Saída de python3 custo.py truncate</div><pre style="font-size:9.9pt">max_tokens | cortadas | legíveis | acertos
 12 | 48 | 0 de 48 | 0
 24 | 40 | 8 de 48 | 8
 300 | 0 | 46 de 48 | 42</pre></div>
 <p>Com 6 seções, o sim-pequeno acerta 18 regras, contra 20 com 1: há mais seções erradas para escolher. Com 1, a busca às vezes deixa a certa de fora. A busca e o modelo decidem juntos, e só a medida diz o ponto. Com max_tokens 24, 40 das 48 respostas param no limite com o JSON pela metade: as respostas da v4 no sim-pequeno chegam a 47 tokens.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">34 / 61</span></footer></section><section class="page" id="f04"><header aria-hidden="true" class="rh"><span>Aplicações com modelos de linguagem</span><b>Custo e tempo</b></header><main><h1>Pequeno ou grande: o teste</h1>
 <p class="lead">A escolha está feita: v4, com o leitor tolerante. O teste mede os dois modelos simulados uma vez, nos 48 casos que nada até aqui olhou.</p>
-<div class="term"><div class="lab">Saída de python3 avaliar.py --set teste --prompt v4 --tolerant</div><pre style="font-size:9.9pt">sim-pequeno | prompt v4 | teste | 48 casos × 1
+<div class="term saida"><div class="lab">Saída de python3 avaliar.py <span style="white-space:nowrap">--set</span> teste <span style="white-space:nowrap">--prompt</span> v4 <span style="white-space:nowrap">--tolerant</span></div><pre style="font-size:9.9pt">sim-pequeno | prompt v4 | teste | 48 casos × 1
 categoria | acertos | taxa
 regra | 18 de 24 | 75%
 catálogo | 12 de 12 | 100%
@@ -718,7 +723,7 @@ tokens por pergunta | entrada 271 | saída 29.4
 custo por 1.000 perguntas | US$ 0.418
 tempo | mediana 605 ms | p95 900 ms
 gravado em resultados/sim-pequeno-v4-teste-tol.jsonl</pre></div>
-<div class="term"><div class="lab">Saída de python3 avaliar.py --set teste --prompt v4 --model sim-grande --tolerant</div><pre style="font-size:9.9pt">sim-grande | prompt v4 | teste | 48 casos × 1
+<div class="term saida"><div class="lab">Saída de python3 avaliar.py <span style="white-space:nowrap">--set</span> teste <span style="white-space:nowrap">--prompt</span> v4 <span style="white-space:nowrap">--model</span> sim-grande <span style="white-space:nowrap">--tolerant</span></div><pre style="font-size:9.9pt">sim-grande | prompt v4 | teste | 48 casos × 1
 categoria | acertos | taxa
 regra | 18 de 24 | 75%
 catálogo | 12 de 12 | 100%
@@ -733,10 +738,10 @@ gravado em resultados/sim-grande-v4-teste-tol.jsonl</pre></div>
 <p>Os dois acertam 41 de 48, e erram os mesmos 7 casos. Em 2, a busca não trouxe a seção certa; em 4, ela estava no contexto e os dois usaram outra; o último é uma pergunta sobre celulares, respondida com a regra da nota fiscal. O grande custa três vezes mais e demora três vezes mais.</p>
 <div class="box"><div class="bt"><span>Uma propriedade do simulador</span></div><p>Os dois modelos simulados escolhem a seção pela mesma regra de radicais em comum, e por isso erram juntos. Um modelo real maior pode entender melhor as perguntas. O que vale levar é o método: medir os dois no seu conjunto antes de pagar a diferença.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">35 / 61</span></footer></section><section class="page part" id="pG"><main><div class="pn">Parte VII</div>
 <h1>Com um modelo de verdade</h1>
-<p class="lead">O mesmo código, com --real, manda os pedidos à API da Anthropic; com --local, a um modelo no seu Mac. Esta parte tem data: modelos, preços e parâmetros mudam.</p>
+<p class="lead">O mesmo código, com <span style="white-space:nowrap">--real</span>, manda os pedidos à API da Anthropic; com <span style="white-space:nowrap">--local</span>, a um modelo no seu Mac. Esta parte tem data: modelos, preços e parâmetros mudam.</p>
 <div class="lst"><a href="#g01"><div>A chave e o pedido real<small></small></div><span>37</span></a><a href="#g02"><div>Modelos e preços<small></small></div><span>38</span></a><a href="#g03"><div>O roteiro no Mac<small></small></div><span>39</span></a><a href="#g04"><div>Com um modelo no seu Mac<small></small></div><span>40</span></a><a href="#g05"><div>Um modelo de 494 milhões de parâmetros<small></small></div><span>41</span></a><a href="#g05b"><div>O 7B num Mac<small></small></div><span>42</span></a><a href="#g05c"><div>O prompt v5<small></small></div><span>43</span></a><a href="#g06"><div>A resposta aos pedaços<small></small></div><span>44</span></a></div>
 <div class="niv"><span class="lv l3">nível 3</span> · Uma conta no fornecedor, uma chave de API e um limite de gasto; ou um servidor local, do volume 31.</div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">36 / 61</span></footer></section><section class="page" id="g01"><header aria-hidden="true" class="rh"><span>Aplicações com modelos de linguagem</span><b>Com um modelo de verdade</b></header><div class="dt">Conferido em dezembro de 2026 · atualizações no caderno <a href="https://jqcjr.github.io/serie-como-funciona/estado-da-arte.html">Estado da arte</a></div><main><h1>A chave e o pedido real</h1>
-<p class="lead">Com --real, o cliente.py troca o endereço, acrescenta a chave e a versão da API nos cabeçalhos e tira do pedido a semente, que só o simulador usa.</p>
+<p class="lead">Com <span style="white-space:nowrap">--real</span>, o cliente.py troca o endereço, acrescenta a chave e a versão da API nos cabeçalhos e tira do pedido a semente, que só o simulador usa.</p>
 <div class="code"><div class="lab">cliente.py · linhas 110 a 127 de 182 · a troca do simulador pela API real, e a chamada ao servidor local</div><pre style="font-size:9.3pt">def chamar(pedido, real=False, tentativas=3):
     """Envia o pedido e devolve (resposta, milissegundos). Repete depois de uma
     espera quando o serviço responde 429 ou 529, os erros de limite e de
@@ -773,11 +778,11 @@ python3 avaliar.py --prompt v4 --schema --real --model claude-haiku-5-5
 python3 comparar.py sim-pequeno-v4-dev-schema claude-haiku-5-5-v4-dev-schema
 python3 avaliar.py --set teste --prompt v4 --schema --real \
   --model claude-haiku-5-5</pre></div>
-<table class="t"><colgroup><col style="width:12%"><col style="width:88%"></colgroup><tr><th>Passo</th><th>O que faz</th></tr><tr><td>1</td><td>Lê a chave sem mostrá-la e a põe na sessão do Terminal; ela some quando a janela fecha.</td></tr><tr><td>2</td><td>Uma pergunta, para ver o pedido funcionar.</td></tr><tr><td>3</td><td>Os 48 casos de desenvolvimento, com o esquema.</td></tr><tr><td>4</td><td>O simulador contra o modelo real, caso a caso. Pede antes o avaliar.py --prompt v4 --schema, sem --real.</td></tr><tr><td>5</td><td>A medida final, uma vez.</td></tr></table>
+<table class="t"><colgroup><col style="width:12%"><col style="width:88%"></colgroup><tr><th>Passo</th><th>O que faz</th></tr><tr><td>1</td><td>Lê a chave sem mostrá-la e a põe na sessão do Terminal; ela some quando a janela fecha.</td></tr><tr><td>2</td><td>Uma pergunta, para ver o pedido funcionar.</td></tr><tr><td>3</td><td>Os 48 casos de desenvolvimento, com o esquema.</td></tr><tr><td>4</td><td>O simulador contra o modelo real, caso a caso. Pede antes o avaliar.py <span style="white-space:nowrap">--prompt</span> v4 <span style="white-space:nowrap">--schema</span>, sem <span style="white-space:nowrap">--real</span>.</td></tr><tr><td>5</td><td>A medida final, uma vez.</td></tr></table>
 <h2>O que esperar</h2>
 <p>Os números não serão os do simulador. Um modelo real pode recusar a pergunta do cachorro de outro jeito, explicar demais, ou acertar casos que o simulador erra. O tempo será o do relógio, com a rede. O conjunto, o critério e o portão continuam os mesmos, e é isso que o volume entrega.</p>
-<div class="box"><div class="bt"><span>Repetição em um Mac</span></div><p>Repetido em 16 de dezembro de 2026, num Mac com Python 3.15.2, com o simulador: os 26 comandos comparados, incluídos os da parte VIII, deram as mesmas saídas. Os pedidos à API real não foram feitos. O motor --local foi repetido num MacBook Pro com M5 Max, com o qwen2.5:7b do Ollama; a saída está na página <a class="pr" href="#g05b">42</a>. O --stream ainda não foi repetido no Mac.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">39 / 61</span></footer></section><section class="page" id="g04"><header aria-hidden="true" class="rh"><span>Aplicações com modelos de linguagem</span><b>Com um modelo de verdade</b></header><main><h1>Com um modelo no seu Mac</h1>
-<p class="lead">Com --local, o cliente.py manda o pedido a um servidor no próprio Mac, no formato de chat da OpenAI, e traduz a resposta de volta. O app.py e o avaliar.py não mudam.</p>
+<div class="box"><div class="bt"><span>Repetição em um Mac</span></div><p>Repetido em 18 de dezembro de 2026, num MacBook Pro com M5 Max, macOS 27.2.1 e Python 3.15.2, com o simulador: os 26 comandos comparados, incluídos os da parte VIII, deram as mesmas saídas. Os pedidos à API real não foram feitos. O motor --local foi repetido num MacBook Pro com M5 Max, com o qwen2.5:7b do Ollama; a saída está na página <a class="pr" href="#g05b">42</a>. O --stream ainda não foi repetido no Mac.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">39 / 61</span></footer></section><section class="page" id="g04"><header aria-hidden="true" class="rh"><span>Aplicações com modelos de linguagem</span><b>Com um modelo de verdade</b></header><main><h1>Com um modelo no seu Mac</h1>
+<p class="lead">Com <span style="white-space:nowrap">--local</span>, o cliente.py manda o pedido a um servidor no próprio Mac, no formato de chat da OpenAI, e traduz a resposta de volta. O app.py e o avaliar.py não mudam.</p>
 <div class="code"><div class="lab">cliente.py · linhas 32 a 70 de 182 · chamar_local: o pedido e a resposta, traduzidos</div><pre style="font-size:8.6pt">def chamar_local(pedido):
     """O pedido traduzido para o formato de chat da OpenAI, e a resposta traduzida
     de volta para o formato da Messages API, que o resto do laboratório lê."""
@@ -824,8 +829,8 @@ python3 avaliar.py --prompt v4 --local http://127.0.0.1:11434/v1 --model qwen2.5
 python3 comparar.py sim-pequeno-v4-dev qwen2.5:7b-v4-dev</pre></div>
 <p>Nenhum pedido custa dinheiro, e o texto não sai do Mac; o preço vira tempo e memória.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref5">[5]</a> <a href="#ref6">[6]</a></span><span class="pg" aria-hidden="true">40 / 61</span></footer></section><section class="page" id="g05"><header aria-hidden="true" class="rh"><span>Aplicações com modelos de linguagem</span><b>Com um modelo de verdade</b></header><main><h1 class=long>Um modelo de 494 milhões de parâmetros</h1>
 <p class="lead">O mesmo conjunto de desenvolvimento, com o Qwen do volume 30, servido pelo servidor.py do volume 31, na máquina da montagem. É o menor modelo da série; o resultado mostra o que o conjunto e o critério pegam.</p>
-<p>Numa janela, na pasta do laboratório do volume 31: python3 servidor.py --port 8099. Noutra, nesta pasta, o comando abaixo, com a mesma porta; sem o --port, o servidor usa a 8080.</p>
-<div class="term"><div class="lab">Saída de python3 avaliar.py --prompt v4 --local http://127.0.0.1:8099/v1 --model qwen2.5-0.5b-instruct, rodada uma vez</div><pre style="font-size:9.9pt">qwen2.5-0.5b-instruct | prompt v4 | dev | 48 casos × 1
+<p>Numa janela, na pasta do laboratório do volume 31: python3 servidor.py <span style="white-space:nowrap">--port</span> 8099. Noutra, nesta pasta, o comando abaixo, com a mesma porta; sem o <span style="white-space:nowrap">--port</span>, o servidor usa a 8080.</p>
+<div class="term saida"><div class="lab">Saída de python3 avaliar.py <span style="white-space:nowrap">--prompt</span> v4 <span style="white-space:nowrap">--local</span> http://127.0.0.1:8099/v1 <span style="white-space:nowrap">--model</span> qwen2.5-0.5b-instruct, rodada uma vez</div><pre style="font-size:9.9pt">qwen2.5-0.5b-instruct | prompt v4 | dev | 48 casos × 1
 categoria | acertos | taxa
 regra | 5 de 24 | 21%
 catálogo | 0 de 12 | 0%
@@ -838,10 +843,10 @@ tokens por pergunta | entrada 346 | saída 39.6
 tempo | mediana 4480 ms | p95 7540 ms</pre></div>
 <h2>Leitura</h2>
 <p>O JSON saiu legível em 47 de 48 respostas: o formato o modelo pequeno segue. O conteúdo, não. Quase todas as respostas trazem fonte null, e o critério da página <a class="pr" href="#d02">23</a> exige a fonte certa nas regras e no catálogo. Na pergunta do domingo, respondeu sim, citando a regra dos autógrafos. As 6 perguntas de fora deram certo porque o modelo disse não saber, o que também fez em perguntas que sabia.</p>
-<table class="t"><colgroup><col style="width:34%"><col style="width:22%"><col style="width:22%"><col style="width:22%"></colgroup><tr><th>Motor</th><th>Total no dev</th><th>Mediana do tempo</th><th>Custo por 1.000</th></tr><tr><td>sim-pequeno, o simulador</td><td>42 de 48</td><td>574 ms</td><td>US$ 0,415, inventado</td></tr><tr><td>Qwen 0,5B, no servidor.py</td><td>14 de 48</td><td>4.480 ms</td><td>nenhum</td></tr><tr><td>Qwen 7B, no Ollama de um M5 Max</td><td>40 de 48</td><td>558 ms</td><td>nenhum</td></tr><tr><td>Qwen 7B, com o prompt v5</td><td>42 de 48</td><td>557 ms</td><td>nenhum</td></tr><tr><td>claude-haiku-5-5, com --real</td><td>ainda não medido</td><td>| página <a class="pr" href="#g02">38</a></td></tr></table>
+<table class="t"><colgroup><col style="width:34%"><col style="width:22%"><col style="width:22%"><col style="width:22%"></colgroup><tr><th>Motor</th><th>Total no dev</th><th>Mediana do tempo</th><th>Custo por 1.000</th></tr><tr><td>sim-pequeno, o simulador</td><td>42 de 48</td><td>574 ms</td><td>US$ 0,415, inventado</td></tr><tr><td>Qwen 0,5B, no servidor.py</td><td>14 de 48</td><td>4.480 ms</td><td>nenhum</td></tr><tr><td>Qwen 7B, no Ollama de um M5 Max</td><td>40 de 48</td><td>558 ms</td><td>nenhum</td></tr><tr><td>Qwen 7B, com o prompt v5</td><td>42 de 48</td><td>557 ms</td><td>nenhum</td></tr><tr><td>claude-haiku-5-5, com <span style="white-space:nowrap">--real</span></td><td>ainda não medido</td><td>| página <a class="pr" href="#g02">38</a></td></tr></table>
 <p>As linhas do 7B estão nas páginas <a class="pr" href="#g05b">42</a> e <a class="pr" href="#g05c">43</a>; a última se completa com o comando da página <a class="pr" href="#g03">39</a>. O que ela mede é o que o volume ensina: o mesmo conjunto, o mesmo critério e o mesmo portão, para qualquer motor.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">41 / 61</span></footer></section><section class="page" id="g05b"><header aria-hidden="true" class="rh"><span>Aplicações com modelos de linguagem</span><b>Com um modelo de verdade</b></header><main><h1>O 7B num Mac</h1>
 <p class="lead">Os comandos da página <a class="pr" href="#g04">40</a>, num MacBook Pro com M5 Max e 36 GB, em dezembro de 2026, com o qwen2.5:7b do Ollama: 4,7 GB baixados, com os weights em 4 bits.</p>
-<div class="term"><div class="lab">Saída de python3 avaliar.py --prompt v4 --local http://127.0.0.1:11434/v1 --model qwen2.5:7b, no Mac</div><pre style="font-size:9.9pt">qwen2.5:7b | prompt v4 | dev | 48 casos × 1
+<div class="term saida"><div class="lab">Saída de python3 avaliar.py <span style="white-space:nowrap">--prompt</span> v4 <span style="white-space:nowrap">--local</span> http://127.0.0.1:11434/v1 <span style="white-space:nowrap">--model</span> qwen2.5:7b, no Mac</div><pre style="font-size:9.9pt">qwen2.5:7b | prompt v4 | dev | 48 casos × 1
 categoria | acertos | taxa
 regra | 22 de 24 | 92%
 catálogo | 6 de 12 | 50%
@@ -851,7 +856,7 @@ total | 40 de 48 | 83%
 formato | legíveis 48 de 48 | cortadas por max_tokens 0
 tokens por pergunta | entrada 346 | saída 40.6
 tempo | mediana 558 ms | p95 748 ms</pre></div>
-<div class="term"><div class="lab">Saída de python3 comparar.py sim-pequeno-v4-dev qwen2.5:7b-v4-dev, no Mac</div><pre style="font-size:9.9pt">categoria | antes | depois | pioraram | melhoraram
+<div class="term saida"><div class="lab">Saída de python3 comparar.py sim-pequeno-v4-dev qwen2.5:7b-v4-dev, no Mac</div><pre style="font-size:9.9pt">categoria | antes | depois | pioraram | melhoraram
 regra | 19 de 24 | 22 de 24 | 0 | 3
 catálogo | 12 de 12 | 6 de 12 | 6 | 0
 inexistente | 6 de 6 | 6 de 6 | 0 | 0
@@ -864,7 +869,7 @@ portão | bloqueia: catálogo perdeu 6</pre></div>
 <p>O 7B acertou mais regras que o simulador e perdeu metade do catálogo, com erros de dois tipos. Em C051, C054 e C057, o texto traz o estoque certo, mas valor vem null: o único exemplo de valor no prompt v4 é um preço. Em C049, C055 e C060, a linha do título estava no contexto, e o modelo copiou o segundo exemplo do prompt, "Não sei: esse título não está no contexto". Fez o mesmo em duas regras, C023 e C047.</p>
 <p>O portão bloqueou a troca, como deve: um modelo maior não é, só por isso, um motor melhor para esta aplicação. A página seguinte testa um prompt v5, com um exemplo de estoque, nos mesmos 48 casos e com o mesmo portão.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">42 / 61</span></footer></section><section class="page" id="g05c"><header aria-hidden="true" class="rh"><span>Aplicações com modelos de linguagem</span><b>Com um modelo de verdade</b></header><main><h1>O prompt v5</h1>
 <p class="lead">O v4 com um exemplo a mais, de estoque, e nada mais mudado. O mesmo 7B, os mesmos 48 casos, no mesmo Mac.</p>
-<div class="term"><div class="lab">Saída de diff prompts/v4.txt prompts/v5.txt e de python3 avaliar.py --prompt v5 --local http://127.0.0.1:11434/v1 --model qwen2.5:7b, no Mac</div><pre style="font-size:9.9pt">&gt; Exemplo, pergunta sobre estoque:
+<div class="term saida"><div class="lab">Saída de diff prompts/v4.txt prompts/v5.txt e de python3 avaliar.py <span style="white-space:nowrap">--prompt</span> v5 <span style="white-space:nowrap">--local</span> http://127.0.0.1:11434/v1 <span style="white-space:nowrap">--model</span> qwen2.5:7b, no Mac</div><pre style="font-size:9.9pt">&gt; Exemplo, pergunta sobre estoque:
 &gt; {"resposta": "Há 8 exemplares do título 447 em estoque.", "fonte": "T447",
 &gt;  "valor": 8, "sabe": true}
 categoria | acertos | taxa
@@ -877,13 +882,13 @@ total | 42 de 48 | 88%</pre></div>
 <h2>Leitura</h2>
 <p>O exemplo consertou três casos: C051 e C057 passaram a trazer o valor, e C055 deixou de dizer que não sabia. C049 e C060 ainda copiam o exemplo do "Não sei", e C054 trocou de erro: antes trazia os 11 exemplares sem o valor, agora diz que não há nenhum. C045 respondeu certo sobre a rede sem fio, mas sem citar o FAQ-9. Contra o v4 do mesmo 7B, o v5 passa no portão; contra o simulador, ainda não. O próximo passo é o exemplo do "Não sei", o que mais confunde este modelo, e uma nova rodada dos 48 casos.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">43 / 61</span></footer></section><section class="page" id="g06"><header aria-hidden="true" class="rh"><span>Aplicações com modelos de linguagem</span><b>Com um modelo de verdade</b></header><main><h1>A resposta aos pedaços</h1>
 <p class="lead">Com "stream": true, o servidor manda o texto em pedaços, à medida que o modelo gera, em server-sent events, como no volume 12. O tempo total não muda; muda quando a pessoa começa a ler.</p>
-<div class="term"><div class="lab">Saída de python3 app.py ask "Quantos exemplares posso reservar?" --prompt v1 --local URL --model qwen2.5-0.5b-instruct --stream, uma vez, com o servidor.py do volume 31</div><pre style="font-size:9.9pt">Para reservar um exemplar, você pode fazer:
+<div class="term saida"><div class="lab">Saída de python3 app.py ask "Quantos exemplares posso reservar?" <span style="white-space:nowrap">--prompt</span> v1 <span style="white-space:nowrap">--local</span> URL <span style="white-space:nowrap">--model</span> qwen2.5-0.5b-instruct <span style="white-space:nowrap">--stream</span>, uma vez, com o servidor.py do volume 31</div><pre style="font-size:9.9pt">Para reservar um exemplar, você pode fazer:
 1. Na banca (se disponível)
 2. No site
 A quantidade máxima de exemplares que você pode reservar depende das regras
 específicas da sua organização. [...]
 primeiro pedaço | 575 ms | resposta inteira | 11878 ms | 105 pedaços</pre></div>
-<div class="term"><div class="lab">A mesma pergunta com o prompt v4, que pede JSON</div><pre style="font-size:8.7pt">{"resposta": "Quatro exemplares", "fonte": null, "valor": 4, "sabe": true}
+<div class="term saida"><div class="lab">A mesma pergunta com o prompt v4, que pede JSON</div><pre style="font-size:8.7pt">{"resposta": "Quatro exemplares", "fonte": null, "valor": 4, "sabe": true}
 campos | {"resposta": "Quatro exemplares", "fonte": null, "valor": 4, "sabe": true}
 primeiro pedaço | 1602 ms | resposta inteira | 4009 ms | 11 pedaços</pre></div>
 <h2>Leitura</h2>
@@ -908,7 +913,7 @@ def margin():
         a, b = wilson(round(0.875 * n), n)
         print(f'{n:5d} | {round(0.875 * n) / n:16.1%} | de {a:.1%} a {b:.1%}')
     print('87,5% é o acerto do sim-pequeno com o prompt v4: 42 de 48 casos de desenvolvimento')</pre></div>
-<div class="term"><div class="lab">Saída de python3 externo.py margin</div><pre style="font-size:8.7pt">casos | acerto observado | intervalo de 95%
+<div class="term saida"><div class="lab">Saída de python3 externo.py margin</div><pre style="font-size:8.7pt">casos | acerto observado | intervalo de 95%
    48 |            87.5% | de 75.3% a 94.1%
    96 |            87.5% | de 79.4% a 92.7%
   400 |            87.5% | de 83.9% a 90.4%
@@ -918,7 +923,7 @@ def margin():
 <p>Os 87,5% do sim-pequeno, medidos em 48 casos, são compatíveis com qualquer valor de 75% a 94%. Com 2.000 casos, a faixa encolhe para cerca de um ponto e meio para cada lado. Para dividir a largura por dois, é preciso quatro vezes mais casos.</p>
 <p>Dois modelos com 87% e 89% num placar de 400 perguntas não se distinguem: as faixas se sobrepõem quase inteiras. Um artigo de 2024 propõe fórmulas para analisar dados de avaliação, comparar dois modelos e planejar o tamanho de um experimento, com recomendações para reportar os resultados [9].</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref9">[9]</a></span><span class="pg" aria-hidden="true">46 / 61</span></footer></section><section class="page" id="h02"><header aria-hidden="true" class="rh"><span>Aplicações com modelos de linguagem</span><b>Números que vêm de fora</b></header><main><h1>Decorar a prova</h1>
 <p class="lead">Um conjunto público pode ter entrado no treino de um modelo. Aí a taxa de acerto mede memória, e não a tarefa.</p>
-<div class="term"><div class="lab">Saída de python3 externo.py contamination</div><pre style="font-size:9.3pt">conjunto | modelo       | regra    | catálogo | inexist. | fora   | total
+<div class="term saida"><div class="lab">Saída de python3 externo.py contamination</div><pre style="font-size:9.3pt">conjunto | modelo       | regra    | catálogo | inexist. | fora   | total
 dev      | sim-pequeno  | 19 de 24 | 12 de 12 |  6 de  6 |  5 de  6 | 42 de 48
 dev      | sim-decorado | 24 de 24 | 12 de 12 |  6 de  6 |  6 de  6 | 48 de 48
 teste    | sim-pequeno  | 18 de 24 | 11 de 12 |  6 de  6 |  5 de  6 | 40 de 48
@@ -937,7 +942,7 @@ teste    | sim-decorado | 18 de 24 | 11 de 12 |  6 de  6 |  5 de  6 | 40 de 48</
     a posição."""
     nota = lambda t: len(palavras(pergunta) &amp; palavras(t)) + 0.1 * len(t.split())
     return 1 if nota(primeira) &gt;= nota(segunda) else 2</pre></div>
-<div class="term"><div class="lab">Saída de python3 externo.py judge</div><pre style="font-size:8.0pt">juiz por regra | sim-pequeno contra sim-pequeno-2, prompt v4, 48 casos de desenvolvimento
+<div class="term saida"><div class="lab">Saída de python3 externo.py judge</div><pre style="font-size:8.0pt">juiz por regra | sim-pequeno contra sim-pequeno-2, prompt v4, 48 casos de desenvolvimento
 só um dos dois certo pelo critério | 16 casos | o juiz escolhe o certo em 0
   desses, JSON inválido no sim-pequeno-2 | 14: o juiz lê o texto bruto, mais longo
 veredito muda quando a ordem é trocada | 30 de 48 | respostas idênticas: 30
@@ -954,7 +959,7 @@ resposta certa contra a mesma com uma frase de cortesia | o juiz prefere a mais 
 <div class="lst"><a href="#l01"><div>Confira o laboratório<small></small></div><span>51</span></a><a href="#ex1"><div>Exercícios · partes II a IV<small></small></div><span>52</span></a><a href="#ex2"><div>Exercícios · partes V a VIII<small></small></div><span>53</span></a></div>
 <div class="niv"><span class="lv l2">nível 2</span> · Pede as partes I a VI; os exercícios 11 e 12, a parte VII.</div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">50 / 61</span></footer></section><section class="page" id="l01"><header aria-hidden="true" class="rh"><span>Aplicações com modelos de linguagem</span><b>Prática</b></header><main><h1>Confira o laboratório</h1>
 <p class="lead">O programa conferir.py roda os comandos do volume, 29 na montagem, na ordem, e compara cada saída com a da pasta esperado. Leva poucos segundos e não usa a internet.</p>
-<div class="term"><div class="lab">Saída de python3 conferir.py, na máquina da montagem</div><pre style="font-size:8.0pt">Python 3.13.18
+<div class="term saida"><div class="lab">Saída de python3 conferir.py, na máquina da montagem</div><pre style="font-size:8.0pt">Python 3.13.18
 igual      python3 feira.py search "Posso ir à feira no domingo?"
 igual      python3 feira.py search "Posso levar meu cachorro?"
 igual      python3 simulador.py models
@@ -989,7 +994,7 @@ igual      python3 externo.py contamination
 igual      python3 externo.py judge
 comandos: 32 | iguais 32 | diferentes 0</pre></div>
 <h2>Se algum comando der diferente</h2>
-<p>O simulador sorteia com o módulo random, a partir de uma semente tirada do texto do pedido. O random garante a mesma sequência de random() para a mesma semente em qualquer versão do Python; funções como choice e lognormvariate podem mudar entre versões. Se uma saída diferir, o conferir.py mostra a primeira linha que mudou. Nenhum comando do conferir.py usa --real.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">51 / 61</span></footer></section><section class="page" id="ex1"><header aria-hidden="true" class="rh"><span>Aplicações com modelos de linguagem</span><b>Prática</b></header><main><h1>Exercícios · partes II a IV</h1>
+<p>O simulador sorteia com o módulo random, a partir de uma semente tirada do texto do pedido. O random garante a mesma sequência de random() para a mesma semente em qualquer versão do Python; funções como choice e lognormvariate podem mudar entre versões. Se uma saída diferir, o conferir.py mostra a primeira linha que mudou. Nenhum comando do conferir.py usa <span style="white-space:nowrap">--real</span>.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">51 / 61</span></footer></section><section class="page" id="ex1"><header aria-hidden="true" class="rh"><span>Aplicações com modelos de linguagem</span><b>Prática</b></header><main><h1>Exercícios · partes II a IV</h1>
 <p class="lead">Os exercícios 1 e 4 se conferem com os programas do anexo.</p>
 <h2>1 · Os banheiros</h2>
 <p>Rode python3 feira.py search "Onde ficam os banheiros?". Por que vem a seção de achados e perdidos, e não a FAQ-10? Rever a página <a class="pr" href="#b01">12</a>.</p>
@@ -998,7 +1003,7 @@ comandos: 32 | iguais 32 | diferentes 0</pre></div>
 <h2>3 · Quatro objetos</h2>
 <p>Quais destes passam no conferir_esquema? (a) valor "112.9", entre aspas; (b) sabe "true", entre aspas; (c) fonte null, valor null e sabe false; (d) os quatro campos certos e mais um, nota. Rever a página <a class="pr" href="#c01">17</a>.</p>
 <h2>4 · A atualização com esquema</h2>
-<p>Rode python3 avaliar.py --prompt v4 --model sim-pequeno-2 --schema. Quantos casos ficam ilegíveis, e por quê? Rever a página <a class="pr" href="#c02">18</a>.</p>
+<p>Rode python3 avaliar.py <span style="white-space:nowrap">--prompt</span> v4 <span style="white-space:nowrap">--model</span> sim-pequeno-2 <span style="white-space:nowrap">--schema</span>. Quantos casos ficam ilegíveis, e por quê? Rever a página <a class="pr" href="#c02">18</a>.</p>
 <h2>5 · O sinal à mão</h2>
 <p>Uma mudança fez 5 casos melhorarem e 1 piorar. Calcule o p do teste do sinal. Rever a página <a class="pr" href="#d05">26</a>.</p>
 <h2>6 · Um critério para o domingo</h2>

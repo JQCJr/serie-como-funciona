@@ -144,6 +144,7 @@
  "arquivos": [
   "LEIA-ME.txt",
   "extras/modelo_real.py",
+  "extras/ollama-comandos.txt",
   "lab_atencao.py",
   "referencia/01.txt",
   "referencia/comandos.txt"

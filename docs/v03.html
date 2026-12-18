@@ -184,6 +184,10 @@ h2{font-size:14.5pt;margin:13pt 0 5pt}
 pre{margin:0;font-family:"Mono";line-height:1.36;color:#22332c;white-space:pre;overflow:hidden}
 .term pre{color:#f1f5ee}
 .code+.term{margin-top:-4pt}
+.term.saida{background:#e8efe9;border-left:2.2pt solid var(--gd);padding-left:9.8pt}
+.term.saida .lab{color:#3d5c4c}
+.term.saida pre{color:#1d2b25}
+.term+.term.saida{margin-top:-5pt}
 .fig{padding:9pt 12pt 9pt;margin:8pt 0 11pt}
 .fig .ft{font-weight:800;font-size:9.8pt;color:var(--gd);margin-bottom:5pt}
 .fig table.t{margin:0;font-size:9.6pt}.fig table.t th{font-size:8.8pt;padding:4.5pt 9pt}.fig table.t td{padding:4.5pt 9pt}
@@ -239,6 +243,7 @@ table.serie tr.eu td{background:var(--gd);color:#fff;font-weight:700}table.serie
 .term pre .ar{display:inline-block;width:1ch;position:relative;left:-.32ch}
 
 .flow .st.on small{color:#c3dccd}
+.term.saida{padding-left:9.8pt}
 </style><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="web.css"></head><body><nav class="web" aria-label="Série"><a class="casa" href="index.html">Série Como funciona</a><span>Volume 3 de 39</span><a href="pdf/03-pyint.pdf">PDF</a><a href="lab/apoio-python-intermediario.zip" download>Laboratório (.zip)</a><a href="https://github.com/JQCJr/serie-como-funciona/tree/main/volumes/apoio-python-intermediario">Laboratório no GitHub</a><a href="https://github.com/JQCJr/serie-como-funciona/issues/new/choose">Relatar um erro</a></nav><section class="page cover" id="capa"><div class="top">Série Como funciona &nbsp;/&nbsp; Volume 3 de 39 &nbsp;/&nbsp; Bloco A · Ferramentas<span style="float:right">Versão de 18 de dezembro de 2026</span></div>
 <h1>Python<br>intermediário</h1>
 <div class="sub">Do histórico de compras a uma ferramenta de terminal com testes.</div>
@@ -255,7 +260,7 @@ table.serie tr.eu td{background:var(--gd);color:#fff;font-weight:700}table.serie
 <table class="t"><colgroup><col style="width:14%"><col style="width:30%"><col style="width:56%"></colgroup><tr><th>Nível</th><th>Onde aparece</th><th>O que você precisa</th></tr><tr><td><span class="lv l1">nível 1</span></td><td>Partes I e II</td><td>O volume 2.</td></tr><tr><td><span class="lv l2">nível 2</span></td><td>Partes III a VIII</td><td>As partes I e II. Cada parte se lê em sequência.</td></tr><tr><td><span class="lv l3">nível 3</span></td><td>Parte IX</td><td>As oito partes anteriores. É o projeto.</td></tr></table></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">03 / 108</span></footer></section><section class="page" id="confp"><header aria-hidden="true" class="rh"><span>Python intermediário</span><b>Como usar este guia</b></header><main><h1>O que foi conferido, e onde</h1>
 <p class="lead">Um guia de programação precisa dizer quais saídas foram obtidas por execução. Neste volume, quase todas.</p>
 <h2>Como ler os quadros</h2>
-<table class="t"><colgroup><col style="width:30%"><col style="width:70%"></colgroup><tr><th>Quadro</th><th>O que traz</th></tr><tr><td>Claro, com o caminho de um arquivo</td><td>Um programa completo, igual ao arquivo de mesmo nome no anexo.</td></tr><tr><td>Escuro, rótulo Saída conferida</td><td>O que o programa escreveu quando foi executado na montagem deste PDF.</td></tr><tr><td>Escuro, rótulo iniciado por Terminal</td><td>Linhas para você digitar.</td></tr></table>
+<table class="t"><colgroup><col style="width:30%"><col style="width:70%"></colgroup><tr><th>Quadro</th><th>O que traz</th></tr><tr><td>Bege, com o caminho de um arquivo</td><td>Um programa completo, igual ao arquivo de mesmo nome no anexo.</td></tr><tr><td>Verde-claro, rótulo Saída conferida</td><td>O que o programa escreveu quando foi executado na montagem deste PDF.</td></tr><tr><td>Verde-escuro, rótulo iniciado por Terminal</td><td>Linhas para você digitar.</td></tr></table>
 <h2>As condições da execução</h2>
 <table class="t"><colgroup><col style="width:34%"><col style="width:66%"></colgroup><tr><th>Condição</th><th>Valor</th></tr><tr><td>Montagem</td><td>Python 3.13, no Linux: 78 saídas conferidas</td></tr><tr><td>Repetição em um Mac</td><td>Python 3.15, macOS 27, em dezembro de 2026: 78 de 78 iguais, incluída a aula 33.</td></tr><tr><td>Fora da conferência automática</td><td>O ambiente virtual e o pip, páginas <a class="pr" href="#venv">8</a> a <a class="pr" href="#pip2">10</a>, que dependem da rede. Foram executados à parte, na montagem e no mesmo Mac.</td></tr></table>
 <p>As mensagens de erro do Python mudam de redação entre versões. Se uma mensagem sua vier um pouco diferente da impressa, compare o tipo do erro, que é a primeira palavra da última linha.</p>
@@ -272,33 +277,33 @@ table.serie tr.eu td{background:var(--gd);color:#fff;font-weight:700}table.serie
 <div class="term"><div class="lab">Terminal · entre na pasta, confira a versão e rode a primeira aula</div><pre style="font-size:9.9pt">cd ~/Downloads/apoio-python-intermediario
 python3 --version
 python3 aulas/01_selecionar.py</pre></div>
-<div class="term"><div class="lab">O que aparece na primeira execução</div><pre style="font-size:9.9pt">['Café', 'Ônibus']</pre></div>
+<div class="term saida"><div class="lab">O que aparece na primeira execução</div><pre style="font-size:9.9pt">['Café', 'Ônibus']</pre></div>
 <p>Para experimentar, abra com o nano o arquivo .py indicado acima do código e grave uma cópia na mesma pasta. Copiar do PDF pode remover os recuos que definem os blocos em Python; o botão Copiar do site da série os preserva.</p>
 <h2>O que vem nas três páginas seguintes</h2>
-<p>Os exemplos deste volume usam só a biblioteca padrão e pedem o Python 3.10 ou superior. Se python3 --version mostrar 3.9, o Python é o das ferramentas da Apple, e o zip(..., strict=True) da página <a class="pr" href="#b007">16</a> falha: instale o da série, como na página "O Python da série" do volume 1, e use python3.13 no lugar de python3. As páginas <a class="pr" href="#venv">8</a> a <a class="pr" href="#pip2">10</a> preparam o que os volumes de dados e de machine learning vão exigir: um ambiente virtual e pacotes instalados com pip.</p>
+<p>Os exemplos deste volume usam só a biblioteca padrão e pedem o Python 3.10 ou superior. Se python3 <span style="white-space:nowrap">--version</span> mostrar 3.9, o Python é o das ferramentas da Apple, e o zip(..., strict=True) da página <a class="pr" href="#b007">16</a> falha: instale o da série, como na página "O Python da série" do volume 1, e use python3.13 no lugar de python3. As páginas <a class="pr" href="#venv">8</a> a <a class="pr" href="#pip2">10</a> preparam o que os volumes de dados e de machine learning vão exigir: um ambiente virtual e pacotes instalados com pip.</p>
 <div class="ex"><div class="bt"><span>Antes de avançar</span><span class="lk">Abrir diagnóstico inicial · p. <a class="pr" href="#b004">12</a></span></div><p>Confira a saída da primeira aula. Se o terminal disser que o arquivo não existe, verifique a pasta atual com pwd e se o ZIP foi extraído.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref15">[15]</a></span><span class="pg" aria-hidden="true">07 / 108</span></footer></section><section class="page" id="venv"><header aria-hidden="true" class="rh"><span>Python intermediário</span><b>Primeiros passos</b></header><main><h1>Crie um ambiente virtual</h1>
 <p class="lead">Um ambiente virtual é uma pasta com um interpretador e um lugar próprio para pacotes. Cada projeto tem o seu, e o que se instala nele não aparece fora dele.</p>
 <div class="term"><div class="lab">Terminal · dentro de apoio-python-intermediario</div><pre style="font-size:9.9pt">python3 -m venv .venv
 ls .venv
 ls .venv/bin</pre></div>
-<div class="term"><div class="lab">Exemplo de saída · obtido na montagem, com Python 3.13</div><pre style="font-size:9.9pt">bin        include    lib        pyvenv.cfg
+<div class="term saida"><div class="lab">Exemplo de saída · obtido na montagem, com Python 3.13</div><pre style="font-size:9.9pt">bin        include    lib        pyvenv.cfg
 Activate.ps1   activate.csh   pip    pip3.13   python3
 activate       activate.fish  pip3   python    python3.13</pre></div>
 <p>O nome .venv é uma convenção. Em bin ficam o interpretador e o pip do ambiente; os pacotes vão para lib. O número no fim de pip3.13 e python3.13 acompanha a versão do seu Python.</p>
 <h2>Duas formas de usar o ambiente</h2>
-<table class="t"><colgroup><col style="width:30%"><col style="width:70%"></colgroup><tr><th>Forma</th><th>Como</th></tr><tr><td>Pelo caminho</td><td>.venv/bin/python programa.py. É a forma usada nas páginas seguintes. .venv/bin/python --version deve mostrar 3.10 ou mais: o ambiente herda o Python que o criou.</td></tr><tr><td>Ativando</td><td>source .venv/bin/activate. Daí em diante, python3 e pip são os do ambiente, até deactivate ou o fim da janela.</td></tr></table>
+<table class="t"><colgroup><col style="width:30%"><col style="width:70%"></colgroup><tr><th>Forma</th><th>Como</th></tr><tr><td>Pelo caminho</td><td>.venv/bin/python programa.py. É a forma usada nas páginas seguintes. .venv/bin/python <span style="white-space:nowrap">--version</span> deve mostrar 3.10 ou mais: o ambiente herda o Python que o criou.</td></tr><tr><td>Ativando</td><td>source .venv/bin/activate. Daí em diante, python3 e pip são os do ambiente, até deactivate ou o fim da janela.</td></tr></table>
 <div class="term"><div class="lab">Terminal · ative, pergunte qual é o python3 e desative</div><pre style="font-size:9.9pt">source .venv/bin/activate
 command -v python3
 deactivate
 command -v python3</pre></div>
-<div class="term"><div class="lab">Exemplo de saída · obtido na montagem; os caminhos serão os da sua máquina</div><pre style="font-size:9.9pt">/Users/ana/Downloads/apoio-python-intermediario/.venv/bin/python3
+<div class="term saida"><div class="lab">Exemplo de saída · obtido na montagem; os caminhos serão os da sua máquina</div><pre style="font-size:9.9pt">/Users/ana/Downloads/apoio-python-intermediario/.venv/bin/python3
 /usr/local/bin/python3</pre></div>
 <p>Com o ambiente ativo, o prompt ganha o prefixo (.venv). O comando command -v, do volume 1, mostra qual programa o shell vai executar.</p>
 <p>A pasta .venv não acompanha o projeto: é grande, tem caminhos da sua máquina e se recria com um comando. Ela fica no .gitignore, como no volume 5.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref15">[15]</a></span><span class="pg" aria-hidden="true">08 / 108</span></footer></section><section class="page" id="pip"><header aria-hidden="true" class="rh"><span>Python intermediário</span><b>Primeiros passos</b></header><main><h1>Instale um pacote no ambiente</h1>
 <p class="lead">A biblioteca padrão não tem tudo. Pacotes publicados por terceiros ficam no índice PyPI, e o pip os baixa e instala. Com o ambiente virtual, a instalação fica dentro do projeto.</p>
 <div class="term"><div class="lab">Terminal · dentro de apoio-python-intermediario, com rede</div><pre style="font-size:9.9pt">.venv/bin/python -m pip --version
 .venv/bin/python -m pip install tabulate</pre></div>
-<div class="term"><div class="lab">Exemplo de saída · obtido na montagem, em dezembro de 2026</div><pre style="font-size:9.9pt">pip 26.2.2 from …/.venv/lib/python3.13/site-packages/pip (python 3.13)
+<div class="term saida"><div class="lab">Exemplo de saída · obtido na montagem, em dezembro de 2026</div><pre style="font-size:9.9pt">pip 26.2.2 from …/.venv/lib/python3.13/site-packages/pip (python 3.13)
 Collecting tabulate
   Downloading tabulate-0.10.0-py3-none-any.whl.metadata (40 kB)
 Downloading tabulate-0.10.0-py3-none-any.whl (39 kB)
@@ -307,7 +312,7 @@ Successfully installed tabulate-0.10.0</pre></div>
 <p>Chamar o pip como python -m pip garante que a instalação vá para o interpretador que você nomeou, e não para outro Python da máquina. A primeira linha da resposta confirma: o caminho do pip está dentro de .venv. As versões que você vir serão as do dia da instalação.</p>
 <div class="code"><div class="lab">Grave estas duas linhas em tabela.py, na pasta do laboratório, e rode .venv/bin/python tabela.py</div><pre style="font-size:9.3pt">import tabulate
 print(tabulate.tabulate([["Café", 650], ["Pão", 350]], headers=["item", "ct"]))</pre></div>
-<div class="term"><div class="lab">Exemplo de saída · obtido na montagem</div><pre style="font-size:9.9pt">item      ct
+<div class="term saida"><div class="lab">Exemplo de saída · obtido na montagem</div><pre style="font-size:9.9pt">item      ct
 ------  ----
 Café     650
 Pão      350</pre></div>
@@ -317,7 +322,7 @@ Pão      350</pre></div>
 <div class="term"><div class="lab">Terminal · liste, grave a lista e leia o arquivo</div><pre style="font-size:9.9pt">.venv/bin/python -m pip list
 .venv/bin/python -m pip freeze &gt; requirements.txt
 cat requirements.txt</pre></div>
-<div class="term"><div class="lab">Exemplo de saída · obtido na montagem</div><pre style="font-size:9.9pt">Package  Version
+<div class="term saida"><div class="lab">Exemplo de saída · obtido na montagem</div><pre style="font-size:9.9pt">Package  Version
 -------- -------
 pip      26.2.2
 tabulate 0.10.0
@@ -330,9 +335,14 @@ tabulate==0.10.0</pre></div>
 <div class="box"><div class="bt"><span>O que foi e o que não foi conferido</span></div><p>As saídas destas três páginas foram obtidas na montagem, com Python 3.13 no Linux, e repetidas em um Mac com Python 3.15, com o mesmo resultado. O pip pode avisar que há uma versão mais nova dele: o aviso não é erro.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref15">[15]</a></span><span class="pg" aria-hidden="true">10 / 108</span></footer></section><section class="page" id="b003x"><header aria-hidden="true" class="rh"><span>Python intermediário</span><b>Primeiros passos</b></header><main><h1 class=long>Exercício · dois interpretadores</h1>
 <p class="lead">Um erro comum na primeira semana com ambientes virtuais. Responda antes de ler a solução, no pé da página.</p>
 <div class="ex"><div class="bt"><span>Agora confira</span><span class="lk">Solução no pé da página</span></div><p>Você instalou o tabulate com .venv/bin/python -m pip install tabulate. Numa janela nova do Terminal, de volta à pasta do laboratório, python3 tabela.py responde com ModuleNotFoundError: No module named 'tabulate'. Por quê? Dê duas formas de rodar o programa com o pacote. Rever as páginas <a class="pr" href="#venv">8</a> e <a class="pr" href="#pip">9</a>.</p></div>
+<h2>Duas previsões antes da solução</h2>
+<p>1. Nessa janela nova, o que command -v python3 mostra: um caminho dentro de .venv ou fora dele?</p>
+<p>2. E .venv/bin/python -c "import tabulate": dá erro ou nada?</p>
+<div style="position:absolute;left:0;right:0;bottom:0">
 <h2>Solução</h2>
-<p>O pacote está no ambiente; o comando rodou outro Python.</p>
-<div class="ex"><div class="bt"><span>Dois interpretadores</span></div><p>Na janela nova o ambiente não está ativo, e python3 é o primeiro que o shell acha no PATH: o do sistema ou um que você instalou, sem o tabulate. Rode pelo caminho, .venv/bin/python tabela.py, ou ative com source .venv/bin/activate e então use python3 tabela.py. command -v python3 mostra qual interpretador o shell vai executar.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref15">[15]</a></span><span class="pg" aria-hidden="true">11 / 108</span></footer></section><section class="page" id="b004"><header aria-hidden="true" class="rh"><span>Python intermediário</span><b>Primeiros passos</b></header><main><h1 class=long>Leia quatro compras e faça uma previsão</h1>
+<p>O pacote está no ambiente; o comando rodou outro Python. As previsões: um caminho fora de .venv, e nada, porque o pacote está lá.</p>
+<div class="ex"><div class="bt"><span>Dois interpretadores</span></div><p>Na janela nova o ambiente não está ativo, e python3 é o primeiro que o shell acha no PATH: o do sistema ou um que você instalou, sem o tabulate. Rode pelo caminho, .venv/bin/python tabela.py, ou ative com source .venv/bin/activate e então use python3 tabela.py. command -v python3 mostra qual interpretador o shell vai executar.</p></div>
+</div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref15">[15]</a></span><span class="pg" aria-hidden="true">11 / 108</span></footer></section><section class="page" id="b004"><header aria-hidden="true" class="rh"><span>Python intermediário</span><b>Primeiros passos</b></header><main><h1 class=long>Leia quatro compras e faça uma previsão</h1>
 <p class="lead">O volume 2 gravava compras como uma lista de dicionários. Cada compra traz uma descrição e um preço em centavos inteiros. O laboratório já inclui quatro compras nesse formato. Você pode começar com elas mesmo sem ter o projeto anterior.</p>
 <div class="code"><div class="lab">dados/compras.json · histórico de exemplo</div><pre style="font-size:9.9pt">[
   {"descricao": "Café", "centavos": 650},
@@ -354,7 +364,7 @@ tabulate==0.10.0</pre></div>
 <div class="code"><div class="lab">aulas/01_selecionar.py</div><pre style="font-size:9.9pt">compras = [("Café", 650), ("Pão", 350), ("Ônibus", 480)]
 nomes = [nome for nome, valor in compras if valor &gt;= 480]
 print(nomes)</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">['Café', 'Ônibus']</pre></div>
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">['Café', 'Ônibus']</pre></div>
 <div class="fig"><div class="ft">Quais elementos entram na nova lista?</div><table class="t"><tr><th>Compra</th><th>Teste &gt;= 480</th><th>Lista após o teste</th></tr><tr><td>Café / 650</td><td>verdadeiro</td><td>['Café']</td></tr><tr><td>Pão / 350</td><td>falso</td><td>['Café']</td></tr><tr><td>Ônibus / 480</td><td>verdadeiro</td><td>['Café', 'Ônibus']</td></tr></table></div>
 <p>Leia a partir de for. Cada par entrega nome e valor. O if decide se o par participa. Só então a expressão à esquerda, nome, fornece o item da nova lista. A lista compras ainda contém os três pares.</p>
 <div class="ex"><div class="bt"><span>Agora programe</span><span class="lk">Conferir solução · p. <a class="pr" href="#b006">15</a></span></div><p>Gere etiquetas como “Café (650 ct)” para as compras de pelo menos 480 centavos. Antes de executar, escreva as duas etiquetas esperadas. Depois teste o limite 651.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">14 / 108</span></footer></section><section class="page" id="b006"><header aria-hidden="true" class="rh"><span>Python intermediário</span><b>Coleções e dados</b></header><main><div class="kk">AULA 01 / SOLUÇÃO COMENTADA</div>
@@ -370,7 +380,7 @@ print(nomes)</pre></div>
 itens = [("Café", 650), ("Pão", 350), ("Ônibus", 480)]
 print(etiquetas(itens, 480))
 print(etiquetas(itens, 651))</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">['Café (650 ct)', 'Ônibus (480 ct)']
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">['Café (650 ct)', 'Ônibus (480 ct)']
 []</pre></div>
 <h2>Por que funciona</h2>
 <p>Compare os dois percursos. Em ambos, Pão é descartado antes de produzir texto. Na solução, a expressão f-string fica dentro do if. Colocá-la fora acrescentaria também a compra de 350 centavos.</p>
@@ -382,7 +392,7 @@ valores = [650, 350]
 for numero, par in enumerate(zip(nomes, valores, strict=True), 1):
     nome, valor = par
     print(numero, nome, valor)</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">1 Café 650
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">1 Café 650
 2 Pão 350</pre></div>
 <div class="fig"><div class="ft">Como ler a primeira passagem?</div><table class="t"><tr><th>Operação</th><th>Valor produzido</th></tr><tr><td>zip associa os dois primeiros itens</td><td>('Café', 650)</td></tr><tr><td>enumerate acrescenta a posição</td><td>(1, ('Café', 650))</td></tr><tr><td>O desempacotamento dá nomes aos campos</td><td>nome = 'Café', valor = 650</td></tr></table></div>
 <p>zip avança nas duas colunas em conjunto. O argumento strict=True exige o mesmo comprimento e sinaliza ValueError quando a iteração encontra a diferença. O segundo argumento de enumerate define o primeiro número mostrado.</p>
@@ -397,7 +407,7 @@ try:
     print(parear(["Café", "Pão"], [650]))
 except ValueError:
     print("As colunas têm tamanhos diferentes.")</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">[('Café', 650), ('Pão', 350)]
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">[('Café', 650), ('Pão', 350)]
 As colunas têm tamanhos diferentes.</pre></div>
 <h2>Por que funciona</h2>
 <p>O lado de fora chama print só depois de avaliar parear. Com colunas diferentes, o retorno nunca acontece. Se você imprimisse dentro do for, o primeiro par já teria aparecido quando a diferença fosse descoberta.</p>
@@ -412,7 +422,7 @@ def valor(compra):
 por_valor = sorted(compras, key=valor, reverse=True)
 print(por_valor)
 print(compras[0])</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">[('Suco', 650), ('Café', 650), ('Pão', 350)]
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">[('Suco', 650), ('Café', 650), ('Pão', 350)]
 ('Pão', 350)</pre></div>
 <div class="fig"><div class="ft">O que aconteceu no empate?</div><table class="t"><tr><th>Entrada</th><th>Chave numérica</th><th>Posição no resultado</th></tr><tr><td>Pão</td><td>350</td><td>3</td></tr><tr><td>Suco</td><td>650</td><td>1</td></tr><tr><td>Café</td><td>650</td><td>2</td></tr></table></div>
 <p>Passe o nome valor sem parênteses. sorted chamará a função para obter a chave de cada item. A ordenação é estável. Quando duas chaves são iguais, a ordem relativa de entrada continua valendo, inclusive com reverse=True.</p>
@@ -426,7 +436,7 @@ print(compras[0])</pre></div>
 compras = [("Pão", 350), ("Suco", 650), ("Café", 650)]
 for nome, valor in sorted(compras, key=criterio):
     print(nome, valor)</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Café 650
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Café 650
 Suco 650
 Pão 350</pre></div>
 <h2>Por que funciona</h2>
@@ -443,7 +453,7 @@ for nome, valor in itens:
     totais[nome] += valor
 print(visitas["Café"], totais["Café"])
 print(visitas["Livro"])</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">2 1000
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">2 1000
 0</pre></div>
 <div class="fig"><div class="ft">Dois acumuladores para Café</div><table class="t"><tr><th>Registro lido</th><th>Visitas ao Café</th><th>Centavos no Café</th></tr><tr><td>Café, 650</td><td>1</td><td>650</td></tr><tr><td>Ônibus, 480</td><td>1</td><td>650</td></tr><tr><td>Café, 350</td><td>2</td><td>1000</td></tr></table></div>
 <p>Counter conta cada nome que recebe. defaultdict(int) chama int() para criar o zero inicial quando o loop acessa uma chave ausente. Depois, += substitui o subtotal pelo valor anterior mais a compra atual.</p>
@@ -460,7 +470,7 @@ print(visitas["Livro"])</pre></div>
 
 print(destaque([("Café", 650), ("Ônibus", 480), ("Café", 350)]))
 print(destaque([]))</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">('Café', 1000)
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">('Café', 1000)
 None</pre></div>
 <h2>Por que funciona</h2>
 <p>items() oferece pares (nome, subtotal). A pequena função lambda retorna só o subtotal para a comparação. max conserva o primeiro candidato entre chaves iguais. O teste inicial evita pedir um máximo de uma coleção vazia.</p>
@@ -473,7 +483,7 @@ print(original is copia)
 print(original[0] is copia[0])
 copia[0]["centavos"] = 600
 print(original[0]["centavos"])</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">False
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">False
 True
 600</pre></div>
 <div class="fig"><div class="ft">Duas listas alcançam o mesmo registro</div><table class="t"><colgroup><col style="width:24%"><col style="width:38%"><col style="width:38%"></colgroup><tr><th>Caminho</th><th>Objeto alcançado</th><th>Depois da alteração</th></tr><tr><td>original[0]</td><td>o dicionário da compra</td><td>centavos vale 600</td></tr><tr><td>copia[0]</td><td>o mesmo dicionário</td><td>centavos vale 600</td></tr></table><div class="cap">As duas listas são objetos diferentes. A posição zero de ambas guarda uma referência ao mesmo dicionário.</div></div>
@@ -492,7 +502,7 @@ True
 
 entrada = [{"descricao": "Café", "centavos": 650}]
 print(simular(entrada)[0]["centavos"], entrada[0]["centavos"])</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">600 650</pre></div>
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">600 650</pre></div>
 <h2>Por que funciona</h2>
 <p>Faça o teste com 30 centavos. A regra max(0, ...) produz zero, e o registro original continua em 30. O zero aqui representa uma simulação de desconto integral. O histórico de compras do projeto aceita preços positivos.</p>
 <div class="ex"><div class="bt"><span>Mude um caso e confira</span><span class="lk">Voltar ao exercício · p. <a class="pr" href="#b013">22</a></span></div><p>Se acrescentar um campo com uma lista de etiquetas, a cópia do dicionário ainda compartilhará essa lista. Teste a identidade com is antes de decidir qual nível da estrutura copiar.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">23 / 108</span></footer></section><section class="page part" id="pC"><main><div class="pn">Parte III</div>
@@ -507,7 +517,7 @@ print(simular(entrada)[0]["centavos"], entrada[0]["centavos"])</pre></div>
 
 print(selecionar([350, 480, 650], minimo=480))
 print(selecionar([350, 480, 650]))</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">[480, 650]
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">[480, 650]
 [350, 480, 650]</pre></div>
 <div class="fig"><div class="ft">O que o interpretador faz com a chamada?</div><table class="t"><tr><th>Chamada</th><th>Vínculo de minimo</th><th>Efeito</th></tr><tr><td>selecionar([350])</td><td>0, valor padrão</td><td>devolve [350]</td></tr><tr><td>selecionar([350], minimo=400)</td><td>400</td><td>devolve []</td></tr><tr><td>selecionar([350], 400)</td><td>argumento posicional extra</td><td>levanta TypeError</td></tr></table></div>
 <p>O asterisco sozinho não recebe valores. Ele afeta os parâmetros seguintes. O valor padrão zero é um inteiro imutável. Um padrão como lista vazia tem outro comportamento, porque é criado na definição da função.</p>
@@ -524,7 +534,7 @@ print(registrar("Café"), registrar("Pão"))
 externo = []
 registrar("Ônibus", externo)
 print(externo)</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">['Café'] ['Pão']
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">['Café'] ['Pão']
 ['Ônibus']</pre></div>
 <h2>Por que funciona</h2>
 <p>Com historico=[] na assinatura, a lista padrão seria criada uma única vez e reaproveitada. Com if not historico, a lista vazia externa seria trocada por uma nova. Os dois erros aparecem nas duas verificações deste exemplo.</p>
@@ -541,7 +551,7 @@ for nome in ["Café", "Crédito de teste", "Livro"]:
         print("ausente")
     else:
         print(valor)</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">650
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">650
 0
 ausente</pre></div>
 <div class="fig"><div class="ft">Como a busca se encerra?</div><table class="t"><tr><th>Nome consultado</th><th>Retorno</th><th>Branch (ramo) escolhido</th></tr><tr><td>Café</td><td>650</td><td>imprimir valor</td></tr><tr><td>Crédito de teste</td><td>0</td><td>imprimir valor</td></tr><tr><td>Livro</td><td>None</td><td>imprimir ausência</td></tr></table></div>
@@ -554,7 +564,7 @@ ausente</pre></div>
 
 for caso in [[], [480, 0, 650], [350]]:
     print(menor(caso))</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">None
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">None
 0
 350</pre></div>
 <h2>Por que funciona</h2>
@@ -570,7 +580,7 @@ def caro(compra):
 
 itens = [("Café", 650), ("Pão", 350), ("Livro", 900)]
 print(filtrar(itens, caro))</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">[('Café', 650), ('Livro', 900)]</pre></div>
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">[('Café', 650), ('Livro', 900)]</pre></div>
 <div class="fig"><div class="ft">Percurso e regra têm responsabilidades diferentes</div><table class="t"><tr><th>Quem chama</th><th>O que recebe</th><th>O que devolve</th></tr><tr><td>filtrar</td><td>compras e uma função</td><td>lista dos itens aceitos</td></tr><tr><td>caro</td><td>uma compra</td><td>True ou False</td></tr><tr><td>Compreensão</td><td>resultado da regra</td><td>item incluído se True</td></tr></table></div>
 <p>filtrar recebe caro sem parênteses. Dentro da compreensão, aceitar(item) invoca essa função uma vez para cada compra. O contrato exige uma função que saiba ler um item e dizer se ele passa pelo filtro.</p>
 <div class="ex"><div class="bt"><span>Agora programe</span><span class="lk">Conferir solução · p. <a class="pr" href="#b020">30</a></span></div><p>Reaproveite o percurso para selecionar nomes que começam com C e, em outra chamada, valores abaixo de 500. Compare as duas listas.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">29 / 108</span></footer></section><section class="page" id="b020"><header aria-hidden="true" class="rh"><span>Python intermediário</span><b>Funções e contratos</b></header><main><div class="kk">AULA 08 / SOLUÇÃO COMENTADA</div>
@@ -585,7 +595,7 @@ def comeca_com_c(compra):
 itens = [("Café", 650), ("Pão", 350), ("Chá", 400)]
 print(filtrar(itens, comeca_com_c))
 print(filtrar(itens, lambda compra: compra[1] &lt; 500))</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">[('Café', 650), ('Chá', 400)]
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">[('Café', 650), ('Chá', 400)]
 [('Pão', 350), ('Chá', 400)]</pre></div>
 <h2>Por que funciona</h2>
 <p>Chá satisfaz as duas regras. Isso mostra que o percurso não classifica cada item em um grupo exclusivo. Cada chamada avalia uma pergunta independente sobre a mesma entrada.</p>
@@ -604,7 +614,7 @@ def somar(valor):
 
 somar = anunciar(somar)
 print(somar(650))</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Preparando somar
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Preparando somar
 Chamando somar
 700</pre></div>
 <div class="fig"><div class="ft">Quem executa cada passo?</div><table class="t"><tr><th>Instrução</th><th>O que acontece</th></tr><tr><td>somar = anunciar(somar)</td><td>Passa a função original e guarda executar no nome somar.</td></tr><tr><td>somar(650)</td><td>executar recebe 650 e chama a função original.</td></tr><tr><td>return funcao(valor)</td><td>O resultado 700 volta ao print externo.</td></tr></table></div>
@@ -625,7 +635,7 @@ def somar(valor):
 
 print(somar(650))
 print(somar(350))</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Preparando somar
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Preparando somar
 Chamando somar
 700
 Chamando somar
@@ -651,7 +661,7 @@ def subtotal(preco, quantidade=1):
 
 print(subtotal(650), subtotal(300, quantidade=3))
 print(subtotal.__name__, subtotal.chamadas)</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">650 900
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">650 900
 subtotal 2</pre></div>
 <div class="fig"><div class="ft">O que o embrulho recebe em subtotal(300, quantidade=3)</div><table class="t"><colgroup><col style="width:22%"><col style="width:34%"><col style="width:44%"></colgroup><tr><th>Nome</th><th>Valor</th><th>Papel</th></tr><tr><td>args</td><td>(300,)</td><td>tupla com os argumentos posicionais</td></tr><tr><td>kwargs</td><td>{"quantidade": 3}</td><td>dicionário com os argumentos nomeados</td></tr></table></div>
 <p>Na definição, os asteriscos recolhem. Na chamada, eles espalham de volta. O contador é um atributo da função embrulho.</p>
@@ -682,7 +692,7 @@ subtotal(300, quantidade=3)
 etiqueta(" café ")
 for linha in HISTORICO:
     print(linha)</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">('subtotal', (300,), {'quantidade': 3})
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">('subtotal', (300,), {'quantidade': 3})
 ('etiqueta', (' café ',), {})</pre></div>
 <h2>Por que funciona</h2>
 <p>O embrulho registra e depois delega. Como devolve o resultado de func, quem chama subtotal não percebe diferença. A vírgula em (300,) indica uma tupla de um item. O dicionário vazio na segunda linha mostra que etiqueta não recebeu argumentos nomeados.</p>
@@ -699,7 +709,7 @@ print(next(cursor))
 print(list(cursor))
 print(next(cursor, "fim"))
 print(list(valores))</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">650
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">650
 [350, 480]
 fim
 [650, 350, 480]</pre></div>
@@ -718,7 +728,7 @@ fim
 cursor = iter([650, 350, 480])
 print(medir(cursor))
 print(medir(cursor))</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">(3, 1480)
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">(3, 1480)
 (0, 0)</pre></div>
 <h2>Por que funciona</h2>
 <p>O segundo resultado é produzido pelo mesmo cursor, agora esgotado. Para repetir a leitura dos mesmos dados, guarde a coleção original ou crie outro percurso a partir da fonte.</p>
@@ -734,7 +744,7 @@ print(medir(cursor))</pre></div>
 fluxo = acima([350, 650, 900], 500)
 print("Criado")
 print("Primeiro", next(fluxo))</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Criado
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Criado
 Lido 350
 Lido 650
 Primeiro 650</pre></div>
@@ -750,7 +760,7 @@ Primeiro 650</pre></div>
 compras = [("Café", 650), ("Livro", 900), ("Mesa", 5000)]
 print(primeira(compras, 800))
 print(primeira(compras, 6000))</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Livro
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Livro
 None</pre></div>
 <h2>Por que funciona</h2>
 <p>No primeiro teste, a leitura termina no Livro. No segundo, precisa examinar a Mesa antes de concluir que não há correspondência. Fazer list(nomes)[0] consumiria todo o fluxo e falharia no caso vazio.</p>
@@ -766,7 +776,7 @@ print(dia)
 print(list(accumulate(dia)))
 print(list(islice(dia, 1, 3)))
 print(reduce(max, dia))</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">[650, 350, 480, 900]
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">[650, 350, 480, 900]
 [650, 1000, 1480, 2380]
 [350, 480]
 900</pre></div>
@@ -784,7 +794,7 @@ categoria = lambda par: par[0]
 for nome, grupo in groupby(sorted(compras, key=categoria), key=categoria):
     print(nome, sum(valor for _, valor in grupo))
 print([nome for nome, _ in groupby(compras, key=categoria)])</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Alimentação 1000
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Alimentação 1000
 Transporte 480
 ['Alimentação', 'Transporte', 'Alimentação']</pre></div>
 <h2>Por que funciona</h2>
@@ -798,7 +808,7 @@ with StringIO("650\n350\n") as entrada:
     total = sum(int(linha) for linha in entrada)
     print(total, entrada.closed)
 print(entrada.closed)</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">1000 False
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">1000 False
 True</pre></div>
 <div class="fig"><div class="ft">Abertura, trabalho e saída</div><table class="t"><tr><th>Local</th><th>Estado</th><th>Operação possível</th></tr><tr><td>Entrada no with</td><td>aberto</td><td>ler a primeira linha</td></tr><tr><td>Dentro do bloco</td><td>aberto</td><td>somar as linhas</td></tr><tr><td>Depois do bloco</td><td>fechado</td><td>consultar o estado closed</td></tr></table></div>
 <p>StringIO oferece métodos de um arquivo de texto. Depois do with, o nome entrada ainda existe, mas o objeto está fechado. Tentar ler novamente levanta ValueError. A mesma forma de organizar o trabalho aparece com Path.open no projeto.</p>
@@ -820,7 +830,7 @@ try:
         raise ValueError("preço inválido")
 except ValueError as erro:
     print(erro)</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Início
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Início
 Fim
 preço inválido</pre></div>
 <h2>Por que funciona</h2>
@@ -842,7 +852,7 @@ try:
 except PrecoInvalido as erro:
     print(erro)
     print(type(erro.__cause__).__name__)</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Linha 4: 'seis'
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Linha 4: 'seis'
 ValueError</pre></div>
 <div class="fig"><div class="ft">Da causa ao diagnóstico</div><table class="t"><tr><th>Camada</th><th>O que ela conhece</th></tr><tr><td>int</td><td>o texto não representa este inteiro</td></tr><tr><td>converter</td><td>texto e número da linha</td></tr><tr><td>Chamador</td><td>como exibir a mensagem ou interromper</td></tr></table></div>
 <p>from erro registra a causa; o 2 usava from None, que a esconde. A notação !r inclui a representação do texto na mensagem, o que ajuda a enxergar espaços e aspas. Mantenha o try perto da operação que sabe interpretar.</p>
@@ -863,7 +873,7 @@ for n, texto in enumerate(["650", "seis", "0"], 2):
         print(preco(texto, n))
     except ValueError as erro:
         print(erro)</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">650
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">650
 Linha 3: inteiro inválido
 Linha 4: use valor positivo</pre></div>
 <h2>Por que funciona</h2>
@@ -888,7 +898,7 @@ lazer = Carteira(1000)
 mercado = Carteira(2000)
 lazer.debitar(350)
 print(lazer.saldo, mercado.saldo)</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">650 2000</pre></div>
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">650 2000</pre></div>
 <div class="fig"><div class="ft">Quem é self em cada chamada?</div><table class="t"><tr><th>Expressão</th><th>Instância</th><th>Saldo após a operação</th></tr><tr><td>Carteira(1000)</td><td>lazer</td><td>1000</td></tr><tr><td>Carteira(2000)</td><td>mercado</td><td>2000</td></tr><tr><td>lazer.debitar(350)</td><td>lazer</td><td>650</td></tr></table></div>
 <p>__init__ prepara a instância. Ao chamar lazer.debitar(350), Python fornece lazer como primeiro argumento do método, chamado self por convenção. A comparação antes da subtração evita mudanças parciais de saldo.</p>
 <div class="ex"><div class="bt"><span>Agora programe</span><span class="lk">Conferir solução · p. <a class="pr" href="#b032">48</a></span></div><p>Crie uma classe Carrinho com métodos adicionar e total. Itens de dois carrinhos devem ficar separados. Teste um carrinho com duas compras e um segundo vazio.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref3">[3]</a></span><span class="pg" aria-hidden="true">47 / 108</span></footer></section><section class="page" id="b032"><header aria-hidden="true" class="rh"><span>Python intermediário</span><b>Objetos e composição</b></header><main><div class="kk">AULA 16 / SOLUÇÃO COMENTADA</div>
@@ -910,7 +920,7 @@ a, b = Carrinho(), Carrinho()
 a.adicionar(650)
 a.adicionar(350)
 print(a.total(), b.total())</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">1000 0</pre></div>
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">1000 0</pre></div>
 <h2>Por que funciona</h2>
 <p>O método total calcula a soma no momento da consulta. Não há um segundo atributo para manter sincronizado com a lista. Criar dois objetos no teste revela um erro de compartilhamento que passaria despercebido com um único carrinho.</p>
 <div class="ex"><div class="bt"><span>Mude um caso e confira</span><span class="lk">Voltar ao exercício · p. <a class="pr" href="#b031">47</a></span></div><p>Tente adicionar zero e capture o ValueError no chamador. Em seguida, imprima o total. Como a validação precede o append, o primeiro carrinho continua com 1000.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref3">[3]</a></span><span class="pg" aria-hidden="true">48 / 108</span></footer></section><section class="page" id="n17"><header aria-hidden="true" class="rh"><span>Python intermediário</span><b>Objetos e composição</b></header><main><div class="kk">AULA 17 / EXPLORAÇÃO</div>
@@ -935,7 +945,7 @@ try:
     lazer.saldo = 0
 except AttributeError:
     print("AttributeError")</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Carteira(saldo=2000)
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Carteira(saldo=2000)
 [Carteira(saldo=2000)]
 2000
 AttributeError</pre></div>
@@ -970,7 +980,7 @@ for ruim in [-1, "10"]:
     except ValueError as erro:
         print(erro, repr(ruim))
 print(c)</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Carteira(saldo=1350)
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Carteira(saldo=1350)
 Saldo inválido -1
 Saldo inválido '10'
 Carteira(saldo=1350)</pre></div>
@@ -1005,7 +1015,7 @@ try:
     c.debitar(1200)
 except ValueError as erro:
     print(erro)</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">1350 True
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">1350 True
 Acima do limite por compra</pre></div>
 <p>super() dá acesso ao método da classe base. Em c.debitar(650), a subclasse confere o limite e delega a subtração à base. isinstance(c, Carteira) é verdadeiro: toda carteira com limite é uma carteira.</p>
 <p>Herança expressa a relação é um. Para a relação tem um, prefira a composição da aula 20.</p>
@@ -1037,7 +1047,7 @@ try:
 except ValueError as erro:
     print(erro)
 print(c.saldo, c.debitos)</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Saldo insuficiente
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Saldo insuficiente
 350 [650]</pre></div>
 <h2>Por que funciona</h2>
 <p>O débito de 650 passa pela base e entra na lista. O de 480 excede os 350 restantes. A base levanta ValueError, e a linha do append não executa. Saldo e histórico continuam coerentes.</p>
@@ -1055,7 +1065,7 @@ original = Compra("Café", 650)
 simulada = replace(original, centavos=600)
 print(original.centavos, simulada.centavos)
 print(original == Compra("Café", 650))</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">650 600
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">650 600
 True</pre></div>
 <div class="fig"><div class="ft">Três operações no registro</div><table class="t"><tr><th>Expressão</th><th>Resultado observado</th></tr><tr><td>Compra("Café", 650)</td><td>instância com dois campos</td></tr><tr><td>replace(original, centavos=600)</td><td>nova instância</td></tr><tr><td>original == Compra("Café", 650)</td><td>True pela igualdade dos campos</td></tr></table></div>
 <p>frozen=True bloqueia a atribuição comum aos campos depois da construção. Ele não congela por dentro uma lista guardada em um campo. O exemplo usa apenas string e inteiro, valores que já são imutáveis.</p>
@@ -1077,7 +1087,7 @@ for valor in [650, 0, True]:
         print(Compra(valor).centavos)
     except ValueError as erro:
         print(erro)</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">650
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">650
 Use centavos inteiros positivos
 Use centavos inteiros positivos</pre></div>
 <h2>Por que funciona</h2>
@@ -1097,7 +1107,7 @@ class Relatorio:
 
 tela = Relatorio(em_reais)
 print(tela.linha([650, 350]))</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">R$ 10,00</pre></div>
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">R$ 10,00</pre></div>
 <div class="fig"><div class="ft">Percurso de uma consulta</div><table class="t"><tr><th>Peça</th><th>Entrada</th><th>Saída</th></tr><tr><td>Relatorio.linha</td><td>[650, 350]</td><td>soma de 1000</td></tr><tr><td>em_reais</td><td>1000 centavos</td><td>texto R$ 10,00</td></tr><tr><td>print</td><td>texto do relatório</td><td>linha no terminal</td></tr></table></div>
 <p>Relatorio guarda a função recebida. Ao executar linha, soma os inteiros e repassa o resultado a essa função. O formatador deste exemplo recebe totais não negativos, como os do projeto. A unidade só muda na apresentação.</p>
 <div class="ex"><div class="bt"><span>Agora programe</span><span class="lk">Conferir solução · p. <a class="pr" href="#b036">56</a></span></div><p>Ofereça uma apresentação em centavos e outra em reais. Ambas devem receber exatamente a mesma soma. Mostre o resultado das duas para 650 e 480.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref3">[3]</a></span><span class="pg" aria-hidden="true">55 / 108</span></footer></section><section class="page" id="b036"><header aria-hidden="true" class="rh"><span>Python intermediário</span><b>Objetos e composição</b></header><main><div class="kk">AULA 20 / SOLUÇÃO COMENTADA</div>
@@ -1115,7 +1125,7 @@ def reais(total):
 compras = [650, 480]
 print(mostrar(compras, centavos))
 print(mostrar(compras, reais))</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">1130 ct
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">1130 ct
 R$ 11,30</pre></div>
 <h2>Por que funciona</h2>
 <p>O cálculo recebe os mesmos dados nas duas chamadas. Essa separação permite escrever um teste do formato com um inteiro conhecido e outro do total com um formatador simples. A entrada vazia deve produzir zero nas duas apresentações.</p>
@@ -1133,7 +1143,7 @@ dados = json.loads(texto)
 print(type(dados).__name__)
 print(type(dados[0]).__name__)
 print(dados[0]["centavos"] + 350)</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">list
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">list
 dict
 1000</pre></div>
 <div class="fig"><div class="ft">Da representação ao contrato</div><table class="t"><tr><th>Etapa</th><th>Pergunta</th><th>Exemplo</th></tr><tr><td>Texto</td><td>A sintaxe é JSON válida?</td><td>aspas e colchetes corretos</td></tr><tr><td>Estrutura</td><td>O topo é uma lista?</td><td>[registro]</td></tr><tr><td>Regra de negócio</td><td>Cada registro é uma compra?</td><td>descrição e centavos positivos</td></tr></table></div>
@@ -1156,7 +1166,7 @@ try:
     conferir([{"descricao": "Café"}])
 except ValueError as erro:
     print(erro)</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">0
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">0
 Registro 1: faltou campo</pre></div>
 <h2>Por que funciona</h2>
 <p>O número impresso para a lista vazia representa zero registros válidos. O primeiro registro incompleto interrompe o loop. Um campo com valor None existe, portanto passa pelo teste de presença. O projeto final também valida os valores.</p>
@@ -1170,7 +1180,7 @@ texto = 'descricao,centavos\n"Café, pequeno",650\n'
 for item in csv.DictReader(StringIO(texto)):
     print(item["descricao"])
     print(repr(item["centavos"]))</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Café, pequeno
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Café, pequeno
 '650'</pre></div>
 <div class="fig"><div class="ft">A mesma linha em três níveis</div><table class="t"><tr><th>Nível</th><th>O que existe ali</th></tr><tr><td>Arquivo CSV</td><td>"Café, pequeno",650</td></tr><tr><td>Campo descricao</td><td>Café, pequeno</td></tr><tr><td>Campo centavos antes de converter</td><td>'650' como texto</td></tr></table></div>
 <p>DictReader usa a primeira linha como cabeçalho. O texto '650' precisa passar por conversão para participar de uma soma numérica. No projeto, o CSV é a saída e os valores chegam como inteiros já validados.</p>
@@ -1188,7 +1198,7 @@ with StringIO(newline="") as arquivo:
     arquivo.seek(0)
     item = next(csv.DictReader(arquivo))
     print(item["descricao"], int(item["centavos"]))</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Café, pequeno 650</pre></div>
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Café, pequeno 650</pre></div>
 <h2>Por que funciona</h2>
 <p>Depois da escrita, o cursor está no fim. seek(0) permite reler desde o cabeçalho. Com um arquivo no disco, abra em modo texto, com encoding="utf-8" e newline="", para que o módulo controle as quebras de registro.</p>
 <div class="ex"><div class="bt"><span>Mude um caso e confira</span><span class="lk">Voltar ao exercício · p. <a class="pr" href="#b039">60</a></span></div><p>Mude a descrição para Café "forte", pequeno e repita. O texto lido deve manter ambas as aspas e a vírgula. Examine arquivo.getvalue() antes do fechamento para ver como o CSV representa esses caracteres.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">61 / 108</span></footer></section><section class="page" id="b041"><header aria-hidden="true" class="rh"><span>Python intermediário</span><b>Arquivos e interfaces</b></header><main><div class="kk">AULA 23 / EXPLORAÇÃO</div>
@@ -1204,7 +1214,7 @@ with closing(sqlite3.connect(":memory:")) as banco:
     sql = "SELECT nome FROM compras WHERE valor &gt;= ? ORDER BY nome"
     for (nome,) in banco.execute(sql, (650,)):
         print(nome)</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Café
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Café
 Livro</pre></div>
 <div class="fig"><div class="ft">Quem executa cada parte?</div><table class="t"><tr><th>Parte</th><th>Papel</th></tr><tr><td>Python envia a consulta</td><td>texto SQL e parâmetros separados</td></tr><tr><td>SQLite filtra e ordena</td><td>comparação numérica e ORDER BY</td></tr><tr><td>O cursor devolve linhas</td><td>cada linha contém uma coluna</td></tr></table></div>
 <p>O parâmetro (650,) é uma tupla de um elemento. A vírgula faz diferença. O marcador ? reserva um lugar para o valor. O loop desempacota cada linha. closing fecha a conexão ao terminar o bloco.</p>
@@ -1222,13 +1232,13 @@ with closing(sqlite3.connect(":memory:")) as banco:
            "GROUP BY nome ORDER BY nome")
     for nome, total in banco.execute(sql):
         print(nome, total)</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Café 850
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Café 850
 Pão 350</pre></div>
 <h2>Por que funciona</h2>
 <p>A tabela do exemplo vive apenas durante a conexão. Em um banco persistente, delimite a transação de escrita com with banco para confirmar o sucesso ou reverter uma falha. Esse gerenciador cuida da transação, enquanto closing cuida do fechamento.</p>
 <div class="ex"><div class="bt"><span>Mude um caso e confira</span><span class="lk">Voltar ao exercício · p. <a class="pr" href="#b041">62</a></span></div><p>Acrescente WHERE valor &gt;= ? antes de GROUP BY e passe (350,) a execute. A compra de 200 fica fora antes da soma, então Café volta a 650. Uma condição sobre o subtotal seria escrita com HAVING.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref6">[6]</a> <a href="#ref9">[9]</a></span><span class="pg" aria-hidden="true">63 / 108</span></footer></section><section class="page" id="b043"><header aria-hidden="true" class="rh"><span>Python intermediário</span><b>Arquivos e interfaces</b></header><main><div class="kk">AULA 24 / EXPLORAÇÃO</div>
 <h1 class=long>Receba opções na linha de comando</h1>
-<p class="lead">O leitor quer definir um mínimo sem editar o programa. argparse transforma palavras da linha de comando em valores nomeados e produz ajuda com --help. Podemos experimentar o analisador com uma lista de argumentos dentro da aula.</p>
+<p class="lead">O leitor quer definir um mínimo sem editar o programa. argparse transforma palavras da linha de comando em valores nomeados e produz ajuda com <span style="white-space:nowrap">--help</span>. Podemos experimentar o analisador com uma lista de argumentos dentro da aula.</p>
 <div class="code"><div class="lab">aulas/24_argumentos.py</div><pre style="font-size:9.9pt">import argparse
 
 parser = argparse.ArgumentParser()
@@ -1236,8 +1246,8 @@ parser.add_argument("arquivo")
 parser.add_argument("--minimo", type=int, default=0)
 opcoes = parser.parse_args(["compras.json", "--minimo", "500"])
 print(opcoes.arquivo, opcoes.minimo + 1)</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">compras.json 501</pre></div>
-<div class="fig"><div class="ft">O que entra no analisador?</div><table class="t"><tr><th>Argumento</th><th>Texto recebido</th><th>Valor que o código usa</th></tr><tr><td>arquivo</td><td>compras.json</td><td>uma string</td></tr><tr><td>--minimo</td><td>500</td><td>o inteiro 500</td></tr><tr><td>--minimo omitido</td><td>nenhum</td><td>o inteiro padrão 0</td></tr></table></div>
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">compras.json 501</pre></div>
+<div class="fig"><div class="ft">O que entra no analisador?</div><table class="t"><tr><th>Argumento</th><th>Texto recebido</th><th>Valor que o código usa</th></tr><tr><td>arquivo</td><td>compras.json</td><td>uma string</td></tr><tr><td><span style="white-space:nowrap">--minimo</span></td><td>500</td><td>o inteiro 500</td></tr><tr><td><span style="white-space:nowrap">--minimo</span> omitido</td><td>nenhum</td><td>o inteiro padrão 0</td></tr></table></div>
 <p>A lista passada a parse_args facilita repetir um cenário num teste. Em um programa de terminal, chamar parse_args() sem argumentos lê as opções da execução atual. type=int converte o texto e o parser relata erros de conversão.</p>
 <div class="ex"><div class="bt"><span>Agora programe</span><span class="lk">Conferir solução · p. <a class="pr" href="#b044">65</a></span></div><p>Crie um conversor que aceite zero e inteiros positivos como mínimo e recuse valores negativos. Levante ArgumentTypeError com uma mensagem curta que possa aparecer na ajuda de uso após um erro.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref10">[10]</a></span><span class="pg" aria-hidden="true">64 / 108</span></footer></section><section class="page" id="b044"><header aria-hidden="true" class="rh"><span>Python intermediário</span><b>Arquivos e interfaces</b></header><main><div class="kk">AULA 24 / SOLUÇÃO COMENTADA</div>
 <h1 class=long>Impeça que um limite inválido chegue ao cálculo</h1>
@@ -1260,7 +1270,7 @@ try:
     minimo("-1")
 except argparse.ArgumentTypeError as erro:
     print(erro)</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">480
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">480
 Use zero ou mais</pre></div>
 <h2>Por que funciona</h2>
 <p>Na linha de comando real, argparse captura ArgumentTypeError, mostra o uso e encerra uma chamada inválida com código 2. Pelo conversor isolado, quem chamou pode capturar a exceção diretamente.</p>
@@ -1285,11 +1295,11 @@ for nome, funcao in [("somar", somar), ("maior", maior)]:
 for linha in (["somar", "650", "480"], ["maior", "650", "480"]):
     args = parser.parse_args(linha)
     print(args.modo, args.funcao(args))</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">somar 1130
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">somar 1130
 maior 650</pre></div>
 <div class="fig"><div class="ft">O que o analisador entrega para somar 650 480</div><table class="t"><colgroup><col style="width:24%"><col style="width:26%"><col style="width:50%"></colgroup><tr><th>Atributo</th><th>Valor</th><th>De onde veio</th></tr><tr><td>args.valores</td><td>[650, 480]</td><td>nargs="+" recolhe um ou mais</td></tr><tr><td>args.funcao</td><td>a função somar</td><td>set_defaults associou a função ao subcomando</td></tr></table></div>
 <p>add_subparsers cria o ponto de escolha, e dest="modo" guarda em args.modo o nome escolhido. Cada add_parser devolve um analisador próprio, com os argumentos daquela operação. A última linha do loop executa args.funcao(args) sem um if para cada nome.</p>
-<div class="ex"><div class="bt"><span>Agora programe</span><span class="lk">Conferir solução · p. <a class="pr" href="#n25s">67</a></span></div><p>Dê ao subcomando somar a opção --minimo, que ignora valores abaixo dela. Crie o subcomando contar, sem essa opção. Mostre que contar recusa --minimo.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref10">[10]</a></span><span class="pg" aria-hidden="true">66 / 108</span></footer></section><section class="page" id="n25s"><header aria-hidden="true" class="rh"><span>Python intermediário</span><b>Arquivos e interfaces</b></header><main><div class="kk">AULA 25 / SOLUÇÃO COMENTADA</div>
+<div class="ex"><div class="bt"><span>Agora programe</span><span class="lk">Conferir solução · p. <a class="pr" href="#n25s">67</a></span></div><p>Dê ao subcomando somar a opção <span style="white-space:nowrap">--minimo</span>, que ignora valores abaixo dela. Crie o subcomando contar, sem essa opção. Mostre que contar recusa <span style="white-space:nowrap">--minimo</span>.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref10">[10]</a></span><span class="pg" aria-hidden="true">66 / 108</span></footer></section><section class="page" id="n25s"><header aria-hidden="true" class="rh"><span>Python intermediário</span><b>Arquivos e interfaces</b></header><main><div class="kk">AULA 25 / SOLUÇÃO COMENTADA</div>
 <h1 class=long>Dê opções próprias a cada subcomando</h1>
 <p class="lead">A opção de um subcomando só vale nele; em outro, é erro de uso, e o argparse sai com código 2.</p>
 <div class="code"><div class="lab">solucoes/25_subcomandos.py</div><pre style="font-size:9.3pt">import argparse
@@ -1319,12 +1329,12 @@ try:
     analisar(["contar", "650", "--minimo", "480"])
 except SystemExit as saida:
     print("código", saida.code)</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">650
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">650
 2
 código 2</pre></div>
 <h2>Por que funciona</h2>
-<p>A primeira chamada soma só o 650; a terceira falha porque contar não declarou --minimo. O argparse encerra levantando SystemExit, que o exemplo captura para exibir o código. A linha de uso e a mensagem, na saída de erro, foram omitidas.</p>
-<div class="ex"><div class="bt"><span>Mude um caso e confira</span><span class="lk">Voltar ao exercício · p. <a class="pr" href="#n25">66</a></span></div><p>Num programa real, parse_args() lê o terminal: rode python3 contas.py --help, e depois somar --help.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref5">[5]</a> <a href="#ref10">[10]</a></span><span class="pg" aria-hidden="true">67 / 108</span></footer></section><section class="page" id="n26"><header aria-hidden="true" class="rh"><span>Python intermediário</span><b>Arquivos e interfaces</b></header><main><div class="kk">AULA 26 / EXPLORAÇÃO</div>
+<p>A primeira chamada soma só o 650; a terceira falha porque contar não declarou <span style="white-space:nowrap">--minimo</span>. O argparse encerra levantando SystemExit, que o exemplo captura para exibir o código. A linha de uso e a mensagem, na saída de erro, foram omitidas.</p>
+<div class="ex"><div class="bt"><span>Mude um caso e confira</span><span class="lk">Voltar ao exercício · p. <a class="pr" href="#n25">66</a></span></div><p>Num programa real, parse_args() lê o terminal: rode python3 contas.py <span style="white-space:nowrap">--help</span>, e depois somar <span style="white-space:nowrap">--help</span>.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref5">[5]</a> <a href="#ref10">[10]</a></span><span class="pg" aria-hidden="true">67 / 108</span></footer></section><section class="page" id="n26"><header aria-hidden="true" class="rh"><span>Python intermediário</span><b>Arquivos e interfaces</b></header><main><div class="kk">AULA 26 / EXPLORAÇÃO</div>
 <h1>Registre o que o programa fez</h1>
 <p class="lead">Um print de depuração se mistura ao resultado e precisa ser apagado à mão. O módulo logging separa as mensagens por gravidade. Você decide, em um só lugar, a partir de qual nível elas aparecem e para onde vão.</p>
 <div class="code"><div class="lab">aulas/26_registro.py</div><pre style="font-size:9.9pt">import logging
@@ -1339,7 +1349,7 @@ log.info("%d compras lidas", 4)
 log.warning("categoria desconhecida: %s", "Chá")
 log.setLevel(logging.DEBUG)
 log.debug("agora o detalhe aparece")</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">INFO extrato: 4 compras lidas
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">INFO extrato: 4 compras lidas
 WARNING extrato: categoria desconhecida: Chá
 DEBUG extrato: agora o detalhe aparece</pre></div>
 <div class="fig"><div class="ft">Os níveis, do mais detalhado ao mais grave</div><table class="t"><colgroup><col style="width:20%"><col style="width:46%"><col style="width:34%"></colgroup><tr><th>Nível</th><th>Uso</th><th>Com level=INFO</th></tr><tr><td>DEBUG</td><td>detalhe para quem investiga</td><td>oculto</td></tr><tr><td>INFO</td><td>marcos do funcionamento normal</td><td>exibido</td></tr><tr><td>WARNING</td><td>algo inesperado, e o programa continua</td><td>exibido</td></tr></table></div>
@@ -1366,7 +1376,7 @@ def somar(textos):
     return total
 
 print(somar(["650", "seis", "480"]))</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">WARNING: item 2 ignorado: 'seis'
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">WARNING: item 2 ignorado: 'seis'
 1130</pre></div>
 <h2>Por que funciona</h2>
 <p>O aviso informa a posição 2 e o texto recebido, com %r para mostrar as aspas. A soma segue com os dois valores válidos. getLogger(__name__) dá ao registrador o nome do módulo, o que permite localizar a origem de cada linha em um programa com vários arquivos.</p>
@@ -1384,7 +1394,7 @@ vencimento = compra + timedelta(days=30)
 print(vencimento.isoformat())
 print(vencimento.strftime("%d/%m/%Y"), vencimento.weekday())
 print((vencimento - compra).days, compra &lt; vencimento)</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">2026-04-01
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">2026-04-01
 01/04/2026 2
 30 True</pre></div>
 <div class="fig"><div class="ft">Três operações entre datas e intervalos</div><table class="t"><colgroup><col style="width:34%"><col style="width:30%"><col style="width:36%"></colgroup><tr><th>Operação</th><th>Tipo do resultado</th><th>Exemplo</th></tr><tr><td>date + timedelta</td><td>date</td><td>2 de março mais 30 dias</td></tr><tr><td>date - date</td><td>timedelta</td><td>.days devolve 30</td></tr><tr><td>date &lt; date</td><td>bool</td><td>a mais antiga é a menor</td></tr></table></div>
@@ -1407,7 +1417,7 @@ try:
     date.fromisoformat("2026-02-30")
 except ValueError:
     print("data inválida")</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">03/2026: 1130
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">03/2026: 1130
 04/2026: 900
 data inválida</pre></div>
 <h2>Por que funciona</h2>
@@ -1423,7 +1433,7 @@ outro = random.Random(11)
 print([outro.randint(1, 6) for _ in range(5)])
 precos = [650, 480, 350, 900]
 print(gerador.choice(precos), gerador.sample(precos, 2))</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">[4, 5, 4, 4, 5]
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">[4, 5, 4, 4, 5]
 [4, 5, 4, 4, 5]
 480 [480, 350]</pre></div>
 <div class="fig"><div class="ft">O que cada método sorteia</div><table class="t"><colgroup><col style="width:30%"><col style="width:70%"></colgroup><tr><th>Chamada</th><th>Resultado</th></tr><tr><td>randint(1, 6)</td><td>um inteiro de 1 a 6, com os dois extremos incluídos</td></tr><tr><td>choice(lista)</td><td>um item da lista</td></tr><tr><td>sample(lista, 2)</td><td>dois itens distintos, em uma nova lista</td></tr><tr><td>random()</td><td>um número de ponto flutuante em [0, 1)</td></tr></table></div>
@@ -1442,7 +1452,7 @@ a = simular(7)
 print(a)
 print(a == simular(7), a == simular(8))
 print(sum(a) / len(a))</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">[480, 0, 480, 960, 0]
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">[480, 0, 480, 960, 0]
 True False
 384.0</pre></div>
 <h2>Por que funciona</h2>
@@ -1465,7 +1475,7 @@ class TesteFiltro(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)</pre></div>
-<div class="term"><div class="lab">Trechos do terminal · Python 3.13</div><pre style="font-size:9.9pt">test_inclui_limite (__main__.TesteFiltro.test_inclui_limite) ... ok
+<div class="term saida"><div class="lab">Trechos do terminal · Python 3.13</div><pre style="font-size:9.9pt">test_inclui_limite (__main__.TesteFiltro.test_inclui_limite) ... ok
 OK</pre></div>
 <div class="fig"><div class="ft">Anatomia de um teste de fronteira</div><table class="t"><tr><th>Passo</th><th>Escolha no exemplo</th></tr><tr><td>Preparar</td><td>um abaixo, um igual e um acima de 480</td></tr><tr><td>Agir</td><td>chamar aceitos com o limite 480</td></tr><tr><td>Conferir</td><td>esperar exatamente [480, 481]</td></tr></table></div>
 <p>Execute python3 aulas/29_testes.py. O terminal identifica cada teste. Em uma cópia, troque &gt;= por &gt;. A linha de test_inclui_limite mostra FAIL e o relatório compara as listas. Falta o 480. Restaure &gt;= e confira o OK.</p>
@@ -1489,7 +1499,7 @@ class TesteValor(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)</pre></div>
-<div class="term"><div class="lab">Trechos do terminal · Python 3.13</div><pre style="font-size:9.9pt">test_negativo (__main__.TesteValor.test_negativo) ... ok
+<div class="term saida"><div class="lab">Trechos do terminal · Python 3.13</div><pre style="font-size:9.9pt">test_negativo (__main__.TesteValor.test_negativo) ... ok
 test_zero (__main__.TesteValor.test_zero) ... ok
 OK</pre></div>
 <h2>Por que funciona</h2>
@@ -1509,7 +1519,7 @@ with TemporaryDirectory() as pasta:
     entrada.write_text("650\n350\n", encoding="utf-8")
     print(ler_total(entrada), entrada.exists())
 print(entrada.exists())</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">1000 True
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">1000 True
 False</pre></div>
 <div class="fig"><div class="ft">O ciclo de um teste com arquivos</div><table class="t"><tr><th>Preparar</th><th>Executar</th><th>Observar</th></tr><tr><td>Escrever dois preços</td><td>ler_total abre o caminho</td><td>soma igual a 1000</td></tr><tr><td>Sair do with</td><td>pasta temporária removida</td><td>caminho já não existe</td></tr></table></div>
 <p>Path(pasta) / "precos.txt" compõe o caminho com as regras do sistema operacional. A função recebe o caminho do chamador. Isso permite testá-la sem depender da pasta do usuário ou de um nome de arquivo fixo.</p>
@@ -1533,7 +1543,7 @@ with TemporaryDirectory() as pasta:
         print(saida.read_bytes() == anterior)
     else:
         print(saida.read_text(encoding="utf-8"))</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">True</pre></div>
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">True</pre></div>
 <h2>Por que funciona</h2>
 <p>Com “seis”, a conversão falha antes da escrita: é validação prévia. A substituição segura, que protege também de uma falha durante a escrita, está na página <a class="pr" href="#b054">93</a>. O except compara os bytes e mostra True. Quando os dois valores são válidos, o else lê o arquivo recém-gravado enquanto a pasta temporária ainda existe.</p>
 <div class="ex"><div class="bt"><span>Mude um caso e confira</span><span class="lk">Voltar ao exercício · p. <a class="pr" href="#b047">78</a></span></div><p>Na segunda chamada a gravar, troque ["480", "seis"] por ["481", "520"]. Execute de novo. O terminal mostra 1001, o novo conteúdo do arquivo. Restaure os valores iniciais para ver True novamente.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref5">[5]</a></span><span class="pg" aria-hidden="true">79 / 108</span></footer></section><section class="page" id="t31"><header aria-hidden="true" class="rh"><span>Python intermediário</span><b>Testes</b></header><main><div class="kk">AULA 31 / EXPLORAÇÃO</div>
@@ -1557,7 +1567,7 @@ class TesteMoeda(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)</pre></div>
-<div class="term"><div class="lab">Trechos do terminal</div><pre style="font-size:9.9pt">test_tabela (__main__.TesteMoeda.test_tabela) ... ok
+<div class="term saida"><div class="lab">Trechos do terminal</div><pre style="font-size:9.9pt">test_tabela (__main__.TesteMoeda.test_tabela) ... ok
 OK</pre></div>
 <div class="fig"><div class="ft">O que a tabela deve conter</div><table class="t"><tr><th>Tipo de caso</th><th>No exemplo</th><th>Por que entra</th></tr><tr><td>O menor valor</td><td>0</td><td>o começo da faixa</td></tr><tr><td>Uma fronteira</td><td>5</td><td>exige o zero à esquerda nos centavos</td></tr><tr><td>Um caso comum</td><td>650</td><td>o uso de todo dia</td></tr><tr><td>Um valor grande</td><td>100000</td><td>mostra o que a regra faz com milhares</td></tr></table></div>
 <p>Sem subTest, o loop pararia na primeira diferença e os casos seguintes não seriam testados. Com ele, cada linha da tabela é conferida, e o relatório de uma falha traz o valor de centavos que a causou.</p>
@@ -1585,7 +1595,7 @@ class TesteCompras(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)</pre></div>
-<div class="term"><div class="lab">Trechos do terminal</div><pre style="font-size:8.0pt">test_continuam_duas (__main__.TesteCompras.test_continuam_duas) ... ok
+<div class="term saida"><div class="lab">Trechos do terminal</div><pre style="font-size:8.0pt">test_continuam_duas (__main__.TesteCompras.test_continuam_duas) ... ok
 test_lista_alterada_nao_vaza (__main__.TesteCompras.test_lista_alterada_nao_vaza) ... ok
 OK</pre></div>
 <h2>Por que funciona</h2>
@@ -1610,7 +1620,7 @@ class TestePrazo(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)</pre></div>
-<div class="term"><div class="lab">Trechos do terminal</div><pre style="font-size:9.9pt">test_faltam_dez (__main__.TestePrazo.test_faltam_dez) ... ok
+<div class="term saida"><div class="lab">Trechos do terminal</div><pre style="font-size:9.9pt">test_faltam_dez (__main__.TestePrazo.test_faltam_dez) ... ok
 test_ja_passou (__main__.TestePrazo.test_ja_passou) ... ok
 OK</pre></div>
 <div class="fig"><div class="ft">Duas formas de chamar a mesma função</div><table class="t"><tr><th>Quem chama</th><th>Chamada</th><th>De onde vem a data</th></tr><tr><td>O programa</td><td>dias_ate(evento)</td><td>do relógio do sistema</td></tr><tr><td>O teste</td><td>dias_ate(evento, hoje=date(2026, 6, 1))</td><td>do próprio teste</td></tr></table></div>
@@ -1639,7 +1649,7 @@ class TesteSorteio(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)</pre></div>
-<div class="term"><div class="lab">Trechos do terminal</div><pre style="font-size:8.0pt">test_mesma_semente_mesmo_nome (__main__.TesteSorteio.test_mesma_semente_mesmo_nome) ... ok
+<div class="term saida"><div class="lab">Trechos do terminal</div><pre style="font-size:8.0pt">test_mesma_semente_mesmo_nome (__main__.TesteSorteio.test_mesma_semente_mesmo_nome) ... ok
 test_sorteia_um_dos_nomes (__main__.TesteSorteio.test_sorteia_um_dos_nomes) ... ok
 OK</pre></div>
 <h2>Por que funciona</h2>
@@ -1658,7 +1668,7 @@ OK</pre></div>
 
 extrato = ["café;4,50", "pão;12", "ônibus;5,20"]
 print("total em centavos:", total_centavos(extrato))</pre></div>
-<div class="term"><div class="lab">Trechos do terminal · os comandos depois de (Pdb) foram digitados</div><pre style="font-size:9.9pt">(Pdb) p descricao, valor
+<div class="term saida"><div class="lab">Trechos do terminal · os comandos depois de (Pdb) foram digitados</div><pre style="font-size:9.9pt">(Pdb) p descricao, valor
 ('café', '4,50')
 (Pdb) c
 (Pdb) p descricao, valor
@@ -1689,7 +1699,7 @@ for valor in ["4,50", "12", "5,2"]:
     print(valor, "-&gt;", centavos(valor))
 extrato = ["café;4,50", "pão;12", "ônibus;5,20"]
 print("total em centavos:", total_centavos(extrato))</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">4,50 -&gt; 450
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">4,50 -&gt; 450
 12 -&gt; 1200
 5,2 -&gt; 520
 total em centavos: 2170</pre></div>
@@ -1705,12 +1715,12 @@ total em centavos: 2170</pre></div>
 <h1>Execute o relatório completo</h1>
 <p class="lead">Você recebeu um histórico de compras e precisa responder três perguntas. Quanto foi gasto por categoria? O que sobra quando compras pequenas são retiradas? Como entregar os subtotais em uma planilha? O pacote extrato responde às três com o mesmo cálculo.</p>
 <div class="term"><div class="lab">Terminal aberto dentro de apoio-python-intermediario</div><pre style="font-size:9.9pt">python3 -m extrato dados/compras.json</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Alimentação: R$ 10,00
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Alimentação: R$ 10,00
 Cultura: R$ 9,00
 Transporte: R$ 4,80
 Total: R$ 23,80</pre></div>
 <div class="term"><div class="lab">Segunda execução · exportar um resumo filtrado</div><pre style="font-size:9.9pt">python3 -m extrato dados/compras.json --minimo 480 --csv resumo.csv</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Cultura: R$ 9,00
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Cultura: R$ 9,00
 Alimentação: R$ 6,50
 Transporte: R$ 4,80
 Total: R$ 20,30</pre></div>
@@ -1725,7 +1735,7 @@ if __name__ == "__main__":
 <div class="fig"><div class="ft">Como uma consulta chega ao cálculo</div><div class="flow"><div class="st"><small>Terminal</small><b>-m extrato</b>Localiza o pacote.</div><div class="ar">→</div><div class="st"><small>Entrada</small><b>__main__.py</b>Chama main().</div><div class="ar">→</div><div class="st on"><small>Coordenação</small><b>cli.py</b>Liga as operações.</div></div></div>
 <div class="fig"><div class="ft">Abra cada arquivo pela pergunta que ele responde</div><table class="t"><tr><th>Arquivo</th><th>Responsabilidade</th><th>Página</th></tr><tr><td>modelo.py</td><td>O que constitui uma compra válida?</td><td><a class="pr" href="#b051">89</a></td></tr><tr><td>leitura.py</td><td>Como transformar JSON em compras?</td><td><a class="pr" href="#b052">90</a></td></tr><tr><td>resumo.py</td><td>Como filtrar, somar e ordenar?</td><td><a class="pr" href="#b053">92</a></td></tr><tr><td>saida.py</td><td>Como publicar um CSV completo?</td><td><a class="pr" href="#b054">93</a></td></tr><tr><td>cli.py</td><td>Como combinar entrada, cálculo e saída?</td><td><a class="pr" href="#b055">94</a></td></tr></table></div>
 <p>O ponto em from .cli import main indica um módulo do mesmo pacote. Um arquivo __init__.py vazio, na mesma pasta, marca a pasta como pacote. Abra o terminal na pasta que contém extrato. Executar o caminho extrato/cli.py diretamente perde o contexto usado pelas importações relativas.</p>
-<div class="ex"><div class="bt"><span>Verifique o ponto de entrada</span><span class="lk">Ver a coordenação · p. <a class="pr" href="#b055">94</a></span></div><p>Execute python3 -m extrato --help. Localize o argumento obrigatório historico e as opções --minimo e --csv. A ajuda pode variar de idioma conforme o interpretador.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">88 / 108</span></footer></section><section class="page" id="b051"><header aria-hidden="true" class="rh"><span>Python intermediário</span><b>Projeto de terminal</b></header><main><div class="kk">PROJETO / MODELO</div>
+<div class="ex"><div class="bt"><span>Verifique o ponto de entrada</span><span class="lk">Ver a coordenação · p. <a class="pr" href="#b055">94</a></span></div><p>Execute python3 -m extrato <span style="white-space:nowrap">--help</span>. Localize o argumento obrigatório historico e as opções <span style="white-space:nowrap">--minimo</span> e <span style="white-space:nowrap">--csv</span>. A ajuda pode variar de idioma conforme o interpretador.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">88 / 108</span></footer></section><section class="page" id="b051"><header aria-hidden="true" class="rh"><span>Python intermediário</span><b>Projeto de terminal</b></header><main><div class="kk">PROJETO / MODELO</div>
 <h1>Defina o que é uma compra</h1>
 <p class="lead">O formato da compra fica em um único lugar. Se uma descrição vazia ou um preço fracionário entrasse no cálculo, o erro poderia aparecer muito depois da leitura. A classe valida os campos no momento da criação.</p>
 <div class="code"><div class="lab">extrato/modelo.py · arquivo completo</div><pre style="font-size:9.3pt">from dataclasses import dataclass
@@ -1803,7 +1813,7 @@ def resumir(compras: Iterable[Compra], *, minimo: int = 0):
     return sorted(totais.items(), key=lambda par: (-par[1], par[0]))</pre></div>
 <div class="fig"><div class="lab">Subtotal por categoria antes do filtro</div><table class="bars"><tr><td class="nm">Alimentação</td><td><div class="tr"><i style="width:100.00%;background:#1f5644"></i></div></td><td class="vl">1000 ct</td></tr><tr><td class="nm">Cultura</td><td><div class="tr"><i style="width:90.00%;background:#1f5644"></i></div></td><td class="vl">900 ct</td></tr><tr><td class="nm">Transporte</td><td><div class="tr"><i style="width:48.00%;background:#1f5644"></i></div></td><td class="vl">480 ct</td></tr></table></div>
 <p>Alimentação reúne Café e Pão. Depois de aplicar minimo=480, Pão sai e o subtotal cai para 650. A barra que representava 1000 agora ficaria abaixo da barra de Cultura, que continua em 900.</p>
-<div class="ex"><div class="bt"><span>Uma descrição nova</span><span class="lk">Comparar dois filtros · p. <a class="pr" href="#b058">99</a></span></div><p>Acrescente uma compra de Chá por 400 na cópia dos dados. Sem filtro, o relatório cria Outros com R$ 4,00. Com --minimo 480, essa categoria desaparece.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref2">[2]</a></span><span class="pg" aria-hidden="true">92 / 108</span></footer></section><section class="page" id="b054"><header aria-hidden="true" class="rh"><span>Python intermediário</span><b>Projeto de terminal</b></header><main><div class="kk">PROJETO / GRAVAÇÃO</div>
+<div class="ex"><div class="bt"><span>Uma descrição nova</span><span class="lk">Comparar dois filtros · p. <a class="pr" href="#b058">99</a></span></div><p>Acrescente uma compra de Chá por 400 na cópia dos dados. Sem filtro, o relatório cria Outros com R$ 4,00. Com <span style="white-space:nowrap">--minimo</span> 480, essa categoria desaparece.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref2">[2]</a></span><span class="pg" aria-hidden="true">92 / 108</span></footer></section><section class="page" id="b054"><header aria-hidden="true" class="rh"><span>Python intermediário</span><b>Projeto de terminal</b></header><main><div class="kk">PROJETO / GRAVAÇÃO</div>
 <h1>Publique um CSV completo</h1>
 <p class="lead">O cálculo já terminou quando a exportação começa. O escritor recebe as linhas finais e trabalha em uma pasta temporária ao lado do destino. Ele só substitui o relatório anterior depois de fechar o novo arquivo.</p>
 <div class="code"><div class="lab">extrato/saida.py · arquivo completo</div><pre style="font-size:9.9pt">import csv
@@ -1821,12 +1831,12 @@ def exportar(linhas: list[tuple[str, int]], destino: Path):
             escritor.writerows(linhas)
         rascunho.replace(destino)</pre></div>
 <div class="fig"><div class="ft">Quando o destino muda?</div><div class="flow"><div class="st"><small>Preparação</small><b>Criar rascunho</b>Diretório temporário local.</div><div class="ar">→</div><div class="st"><small>Escrita</small><b>Fechar CSV</b>Todos os dados gravados.</div><div class="ar">→</div><div class="st on"><small>Publicação</small><b>Substituir</b>O destino recebe o CSV.</div></div></div>
-<div class="term"><div class="lab">Conteúdo de resumo.csv com --minimo 480</div><pre style="font-size:9.9pt">categoria,centavos
+<div class="term saida"><div class="lab">Conteúdo de resumo.csv com <span style="white-space:nowrap">--minimo</span> 480</div><pre style="font-size:9.9pt">categoria,centavos
 Cultura,900
 Alimentação,650
 Transporte,480</pre></div>
 <p>A primeira verificação recusa um destino cuja pasta não existe e diz qual é a pasta. Sem ela, o erro citaria a pasta temporária, que o usuário nunca viu. O arquivo temporário e o destino ficam no mesmo sistema de arquivos. Se a escrita falhar antes da substituição, o relatório anterior continua disponível. O contexto temporário também remove o rascunho ao sair.</p>
-<div class="ex"><div class="bt"><span>Uma exportação sem compras</span><span class="lk">Ver testes com arquivos · p. <a class="pr" href="#b057">97</a></span></div><p>Com --minimo 901, o arquivo contém apenas o cabeçalho. O comando termina com sucesso e mostra R$ 0,00. Isso distingue uma seleção vazia de uma falha de leitura.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">93 / 108</span></footer></section><section class="page" id="b055"><header aria-hidden="true" class="rh"><span>Python intermediário</span><b>Projeto de terminal</b></header><main><div class="kk">PROJETO / INTERFACE</div>
+<div class="ex"><div class="bt"><span>Uma exportação sem compras</span><span class="lk">Ver testes com arquivos · p. <a class="pr" href="#b057">97</a></span></div><p>Com <span style="white-space:nowrap">--minimo</span> 901, o arquivo contém apenas o cabeçalho. O comando termina com sucesso e mostra R$ 0,00. Isso distingue uma seleção vazia de uma falha de leitura.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">93 / 108</span></footer></section><section class="page" id="b055"><header aria-hidden="true" class="rh"><span>Python intermediário</span><b>Projeto de terminal</b></header><main><div class="kk">PROJETO / INTERFACE</div>
 <h1>Ligue as peças no terminal</h1>
 <p class="lead">Depois que argparse lê as opções, main coordena as operações. O caminho é convertido em Path e o mínimo em int. Um mínimo negativo é rejeitado antes de abrir o histórico.</p>
 <div class="code"><div class="lab">extrato/cli.py · arquivo completo</div><pre style="font-size:9.2pt">import argparse
@@ -1860,14 +1870,14 @@ def main(argv=None):
     print(f"Total: {em_reais(sum(v for _, v in linhas))}")
     return 0</pre></div>
 <p>SystemExit(main()) em __main__.py transmite ao terminal o valor devolvido. parser.error termina com código 2. O relatório só aparece na tela depois de uma exportação solicitada terminar com sucesso.</p>
-<div class="ex"><div class="bt"><span>Saída e destino</span><span class="lk">Rever o ponto de entrada · p. <a class="pr" href="#b050">88</a></span></div><p>Teste --minimo -1 e depois um caminho de histórico inexistente. A primeira chamada deve indicar uso inválido. A segunda deve responder Erro: arquivo não encontrado, seguido do caminho.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref10">[10]</a></span><span class="pg" aria-hidden="true">94 / 108</span></footer></section><section class="page" id="b055b"><header aria-hidden="true" class="rh"><span>Python intermediário</span><b>Projeto de terminal</b></header><main><div class="kk">PROJETO / INTERFACE</div>
+<div class="ex"><div class="bt"><span>Saída e destino</span><span class="lk">Rever o ponto de entrada · p. <a class="pr" href="#b050">88</a></span></div><p>Teste <span style="white-space:nowrap">--minimo</span> -1 e depois um caminho de histórico inexistente. A primeira chamada deve indicar uso inválido. A segunda deve responder Erro: arquivo não encontrado, seguido do caminho.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref10">[10]</a></span><span class="pg" aria-hidden="true">94 / 108</span></footer></section><section class="page" id="b055b"><header aria-hidden="true" class="rh"><span>Python intermediário</span><b>Projeto de terminal</b></header><main><div class="kk">PROJETO / INTERFACE</div>
 <h1 class=long>Confira os três códigos de saída</h1>
 <p class="lead">Estas quatro execuções partem da pasta apoio-python-intermediario. Depois de cada uma, o terminal guarda o código de saída. Veja-o com echo $?, como no volume 1.</p>
 <div class="fig"><div class="ft">O código de saída informa o resultado a outro programa</div><table class="t"><tr><th>Código</th><th>Quando acontece</th><th>Onde ler o detalhe</th></tr><tr><td>0</td><td>Relatório gerado</td><td>saída padrão (stdout)</td></tr><tr><td>1</td><td>Falha nos dados ou no arquivo</td><td>saída de erro (stderr)</td></tr><tr><td>2</td><td>Uso inválido do comando</td><td>uso e mensagem em stderr</td></tr></table></div>
-<div class="term"><div class="lab">python3 -m extrato dados/compras.json --minimo 901 · código 0</div><pre style="font-size:9.9pt">Total: R$ 0,00</pre></div>
+<div class="term"><div class="lab">python3 -m extrato dados/compras.json <span style="white-space:nowrap">--minimo</span> 901 · código 0</div><pre style="font-size:9.9pt">Total: R$ 0,00</pre></div>
 <div class="term"><div class="lab">python3 -m extrato dados/nao_existe.json · código 1</div><pre style="font-size:9.9pt">Erro: arquivo não encontrado: dados/nao_existe.json</pre></div>
-<div class="term"><div class="lab">python3 -m extrato dados/compras.json --csv relatorios/r.csv · código 1</div><pre style="font-size:9.9pt">Erro: a pasta de destino não existe: relatorios</pre></div>
-<div class="term"><div class="lab">python3 -m extrato dados/compras.json --minimo -1 · código 2, última linha</div><pre style="font-size:9.9pt">extrato: error: --minimo precisa ser zero ou positivo</pre></div>
+<div class="term"><div class="lab">python3 -m extrato dados/compras.json <span style="white-space:nowrap">--csv</span> relatorios/r.csv · código 1</div><pre style="font-size:9.9pt">Erro: a pasta de destino não existe: relatorios</pre></div>
+<div class="term"><div class="lab">python3 -m extrato dados/compras.json <span style="white-space:nowrap">--minimo</span> -1 · código 2, última linha</div><pre style="font-size:9.9pt">extrato: error: --minimo precisa ser zero ou positivo</pre></div>
 <p>Na primeira execução nenhuma compra passa pelo filtro. O programa trata isso como um resultado, e não como uma falha. Na segunda e na terceira, a mensagem vai para a saída de erro e diz o que procurar. Na quarta, argparse escreve antes uma linha de uso, cujo texto varia com a versão do Python.</p>
 <div class="box"><div class="bt"><span>Por que três códigos</span></div><p>Outro programa que chame o extrato não lê as mensagens. Ele consulta o código. Separar dado ruim, código 1, de comando mal escrito, código 2, permite a quem automatiza decidir entre corrigir o arquivo e corrigir a chamada. A prática do 5 pede um script que devolva um código assim.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref10">[10]</a></span><span class="pg" aria-hidden="true">95 / 108</span></footer></section><section class="page" id="b056"><header aria-hidden="true" class="rh"><span>Python intermediário</span><b>Projeto de terminal</b></header><main><div class="kk">PROJETO / TESTES UNITÁRIOS</div>
 <h1 class=long>Proteja a regra com casos pequenos</h1>
@@ -2012,9 +2022,9 @@ if __name__ == "__main__":
         print(f"{grupo}: {em_reais(valor)}")</pre></div>
 <p>resumir(compras) calcula e ordena os subtotais. A condição &gt;= mantém o subtotal igual ao piso.</p>
 <div class="fig"><div class="ft">Compare suas três previsões</div><table class="t"><tr><th>Piso em centavos</th><th>Pares devolvidos, em ordem</th></tr><tr><td>900</td><td>Alimentação (1000), Cultura (900)</td></tr><tr><td>1000</td><td>Alimentação (1000)</td></tr><tr><td>1001</td><td>Lista vazia</td></tr></table></div>
-<div class="term"><div class="lab">Saída de python3 desafio_final.py</div><pre style="font-size:9.9pt">Alimentação: R$ 10,00
+<div class="term saida"><div class="lab">Saída de python3 desafio_final.py</div><pre style="font-size:9.9pt">Alimentação: R$ 10,00
 Cultura: R$ 9,00</pre></div>
-<div class="term"><div class="lab">Os três testes aplicados à solução de referência</div><pre style="font-size:9.9pt">Ran 3 tests
+<div class="term saida"><div class="lab">Os três testes aplicados à solução de referência</div><pre style="font-size:9.9pt">Ran 3 tests
 OK</pre></div>
 <div class="ex"><div class="bt"><span>Leia os resultados dos testes</span><span class="lk">Voltar ao desafio · p. <a class="pr" href="#b058">99</a></span></div><p>Retome pratica_final.py. Se o piso de 1000 excluir Alimentação, confira se a condição inclui a igualdade.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref14">[14]</a></span><span class="pg" aria-hidden="true">101 / 108</span></footer></section><section class="page part" id="pJ"><main><div class="pn">Parte X</div>
 <h1>Consulta</h1>
@@ -2023,17 +2033,17 @@ OK</pre></div>
 <div class="niv">Quando um comando falhar, comece pela página <a class="pr" href="#b060">103</a>.</div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">102 / 108</span></footer></section><section class="page" id="b060"><header aria-hidden="true" class="rh"><span>Python intermediário</span><b>Consulta</b></header><main><h1>Localize a causa pelo sintoma</h1>
 <p class="lead">Anote o comando, a última linha da mensagem de erro e uma pequena entrada que repita o problema. Em seguida procure a combinação correspondente abaixo.</p>
 <h2>No module named extrato · p. <a class="pr" href="#b050">88</a></h2>
-<p>Abra o terminal dentro de apoio-python-intermediario. A pasta extrato deve estar visível a partir dela. Execute python3 -m extrato --help.</p>
+<p>Abra o terminal dentro de apoio-python-intermediario. A pasta extrato deve estar visível a partir dela. Execute python3 -m extrato <span style="white-space:nowrap">--help</span>.</p>
 <h2>Um iterador produziu uma segunda lista vazia · p. <a class="pr" href="#b023">36</a></h2>
 <p>Procure a primeira chamada a list, sum ou next que consumiu o cursor. Crie um novo percurso ou combine as operações numa única passagem.</p>
 <h2>Um teste diz que 480 desapareceu · p. <a class="pr" href="#b056">96</a></h2>
 <p>Verifique o operador na função resumir. A comparação &lt; descarta apenas o que está abaixo do mínimo. Escreva um teste com 479, 480 e 481.</p>
 <h2>O total de Alimentação ficou em 650 · p. <a class="pr" href="#b053">92</a></h2>
-<p>Confira se --minimo 480 foi usado. Nesse caso, Pão por 350 ficou de fora, e Café é a única compra de Alimentação que contribui.</p>
+<p>Confira se <span style="white-space:nowrap">--minimo</span> 480 foi usado. Nesse caso, Pão por 350 ficou de fora, e Café é a única compra de Alimentação que contribui.</p>
 <h2>Erro: Registro 2: falta centavos · p. <a class="pr" href="#b052">90</a></h2>
 <p>Abra o segundo objeto do JSON. Confira a grafia da chave centavos e o uso de um inteiro. Corrija uma cópia antes de repetir o comando.</p>
 <h2>Erro: a pasta de destino não existe · p. <a class="pr" href="#b054">93</a></h2>
-<p>O caminho dado em --csv aponta para uma pasta que ainda não foi criada. Crie a pasta ou escolha outro destino. Se a pasta existe e a gravação falha, feche a planilha que estiver usando o CSV.</p>
+<p>O caminho dado em <span style="white-space:nowrap">--csv</span> aponta para uma pasta que ainda não foi criada. Crie a pasta ou escolha outro destino. Se a pasta existe e a gravação falha, feche a planilha que estiver usando o CSV.</p>
 <h2>ModuleNotFoundError em um pacote instalado · p. <a class="pr" href="#pip">9</a></h2>
 <p>O pacote foi instalado em um Python e o programa rodou em outro. Execute com o interpretador do ambiente virtual.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">103 / 108</span></footer></section><section class="page" id="gloss"><header aria-hidden="true" class="rh"><span>Python intermediário</span><b>Consulta</b></header><main><h1>Glossário</h1>
 <p class="lead">O número à direita leva à página em que o termo é usado em um programa.</p>
@@ -2061,7 +2071,7 @@ OK</pre></div>
 <h2>A arquitetura comum</h2>
 <table class="t"><colgroup><col style="width:30%"><col style="width:44%"><col style="width:26%"></colgroup><tr><th>Parte do arquivo</th><th>O que faz</th><th>Página</th></tr><tr><td>funções de cálculo</td><td>uma para cada conta do guia. Recebem números e devolvem números</td><td><a class="pr" href="#b015">25</a></td></tr><tr><td>add_subparsers(dest="modo")</td><td>declara um subcomando para cada conta, com suas opções</td><td><a class="pr" href="#n25">66</a></td></tr><tr><td>random.Random(semente)</td><td>sorteia dados de exemplo que se repetem a cada execução</td><td><a class="pr" href="#n28">73</a></td></tr><tr><td>if __name__ == "__main__"</td><td>lê o comando e chama a função escolhida</td><td><a class="pr" href="#b043">64</a></td></tr></table>
 <h2>Um percurso de leitura</h2>
-<div class="steps"><div class="s"><span class="n">1</span><div><b>Peça a ajuda</b><br>Execute python3 lab_eletronica.py --help, no laboratório do volume 7. A lista de subcomandos é o índice do arquivo.</div></div><div class="s"><span class="n">2</span><div><b>Escolha um subcomando</b><br>Procure no código o add_parser com esse nome. As linhas seguintes declaram as opções e seus valores padrão.</div></div><div class="s"><span class="n">3</span><div><b>Encontre a função</b><br>Siga do nome do subcomando até a função que ele chama. Leia as entradas, a conta e o print final.</div></div><div class="s"><span class="n">4</span><div><b>Mude uma opção</b><br>Rode de novo com outro valor, como rc --r 5000 --c 2e-6, e confira se a saída muda como você previu.</div></div></div>
+<div class="steps"><div class="s"><span class="n">1</span><div><b>Peça a ajuda</b><br>Execute python3 lab_eletronica.py <span style="white-space:nowrap">--help</span>, no laboratório do volume 7. A lista de subcomandos é o índice do arquivo.</div></div><div class="s"><span class="n">2</span><div><b>Escolha um subcomando</b><br>Procure no código o add_parser com esse nome. As linhas seguintes declaram as opções e seus valores padrão.</div></div><div class="s"><span class="n">3</span><div><b>Encontre a função</b><br>Siga do nome do subcomando até a função que ele chama. Leia as entradas, a conta e o print final.</div></div><div class="s"><span class="n">4</span><div><b>Mude uma opção</b><br>Rode de novo com outro valor, como rc <span style="white-space:nowrap">--r</span> 5000 <span style="white-space:nowrap">--c</span> 2e-6, e confira se a saída muda como você previu.</div></div></div>
 <div class="box"><div class="bt"><span>Por que os números do guia se repetem na sua máquina</span></div><p>Onde há sorteio, os laboratórios criam o gerador com uma semente fixa, escrita no código ou recebida por uma opção. A mesma semente produz os mesmos dados. A aula 28 mostra o mecanismo e seus limites.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">106 / 108</span></footer></section><section class="page" id="b061"><header aria-hidden="true" class="rh"><span>Python intermediário</span><b>Consulta</b></header><main><h1>Volte à fonte com uma pergunta</h1>
 <p class="lead">Estes atalhos abrem a documentação oficial em português. Chegue com uma pergunta de comportamento, como: o que zip faz com listas de tamanhos diferentes, com e sem strict=True?</p>
 <div class="rf2" id="ref1"><span class="n">[1]</span><div><a href="https://docs.python.org/pt-br/3/tutorial/datastructures.html">Estruturas de dados</a><div>Tutorial oficial · Compreensões, zip e desempacotamento.</div></div></div><div class="rf2" id="ref2"><span class="n">[2]</span><div><a href="https://docs.python.org/pt-br/3/howto/sorting.html">Ordenação</a><div>Guia oficial · Funções chave, estabilidade e ordenações em mais de um critério.</div></div></div><div class="rf2" id="ref3"><span class="n">[3]</span><div><a href="https://docs.python.org/pt-br/3/tutorial/classes.html">Classes</a><div>Tutorial oficial · Instâncias, métodos, herança, iteradores e geradores.</div></div></div><div class="rf2" id="ref4"><span class="n">[4]</span><div><a href="https://docs.python.org/pt-br/3/library/dataclasses.html">Classes de dados</a><div>Biblioteca padrão · dataclass, frozen, replace e __post_init__.</div></div></div><div class="rf2" id="ref5"><span class="n">[5]</span><div><a href="https://docs.python.org/pt-br/3/tutorial/errors.html">Erros e exceções</a><div>Tutorial oficial · Encadeamento com raise ... from.</div></div></div><div class="rf2" id="ref6"><span class="n">[6]</span><div><a href="https://docs.python.org/pt-br/3/library/contextlib.html">Gerenciadores de contexto</a><div>Biblioteca padrão · contextmanager e closing.</div></div></div><div class="rf2" id="ref7"><span class="n">[7]</span><div><a href="https://docs.python.org/pt-br/3/library/functools.html">functools</a><div>Biblioteca padrão · wraps, partial, reduce e lru_cache.</div></div></div><div class="rf2" id="ref8"><span class="n">[8]</span><div><a href="https://docs.python.org/pt-br/3/library/itertools.html">itertools</a><div>Biblioteca padrão · islice, chain, accumulate e groupby.</div></div></div><div class="rf2" id="ref9"><span class="n">[9]</span><div><a href="https://docs.python.org/pt-br/3/library/sqlite3.html">SQLite</a><div>Biblioteca padrão · Conexões, parâmetros e consultas.</div></div></div><div class="rf2" id="ref10"><span class="n">[10]</span><div><a href="https://docs.python.org/pt-br/3/library/argparse.html">argparse</a><div>Biblioteca padrão · Argumentos, opções e subcomandos.</div></div></div><div class="rf2" id="ref11"><span class="n">[11]</span><div><a href="https://docs.python.org/pt-br/3/howto/logging.html">logging</a><div>Guia oficial · Níveis, formato e destino dos registros.</div></div></div><div class="rf2" id="ref12"><span class="n">[12]</span><div><a href="https://docs.python.org/pt-br/3/library/datetime.html">datetime</a><div>Biblioteca padrão · Datas, intervalos e formatos.</div></div></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">107 / 108</span></footer></section><section class="page" id="b061b"><header aria-hidden="true" class="rh"><span>Python intermediário</span><b>Consulta</b></header><main><h1>Volte à fonte, continuação</h1>

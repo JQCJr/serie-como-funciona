@@ -184,6 +184,10 @@ h2{font-size:14.5pt;margin:13pt 0 5pt}
 pre{margin:0;font-family:"Mono";line-height:1.36;color:#22332c;white-space:pre;overflow:hidden}
 .term pre{color:#f1f5ee}
 .code+.term{margin-top:-4pt}
+.term.saida{background:#e8efe9;border-left:2.2pt solid var(--gd);padding-left:9.8pt}
+.term.saida .lab{color:#3d5c4c}
+.term.saida pre{color:#1d2b25}
+.term+.term.saida{margin-top:-5pt}
 .fig{padding:9pt 12pt 9pt;margin:8pt 0 11pt}
 .fig .ft{font-weight:800;font-size:9.8pt;color:var(--gd);margin-bottom:5pt}
 .fig table.t{margin:0;font-size:9.6pt}.fig table.t th{font-size:8.8pt;padding:4.5pt 9pt}.fig table.t td{padding:4.5pt 9pt}
@@ -239,6 +243,7 @@ table.serie tr.eu td{background:var(--gd);color:#fff;font-weight:700}table.serie
 .term pre .ar{display:inline-block;width:1ch;position:relative;left:-.32ch}
 
 .flow .st.on small{color:#c3dccd}
+.term.saida{padding-left:9.8pt}
 </style><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="web.css"></head><body><nav class="web" aria-label="Série"><a class="casa" href="index.html">Série Como funciona</a><span>Volume 1 de 39</span><a href="pdf/01-terminal.pdf">PDF</a><a href="lab/apoio-terminal.zip" download>Laboratório (.zip)</a><a href="https://github.com/JQCJr/serie-como-funciona/tree/main/volumes/apoio-terminal">Laboratório no GitHub</a><a href="https://github.com/JQCJr/serie-como-funciona/issues/new/choose">Relatar um erro</a></nav><section class="page cover" id="capa"><div class="top">Série Como funciona &nbsp;/&nbsp; Volume 1 de 39 &nbsp;/&nbsp; Bloco A · Ferramentas<span style="float:right">Versão de 18 de dezembro de 2026</span></div>
 <h1>Terminal<br>no Mac</h1>
 <div class="sub">Do primeiro comando ao primeiro script, com uma agenda de quatro linhas.</div>
@@ -256,7 +261,7 @@ table.serie tr.eu td{background:var(--gd);color:#fff;font-weight:700}table.serie
 <p>Laboratório, conferência e histórico também em github.com/JQCJr/serie-como-funciona: pasta <code style="white-space:nowrap">volumes/apoio-terminal</code> e <code style="white-space:nowrap">python3 conferir.py 1</code>. Licenças: texto CC BY 4.0, código MIT.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">03 / 95</span></footer></section><section class="page" id="confp"><header aria-hidden="true" class="rh"><span>Terminal no Mac</span><b>Como usar este guia</b></header><main><h1>O que foi conferido, e onde</h1>
 <p class="lead">Um guia de comandos precisa dizer quais saídas foram obtidas por execução e quais foram escritas à mão. Este volume marca a diferença em cada quadro. As 53 saídas conferidas no Linux, em bash, foram repetidas em um Mac, em zsh, iguais; a página <a class="pr" href="#refs">95</a> diz o que não foi executado.</p>
 <h2>Como ler os quadros</h2>
-<table class="t"><colgroup><col style="width:30%"><col style="width:70%"></colgroup><tr><th>Quadro</th><th>O que traz</th></tr><tr><td>Escuro, rótulo iniciado por Terminal</td><td>Linhas para você digitar, uma por vez, cada uma seguida de Return. Digite somente o que está no quadro: o prompt e o símbolo % já estão na sua janela.</td></tr><tr><td>Escuro, rótulo Saída conferida</td><td>O que os comandos do quadro anterior escreveram quando foram executados na montagem deste PDF.</td></tr><tr><td>Escuro, rótulo Exemplo de resposta</td><td>Uma saída plausível, escrita a partir da documentação. Depende do seu Mac.</td></tr><tr><td>Claro</td><td>O conteúdo de um arquivo, com seu nome e as linhas impressas.</td></tr></table>
+<table class="t"><colgroup><col style="width:30%"><col style="width:70%"></colgroup><tr><th>Quadro</th><th>O que traz</th></tr><tr><td>Verde-escuro, rótulo iniciado por Terminal</td><td>Linhas para você digitar, uma por vez, cada uma seguida de Return. Digite somente o que está no quadro: o prompt e o símbolo % já estão na sua janela.</td></tr><tr><td>Verde-claro, rótulo Saída conferida</td><td>O que os comandos do quadro anterior escreveram quando foram executados na montagem deste PDF.</td></tr><tr><td>Verde-claro, rótulo Exemplo de resposta</td><td>Uma saída plausível, escrita a partir da documentação. Depende do seu Mac.</td></tr><tr><td>Bege</td><td>O conteúdo de um arquivo, com seu nome e as linhas impressas.</td></tr></table>
 <h2>Os números deste volume</h2>
 <table class="t"><colgroup><col style="width:62%"><col style="width:38%"></colgroup><tr><th>Situação</th><th>Quadros</th></tr><tr><td>Sequências de comandos executadas, com saída conferida</td><td>53</td></tr><tr><td>Quadros só de macOS, do zsh ou interativos, não executados</td><td>48</td></tr></table>
 <p>As execuções foram feitas em bash, no Linux, dentro de uma pasta pessoal temporária apresentada como /Users/ana. Para os comandos conferidos, bash e zsh se comportam do mesmo modo, e as ferramentas de texto do Linux e do macOS dão as mesmas respostas, com uma exceção anotada nos quadros: a quantidade de espaços antes de um número em wc e uniq.</p>
@@ -274,11 +279,11 @@ table.serie tr.eu td{background:var(--gd);color:#fff;font-weight:700}table.serie
 <div class="niv">Não é preciso instalar nada. O Terminal e o zsh vêm com o macOS.</div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">07 / 95</span></footer></section><section class="page" id="d003"><header aria-hidden="true" class="rh"><span>Terminal no Mac</span><b>Primeiros passos</b></header><main><h1>A primeira conversa com o Mac</h1>
 <p class="lead">Pressione Command + Espaço, digite Terminal e pressione Return. Outro caminho, se preferir: no Finder, Aplicativos, Utilitários, Terminal.</p>
 <h2>Quem está esperando por você?</h2>
-<div class="term"><div class="lab">Exemplo de prompt · observe a última posição</div><pre style="font-size:9.9pt">ana@Mac ~ %</pre></div>
+<div class="term saida"><div class="lab">Exemplo de prompt · observe a última posição</div><pre style="font-size:9.9pt">ana@Mac ~ %</pre></div>
 <p>O prompt é o convite para digitar. Neste exemplo, ana é a conta, Mac é o computador e ~ indica a pasta pessoal. O símbolo % marca o fim do prompt. A aparência muda conforme os ajustes. Digite somente o comando depois do símbolo.</p>
 <div class="term"><div class="lab">Terminal · digite estas duas linhas, uma de cada vez</div><pre style="font-size:9.9pt">whoami
 pwd</pre></div>
-<div class="term"><div class="lab">Exemplo de resposta no Mac de Ana</div><pre style="font-size:9.9pt">ana
+<div class="term saida"><div class="lab">Exemplo de resposta no Mac de Ana</div><pre style="font-size:9.9pt">ana
 /Users/ana</pre></div>
 <h2>O caminho de um comando</h2>
 <div class="fig"><div class="ft"></div><div class="flow"><div class="st"><small></small><b>Terminal</b>A janela recebe o que você digita.</div><div class="ar">→</div><div class="st"><small></small><b>Shell zsh</b>Interpreta a linha e executa o comando.</div><div class="ar">→</div><div class="st on"><small></small><b>Terminal</b>Mostra a saída e o próximo prompt.</div></div></div>
@@ -301,7 +306,7 @@ pwd</pre></div>
 <h2>Os símbolos que este guia usa</h2>
 <table class="t"><colgroup><col style="width:12%"><col style="width:28%"><col style="width:60%"></colgroup><tr><th>Símbolo</th><th>Nome</th><th>Para que serve aqui</th></tr><tr><td>~</td><td>til</td><td>A sua pasta pessoal, em caminhos como ~/oficina-terminal.</td></tr><tr><td>/</td><td>barra</td><td>Separa as pastas de um caminho.</td></tr><tr><td>\</td><td>barra invertida</td><td>Continua o comando na linha seguinte. Protege o caractere que vem depois.</td></tr><tr><td>|</td><td>barra vertical</td><td>Liga a saída de um comando à entrada do próximo.</td></tr><tr><td>&gt; e &lt;</td><td>maior e menor</td><td>Enviam a saída para um arquivo ou leem a entrada de um arquivo.</td></tr><tr><td>&amp;</td><td>e comercial</td><td>Dois juntos encadeiam comandos. Um só, no fim, inicia em segundo plano.</td></tr><tr><td>*</td><td>asterisco</td><td>Representa qualquer sequência de caracteres em um nome.</td></tr><tr><td>^ e $</td><td>circunflexo e cifrão</td><td>Em padrões de busca, o início e o fim da linha. O cifrão também lê variáveis.</td></tr><tr><td>' e "</td><td>aspas retas</td><td>Mantêm juntas as palavras de um argumento.</td></tr></table>
 <div class="term"><div class="lab">Terminal · teste: a linha deve voltar igual ao que está entre as aspas</div><pre style="font-size:9.9pt">printf '%s\n' '~ / \ | &gt; &lt; &amp; * ^ $'</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">~ / \ | &gt; &lt; &amp; * ^ $</pre></div>
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">~ / \ | &gt; &lt; &amp; * ^ $</pre></div>
 <div class="box"><div class="bt"><span>Por que o teste usa aspas simples</span></div><p>Entre aspas simples, o shell entrega os caracteres ao comando sem interpretá-los. Sem as aspas, cada um desses símbolos faria o que a tabela descreve.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref3">[3]</a></span><span class="pg" aria-hidden="true">11 / 95</span></footer></section><section class="page" id="tecl2"><header aria-hidden="true" class="rh"><span>Terminal no Mac</span><b>Primeiros passos</b></header><main><h1>As teclas dos atalhos</h1>
 <p class="lead">Os menus do macOS e a documentação da Apple indicam os atalhos com símbolos. Este guia escreve os nomes por extenso. A tabela liga uns aos outros.</p>
 <table class="t"><colgroup><col style="width:16%"><col style="width:24%"><col style="width:60%"></colgroup><tr><th>Símbolo</th><th>Tecla</th><th>Uso no Terminal</th></tr><tr><td>⌘</td><td>Command</td><td>Atalhos do aplicativo: copiar, colar, nova janela, limpar.</td></tr><tr><td>⌃</td><td>Control</td><td>Sinais para o programa em execução: interromper, suspender, fim da entrada.</td></tr><tr><td>⌥</td><td>Option</td><td>Mover o cursor por palavras. Em alguns teclados, produzir símbolos.</td></tr><tr><td>⇧</td><td>Shift</td><td>Maiúsculas e a segunda função de cada tecla.</td></tr><tr><td>↩</td><td>Return</td><td>Entregar a linha ao shell.</td></tr><tr><td>⌫</td><td>Delete</td><td>Apagar o caractere à esquerda do cursor.</td></tr><tr><td>⇥</td><td>Tab</td><td>Completar nomes.</td></tr><tr><td>⎋</td><td>Esc</td><td>Sair de modos em programas como o vim.</td></tr></table>
@@ -316,7 +321,7 @@ pwd</pre></div>
 <table class="t"><colgroup><col style="width:24%"><col style="width:38%"><col style="width:38%"></colgroup><tr><th>Símbolo</th><th>Teclado ABNT2</th><th>Americano com teclas mortas</th></tr><tr><td>~ e ^</td><td>Tecla morta. Pressione a tecla e depois a barra de espaço.</td><td>Tecla morta. O mesmo.</td></tr><tr><td>' e "</td><td>Saem na hora.</td><td>Teclas mortas. Antes de uma vogal, viram acento: apóstrofo seguido de O produz Ó.</td></tr><tr><td>`</td><td>Tecla morta, na tecla do acento agudo.</td><td>Tecla morta.</td></tr><tr><td>\ e |</td><td>Na mesma tecla. A posição varia entre teclados: procure no Visualizador.</td><td>Acima da tecla Return.</td></tr></table>
 <p>A segunda linha é a que mais custa tempo. Em um layout de teclas mortas, grep 'Oeste' digitado sem cuidado chega ao shell como grep Óeste', com uma aspa a menos. O zsh responde com quote&gt; e fica esperando. A regra: depois de cada aspa, barra de espaço antes da letra. E digite as aspas no Terminal: as aspas curvas de um documento colado não servem ao shell.</p>
 <div class="term"><div class="lab">Terminal · teste as aspas: a resposta deve ser a palavra Oeste, sem acento</div><pre style="font-size:9.9pt">printf '%s\n' 'Oeste' "Autores"</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Oeste
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Oeste
 Autores</pre></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref3">[3]</a></span><span class="pg" aria-hidden="true">13 / 95</span></footer></section><section class="page" id="d004"><header aria-hidden="true" class="rh"><span>Terminal no Mac</span><b>Primeiros passos</b></header><main><h1>Onde o comando vai agir?</h1>
 <p class="lead">O Terminal mantém uma pasta de trabalho para cada sessão. Um nome curto, como dados, é procurado a partir dessa pasta. Use pwd sempre que perder a referência.</p>
 <h2>Leia os caminhos da esquerda para a direita</h2>
@@ -325,7 +330,7 @@ Autores</pre></div></main><footer class="rf"><span><a class="sm" href="#sumario"
 pwd
 cd ..
 pwd</pre></div>
-<div class="term"><div class="lab">Saída conferida, com a pasta pessoal de Ana</div><pre style="font-size:9.9pt">/Users/ana
+<div class="term saida"><div class="lab">Saída conferida, com a pasta pessoal de Ana</div><pre style="font-size:9.9pt">/Users/ana
 /Users</pre></div>
 <p>O comando cd - retorna à pasta anterior e mostra o caminho. Digitar apenas cd também leva à pasta pessoal.</p>
 <h2>O endereço de um arquivo da oficina</h2>
@@ -344,11 +349,11 @@ pwd</pre></div>
 <div class="term"><div class="lab">Terminal · primeira montagem</div><pre style="font-size:9.9pt">mkdir ~/oficina-terminal &amp;&amp; cd ~/oficina-terminal</pre></div>
 <p>Os dois sinais &amp;&amp; ligam as ações. O shell entra na pasta somente se conseguir criá-la. Se aparecer “File exists”, a pasta já existia: escolha outro nome que comece por oficina-terminal, como oficina-terminal-2, nos dois lugares da linha. Os exercícios usam caminhos relativos a essa pasta; o programa de reinício da página <a class="pr" href="#reinic">19</a> só age numa pasta com esse começo.</p>
 <div class="term"><div class="lab">Terminal · pare aqui e leia a última parte do caminho</div><pre style="font-size:9.9pt">pwd</pre></div>
-<div class="term"><div class="lab">Saída conferida, com a pasta pessoal de Ana</div><pre style="font-size:9.9pt">/Users/ana/oficina-terminal</pre></div>
+<div class="term saida"><div class="lab">Saída conferida, com a pasta pessoal de Ana</div><pre style="font-size:9.9pt">/Users/ana/oficina-terminal</pre></div>
 <p>O caminho deve terminar exatamente no nome que você escolheu. Se mostrar apenas sua pasta pessoal ou outro local, volte à etapa de entrada antes de criar as subpastas.</p>
 <div class="term"><div class="lab">Terminal · somente dentro da oficina confirmada</div><pre style="font-size:9.9pt">mkdir -p dados rascunhos relatorios
 ls -1</pre></div>
-<div class="term"><div class="lab">Saída conferida · o caractere em ls -1 é o número um</div><pre style="font-size:9.9pt">dados
+<div class="term saida"><div class="lab">Saída conferida · o caractere em ls -1 é o número um</div><pre style="font-size:9.9pt">dados
 rascunhos
 relatorios</pre></div>
 <p>A opção -p faz mkdir aceitar pastas que já existem e criar as intermediárias que faltarem. Sem ela, repetir o comando produziria três mensagens de erro.</p>
@@ -360,7 +365,7 @@ relatorios</pre></div>
 <table class="t"><colgroup><col style="width:26%"><col style="width:74%"></colgroup><tr><th>Escrita</th><th>Leitura</th></tr><tr><td>ls -l -h dados</td><td>Duas opções separadas.</td></tr><tr><td>ls -lh dados</td><td>As mesmas duas opções, juntas depois de um único hífen.</td></tr><tr><td>ls -lh dados relatorios</td><td>Dois argumentos: o comando lista as duas pastas.</td></tr><tr><td>ls dados -lh</td><td>Evite. Em vários comandos do macOS, o que vem depois do primeiro argumento deixa de ser lido como opção.</td></tr></table>
 <div class="term"><div class="lab">Terminal · crie e localize um arquivo cujo nome contém espaço</div><pre style="font-size:9.9pt">touch "rascunhos/Notas da feira.txt"
 ls -1 rascunhos</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Notas da feira.txt</pre></div>
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Notas da feira.txt</pre></div>
 <p>As aspas mantêm o caminho inteiro em um argumento. Sem elas, touch receberia três nomes e criaria três arquivos: rascunhos/Notas, da e feira.txt. touch cria um arquivo vazio quando o nome está livre. Se o arquivo já existe, touch atualiza seus horários.</p>
 <div class="box"><div class="bt"><span>Teste a conclusão de nomes</span></div><p>Digite ls rascunhos/No e pressione Tab. Confira o caminho e só então pressione Return. O zsh pode mostrar barras invertidas antes dos espaços para preservar o nome.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">17 / 95</span></footer></section><section class="page" id="d007"><header aria-hidden="true" class="rh"><span>Terminal no Mac</span><b>A oficina</b></header><main><h1>Escreva a agenda em texto</h1>
 <p class="lead">Dentro da oficina, crie quatro registros. Cada linha terá horário, pavilhão e atividade. Os exemplos das próximas páginas usam exatamente essas quatro linhas.</p>
@@ -369,7 +374,7 @@ ls -1 rascunhos</pre></div>
 <div class="term"><div class="lab">Terminal · depois, acrescente as duas atividades da tarde</div><pre style="font-size:9.9pt">printf '%s\n' '14h Norte Autores' '14h Sul Capas' &gt;&gt; dados/agenda.txt</pre></div>
 <p>O operador &gt;&gt; acrescenta ao final. Se você repetir a segunda linha, as atividades da tarde ficarão duplicadas.</p>
 <div class="term"><div class="lab">Terminal · confira o arquivo</div><pre style="font-size:9.9pt">cat dados/agenda.txt</pre></div>
-<div class="term"><div class="lab">Saída conferida · a agenda completa</div><pre style="font-size:9.9pt">10h Norte Poesia
+<div class="term saida"><div class="lab">Saída conferida · a agenda completa</div><pre style="font-size:9.9pt">10h Norte Poesia
 10h Sul Troca
 14h Norte Autores
 14h Sul Capas</pre></div>
@@ -383,7 +388,7 @@ ls -1 rascunhos</pre></div>
 <h2>O que há na pasta</h2>
 <table class="t"><colgroup><col style="width:30%"><col style="width:70%"></colgroup><tr><th>Arquivo</th><th>O que faz</th></tr><tr><td>reiniciar.zsh</td><td>Recria as três pastas e a agenda de quatro linhas na pasta em que você está. Guarda em guardados/ as entregas dos desafios, como relatorios/boletim.txt, e a agenda alterada. Não apaga nada.</td></tr><tr><td>conferir.zsh</td><td>Lê a oficina e diz, linha por linha, quais entregas dos desafios estão corretas. Não altera nada.</td></tr><tr><td>verificar-guia.zsh</td><td>Repete, em uma pasta temporária, os comandos deste guia e compara as saídas com as impressas.</td></tr><tr><td>exemplos/</td><td>Os arquivos das partes VI e VII, para comparar com os que você digitar.</td></tr></table>
 <div class="term"><div class="lab">Terminal · dentro da oficina, reconstrua o ponto de partida e confira</div><pre style="font-size:9.9pt">zsh ~/Downloads/apoio-terminal/reiniciar.zsh</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Oficina: /Users/ana/oficina-terminal
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Oficina: /Users/ana/oficina-terminal
 dados/agenda.txt reconstruída com 4 linhas.
 Nenhum arquivo precisou ser guardado.</pre></div>
 <p>Escrever zsh antes do caminho pede ao shell que leia o arquivo e execute suas linhas. A página <a class="pr" href="#scr1">51</a> mostra o que há dentro de um arquivo assim e a página <a class="pr" href="#lreinic">90</a> imprime este por inteiro. reiniciar.zsh recusa-se a agir fora de uma pasta cujo nome comece por oficina-terminal.</p>
@@ -455,12 +460,12 @@ Nenhum arquivo precisou ser guardado.</pre></div>
 <p class="lead">A equipe quer uma cópia da agenda para anotações. Use dados para os originais e rascunhos para as versões de trabalho. Confira a ordem dos caminhos antes de executar.</p>
 <div class="term"><div class="lab">Terminal · copie o arquivo para outra pasta</div><pre style="font-size:9.9pt">cp -i dados/agenda.txt rascunhos/agenda.txt
 ls -1 rascunhos</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Notas da feira.txt
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Notas da feira.txt
 agenda.txt</pre></div>
 <p>A origem vem primeiro. O destino vem depois. cp preserva o original e cria outra entrada no destino. A opção -i pede confirmação se um arquivo existente seria substituído.</p>
 <div class="term"><div class="lab">Terminal · renomeie a cópia mantendo-a em rascunhos</div><pre style="font-size:9.9pt">mv -i rascunhos/agenda.txt rascunhos/revisao.txt
 ls -1 rascunhos</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Notas da feira.txt
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Notas da feira.txt
 revisao.txt</pre></div>
 <h2>O que você deve encontrar</h2>
 <table class="t"><colgroup><col style="width:34%"><col style="width:66%"></colgroup><tr><th>Caminho</th><th>Situação</th></tr><tr><td>dados/agenda.txt</td><td>O original, com as quatro atividades.</td></tr><tr><td>rascunhos/agenda.txt</td><td>O antigo nome da cópia deixou de existir.</td></tr><tr><td>rascunhos/revisao.txt</td><td>A cópia passa a ter este nome e conserva seu conteúdo.</td></tr></table>
@@ -470,7 +475,7 @@ revisao.txt</pre></div>
 <div class="term"><div class="lab">Terminal · dentro da oficina, prepare o item e confira o caminho</div><pre style="font-size:9.9pt">pwd
 touch rascunhos/descartar.txt
 ls -1 rascunhos</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">/Users/ana/oficina-terminal
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">/Users/ana/oficina-terminal
 Notas da feira.txt
 descartar.txt
 revisao.txt</pre></div>
@@ -480,7 +485,7 @@ revisao.txt</pre></div>
 mkdir rascunhos/vazio
 rmdir rascunhos/vazio
 ls -1 rascunhos</pre></div>
-<div class="term"><div class="lab">Saída conferida · as duas listagens são iguais</div><pre style="font-size:9.9pt">Notas da feira.txt
+<div class="term saida"><div class="lab">Saída conferida · as duas listagens são iguais</div><pre style="font-size:9.9pt">Notas da feira.txt
 revisao.txt
 Notas da feira.txt
 revisao.txt</pre></div>
@@ -492,7 +497,7 @@ revisao.txt</pre></div>
 <div class="term"><div class="lab">Terminal · a tabela é só para ler; treine com uma pasta criada para isso</div><pre style="font-size:9.9pt">mkdir -p rascunhos/descarte/antigos
 touch rascunhos/descarte/a.txt rascunhos/descarte/antigos/b.txt
 find rascunhos/descarte | sort</pre></div>
-<div class="term"><div class="lab">Saída conferida · tudo isto seria removido de uma vez</div><pre style="font-size:9.9pt">rascunhos/descarte
+<div class="term saida"><div class="lab">Saída conferida · tudo isto seria removido de uma vez</div><pre style="font-size:9.9pt">rascunhos/descarte
 rascunhos/descarte/a.txt
 rascunhos/descarte/antigos
 rascunhos/descarte/antigos/b.txt</pre></div>
@@ -508,7 +513,7 @@ rascunhos/descarte/antigos/b.txt</pre></div>
 <p class="lead">Um asterisco em um nome é um curinga: pede ao zsh a lista dos arquivos que combinam com o padrão. A troca acontece antes de o comando começar: ele recebe os nomes prontos.</p>
 <div class="term"><div class="lab">Terminal · crie três arquivos e veja o que o padrão alcança</div><pre style="font-size:9.9pt">touch rascunhos/nota-1.txt rascunhos/nota-2.txt rascunhos/nota-10.txt
 printf '%s\n' rascunhos/nota-*.txt</pre></div>
-<div class="term"><div class="lab">Saída conferida · printf mostra um argumento por linha</div><pre style="font-size:9.9pt">rascunhos/nota-1.txt
+<div class="term saida"><div class="lab">Saída conferida · printf mostra um argumento por linha</div><pre style="font-size:9.9pt">rascunhos/nota-1.txt
 rascunhos/nota-10.txt
 rascunhos/nota-2.txt</pre></div>
 <h2>Como ler um padrão</h2>
@@ -517,7 +522,7 @@ rascunhos/nota-2.txt</pre></div>
 <div class="term"><div class="lab">Terminal · mova os três de uma vez para uma pasta nova e confira</div><pre style="font-size:9.9pt">mkdir rascunhos/notas
 mv -i rascunhos/nota-*.txt rascunhos/notas/
 ls -1 rascunhos/notas</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">nota-1.txt
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">nota-1.txt
 nota-10.txt
 nota-2.txt</pre></div>
 <div class="box"><div class="bt"><span>Quando nada combina</span></div><p>No zsh padrão, um padrão sem arquivo correspondente interrompe a linha com a mensagem no matches found, e o comando nem começa.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">26 / 95</span></footer></section><section class="page" id="colar"><header aria-hidden="true" class="rh"><span>Terminal no Mac</span><b>Arquivos</b></header><main><h1>Leia antes de colar</h1>
@@ -546,7 +551,7 @@ nota-2.txt</pre></div>
 <div class="term"><div class="lab">Terminal · veja o início, o fim e a quantidade de linhas</div><pre style="font-size:9.9pt">head -n 2 dados/agenda.txt
 tail -n 1 dados/agenda.txt
 wc -l &lt; dados/agenda.txt</pre></div>
-<div class="term"><div class="lab">Saída conferida · no macOS, o total vem precedido de espaços</div><pre style="font-size:9.9pt">10h Norte Poesia
+<div class="term saida"><div class="lab">Saída conferida · no macOS, o total vem precedido de espaços</div><pre style="font-size:9.9pt">10h Norte Poesia
 10h Sul Troca
 14h Sul Capas
 4</pre></div>
@@ -556,7 +561,7 @@ nano rascunhos/lembrete.txt</pre></div>
 <h2>Teclas dentro de cada programa</h2>
 <table class="t"><colgroup><col style="width:14%"><col style="width:86%"></colgroup><tr><th>Programa</th><th>O que fazer</th></tr><tr><td>less</td><td>Setas percorrem o texto. Digite /Capas e pressione Return para buscar. Pressione q para sair.</td></tr><tr><td>nano</td><td>Digite Levar cartazes. Use Control + O e Return para salvar. Use Control + X para sair. A notação ^O na tela significa Control + O.</td></tr></table>
 <div class="term"><div class="lab">Terminal · de volta ao prompt, confira a edição</div><pre style="font-size:9.9pt">cat rascunhos/lembrete.txt</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Levar cartazes</pre></div>
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Levar cartazes</pre></div>
 <div class="box"><div class="bt"><span>Um hábito a trocar</span></div><p>Dentro do Terminal, Control + C interrompe o programa em execução. Para copiar uma seleção, o atalho continua sendo Command + C.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">30 / 95</span></footer></section><section class="page" id="nano"><header aria-hidden="true" class="rh"><span>Terminal no Mac</span><b>Texto e busca</b></header><main><h1>O nano em uma página</h1>
 <p class="lead">O nano é o editor de texto mais simples que vem com o macOS. Ele ocupa a janela, mostra o arquivo e lista os comandos nas duas últimas linhas, onde o acento circunflexo significa Control. Não há modos: o que você digita entra no texto. Em um Mac com macOS 27, o comando nano abre o pico, um editor da mesma família.</p>
 <div class="term"><div class="lab">Terminal · abra o lembrete criado na página anterior</div><pre style="font-size:9.9pt">nano rascunhos/lembrete.txt</pre></div>
@@ -566,25 +571,25 @@ nano rascunhos/lembrete.txt</pre></div>
 <div class="steps"><div class="s"><span class="n">1</span><div><b>Acrescente</b><br>Abra o lembrete e digite uma segunda linha: Conferir o som do pavilhão Sul.</div></div><div class="s"><span class="n">2</span><div><b>Mova</b><br>Leve o cursor à primeira linha, recorte-a com Control + K, desça uma linha e cole com Control + U.</div></div><div class="s"><span class="n">3</span><div><b>Salve e saia</b><br>Control + O, Return, Control + X.</div></div><div class="s"><span class="n">4</span><div><b>Confira</b><br>No prompt, cat rascunhos/lembrete.txt deve mostrar as duas linhas na nova ordem.</div></div></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">31 / 95</span></footer></section><section class="page" id="d011"><header aria-hidden="true" class="rh"><span>Terminal no Mac</span><b>Texto e busca</b></header><main><h1>Encontre um nome ou uma linha</h1>
 <p class="lead">A organização da feira pergunta onde está o arquivo da agenda e quais atividades acontecem no Sul. São duas buscas diferentes, cada uma com sua ferramenta.</p>
 <div class="term"><div class="lab">Terminal · localize pelo nome, partindo da pasta dados</div><pre style="font-size:9.9pt">find dados -type f -name '*.txt'</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">dados/agenda.txt</pre></div>
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">dados/agenda.txt</pre></div>
 <p>find percorre a pasta inicial e seus descendentes. -type f seleciona arquivos comuns. As aspas passam o padrão *.txt ao próprio find. O asterisco representa uma sequência de caracteres no nome.</p>
 <div class="term"><div class="lab">Terminal · procure a palavra Sul no conteúdo e mostre os números das linhas</div><pre style="font-size:9.9pt">grep -n ' Sul ' dados/agenda.txt</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">2:10h Sul Troca
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">2:10h Sul Troca
 4:14h Sul Capas</pre></div>
 <p>grep examina cada linha. Os espaços em volta de Sul delimitam o campo neste arquivo: sem eles, uma atividade chamada Sulistas também seria selecionada. Para buscar capas com qualquer combinação de maiúsculas e minúsculas, use a opção -i.</p>
 <div class="term"><div class="lab">Terminal · teste uma consulta sem resultado e leia seu status</div><pre style="font-size:9.9pt">grep 'Oeste' dados/agenda.txt
 echo $?</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">1</pre></div>
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">1</pre></div>
 <div class="box"><div class="bt"><span>Interprete o número</span></div><p>Todo comando termina com um status de saída. Zero significa sucesso. grep retorna 1 quando leu o arquivo e não encontrou a palavra, e um valor maior que 1 em caso de erro. Leia $? imediatamente depois do comando: o próximo comando substitui o valor.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">32 / 95</span></footer></section><section class="page" id="d012"><header aria-hidden="true" class="rh"><span>Terminal no Mac</span><b>Texto e busca</b></header><main><h1>Ligue a saída à próxima entrada</h1>
 <p class="lead">A equipe precisa contar quantas atividades há em cada pavilhão. A agenda já tem os dados. Uma sequência de comandos transforma as quatro linhas em um resumo.</p>
 <div class="term"><div class="lab">Terminal · na pasta da oficina, monte a contagem</div><pre style="font-size:9.9pt">cut -d ' ' -f 2 dados/agenda.txt | sort | uniq -c</pre></div>
-<div class="term"><div class="lab">Saída conferida · a quantidade de espaços à esquerda pode variar</div><pre style="font-size:9.9pt">   2 Norte
+<div class="term saida"><div class="lab">Saída conferida · a quantidade de espaços à esquerda pode variar</div><pre style="font-size:9.9pt">   2 Norte
    2 Sul</pre></div>
 <div class="fig"><div class="lab">Como as quatro linhas se transformam</div><svg viewBox="0 0 508 104" style="width:100%;max-width:508pt;height:auto;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Figura: Como as quatro linhas se transformam. Rótulos: cut -d &#x27; &#x27; -f 2; Extrai o pavilhão; Norte; Sul; sort; Aproxima as linhas iguais; uniq -c; Conta vizinhos iguais; 2 Norte; 2 Sul."><rect x="8.0" y="4.0" width="148.0" height="96.0" rx="3" fill="#ebefe4" stroke="none" stroke-width="0.8" /><text x="18.0" y="20.0" class="" text-anchor="start" style="font-family:Mono;font-size:9.5pt;fill:#18382e;font-weight:700">cut -d ' ' -f 2</text><text x="18.0" y="32.0" class="s" text-anchor="start" >Extrai o pavilhão</text><text x="18.0" y="50.0" class="m" text-anchor="start" >Norte</text><text x="18.0" y="62.0" class="m" text-anchor="start" >Sul</text><text x="18.0" y="74.0" class="m" text-anchor="start" >Norte</text><text x="18.0" y="86.0" class="m" text-anchor="start" >Sul</text><line x1="159.0" y1="52.0" x2="172.0" y2="52.0" stroke="#1f5644" stroke-width="1.2" /><polygon points="177.0,52.0 172.0,54.5 172.0,49.5" fill="#1f5644"/><rect x="180.0" y="4.0" width="148.0" height="96.0" rx="3" fill="#ebefe4" stroke="none" stroke-width="0.8" /><text x="190.0" y="20.0" class="" text-anchor="start" style="font-family:Mono;font-size:9.5pt;fill:#18382e;font-weight:700">sort</text><text x="190.0" y="32.0" class="s" text-anchor="start" >Aproxima as linhas iguais</text><text x="190.0" y="50.0" class="m" text-anchor="start" >Norte</text><text x="190.0" y="62.0" class="m" text-anchor="start" >Norte</text><text x="190.0" y="74.0" class="m" text-anchor="start" >Sul</text><text x="190.0" y="86.0" class="m" text-anchor="start" >Sul</text><line x1="331.0" y1="52.0" x2="344.0" y2="52.0" stroke="#1f5644" stroke-width="1.2" /><polygon points="349.0,52.0 344.0,54.5 344.0,49.5" fill="#1f5644"/><rect x="352.0" y="4.0" width="148.0" height="96.0" rx="3" fill="#ebefe4" stroke="none" stroke-width="0.8" /><text x="362.0" y="20.0" class="" text-anchor="start" style="font-family:Mono;font-size:9.5pt;fill:#18382e;font-weight:700">uniq -c</text><text x="362.0" y="32.0" class="s" text-anchor="start" >Conta vizinhos iguais</text><text x="362.0" y="50.0" class="m" text-anchor="start" >&#160;&#160;&#160;2&#160;Norte</text><text x="362.0" y="62.0" class="m" text-anchor="start" >&#160;&#160;&#160;2&#160;Sul</text></svg><div class="cap">A barra vertical liga a saída de cada programa à entrada do seguinte. Nenhum arquivo intermediário é criado.</div></div>
 <p>O delimitador de cut é um espaço. O exemplo funciona porque os registros usam um único espaço entre horário e pavilhão.</p>
 <div class="term"><div class="lab">Terminal · grave apenas as atividades do Sul e leia o relatório</div><pre style="font-size:9.9pt">grep ' Sul ' dados/agenda.txt &gt; relatorios/sul.txt
 cat relatorios/sul.txt</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">10h Sul Troca
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">10h Sul Troca
 14h Sul Capas</pre></div>
 <p>Aqui &gt; envia a saída ao arquivo. Use nomes diferentes para a entrada e o relatório, porque &gt; esvazia o destino antes da leitura.</p>
 <div class="box"><div class="bt"><span>Experimento</span></div><p>Retire sort da primeira linha e conte outra vez. Como os pavilhões se alternam na agenda, uniq -c passa a mostrar quatro grupos de uma ocorrência.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">33 / 95</span></footer></section><section class="page" id="canais"><header aria-hidden="true" class="rh"><span>Terminal no Mac</span><b>Texto e busca</b></header><main><h1>Três canais e um número</h1>
@@ -595,9 +600,9 @@ cat relatorios/sul.txt</pre></div>
 <div class="box"><div class="bt"><span>Por que dois canais de saída</span></div><p>Em uma sequência ligada por barras verticais, cada programa lê a saída do anterior. Se os avisos de erro viajassem pelo mesmo canal, seriam contados, ordenados e filtrados como se fossem dados.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">34 / 95</span></footer></section><section class="page" id="canais2"><header aria-hidden="true" class="rh"><span>Terminal no Mac</span><b>Texto e busca</b></header><main><h1>Veja os canais em ação</h1>
 <p class="lead">Peça a cat um arquivo que não existe e mande a saída para um relatório. O que aparece na tela e o que fica no arquivo mostram os dois canais separados.</p>
 <div class="term"><div class="lab">Terminal · a mensagem de erro não entra no arquivo</div><pre style="font-size:9.9pt">cat dados/nao-existe.txt &gt; relatorios/teste.txt</pre></div>
-<div class="term"><div class="lab">Saída conferida · a mensagem aparece na tela</div><pre style="font-size:9.9pt">cat: dados/nao-existe.txt: No such file or directory</pre></div>
+<div class="term saida"><div class="lab">Saída conferida · a mensagem aparece na tela</div><pre style="font-size:9.9pt">cat: dados/nao-existe.txt: No such file or directory</pre></div>
 <div class="term"><div class="lab">Terminal · e o arquivo foi criado vazio</div><pre style="font-size:9.9pt">wc -l &lt; relatorios/teste.txt</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">0</pre></div>
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">0</pre></div>
 <p>O shell criou relatorios/teste.txt antes de iniciar cat. A mensagem seguiu pela saída de erro, que continuava ligada à tela. Um relatório vazio depois de um comando com &gt; é sinal de que o comando falhou e avisou por outro canal.</p>
 <h2>Combinações que você vai encontrar</h2>
 <table class="t"><colgroup><col style="width:40%"><col style="width:60%"></colgroup><tr><th>Escrita</th><th>Efeito</th></tr><tr><td>comando &gt; saida.txt 2&gt; erros.txt</td><td>Cada canal em seu arquivo.</td></tr><tr><td>comando 2&gt; /dev/null</td><td>Descarta os avisos de erro. /dev/null é um arquivo especial que some com tudo o que recebe.</td></tr><tr><td>comando &gt; tudo.txt 2&gt;&amp;1</td><td>As duas saídas no mesmo arquivo. 2&gt;&amp;1 quer dizer: mande o canal 2 para onde o canal 1 está indo.</td></tr><tr><td>comando | less</td><td>Só a saída padrão entra no leitor. Os erros continuam indo direto para a tela.</td></tr></table>
@@ -615,7 +620,7 @@ open -R dados/agenda.txt</pre></div>
 <p>Digite cat e um espaço no Terminal. Arraste agenda.txt do Finder para a janela. O caminho aparece na linha de comando. Leia a linha inteira e pressione Return. Isso também ajuda quando um nome tem espaços. Para abrir o Terminal já dentro de uma pasta, arraste a pasta do Finder para o ícone do Terminal no Dock.</p>
 <div class="term"><div class="lab">Terminal · leve as atividades do Sul à área de transferência</div><pre style="font-size:9.9pt">grep ' Sul ' dados/agenda.txt | pbcopy
 pbpaste</pre></div>
-<div class="term"><div class="lab">Texto que pbpaste deve devolver</div><pre style="font-size:9.9pt">10h Sul Troca
+<div class="term saida"><div class="lab">Texto que pbpaste deve devolver</div><pre style="font-size:9.9pt">10h Sul Troca
 14h Sul Capas</pre></div>
 <p>pbcopy recebe texto pela entrada e substitui o conteúdo da área de transferência. pbpaste escreve esse conteúdo na saída. Se for testar o segundo comando, digite-o à mão para que copiar a palavra pbpaste do PDF não substitua as atividades.</p>
 <div class="box"><div class="bt"><span>Outra forma de conferir</span></div><p>Depois de rodar a primeira linha, abra uma nota em branco e pressione Command + V. As duas atividades do Sul devem aparecer, cada uma em sua linha.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">37 / 95</span></footer></section><section class="page" id="mac2"><header aria-hidden="true" class="rh"><span>Terminal no Mac</span><b>Recursos do Mac</b></header><main><h1>Spotlight, aplicativos e voz</h1>
@@ -687,14 +692,14 @@ xattr ~/Downloads/apoio-terminal/reiniciar.zsh</pre></div>
 <div class="term"><div class="lab">Terminal · crie a variável e use-a em dois comandos</div><pre style="font-size:9.9pt">pavilhao=Sul
 echo "Pavilhão escolhido: $pavilhao"
 grep " $pavilhao " dados/agenda.txt</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Pavilhão escolhido: Sul
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Pavilhão escolhido: Sul
 10h Sul Troca
 14h Sul Capas</pre></div>
 <p>A atribuição não aceita espaços em volta do sinal de igual. O cifrão pede o valor. Entre aspas duplas, o shell faz a troca e mantém o resultado como um único argumento. Entre aspas simples, o texto passa sem troca.</p>
 <div class="term"><div class="lab">Terminal · compare os dois tipos de aspas</div><pre style="font-size:9.9pt">pavilhao=Sul
 echo "Atividades do $pavilhao"
 echo 'Atividades do $pavilhao'</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Atividades do Sul
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Atividades do Sul
 Atividades do $pavilhao</pre></div>
 <h2>Variáveis que o sistema já preparou</h2>
 <table class="t"><colgroup><col style="width:20%"><col style="width:80%"></colgroup><tr><th>Nome</th><th>Conteúdo</th></tr><tr><td>HOME</td><td>O caminho da sua pasta pessoal. É o valor que ~ representa.</td></tr><tr><td>USER</td><td>O nome curto da sua conta.</td></tr><tr><td>PWD</td><td>A pasta de trabalho atual. É o que pwd mostra.</td></tr><tr><td>PATH</td><td>A lista de pastas em que o shell procura programas. Veja a página seguinte.</td></tr></table>
@@ -713,7 +718,7 @@ ll dados</pre></div>
 <p>Depois do sinal de igual, as aspas simples guardam o texto que substituirá o alias. ll dados é executado como ls -lh dados. O segundo alias leva à oficina a partir de qualquer pasta. Se a sua tem outro nome, como oficina-terminal-2, use no alias o caminho que pwd mostrou na página <a class="pr" href="#d005">16</a>.</p>
 <div class="term"><div class="lab">Terminal · liste os aliases e pergunte o que é ll</div><pre style="font-size:9.9pt">alias
 type ll</pre></div>
-<div class="term"><div class="lab">Exemplo de resposta · a lista pode trazer outros aliases</div><pre style="font-size:9.9pt">ll='ls -lh'
+<div class="term saida"><div class="lab">Exemplo de resposta · a lista pode trazer outros aliases</div><pre style="font-size:9.9pt">ll='ls -lh'
 oficina='cd ~/oficina-terminal'
 ll is an alias for ls -lh</pre></div>
 <h2>Regras de uso</h2>
@@ -769,14 +774,14 @@ total=$(wc -l &lt; "$destino" | tr -d ' ')
 echo "$destino: $total atividades"</pre></div>
 <div class="term"><div class="lab">Terminal · execute o script com um argumento e leia o relatório</div><pre style="font-size:9.9pt">zsh boletim.zsh Sul
 cat relatorios/boletim-Sul.txt</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">relatorios/boletim-Sul.txt: 2 atividades
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">relatorios/boletim-Sul.txt: 2 atividades
 10h Sul Troca
 14h Sul Capas</pre></div>
 <div class="box"><div class="bt"><span>O argumento muda o resultado</span></div><p>Execute zsh boletim.zsh Norte. O mesmo arquivo grava agora relatorios/boletim-Norte.txt, com as duas atividades do Norte. A página <a class="pr" href="#scr3">55</a> faz isso para todos os pavilhões de uma vez. O texto que você escreve depois do nome do script chega a ele como $1.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">51 / 95</span></footer></section><section class="page" id="scr1b"><header aria-hidden="true" class="rh"><span>Terminal no Mac</span><b>Configurar o shell</b></header><main><h1>Leia o script linha por linha</h1>
 <p class="lead">Doze linhas de texto, cinco ideias: a primeira linha, os comentários, o argumento, o teste e a captura da saída de um comando.</p>
 <div class="term"><div class="lab">Terminal · execute sem argumento e leia o status</div><pre style="font-size:9.9pt">zsh boletim.zsh
 echo $?</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Diga o pavilhão: zsh boletim.zsh Norte  ou  zsh boletim.zsh Sul
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Diga o pavilhão: zsh boletim.zsh Norte  ou  zsh boletim.zsh Sul
 2</pre></div>
 <h2>Leitura, linha por linha</h2>
 <table class="t"><colgroup><col style="width:30%"><col style="width:70%"></colgroup><tr><th>Trecho</th><th>O que faz</th></tr><tr><td>#!/bin/zsh</td><td>Diz qual programa deve interpretar o arquivo. Só é usada na forma de execução da página seguinte.</td></tr><tr><td>linhas com #</td><td>Comentários para quem lê.</td></tr><tr><td>pavilhao="$1"</td><td>$1 é o primeiro argumento que veio depois do nome do script.</td></tr><tr><td>if [ -z "$pavilhao" ]</td><td>Testa se o texto está vazio. Entre then e fi fica o que fazer nesse caso.</td></tr><tr><td>exit 2</td><td>Encerra o script com status 2, para quem chamou saber que faltou algo.</td></tr><tr><td>total=$( … )</td><td>Executa o comando entre parênteses e guarda sua saída na variável.</td></tr><tr><td>tr -d ' '</td><td>Retira os espaços que wc escreve antes do número no macOS.</td></tr></table>
@@ -784,12 +789,12 @@ echo $?</pre></div>
 <div class="box"><div class="bt"><span>E com sul, em minúsculas?</span></div><p>zsh boletim.zsh sul grava relatorios/boletim-sul.txt com 0 atividades e termina com status 0: o grep diferencia maiúsculas, e o teste só pega o argumento vazio. Como extensão, troque o if por case "$pavilhao" in Norte|Sul) ;; *) echo "Norte ou Sul"; exit 2 ;; esac, antes de criar o arquivo, e compare mensagem, status e arquivos com argumento ausente, certo e errado.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">52 / 95</span></footer></section><section class="page" id="scr2"><header aria-hidden="true" class="rh"><span>Terminal no Mac</span><b>Configurar o shell</b></header><main><h1>Torne o script executável</h1>
 <p class="lead">Até aqui o zsh foi chamado pelo nome e recebeu o arquivo como argumento. Com a permissão de execução, o próprio arquivo passa a ser chamado como um comando.</p>
 <div class="term"><div class="lab">Terminal · tente chamar o arquivo diretamente</div><pre style="font-size:9.9pt">./boletim.zsh Norte</pre></div>
-<div class="term"><div class="lab">Exemplo de resposta</div><pre style="font-size:9.9pt">zsh: permission denied: ./boletim.zsh</pre></div>
+<div class="term saida"><div class="lab">Exemplo de resposta</div><pre style="font-size:9.9pt">zsh: permission denied: ./boletim.zsh</pre></div>
 <p>O arquivo foi criado como texto comum: o dono pode ler e escrever, mas não executar. É a letra x da página <a class="pr" href="#d016">42</a> que falta.</p>
 <div class="term"><div class="lab">Terminal · acrescente a permissão, confira e chame de novo</div><pre style="font-size:9.9pt">chmod +x boletim.zsh
 ls -l boletim.zsh
 ./boletim.zsh Norte</pre></div>
-<div class="term"><div class="lab">Exemplo de resposta · observe os três x; a ordem de dia e mês varia com o idioma do sistema</div><pre style="font-size:9.9pt">-rwxr-xr-x  1 ana  staff  414 Dec 12 10:02 boletim.zsh
+<div class="term saida"><div class="lab">Exemplo de resposta · observe os três x; a ordem de dia e mês varia com o idioma do sistema</div><pre style="font-size:9.9pt">-rwxr-xr-x  1 ana  staff  414 Dec 12 10:02 boletim.zsh
 relatorios/boletim-Norte.txt: 2 atividades</pre></div>
 <h2>O que mudou entre as duas formas</h2>
 <table class="t"><colgroup><col style="width:30%"><col style="width:35%"><col style="width:35%"></colgroup><tr><th>Pergunta</th><th>zsh boletim.zsh Sul</th><th>./boletim.zsh Sul</th></tr><tr><td>Quem o shell executa?</td><td>O programa zsh.</td><td>O arquivo boletim.zsh.</td></tr><tr><td>Quem interpreta as linhas?</td><td>O zsh que você chamou.</td><td>O programa indicado na primeira linha, depois de #!.</td></tr><tr><td>Precisa da permissão x?</td><td>Não. O arquivo é só lido.</td><td>Sim.</td></tr><tr><td>Precisa de ./ ?</td><td>Não.</td><td>Sim: a pasta atual não está em PATH. ./ é um caminho relativo.</td></tr></table>
@@ -804,7 +809,7 @@ for arquivo in dados/*.txt relatorios/*.txt; do
   echo "$total $arquivo"
 done</pre></div>
 <div class="term"><div class="lab">Terminal · o arquivo já está na oficina se você seguiu a página anterior</div><pre style="font-size:9.9pt">zsh contar.zsh</pre></div>
-<div class="term"><div class="lab">Saída conferida · a lista depende dos arquivos que você criou</div><pre style="font-size:9.9pt">4 dados/agenda.txt
+<div class="term saida"><div class="lab">Saída conferida · a lista depende dos arquivos que você criou</div><pre style="font-size:9.9pt">4 dados/agenda.txt
 2 relatorios/boletim-Sul.txt
 2 relatorios/sul.txt
 0 relatorios/teste.txt</pre></div>
@@ -822,7 +827,7 @@ for pavilhao in $(cut -d ' ' -f 2 dados/agenda.txt | sort -u); do
   zsh boletim.zsh "$pavilhao"
 done</pre></div>
 <div class="term"><div class="lab">Terminal · com boletim.zsh e todos.zsh na oficina</div><pre style="font-size:9.9pt">zsh todos.zsh</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">relatorios/boletim-Norte.txt: 2 atividades
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">relatorios/boletim-Norte.txt: 2 atividades
 relatorios/boletim-Sul.txt: 2 atividades</pre></div>
 <p>A parte entre parênteses, executada sozinha, responde Norte e Sul: cut extrai o pavilhão e sort -u ordena e mantém uma linha de cada. $( … ) entrega essas linhas ao loop como lista. Se a feira ganhar um pavilhão Leste, basta acrescentar a atividade à agenda: o script gera o terceiro boletim sem ser alterado.</p>
 <h2>O que este arco construiu</h2>
@@ -834,7 +839,7 @@ relatorios/boletim-Sul.txt: 2 atividades</pre></div>
 <div class="niv">Antes de seguir: um alias criado no prompt continua valendo depois que a janela é fechada? Resposta na página <a class="pr" href="#passr">82</a>.</div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">56 / 95</span></footer></section><section class="page" id="clt"><header aria-hidden="true" class="rh"><span>Terminal no Mac</span><b>Instalar e rodar</b></header><main><h1 class=long>As ferramentas de linha de comando</h1>
 <p class="lead">Em um Mac recém-configurado, digitar python3 ou git abre uma janela do sistema oferecendo a instalação das ferramentas de linha de comando para desenvolvedores. Não é um erro: é a forma como a Apple distribui esses programas.</p>
 <div class="term"><div class="lab">Terminal · pergunte se as ferramentas já estão instaladas</div><pre style="font-size:9.9pt">xcode-select -p</pre></div>
-<div class="term"><div class="lab">Duas respostas possíveis</div><pre style="font-size:9.9pt">/Library/Developer/CommandLineTools
+<div class="term saida"><div class="lab">Duas respostas possíveis</div><pre style="font-size:9.9pt">/Library/Developer/CommandLineTools
 xcode-select: error: unable to get active developer directory…</pre></div>
 <p>Um caminho na resposta indica que as ferramentas estão instaladas. A mensagem de erro indica que não estão.</p>
 <div class="term"><div class="lab">Terminal · se faltarem, peça a instalação</div><pre style="font-size:9.9pt">xcode-select --install</pre></div>
@@ -844,7 +849,7 @@ git --version
 make --version</pre></div>
 <h2>O que você ganha</h2>
 <table class="t"><colgroup><col style="width:22%"><col style="width:78%"></colgroup><tr><th>Programa</th><th>Para que serve</th></tr><tr><td>python3</td><td>O interpretador usado nos laboratórios da série, a partir do volume 2.</td></tr><tr><td>git</td><td>Controle de versões. Baixa projetos e registra o histórico de alterações.</td></tr><tr><td>make, clang</td><td>Ferramentas para compilar programas. O Homebrew precisa delas quando compila um pacote a partir do código-fonte.</td></tr></table>
-<div class="box"><div class="bt"><span>Qual Python é esse</span></div><p>A versão é escolhida pela Apple e muda com o sistema. Confira com python3 --version. O volume 2 roda com qualquer Python 3; o 3 pede a 3.10 ou superior. Se um projeto exigir outra versão, instale-a à parte, pelo Homebrew ou pelo instalador de python.org, e confira qual está em uso com command -v python3.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">57 / 95</span></footer></section><section class="page" id="curl"><header aria-hidden="true" class="rh"><span>Terminal no Mac</span><b>Instalar e rodar</b></header><main><h1 class=long>Baixe um arquivo e leia antes de usar</h1>
+<div class="box"><div class="bt"><span>Qual Python é esse</span></div><p>A versão é escolhida pela Apple e muda com o sistema. Confira com python3 <span style="white-space:nowrap">--version</span>. O volume 2 roda com qualquer Python 3; o 3 pede a 3.10 ou superior. Se um projeto exigir outra versão, instale-a à parte, pelo Homebrew ou pelo instalador de python.org, e confira qual está em uso com command -v python3.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">57 / 95</span></footer></section><section class="page" id="curl"><header aria-hidden="true" class="rh"><span>Terminal no Mac</span><b>Instalar e rodar</b></header><main><h1 class=long>Baixe um arquivo e leia antes de usar</h1>
 <p class="lead">curl transfere dados de um endereço da internet para a saída padrão ou para um arquivo. É a peça que aparece nas linhas de instalação da página <a class="pr" href="#colar">27</a>. Usado sozinho, ele só baixa: quem executa é o que vem depois da barra vertical.</p>
 <div class="term"><div class="lab">Terminal · na oficina, baixe o instalador do Homebrew para um arquivo, sem executá-lo</div><pre style="font-size:9.9pt">curl -fsSL -o rascunhos/instalar.sh \
   https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh</pre></div>
@@ -886,7 +891,7 @@ ls -1 rascunhos/copia</pre></div>
 <p class="lead">Vários volumes desta série trazem um laboratório anexado ao PDF. O percurso é sempre o mesmo, e usa apenas comandos deste guia.</p>
 <div class="steps"><div class="s"><span class="n">1</span><div><b>Salve o anexo</b><br>No leitor de PDF, abra o painel de anexos e salve o arquivo em Downloads.</div></div><div class="s"><span class="n">2</span><div><b>Entre na pasta</b><br>No Terminal, cd ~/Downloads. Liste com ls -1 e confira o nome do arquivo.</div></div><div class="s"><span class="n">3</span><div><b>Veja antes de extrair</b><br>unzip -l seguido do nome do ZIP mostra a pasta que será criada.</div></div><div class="s"><span class="n">4</span><div><b>Extraia e entre</b><br>unzip seguido do nome do ZIP, depois cd com o nome da pasta.</div></div><div class="s"><span class="n">5</span><div><b>Leia o LEIA-ME</b><br>less LEIA-ME.txt. Saia com q.</div></div><div class="s"><span class="n">6</span><div><b>Execute o primeiro comando</b><br>Ele está no LEIA-ME e na primeira aula do volume.</div></div></div>
 <h2>Os anexos</h2>
-<table class="t"><colgroup><col style="width:10%"><col style="width:34%"><col style="width:56%"></colgroup><tr><th>Volume</th><th>Anexo</th><th>Como começa</th></tr><tr><td>2</td><td>apoio-python-zero.zip</td><td>Um programa por aula. python3 seguido do nome do arquivo.</td></tr><tr><td>3</td><td>apoio-python-intermediario.zip</td><td>Aulas e um projeto de terminal com testes.</td></tr><tr><td>11</td><td>apoio-html.zip</td><td>python3 -m http.server --bind 127.0.0.1 serve as páginas só para este Mac. Control + C encerra o servidor.</td></tr><tr><td>15</td><td>apoio-calculo.zip</td><td>python3 lab_calculo.py --help lista os doze comandos.</td></tr><tr><td>34</td><td>apoio-agentes.zip</td><td>python3 agente.py 001 faz a primeira pergunta.</td></tr></table>
+<table class="t"><colgroup><col style="width:10%"><col style="width:34%"><col style="width:56%"></colgroup><tr><th>Volume</th><th>Anexo</th><th>Como começa</th></tr><tr><td>2</td><td>apoio-python-zero.zip</td><td>Um programa por aula. python3 seguido do nome do arquivo.</td></tr><tr><td>3</td><td>apoio-python-intermediario.zip</td><td>Aulas e um projeto de terminal com testes.</td></tr><tr><td>11</td><td>apoio-html.zip</td><td>python3 -m http.server <span style="white-space:nowrap">--bind</span> 127.0.0.1 serve as páginas só para este Mac. Control + C encerra o servidor.</td></tr><tr><td>15</td><td>apoio-calculo.zip</td><td>python3 lab_calculo.py <span style="white-space:nowrap">--help</span> lista os doze comandos.</td></tr><tr><td>34</td><td>apoio-agentes.zip</td><td>python3 agente.py 001 faz a primeira pergunta.</td></tr></table>
 <div class="term"><div class="lab">Terminal · se o volume pedir um ambiente virtual</div><pre style="font-size:9.9pt">python3 -m venv .venv
 source .venv/bin/activate
 python3 -m pip install nome-do-pacote
@@ -898,7 +903,7 @@ deactivate</pre></div>
 <p>A série foi montada com o 3.13 e conferida num Mac com o 3.15, com torch, transformers, MLX e apple_fm_sdk. Um Python de poucas semanas pode ainda não ter esses pacotes; fique então no anterior. Nos comandos abaixo, troque 3.13 pela sua versão.</p>
 <div class="term"><div class="lab">Terminal · confira o Python e o chip para o qual ele foi feito</div><pre style="font-size:9.9pt">python3.13 --version
 python3.13 -c "import platform; print(platform.machine())"</pre></div>
-<div class="term"><div class="lab">Exemplo de resposta num MacBook Pro ou num Mac Studio</div><pre style="font-size:9.9pt">Python 3.13.11
+<div class="term saida"><div class="lab">Exemplo de resposta num MacBook Pro ou num Mac Studio</div><pre style="font-size:9.9pt">Python 3.13.11
 arm64</pre></div>
 <p>A segunda linha precisa dizer arm64. Um Python x86_64 roda por tradução, mais devagar, e não enxerga a GPU do Mac que os volumes 23 em diante usam.</p>
 <h2>Um ambiente para a série</h2>
@@ -943,13 +948,13 @@ certo, o que está errado e o que falta.
 <p class="lead">Na oficina, uma pessoa escreve dados/agenda.txt e outra escreve ../dados/agenda.txt. As duas podem estar lendo a mesma agenda. A diferença é o ponto de partida.</p>
 <div class="term"><div class="lab">Terminal · comece na pasta principal da oficina</div><pre style="font-size:9.9pt">pwd
 head -n 1 dados/agenda.txt</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">/Users/ana/oficina-terminal
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">/Users/ana/oficina-terminal
 10h Norte Poesia</pre></div>
 <p>Agora entre em rascunhos. Antes de tentar o caminho seguinte, diga onde está a pasta dados em relação ao novo ponto de partida.</p>
 <div class="term"><div class="lab">Terminal · mude o ponto de partida e leia novamente</div><pre style="font-size:9.9pt">cd rascunhos
 pwd
 head -n 1 ../dados/agenda.txt</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">/Users/ana/oficina-terminal/rascunhos
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">/Users/ana/oficina-terminal/rascunhos
 10h Norte Poesia</pre></div>
 <div class="fig"><div class="lab">O caminho ../dados/agenda.txt a partir de rascunhos</div><svg viewBox="0 0 508 140" style="width:100%;max-width:508pt;height:auto;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Figura: O caminho ../dados/agenda.txt a partir de rascunhos. Rótulos: oficina-terminal; rascunhos; dados; relatorios; agenda.txt; ..; você está aqui."><rect x="196.0" y="6.0" width="116.0" height="26.0" rx="3" fill="#d6e5d3" stroke="none" stroke-width="0.8" /><text x="254.0" y="22.0" class="b" text-anchor="middle" >oficina-terminal</text><rect x="60.0" y="66.0" width="100.0" height="26.0" rx="3" fill="#f8e6d8" stroke="none" stroke-width="0.8" /><text x="110.0" y="82.0" class="b" text-anchor="middle" >rascunhos</text><rect x="196.0" y="66.0" width="116.0" height="26.0" rx="3" fill="#ebefe4" stroke="none" stroke-width="0.8" /><text x="254.0" y="82.0" class="b" text-anchor="middle" >dados</text><rect x="348.0" y="66.0" width="100.0" height="26.0" rx="3" fill="#ebefe4" stroke="none" stroke-width="0.8" /><text x="398.0" y="82.0" class="b" text-anchor="middle" >relatorios</text><rect x="196.0" y="112.0" width="116.0" height="24.0" rx="3" fill="#fdfcf7" stroke="#9eb6a3" stroke-width="0.8" /><text x="254.0" y="127.0" class="m" text-anchor="middle" >agenda.txt</text><line x1="254.0" y1="32.0" x2="110.0" y2="66.0" stroke="#9eb6a3" stroke-width="1" /><line x1="254.0" y1="32.0" x2="254.0" y2="66.0" stroke="#9eb6a3" stroke-width="1" /><line x1="254.0" y1="32.0" x2="398.0" y2="66.0" stroke="#9eb6a3" stroke-width="1" /><line x1="254.0" y1="92.0" x2="254.0" y2="112.0" stroke="#9eb6a3" stroke-width="1" /><line x1="126.0" y1="62.0" x2="211.2" y2="37.4" stroke="#a9432a" stroke-width="1.2" /><polygon points="216.0,36.0 211.9,39.8 210.5,35.0" fill="#a9432a"/><text x="140.0" y="44.0" class="r" text-anchor="middle" >..</text><line x1="266.0" y1="36.0" x2="266.0" y2="57.0" stroke="#a9432a" stroke-width="1.2" /><polygon points="266.0,62.0 263.5,57.0 268.5,57.0" fill="#a9432a"/><text x="288.0" y="52.0" class="r" text-anchor="start" >dados</text><line x1="266.0" y1="94.0" x2="266.0" y2="104.0" stroke="#a9432a" stroke-width="1.2" /><polygon points="266.0,109.0 263.5,104.0 268.5,104.0" fill="#a9432a"/><text x="60.0" y="106.0" class="s" text-anchor="start" >você está aqui</text></svg></div>
 <p>Usar dados/agenda.txt de dentro de rascunhos procuraria uma pasta dados dentro de rascunhos.</p>
@@ -960,22 +965,22 @@ touch "rascunhos/avisos/aviso Sul.txt"
 touch rascunhos/avisos/arquivo/aviso-antigo.txt
 touch rascunhos/avisos/lembrete.md</pre></div>
 <div class="term"><div class="lab">Terminal · veja os nomes que o zsh entrega a printf</div><pre style="font-size:9.9pt">printf '%s\n' rascunhos/avisos/*.txt</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">rascunhos/avisos/aviso Sul.txt</pre></div>
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">rascunhos/avisos/aviso Sul.txt</pre></div>
 <p>O zsh expande o asterisco nesse nível da pasta. O espaço em “aviso Sul.txt” continua fazendo parte de um único nome.</p>
 <div class="term"><div class="lab">Terminal · inclua as subpastas e ordene o resultado</div><pre style="font-size:9.9pt">find rascunhos/avisos -type f -name '*.txt' | sort</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">rascunhos/avisos/arquivo/aviso-antigo.txt
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">rascunhos/avisos/arquivo/aviso-antigo.txt
 rascunhos/avisos/aviso Sul.txt</pre></div>
 <p>Aqui as aspas preservam o padrão até ele chegar a find. O comando percorre a árvore e compara o nome de cada arquivo com *.txt. lembrete.md fica fora dos dois resultados.</p>
 <div class="box"><div class="bt"><span>Mude o critério</span></div><p>Troque apenas o padrão entre aspas por *.md na busca com find. Mantenha as aspas. O resultado esperado é rascunhos/avisos/lembrete.md.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">69 / 95</span></footer></section><section class="page" id="d024"><header aria-hidden="true" class="rh"><span>Terminal no Mac</span><b>Laboratório · contagens</b></header><main><h1>Onde colocar o filtro?</h1>
 <p class="lead">Quantas atividades começam às 14h em cada pavilhão? Na página <a class="pr" href="#d012">33</a> você contou a agenda inteira. Agora descubra em que etapa o horário ainda está disponível.</p>
 <div class="term"><div class="lab">Terminal · comece lendo somente as linhas das 14h</div><pre style="font-size:9.9pt">grep '^14h ' dados/agenda.txt</pre></div>
-<div class="term"><div class="lab">Saída conferida · o acento circunflexo indica o começo da linha</div><pre style="font-size:9.9pt">14h Norte Autores
+<div class="term saida"><div class="lab">Saída conferida · o acento circunflexo indica o começo da linha</div><pre style="font-size:9.9pt">14h Norte Autores
 14h Sul Capas</pre></div>
 <div class="term"><div class="lab">Terminal · acrescente uma etapa e observe o que restou</div><pre style="font-size:9.9pt">grep '^14h ' dados/agenda.txt | cut -d ' ' -f 2</pre></div>
-<div class="term"><div class="lab">Saída conferida · o horário já foi usado para selecionar as linhas</div><pre style="font-size:9.9pt">Norte
+<div class="term saida"><div class="lab">Saída conferida · o horário já foi usado para selecionar as linhas</div><pre style="font-size:9.9pt">Norte
 Sul</pre></div>
 <div class="term"><div class="lab">Terminal · agrupe e conte os nomes que restaram</div><pre style="font-size:9.9pt">grep '^14h ' dados/agenda.txt | cut -d ' ' -f 2 | sort | uniq -c</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">   1 Norte
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">   1 Norte
    1 Sul</pre></div>
 <div class="fig"><div class="lab">Quatro etapas, da agenda à contagem</div><svg viewBox="0 0 508 90" style="width:100%;max-width:508pt;height:auto;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Figura: Quatro etapas, da agenda à contagem. Rótulos: agenda.txt; 10h Norte Poesia; 10h Sul Troca; 14h Norte Autores; 14h Sul Capas; grep &#x27;^14h &#x27;; Seleciona pelo horário; cut -d &#x27; &#x27; -f 2; Fica só o pavilhão; Norte; Sul; sort; Aproxima iguais; uniq -c; Conta; 1 Norte; 1 Sul."><rect x="4.0" y="4.0" width="116.0" height="82.0" rx="3" fill="#fdfcf7" stroke="#9eb6a3" stroke-width="0.8" /><text x="12.0" y="18.0" class="b" text-anchor="start" >agenda.txt</text><text x="12.0" y="34.0" class="m" text-anchor="start" style="font-size:7.6pt">10h Norte Poesia</text><text x="12.0" y="46.0" class="m" text-anchor="start" style="font-size:7.6pt">10h Sul Troca</text><text x="12.0" y="58.0" class="m" text-anchor="start" style="font-size:7.6pt">14h Norte Autores</text><text x="12.0" y="70.0" class="m" text-anchor="start" style="font-size:7.6pt">14h Sul Capas</text><line x1="122.0" y1="44.0" x2="127.0" y2="44.0" stroke="#1f5644" stroke-width="1.2" /><polygon points="132.0,44.0 127.0,46.5 127.0,41.5" fill="#1f5644"/><rect x="134.0" y="4.0" width="116.0" height="82.0" rx="3" fill="#d6e5d3" stroke="none" stroke-width="0.8" /><text x="140.0" y="18.0" class="" text-anchor="start" style="font-family:Mono;font-size:6.6pt;fill:#18382e;font-weight:700">grep '^14h '</text><text x="140.0" y="29.0" class="s" text-anchor="start" >Seleciona pelo horário</text><text x="140.0" y="48.0" class="m" text-anchor="start" style="font-size:7.6pt">14h&#160;Norte&#160;Autores</text><text x="140.0" y="60.0" class="m" text-anchor="start" style="font-size:7.6pt">14h&#160;Sul&#160;Capas</text><line x1="252.0" y1="44.0" x2="257.0" y2="44.0" stroke="#1f5644" stroke-width="1.2" /><polygon points="262.0,44.0 257.0,46.5 257.0,41.5" fill="#1f5644"/><rect x="264.0" y="4.0" width="76.0" height="82.0" rx="3" fill="#ebefe4" stroke="none" stroke-width="0.8" /><text x="270.0" y="18.0" class="" text-anchor="start" style="font-family:Mono;font-size:6.6pt;fill:#18382e;font-weight:700">cut -d ' ' -f 2</text><text x="270.0" y="29.0" class="s" text-anchor="start" >Fica só o pavilhão</text><text x="270.0" y="48.0" class="m" text-anchor="start" style="font-size:7.6pt">Norte</text><text x="270.0" y="60.0" class="m" text-anchor="start" style="font-size:7.6pt">Sul</text><line x1="342.0" y1="44.0" x2="347.0" y2="44.0" stroke="#1f5644" stroke-width="1.2" /><polygon points="352.0,44.0 347.0,46.5 347.0,41.5" fill="#1f5644"/><rect x="354.0" y="4.0" width="62.0" height="82.0" rx="3" fill="#ebefe4" stroke="none" stroke-width="0.8" /><text x="360.0" y="18.0" class="" text-anchor="start" style="font-family:Mono;font-size:6.6pt;fill:#18382e;font-weight:700">sort</text><text x="360.0" y="29.0" class="s" text-anchor="start" >Aproxima iguais</text><text x="360.0" y="48.0" class="m" text-anchor="start" style="font-size:7.6pt">Norte</text><text x="360.0" y="60.0" class="m" text-anchor="start" style="font-size:7.6pt">Sul</text><line x1="418.0" y1="44.0" x2="423.0" y2="44.0" stroke="#1f5644" stroke-width="1.2" /><polygon points="428.0,44.0 423.0,46.5 423.0,41.5" fill="#1f5644"/><rect x="430.0" y="4.0" width="68.0" height="82.0" rx="3" fill="#ebefe4" stroke="none" stroke-width="0.8" /><text x="436.0" y="18.0" class="" text-anchor="start" style="font-family:Mono;font-size:6.6pt;fill:#18382e;font-weight:700">uniq -c</text><text x="436.0" y="29.0" class="s" text-anchor="start" >Conta</text><text x="436.0" y="48.0" class="m" text-anchor="start" style="font-size:7.6pt">&#160;&#160;&#160;1&#160;Norte</text><text x="436.0" y="60.0" class="m" text-anchor="start" style="font-size:7.6pt">&#160;&#160;&#160;1&#160;Sul</text></svg><div class="cap">O filtro pelo horário vem primeiro porque, depois de cut, o horário não existe mais nas linhas.</div></div>
 <p>Compare com os totais de 2 Norte e 2 Sul da página <a class="pr" href="#d012">33</a>. As linhas das 10h ficaram fora antes da contagem. O 13 faz a mesma escolha com WHERE, antes de agrupar, e HAVING, depois.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">70 / 95</span></footer></section><section class="page" id="d025"><header aria-hidden="true" class="rh"><span>Terminal no Mac</span><b>Laboratório · diagnóstico</b></header><main><h1 class=long>Para onde foi a mensagem de erro?</h1>
@@ -984,11 +989,11 @@ Sul</pre></div>
 <div class="term"><div class="lab">Terminal · peça a cat os dois arquivos e direcione cada saída</div><pre style="font-size:9.9pt">cat dados/agenda.txt dados/faltante.txt &gt; relatorios/lidas.txt \
  2&gt; relatorios/avisos.txt
 echo $?</pre></div>
-<div class="term"><div class="lab">Saída conferida · só o status aparece na janela</div><pre style="font-size:9.9pt">1</pre></div>
+<div class="term saida"><div class="lab">Saída conferida · só o status aparece na janela</div><pre style="font-size:9.9pt">1</pre></div>
 <p>A barra invertida no fim da primeira linha continua o comando na próxima. Digite-a como último caractere da linha. O número é diferente de zero porque uma leitura falhou.</p>
 <div class="term"><div class="lab">Terminal · confira o texto lido e a mensagem capturada</div><pre style="font-size:9.9pt">wc -l &lt; relatorios/lidas.txt
 cat relatorios/avisos.txt</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">4
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">4
 cat: dados/faltante.txt: No such file or directory</pre></div>
 <h2>O que foi parar em cada lugar</h2>
 <table class="t"><colgroup><col style="width:24%"><col style="width:76%"></colgroup><tr><th>Destino</th><th>Conteúdo</th></tr><tr><td>lidas.txt</td><td>As quatro linhas da agenda foram para a saída normal, redirecionada por &gt;.</td></tr><tr><td>avisos.txt</td><td>O diagnóstico sobre dados/faltante.txt foi para a saída de erro, redirecionada por 2&gt;.</td></tr><tr><td>Janela do Terminal</td><td>Depois da execução de cat, a única mensagem visível é o número impresso por echo.</td></tr></table>
@@ -999,7 +1004,7 @@ cat: dados/faltante.txt: No such file or directory</pre></div>
 <p>sed lê a agenda e escreve uma versão em que o horário de Capas passa para 15h. Entre as barras ficam o padrão procurado e seu substituto. O cifrão marca o fim da linha. O arquivo original continua com a sessão das 14h.</p>
 <div class="term"><div class="lab">Terminal · compare original e proposta, nessa ordem</div><pre style="font-size:9.9pt">diff dados/agenda.txt rascunhos/agenda-proposta.txt
 echo $?</pre></div>
-<div class="term"><div class="lab">Saída conferida · as quatro primeiras linhas são de diff, a última é o status</div><pre style="font-size:9.9pt">4c4
+<div class="term saida"><div class="lab">Saída conferida · as quatro primeiras linhas são de diff, a última é o status</div><pre style="font-size:9.9pt">4c4
 &lt; 14h Sul Capas
 ---
 &gt; 15h Sul Capas
@@ -1007,7 +1012,7 @@ echo $?</pre></div>
 <p>4c4 indica que a linha 4 do primeiro arquivo mudou na linha 4 do segundo. O sinal &lt; aponta para a versão do primeiro arquivo e &gt; para a do segundo. Aqui esses sinais fazem parte do texto exibido por diff.</p>
 <div class="term"><div class="lab">Terminal · compare a agenda com ela mesma</div><pre style="font-size:9.9pt">diff dados/agenda.txt dados/agenda.txt
 echo $?</pre></div>
-<div class="term"><div class="lab">Saída conferida · o silêncio é o resultado</div><pre style="font-size:9.9pt">0</pre></div>
+<div class="term saida"><div class="lab">Saída conferida · o silêncio é o resultado</div><pre style="font-size:9.9pt">0</pre></div>
 <div class="box"><div class="bt"><span>Três status, três leituras</span></div><p>Zero: os arquivos são iguais. Um: há diferenças, e elas foram mostradas. Dois: diff não conseguiu ler algum arquivo. O mesmo padrão vale para grep, na página <a class="pr" href="#d011">32</a>.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">72 / 95</span></footer></section><section class="page part" id="pI"><main><div class="pn">Parte IX</div>
 <h1>Prática</h1>
 <p class="lead">Dois desafios com entrega conferida por programa e dez exercícios com solução. Tente cada um antes de virar a página.</p>
@@ -1016,7 +1021,7 @@ echo $?</pre></div>
 <p class="lead">Chegou uma nova atividade, “16h Sul Cordel”. A equipe quer um boletim com todas as atividades do Sul e precisa conservar a agenda original de quatro linhas.</p>
 <div class="term"><div class="lab">Terminal · entre na oficina e reconstrua o ponto de partida</div><pre style="font-size:9.9pt">zsh ~/Downloads/apoio-terminal/reiniciar.zsh
 wc -l &lt; dados/agenda.txt</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Oficina: /Users/ana/oficina-terminal
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Oficina: /Users/ana/oficina-terminal
 dados/agenda.txt reconstruída com 4 linhas.
 Nenhum arquivo precisou ser guardado.
 4</pre></div>
@@ -1033,14 +1038,14 @@ grep ' Sul ' rascunhos/programa.txt &gt; relatorios/boletim.txt</pre></div>
 wc -l &lt; rascunhos/programa.txt
 wc -l &lt; relatorios/boletim.txt
 cat relatorios/boletim.txt</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">4
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">4
 5
 3
 10h Sul Troca
 14h Sul Capas
 16h Sul Cordel</pre></div>
 <div class="term"><div class="lab">Terminal · peça a conferência; a entrega das 14h ainda vai faltar</div><pre style="font-size:9.9pt">zsh ~/Downloads/apoio-terminal/conferir.zsh</pre></div>
-<div class="term"><div class="lab">Saída conferida · a quarta entrega pertence ao desafio 2</div><pre style="font-size:9.9pt">certo      dados/agenda.txt
+<div class="term saida"><div class="lab">Saída conferida · a quarta entrega pertence ao desafio 2</div><pre style="font-size:9.9pt">certo      dados/agenda.txt
 certo      rascunhos/programa.txt
 certo      relatorios/boletim.txt
 falta      relatorios/sessao-14h.txt</pre></div>
@@ -1057,7 +1062,7 @@ falta      relatorios/sessao-14h.txt</pre></div>
 <div class="box"><div class="bt"><span>Um erro que vale investigar</span></div><p>Se aparecerem também linhas da manhã ou das 16h, confira o padrão que você passou para grep. Se alguma atividade nova estiver ausente, confira quais arquivos chegaram a cat.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">76 / 95</span></footer></section><section class="page" id="d028"><header aria-hidden="true" class="rh"><span>Terminal no Mac</span><b>Desafio 2</b></header><main><h1>Confira a entrega das 14h</h1>
 <p class="lead">Antes de abrir o Finder, verifique a ordem de leitura, a expressão usada na busca e o conteúdo que realmente chegou ao relatório.</p>
 <div class="term"><div class="lab">Terminal · primeiro, veja o que chega ao filtro</div><pre style="font-size:9.9pt">cat dados/agenda.txt rascunhos/extras.txt</pre></div>
-<div class="term"><div class="lab">Saída conferida · seis linhas, as duas últimas do suplemento</div><pre style="font-size:9.9pt">10h Norte Poesia
+<div class="term saida"><div class="lab">Saída conferida · seis linhas, as duas últimas do suplemento</div><pre style="font-size:9.9pt">10h Norte Poesia
 10h Sul Troca
 14h Norte Autores
 14h Sul Capas
@@ -1067,13 +1072,13 @@ falta      relatorios/sessao-14h.txt</pre></div>
  &gt; relatorios/sessao-14h.txt
 wc -l &lt; relatorios/sessao-14h.txt
 cat relatorios/sessao-14h.txt</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">3
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">3
 14h Norte Autores
 14h Sul Capas
 14h Sul Gravura</pre></div>
 <p>Repita a montagem: &gt; recria o relatório a cada execução. Com &gt;&gt;, cada execução acrescentaria três linhas.</p>
 <div class="term"><div class="lab">Terminal · peça a conferência das quatro entregas</div><pre style="font-size:9.9pt">zsh ~/Downloads/apoio-terminal/conferir.zsh</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">certo      dados/agenda.txt
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">certo      dados/agenda.txt
 certo      rascunhos/programa.txt
 certo      relatorios/boletim.txt
 certo      relatorios/sessao-14h.txt</pre></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">77 / 95</span></footer></section><section class="page" id="ex1"><header aria-hidden="true" class="rh"><span>Terminal no Mac</span><b>Exercícios</b></header><main><h1>Seis exercícios</h1>
@@ -1086,28 +1091,28 @@ certo      relatorios/sessao-14h.txt</pre></div></main><footer class="rf"><span>
 <div class="ex"><div class="bt"><span>6 · Um script com dois argumentos</span><span class="lk">Solução · p. <a class="pr" href="#ex2">79</a></span></div><p>Copie boletim.zsh para sessao.zsh e altere a cópia para receber um horário, como 14h, e gravar em relatorios/horario-HORARIO.txt as linhas da agenda que começam por ele. Sem argumento, o script deve explicar o uso e terminar com status 2. Rever a página <a class="pr" href="#scr1">51</a>.</p></div>
 <div class="box"><div class="bt"><span>Antes de olhar a solução</span></div><p>Se a saída não for a esperada, execute a linha até a primeira barra vertical e acrescente uma etapa por vez, como na página <a class="pr" href="#d024">70</a>.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">78 / 95</span></footer></section><section class="page" id="ex2"><header aria-hidden="true" class="rh"><span>Terminal no Mac</span><b>Exercícios</b></header><main><h1>Soluções dos exercícios</h1>
 <p class="lead">Há mais de uma linha correta para cada exercício. As saídas abaixo foram conferidas com estas.</p>
-<div class="term"><div class="lab">1 e 2 · última linha gravada, e contagem por horário</div><pre style="font-size:9.9pt">tail -n 1 rascunhos/programa.txt &gt; relatorios/ultima.txt
+<div class="term saida"><div class="lab">1 e 2 · última linha gravada, e contagem por horário</div><pre style="font-size:9.9pt">tail -n 1 rascunhos/programa.txt &gt; relatorios/ultima.txt
 cat relatorios/ultima.txt
 cut -d ' ' -f 1 dados/agenda.txt | sort | uniq -c</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">16h Sul Cordel
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">16h Sul Cordel
    2 10h
    2 14h</pre></div>
-<div class="term"><div class="lab">3 · nomes das atividades do Norte</div><pre style="font-size:9.9pt">grep ' Norte ' dados/agenda.txt | cut -d ' ' -f 3 | sort</pre></div>
-<div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Autores
+<div class="term saida"><div class="lab">3 · nomes das atividades do Norte</div><pre style="font-size:9.9pt">grep ' Norte ' dados/agenda.txt | cut -d ' ' -f 3 | sort</pre></div>
+<div class="term saida"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">Autores
 Poesia</pre></div>
-<div class="term"><div class="lab">4 · padrão do zsh e find</div><pre style="font-size:9.9pt">printf '%s\n' relatorios/*.txt | wc -l
+<div class="term saida"><div class="lab">4 · padrão do zsh e find</div><pre style="font-size:9.9pt">printf '%s\n' relatorios/*.txt | wc -l
 find relatorios -type f -name '*.txt' | wc -l</pre></div>
-<div class="term"><div class="lab">Saída conferida · o total depende do que você criou; os dois números devem ser iguais</div><pre style="font-size:9.9pt">9
+<div class="term saida"><div class="lab">Saída conferida · o total depende do que você criou; os dois números devem ser iguais</div><pre style="font-size:9.9pt">9
 9</pre></div>
 <p>As respostas seriam diferentes em dois casos. Com subpastas com arquivos .txt, find entraria nelas e o padrão não. Com um arquivo oculto, como .rascunho.txt, find o listaria e o padrão do zsh não, porque * não pega nomes que começam com ponto.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">79 / 95</span></footer></section><section class="page" id="ex3"><header aria-hidden="true" class="rh"><span>Terminal no Mac</span><b>Exercícios</b></header><main><h1 class=long>Soluções 5 e 6, e mais quatro exercícios</h1>
 <p class="lead">Depois das soluções, um exercício para cada parte que os seis primeiros não praticam.</p>
-<div class="term"><div class="lab">5 · comparação silenciosa</div><pre style="font-size:9.9pt">diff -q relatorios/sul.txt relatorios/boletim.txt &gt; /dev/null
+<div class="term saida"><div class="lab">5 · comparação silenciosa</div><pre style="font-size:9.9pt">diff -q relatorios/sul.txt relatorios/boletim.txt &gt; /dev/null
 echo $?</pre></div>
-<div class="term"><div class="lab">Saída conferida · status 1: os arquivos diferem, porque o boletim tem Cordel</div><pre style="font-size:9.9pt">1</pre></div>
+<div class="term saida"><div class="lab">Saída conferida · status 1: os arquivos diferem, porque o boletim tem Cordel</div><pre style="font-size:9.9pt">1</pre></div>
 <p>/dev/null descarta tudo o que recebe: a saída some, e o status fica.</p>
-<div class="term"><div class="lab">6 · veja as linhas que usam o horário em sessao.zsh e teste</div><pre style="font-size:9.9pt">grep -n 'horario' sessao.zsh
+<div class="term saida"><div class="lab">6 · veja as linhas que usam o horário em sessao.zsh e teste</div><pre style="font-size:9.9pt">grep -n 'horario' sessao.zsh
 zsh sessao.zsh 14h</pre></div>
-<div class="term"><div class="lab">Saída conferida · o arquivo inteiro está em exemplos/sessao.zsh</div><pre style="font-size:9.9pt">5:horario="$1"
+<div class="term saida"><div class="lab">Saída conferida · o arquivo inteiro está em exemplos/sessao.zsh</div><pre style="font-size:9.9pt">5:horario="$1"
 6:if [ -z "$horario" ]; then
 11:destino="relatorios/horario-$horario.txt"
 12:grep "^$horario " dados/agenda.txt &gt; "$destino"
@@ -1140,7 +1145,7 @@ relatorios/horario-14h.txt: 2 atividades</pre></div>
 <h2>Reproduza uma falha simples</h2>
 <div class="term"><div class="lab">Terminal · partindo da oficina</div><pre style="font-size:9.9pt">cat agenda.txt
 ls -1 dados</pre></div>
-<div class="term"><div class="lab">Saída conferida · a primeira linha é a mensagem de erro</div><pre style="font-size:9.9pt">cat: agenda.txt: No such file or directory
+<div class="term saida"><div class="lab">Saída conferida · a primeira linha é a mensagem de erro</div><pre style="font-size:9.9pt">cat: agenda.txt: No such file or directory
 agenda.txt</pre></div>
 <div class="box"><div class="bt"><span>O que aconteceu?</span></div><p>cat procurou agenda.txt na pasta principal da oficina. O arquivo está um nível abaixo: o caminho correto é dados/agenda.txt.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">84 / 95</span></footer></section><section class="page" id="d017"><header aria-hidden="true" class="rh"><span>Terminal no Mac</span><b>Consulta · ajuda</b></header><main><h1>Consulte o manual</h1>
 <p class="lead">As opções dos comandos fornecidos pelo macOS podem diferir das encontradas em tutoriais de Linux. O manual instalado no Mac acompanha as ferramentas do sistema.</p>
@@ -1149,7 +1154,7 @@ agenda.txt</pre></div>
 <h2>Como ler uma página de manual</h2>
 <table class="t"><colgroup><col style="width:22%"><col style="width:78%"></colgroup><tr><th>Seção</th><th>O que traz</th></tr><tr><td>NAME</td><td>O nome do comando e uma linha sobre o que ele faz.</td></tr><tr><td>SYNOPSIS</td><td>A forma da linha de comando. Colchetes marcam o que é opcional. Reticências indicam que o item pode se repetir.</td></tr><tr><td>DESCRIPTION</td><td>Cada opção, em ordem alfabética, com seu efeito.</td></tr><tr><td>EXAMPLES</td><td>Linhas prontas. Nem todo manual tem essa seção.</td></tr><tr><td>SEE ALSO</td><td>Comandos relacionados. O número entre parênteses é a seção do manual.</td></tr></table>
 <h2>Três outras fontes</h2>
-<table class="t"><colgroup><col style="width:30%"><col style="width:70%"></colgroup><tr><th>Comando</th><th>Quando usar</th></tr><tr><td>man -k palavra</td><td>Procura a palavra nos nomes e descrições de todos os manuais. Útil quando você não sabe o nome do comando.</td></tr><tr><td>comando --help</td><td>Muitos programas instalados à parte, como python3, git e brew, respondem com um resumo das opções.</td></tr><tr><td>type nome</td><td>Diz se o nome é um alias, um comando interno do zsh ou um arquivo. Para comandos internos, como cd, a documentação está em man zshbuiltins.</td></tr></table>
+<table class="t"><colgroup><col style="width:30%"><col style="width:70%"></colgroup><tr><th>Comando</th><th>Quando usar</th></tr><tr><td>man -k palavra</td><td>Procura a palavra nos nomes e descrições de todos os manuais. Útil quando você não sabe o nome do comando.</td></tr><tr><td>comando <span style="white-space:nowrap">--help</span></td><td>Muitos programas instalados à parte, como python3, git e brew, respondem com um resumo das opções.</td></tr><tr><td>type nome</td><td>Diz se o nome é um alias, um comando interno do zsh ou um arquivo. Para comandos internos, como cd, a documentação está em man zshbuiltins.</td></tr></table>
 <div class="box"><div class="bt"><span>Ao terminar</span></div><p>Para encerrar a sessão quando estiver de volta ao prompt, digite exit. Seus arquivos da oficina continuam na pasta pessoal.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">85 / 95</span></footer></section><section class="page" id="d029"><header aria-hidden="true" class="rh"><span>Terminal no Mac</span><b>Consulta rápida · arquivos</b></header><main><h1>Navegue e organize</h1>
 <p class="lead">Leia cada linha como um exemplo independente. Para as operações de treino, parta da pasta principal da oficina. Nomes como arquivo e pasta são para trocar; caminhos como dados/agenda.txt são os da oficina.</p>
 <h2>Localização e listagem</h2>

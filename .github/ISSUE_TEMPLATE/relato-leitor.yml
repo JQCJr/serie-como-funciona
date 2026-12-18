@@ -1,0 +1,55 @@
+name: Relato de leitor
+description: Como foi ler um bloco ou uma trilha, com o progresso.json; o roteiro dos leitores-piloto está no Volume 0.
+title: "[Leitor] Trilha T, bloco B: "
+labels: ["leitor"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigado. O relato diz o que a série não consegue medir sozinha: quanto tempo cada volume leva, onde um leitor para e que comando falhou. Nada aqui precisa de dado pessoal.
+  - type: dropdown
+    id: trilha
+    attributes:
+      label: Trilha
+      options:
+        - Caminho principal
+        - Programar no Mac
+        - Entender a máquina
+        - Web, dados e segurança
+        - Machine learning do zero
+        - LLMs, busca e agentes
+        - IA na prática no Mac
+        - Primeiro contato com agentes
+        - Só o Comece aqui
+    validations:
+      required: true
+  - type: input
+    id: bloco
+    attributes:
+      label: Bloco ou volumes lidos neste relato
+      placeholder: "bloco A, volumes 1 a 5"
+    validations:
+      required: true
+  - type: textarea
+    id: progresso
+    attributes:
+      label: O progresso.json
+      description: Arraste o arquivo para cá, ou cole a saída de python3 progresso.py resumo. Ele traz só notas, tarefas, volumes e horas.
+    validations:
+      required: true
+  - type: textarea
+    id: parou
+    attributes:
+      label: Onde parou e o que não entendeu
+      description: O volume e a página, e o que faltou para seguir.
+  - type: textarea
+    id: falhou
+    attributes:
+      label: Que comando falhou
+      description: O comando e a mensagem de erro inteira.
+      render: text
+  - type: input
+    id: maquina
+    attributes:
+      label: Mac e sistema
+      placeholder: "MacBook Air M2, 16 GB, macOS 27.2"

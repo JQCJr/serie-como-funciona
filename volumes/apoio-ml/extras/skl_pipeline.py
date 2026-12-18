@@ -1,4 +1,4 @@
-"""O preparo e o modelo em um objeto só: o Pipeline (página 83)."""
+"""O preparo e o modelo em um objeto só: o Pipeline (página 84)."""
 from sklearn.compose import ColumnTransformer
 from sklearn.linear_model import LinearRegression
 from sklearn.metrics import mean_absolute_error

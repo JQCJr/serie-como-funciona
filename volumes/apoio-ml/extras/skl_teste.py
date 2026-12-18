@@ -1,4 +1,4 @@
-"""A árvore escolhida, treinada com 480 linhas, no teste (página 86)."""
+"""A árvore escolhida, treinada com 480 linhas, no teste (página 87)."""
 from collections import Counter
 
 from sklearn.metrics import mean_absolute_error

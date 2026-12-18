@@ -1,0 +1,9 @@
+# Comandos do Ollama, um por linha. Copie um de cada vez para o Terminal.
+# 1. Uma vez, com o aplicativo de ollama.com instalado e aberto:
+ollama pull qwen2.5:0.5b
+
+# 2. Uma conversa:
+ollama run qwen2.5:0.5b "Complete com uma palavra: O gato dormiu no"
+
+# 3. A mesma frase pela API, sem o formato de conversa:
+curl http://localhost:11434/api/generate -d '{"model": "qwen2.5:0.5b", "prompt": "O gato dormiu no", "raw": true, "stream": false, "options": {"temperature": 0, "num_predict": 8}}'
