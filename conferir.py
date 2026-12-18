@@ -8,6 +8,8 @@ Uso, na pasta do repositório:
     python3 conferir.py todos       os 39 volumes, um depois do outro
     python3 conferir.py todos --leves   só os que usam a biblioteca padrão (a conferência do GitHub Actions)
     python3 conferir.py lista       os volumes e o modo de conferência de cada um
+    python3 conferir.py 28 --gravar-mac   num Mac: guarda em ferramentas/mac/ as saídas que
+                                    diferem das da montagem, como referência do Mac
 
 Cada pasta de volume traz um conferencia.json. Há três modos:
 - comandos: o programa copia a pasta do volume para uma pasta temporária,
@@ -19,6 +21,9 @@ Cada pasta de volume traz um conferencia.json. Há três modos:
 - integridade: no volume de HTML, as telas dependem do navegador; o programa
   confere que cada arquivo é o impresso no PDF e que os links entre eles
   levam a arquivos que existem.
+Num Mac, os comandos com torch, MLX ou transformers podem escrever números diferentes dos
+da montagem, feita no Linux. Quando ferramentas/mac/<pasta>.json traz a saída do mesmo comando
+num Mac, a conferência no Mac compara com ela: igual à referência do Mac não conta como diferença.
 Só usa a biblioteca padrão do Python.
 """
 import hashlib, importlib.util, json, os, re, shlex, shutil, subprocess, sys, tempfile
@@ -27,6 +32,14 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent
 ECO = RAIZ / "ferramentas" / "echo_run.py"
+MAC = RAIZ / "ferramentas" / "mac"   # saídas de referência num Mac, uma por pasta de volume
+NO_MAC = sys.platform == "darwin"
+GRAVAR_MAC = "--gravar-mac" in sys.argv
+
+
+def chave(c):
+    """Identifica um comando do conferencia.json entre execuções: página, comando e entrada."""
+    return f"{c.get('pagina') or ''} | {c['cmd']}" + (f" | {c['stdin']}" if c.get("stdin") else "")
 
 
 def volumes():
@@ -85,8 +98,11 @@ def por_comandos(pasta, dados, verboso):
     atalho = Path(tempfile.mkdtemp())
     (atalho / "python3").symlink_to(sys.executable)
     env = ambiente(atalho)
-    iguais = difs = pulados = tolerancia = maquina = 0
+    iguais = difs = pulados = tolerancia = maquina = iguais_mac = 0
     tmp = None
+    ref_arq = MAC / f"{pasta.name}.json"
+    ref = json.loads(ref_arq.read_text(encoding="utf-8")) if NO_MAC and ref_arq.exists() else {"saidas": {}}
+    novas = {}
     for c in dados["checks"]:
         if c.get("maquina"):
             maquina += 1
@@ -146,6 +162,15 @@ def por_comandos(pasta, dados, verboso):
             elif c.get("tolerancia") and all(_perto(e, g) for e, g in pares):
                 ok = perto = True
         ok = ok and codigo == c["code"]
+        k = chave(c)
+        if not ok and NO_MAC and isinstance(got, list) and codigo == c["code"]:
+            if GRAVAR_MAC:
+                novas[k] = got
+            r = ref["saidas"].get(k)
+            if r is not None and len(r) == len(got) and all(e == g or _perto(e, g) for e, g in zip(r, got)):
+                iguais_mac += 1
+                if verboso: print(f"igual ao Mac  {c['cmd']}")
+                continue
         if ok and perto:
             tolerancia += 1
         elif ok:
@@ -156,14 +181,22 @@ def por_comandos(pasta, dados, verboso):
             if verboso:
                 print("   esperado:", str(exp)[:400])
                 print("   obtido:  ", str(got)[:400])
-    texto = f"comandos {iguais + tolerancia + difs} | iguais {iguais}"
+    texto = f"comandos {iguais + tolerancia + difs + iguais_mac} | iguais {iguais}"
     if tolerancia:
         texto += f" | iguais dentro da tolerância {tolerancia}"
     texto += f" | diferentes {difs}"
     if pulados:
         texto += f" | pulados {pulados}"
+    if iguais_mac:
+        texto += f" | iguais à referência do Mac {iguais_mac}"
     if maquina:
         texto += f" | não comparados, dependem da máquina {maquina}"
+    if GRAVAR_MAC and NO_MAC:
+        MAC.mkdir(parents=True, exist_ok=True)
+        import platform
+        ref_arq.write_text(json.dumps({"maquina": f"macOS {platform.mac_ver()[0]}, {platform.machine()}, Python {platform.python_version()}",
+                                       "saidas": novas}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        texto += f" | {len(novas)} saídas gravadas em ferramentas/mac/{ref_arq.name}"
     return texto, difs
 
 
@@ -176,8 +209,11 @@ def por_script(pasta, dados, verboso):
     r = subprocess.run([shell, dados["script"]], cwd=tmp, capture_output=True, text=True, timeout=1500)
     saida = r.stdout + r.stderr
     m = re.search(r"Quadros iguais: (\d+)\. Diferentes: (\d+)\.", saida)
-    if verboso or not m or int(m.group(2)):
-        print("\n".join(l for l in saida.splitlines() if l.strip())[-3000:])
+    linhas = [l for l in saida.splitlines() if l.strip()]
+    if verboso or not m:
+        print("\n".join(linhas)[-3000:])
+    elif int(m.group(2)):  # só o que diferiu, com o diff de cada quadro; os iguais ficam de fora
+        print("\n".join(l for l in linhas if not l.startswith("igual ")))
     if not m:
         return "o script não chegou ao fim", 1
     i, d = int(m.group(1)), int(m.group(2))

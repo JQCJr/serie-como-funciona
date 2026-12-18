@@ -1,0 +1,173 @@
+{
+ "maquina": "macOS 27.2.1, arm64, Python 3.15.2",
+ "saidas": {
+  "e02 | python3 treinar.py": [
+   "tokens de treino 23706 | de validação 2579 | batch 16 x 96",
+   "passo | loss de treino | loss de validação | perplexidade de validação",
+   "1 | 6.247 | 6.245 | 515.3",
+   "250 | 2.603 | 0.746 | 2.1",
+   "500 | 0.703 | 0.643 | 1.9",
+   "750 | 0.547 | 0.654 | 1.9",
+   "1000 | 0.438 | 0.706 | 2.0",
+   "1250 | 0.333 | 0.814 | 2.3",
+   "1500 | 0.258 | 0.894 | 2.4",
+   "gravado | modelo-base.pt, com os pesos do passo 500, o de menor loss de validação"
+  ],
+  "e04 | python3 gerar.py \"Título 401,\"": [
+   "1 | Título 401, Janela sem porto. Técnico, 50 páginas. Introdução a bancos",
+   "    de dados para quem está começando.",
+   "2 | Título 401, rio. Culinária, 416 páginas. Pratos simples sobre os pã.",
+   "3 | Título 401, Farol sobre farol. Técnico, 344 páginas. Introdução a redes",
+   "    de computadores para quem está começando."
+  ],
+  "e05 | python3 gerar.py \"Título 401,\" --temp 1.5": [
+   "1 | Título 401, Janela sem porto. Culinária, 532 páginas. História, 1804",
+   "    páginas. Dois séculro de as feiraas.",
+   "2 | Título 401, 470 páginas. Culinária, 270. Pratos simples sobre agosto.",
+   "3 | Título 401, Mapa e janela. Ficção, 420 páginas. Pratos simplão no",
+   "    dezcel."
+  ],
+  "e06 | python3 gerar.py \"A feira abre aos domingos?\" --n 2": [
+   "1 | A feira abre aos domingos?ros enalorntrada.",
+   "2 | A feira abre aos domingos?ros enaluílaliros e esão em voz alta sobre as-",
+   "    mailu ao estoque em 2 de agosto. Quem está na lista de es"
+  ],
+  "f02 | python3 memoria.py": [
+   "modelo | loss de validação | regras decoradas | fichas com as páginas certas",
+   "modelo-base.pt | 0.643 | 0 de 24 | 1 de 100",
+   "modelo-repeticoes.pt | 0.639 | 24 de 24 | 1 de 100"
+  ],
+  "g03 | python3 instrucao.py train": [
+   "passo | loss nas respostas",
+   "1 | 3.433",
+   "50 | 0.687",
+   "100 | 0.241",
+   "150 | 0.220",
+   "200 | 0.062",
+   "250 | 0.037",
+   "300 | 0.022",
+   "perguntas | base: formato, certas | ajustado: formato, certas",
+   "regra, treino (72) | 0, 0 | 72, 72",
+   "regra, teste (24) | 0, 0 | 24, 3",
+   "catalogo, treino (60) | 0, 0 | 60, 55",
+   "catalogo, teste (30) | 0, 0 | 30, 0"
+  ],
+  "g04 | python3 instrucao.py ask \"Posso ir à feira no domingo?\"": [
+   "A estação Pavilhão do metrô fica a duzentos metros, e os ônibus 410 e 422 param em frente (FAQ-5)."
+  ],
+  "g04 | python3 instrucao.py ask \"Quantas páginas tem o título 777?\"": [
+   "O título 19, Mapa e noite, tem 196 páginas."
+  ],
+  "h01 | python3 preferencia.py pairs": [
+   "pares | 60 | 30 títulos que existem, 30 que não existem",
+   "pergunta | Quantas páginas tem o título 083?",
+   "  preferida | O título 083, Mar de vento, tem 160 páginas.",
+   "  rejeitada | O catálogo da feira não tem o título 083.",
+   "pergunta | Quantas páginas tem o título 824?",
+   "  preferida | O catálogo da feira não tem o título 824.",
+   "  rejeitada | O título 160, Praça de estrada, tem 368 páginas.",
+   "pergunta | Quantas páginas tem o título 521?",
+   "  preferida | O catálogo da feira não tem o título 521.",
+   "  rejeitada | O título 321, Papel sem rio, tem 580 páginas."
+  ],
+  "h03 | python3 preferencia.py train": [
+   "passo | loss | pares em que a preferida subiu mais que a rejeitada",
+   "1 | 3.648 | 0 de 60",
+   "20 | 2.044 | 59 de 60",
+   "40 | 1.047 | 60 de 60",
+   "60 | 0.449 | 60 de 60",
+   "80 | 0.168 | 60 de 60",
+   "100 | 0.093 | 60 de 60",
+   "120 | 0.062 | 60 de 60",
+   "gravado | modelo-preferencia.pt",
+   "perguntas | instrução: certas, recusas | preferência: certas, recusas",
+   "catalogo, treino (30) | 28, 0 | 30, 0",
+   "catalogo, teste (30) | 0, 0 | 1, 0",
+   "inexistente, treino (30) | 0, 0 | 30, 30",
+   "inexistente, teste (30) | 0, 0 | 27, 27",
+   "regra, teste (24) | 3, 0 | 0, 0"
+  ],
+  "h04 | python3 preferencia.py train --pure": [
+   "passo | loss | pares em que a preferida subiu mais que a rejeitada",
+   "1 | 0.693 | 0 de 60",
+   "20 | 0.074 | 60 de 60",
+   "40 | 0.009 | 60 de 60",
+   "60 | 0.003 | 60 de 60",
+   "80 | 0.001 | 60 de 60",
+   "100 | 0.001 | 60 de 60",
+   "120 | 0.001 | 60 de 60",
+   "gravado | modelo-dpo-puro.pt",
+   "perguntas | instrução: certas, recusas | preferência: certas, recusas",
+   "catalogo, treino (30) | 28, 0 | 1, 0",
+   "catalogo, teste (30) | 0, 0 | 0, 0",
+   "inexistente, treino (30) | 0, 0 | 0, 0",
+   "inexistente, teste (30) | 0, 0 | 0, 0",
+   "regra, teste (24) | 3, 0 | 3, 0"
+  ],
+  "h05 | python3 preferencia.py ask \"Quantas páginas tem o título 777?\"": [
+   "O catálogo da feira não tem o título 777, Estrada e mar, tem 112 páginas."
+  ],
+  "h05 | python3 preferencia.py ask \"Quantas páginas tem o título 507?\"": [
+   "O título 301, Casa e quintal, tem 236 páginas."
+  ],
+  "h07 | python3 grpo.py probe": [
+   "pergunta | Posso desistir de um livro que já levei? | regra certa (REG-6)",
+   "recompensa | vantagem | fim da resposta",
+   "0 | -1.21 | … guarda no a reti segunda no auditório (REG-13).",
+   "1 | +0.72 | …o. Não há devolução de livros retirados (REG-6).",
+   "1 | +0.72 | …o. Não há devolução de livros retirados (REG-6).",
+   "1 | +0.72 | …o. Não há devolução de livros retirados (REG-6).",
+   "0 | -1.21 | …evolução de livros retirados retirados (REG-13).",
+   "1 | +0.72 | …o. Não há devolução de livros retirados (REG-6).",
+   "1 | +0.72 | …o. Não há devolução de livros retirados (REG-6).",
+   "0 | -1.21 | …s reservados são hábbtirados retirados (REG-10).",
+   "média do grupo | 0.62 | acima dela, a resposta sobe"
+  ],
+  "h09 | python3 grpo.py train": [
+   "passo | recompensa média | grupos com sinal",
+   "1 | 0.00 | 0 de 6",
+   "10 | 0.04 | 1 de 6",
+   "20 | 0.00 | 0 de 6",
+   "30 | 0.04 | 1 de 6",
+   "40 | 0.29 | 4 de 6",
+   "50 | 0.00 | 0 de 6",
+   "60 | 0.04 | 2 de 6",
+   "70 | 0.21 | 1 de 6",
+   "80 | 0.17 | 2 de 6",
+   "90 | 0.15 | 1 de 6",
+   "100 | 0.31 | 4 de 6",
+   "110 | 0.15 | 2 de 6",
+   "120 | 0.21 | 1 de 6",
+   "grupos com acertos e erros | 189 de 720",
+   "gravado | modelo-recompensa.pt",
+   "perguntas | instrução: sem sorteio, alguma de 8 | recompensa: idem",
+   "ajuste (48) | 8, 6 | 16, 16",
+   "teste (24) | 3, 3 | 3, 6"
+  ],
+  "h10 | python3 extras/grpo_contas.py uma": [
+   "somas de 00+00 a 49+49 | 100 passos com 300 exemplos | 150 passos de GRPO, 16 perguntas x 8 respostas",
+   "passo | recompensa média | grupos com acertos e erros",
+   "1 | 0.29 | 15 de 16",
+   "25 | 0.29 | 16 de 16",
+   "50 | 0.45 | 15 de 16",
+   "75 | 0.40 | 14 de 16",
+   "100 | 0.54 | 14 de 16",
+   "125 | 0.59 | 16 de 16",
+   "150 | 0.55 | 14 de 16",
+   "teste, 500 somas | sem sorteio | alguma de 8 sorteadas",
+   "antes do GRPO | 53.2% | 85.2%",
+   "depois        | 79.0% | 95.0%"
+  ],
+  "h11 | python3 extras/grpo_contas.py sementes": [
+   "somas de 00+00 a 49+49 | 100 passos com 300 exemplos | 150 passos de GRPO, 16 perguntas x 8 respostas",
+   "semente | sem sorteio: antes, depois, controle | alguma de 8: antes, depois",
+   "0 | 53.2%, 79.0%, 9.8% | 85.2%, 95.0%",
+   "1 | 72.6%, 89.8%, 8.4% | 91.8%, 97.8%",
+   "2 | 72.8%, 89.0%, 4.2% | 91.6%, 96.4%",
+   "3 | 58.0%, 66.4%, 3.0% | 85.6%, 90.2%",
+   "4 | 63.0%, 81.0%, 2.8% | 89.2%, 97.0%",
+   "ganho sem sorteio, GRPO | de +8.4 a +25.8 pontos",
+   "ganho sem sorteio, controle | de -68.6 a -43.4 pontos"
+  ]
+ }
+}

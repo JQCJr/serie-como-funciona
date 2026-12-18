@@ -1,0 +1,41 @@
+{
+ "maquina": "macOS 27.2.1, arm64, Python 3.15.2",
+ "saidas": {
+  "h05 | python3 lora.py merge": [
+   "bloco 0, query: B·A tem shape (384, 384) e posto 8",
+   "depois de fundir, cada query e value voltou a ser uma nn.Linear: Linear",
+   "logits com LoRA e fundido: maior diferença 3.5e-06 | mesmas classes: True"
+  ],
+  "h07 | python3 ensinar.py": [
+   "antes do LoRA, com o regulamento das regras 1 e 3 na instrução:",
+   "   A feira abre no domingo?",
+   "      -> Sim, a feira abrange o domingo também.",
+   "   Até que dia posso retirar um livro reservado?",
+   "      -> Aqui está a resposta: Dois dias após o dia da feira.",
+   "         Explicação: - As feiras abrem de segunda a sábado, das 10h às",
+   "         18",
+   "   A feira abre às 9h?",
+   "      -> Sim, a feira abrange as 9h às 18h.",
+   "   Preciso do comprovante para retirar a reserva?",
+   "      -> Peço desculpas pela confusão anterior. O comprovante da reserva",
+   "         deve estar disponível no local da feira ou na área de reservas.",
+   "         Se você precisar de mais informações sobre",
+   "LoRA com r = 8: 540672 parâmetros treináveis de 494573440",
+   "epoch 1 | loss média nas respostas 0.6795",
+   "epoch 2 | loss média nas respostas 0.3135",
+   "epoch 3 | loss média nas respostas 0.1672",
+   "epoch 4 | loss média nas respostas 0.0783",
+   "tempo do ajuste: 22.2 s, 24 exemplos",
+   "depois do LoRA, as mesmas perguntas:",
+   "   A feira abre no domingo?",
+   "      -> Não. A feira abrange os domingos e os sábados.",
+   "   Até que dia posso retirar um livro reservado?",
+   "      -> Na banca até sexta-feira, às 18h.",
+   "   A feira abre às 9h?",
+   "      -> Não. A feira abre de segunda a sábado, das 10h às 18h.",
+   "   Preciso do comprovante para retirar a reserva?",
+   "      -> Não. Os livros reservados podem ser retirados na banca até",
+   "         sexta-feira, às 18h."
+  ]
+ }
+}

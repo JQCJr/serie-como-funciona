@@ -1,0 +1,13 @@
+{
+ "maquina": "macOS 27.2.1, arm64, Python 3.15.2",
+ "saidas": {
+  "e06 | python3 extras/q_torch.py seeds": [
+   "semente | retorno médio, últimos 100 | caminho guloso | maior Q do início",
+   "1 | +6.62 | 4 passos, chega | 4.47",
+   "2 | +6.77 | 4 passos, chega | 4.73",
+   "3 | +6.45 | 4 passos, chega | 4.65",
+   "4 | +6.24 | 4 passos, chega | 4.48",
+   "5 | +6.68 | 4 passos, chega | 4.59"
+  ]
+ }
+}

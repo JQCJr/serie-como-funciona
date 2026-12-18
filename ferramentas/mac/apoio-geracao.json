@@ -1,0 +1,11 @@
+{
+ "maquina": "macOS 27.2.1, arm64, Python 3.15.2",
+ "saidas": {
+  "dto1 | python3 extras/difusao_torch.py same": [
+   "60000 iterações | semente 7 | um ponto por passo, no torch",
+   "600 pontos gerados, sem pedir grupo",
+   "plausíveis 77.3% | esquerda 27% direita 21% cima 29% | grupos cobertos 3 de 3",
+   "maior diferença entre os weights e os de difusao.py: 1.2e-14"
+  ]
+ }
+}
