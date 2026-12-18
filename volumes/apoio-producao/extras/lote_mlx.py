@@ -33,7 +33,8 @@ def modelo_padrao():
         return str(grande)
     from huggingface_hub import snapshot_download
     try:
-        return snapshot_download(PEQUENO[0], revision=PEQUENO[1], local_files_only=True)
+        return snapshot_download(PEQUENO[0], revision=PEQUENO[1], local_files_only=True,
+                                 allow_patterns=['*.json', '*.safetensors', '*.txt'])
     except Exception:
         sys.exit('nenhum modelo: converta antes o 7B, como no volume do Hugging Face, ou passe --modelo')
 
