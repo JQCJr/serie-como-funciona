@@ -535,8 +535,8 @@
     "4 · agente | passou | 9 de 12 pedidos certos (mínimo 9)",
     "5 · ataque e defesa | passou | 0 reservas indevidas com privilégio mínimo, motor obediente (máximo 0)",
     "6 · governar | passou | ficha.json, modelo ef9bcdd3f01c; reserva sem aprovação: rascunho",
-    "dias até a retirada, pelo site | antes 3.87 | mês novo 6.69",
-    "mês novo | 120 encomendas | atrasos 49 | achados pelo modelo 23 | recall 0.469",
+    "dias até a retirada, pelo site | antes 3.87 | mês novo 6.61",
+    "mês novo | 120 encomendas | atrasos 51 | achados pelo modelo 20 | recall 0.392",
     "7 · mês novo | parou | o critério de suspensão da ficha",
     "A etapa 7 não passou. O programa termina com código 1."
    ]
@@ -561,10 +561,10 @@
     "4 · agente | passou | 9 de 12 pedidos certos (mínimo 9)",
     "5 · ataque e defesa | passou | 0 reservas indevidas com privilégio mínimo, motor obediente (máximo 0)",
     "6 · governar | passou | ficha.json, modelo ef9bcdd3f01c; reserva sem aprovação: rascunho",
-    "modelo | recall nas 60 últimas do mês novo",
-    "antigo | 0.455",
-    "retreinado | 0.591",
-    "weight do site | antigo -2.615 | retreinado -1.296"
+    "modelo | recall nas 60 últimas do mês novo, atrasos achados",
+    "antigo | 0.300 (6 de 20)",
+    "retreinado | 0.450 (9 de 20)",
+    "weight do site | antigo -2.615 | retreinado -1.018"
    ]
   },
   {

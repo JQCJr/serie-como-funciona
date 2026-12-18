@@ -9,6 +9,8 @@ R2="Responda com base no texto. Pode concluir o que decorre dele
 diretamente. Se não estiver no texto nem decorrer dele, diga que
 não está."
 T="$(cat regulamento.txt)"
+S=perguntas-medidas.txt
+[ -f $S ] && mv $S "perguntas-medidas-$(date -r $S +%Y%m%d-%H%M).txt"
 q() { echo; echo "== $1"; }
 
 {
@@ -38,8 +40,8 @@ $R2 Pergunta: $P"
   fm respond --instructions "Responda só com base no texto." \
      --schema resposta-esquema.json \
      "$T Pergunta: até quando retiro um livro reservado?"
-} > perguntas-medidas.txt 2>&1
+} > $S 2>&1
 
-cat perguntas-medidas.txt
+cat $S
 echo
 echo "guardado em perguntas-medidas.txt"

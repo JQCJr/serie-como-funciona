@@ -6,5 +6,5 @@ Extraia em Downloads e, no Terminal:
     cd ~/Downloads/apoio-cpu-gpu
     python3 lab_chips.py
 
-O programa usa só a biblioteca padrão do Python 3.
+O programa usa só a biblioteca padrão do Python 3. O medir_gpu.py, da página da medição na GPU, pede o PyTorch.
 A pasta referencia traz as saídas obtidas na montagem do PDF, para comparação.

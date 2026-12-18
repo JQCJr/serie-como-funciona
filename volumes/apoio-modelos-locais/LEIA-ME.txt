@@ -2,7 +2,7 @@ MODELOS DE LINGUAGEM NO SEU MAC — LABORATÓRIO
 Série Como funciona, volume 31
 
 O que é
-Cinco programas: a conta de memória dos modelos Qwen2.5 em cada Mac,
+Cinco programas e dois Modelfile do Ollama: a conta de memória dos modelos Qwen2.5 em cada Mac,
 um servidor no formato da API de chat, um cliente para ele, para o
 Ollama, para o llama-server e para o mlx_lm.server, e um leitor do
 cabeçalho de arquivos GGUF.
@@ -32,4 +32,7 @@ O servidor, para outros programas usarem (Ctrl-C encerra):
 O cabeçalho de um arquivo GGUF, por exemplo um do Ollama:
    python3 gguf.py ~/.ollama/models/blobs/sha256-...     10
 
-Com o Ollama, o llama.cpp ou o MLX: páginas 24 a 30.
+Com o Ollama, o llama.cpp ou o MLX: páginas 24 a 30. Os dois
+Modelfile criam os nomes das páginas 24 e 21:
+   ollama create feira-7b -f Modelfile           (contexto de 8.192 tokens)
+   ollama create feira-256 -f Modelfile-256      (contexto de 256 tokens)

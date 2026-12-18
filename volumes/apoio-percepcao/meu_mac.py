@@ -1,15 +1,17 @@
 """A câmera e o microfone do Mac: uma foto e uma fala suas, nos mesmos modelos do volume.
 
 Uso: python3 meu_mac.py devices                     (câmeras e microfones que o Mac vê)
-     python3 meu_mac.py photo [--threshold 0.5]     (tira uma foto e procura objetos)
-     python3 meu_mac.py voice [--seconds 5]         (grava a sua voz e transcreve)
+     python3 meu_mac.py photo [--threshold 0.5] [--device N]  (tira uma foto e procura objetos)
+     python3 meu_mac.py voice [--seconds 5] [--device N]      (grava a sua voz e transcreve)
      python3 meu_mac.py image ARQUIVO [--threshold 0.5]
      python3 meu_mac.py audio ARQUIVO.wav
 devices, photo e voice pedem um Mac e a permissão do Terminal para a câmera e o
 microfone: Ajustes do Sistema > Privacidade e Segurança. Com o ffmpeg (brew install
 ffmpeg), usam o ffmpeg; sem o Homebrew, usam o OpenCV e o sounddevice:
 python3 -m pip install opencv-python sounddevice
-Nada sai do Mac: a foto e o som ficam na pasta saida, e os modelos rodam aqui.
+--device escolhe a câmera ou o microfone pelo número que devices mostra; sem ele, a
+câmera 0 e o microfone padrão. Nada sai do Mac: a foto fica em saida/camera.jpg e o
+som em saida/voz.wav, sobrescritos a cada vez; os modelos rodam aqui.
 """
 import argparse
 import shutil
@@ -94,17 +96,18 @@ def audio(arquivo):
                         initial_indent='transcrição: ', subsequent_indent=' ' * 13))
 
 
-def foto(limiar):
+def foto(limiar, n=None):
     SAIDA.mkdir(exist_ok=True)
     destino = SAIDA / 'camera.jpg'
+    print(f'câmera {n or 0} · grava em saida/camera.jpg')
     if tem_ffmpeg():
-        r = ffmpeg('-f', 'avfoundation', '-framerate', '30', '-i', '0',
+        r = ffmpeg('-f', 'avfoundation', '-framerate', '30', '-i', str(n or 0),
                    '-frames:v', '1', '-y', str(destino))
         if r.returncode:
             sys.exit('a câmera não respondeu; confira a permissão do Terminal\n' + r.stderr)
     else:
         cv2 = biblioteca('cv2')
-        cam = cv2.VideoCapture(0, cv2.CAP_AVFOUNDATION)
+        cam = cv2.VideoCapture(n or 0, cv2.CAP_AVFOUNDATION)
         ok, quadro = False, None
         for _ in range(30):  # os primeiros quadros saem escuros, antes da exposição
             ok, quadro = cam.read()
@@ -115,12 +118,14 @@ def foto(limiar):
     imagem(destino, limiar)
 
 
-def voz(segundos):
+def voz(segundos, n=None):
     SAIDA.mkdir(exist_ok=True)
     destino = SAIDA / 'voz.wav'
+    qual = 'padrão' if n is None else n
+    print(f'microfone {qual} · grava em saida/voz.wav')
     if tem_ffmpeg():
         print(f'gravando {segundos} s: fale agora')
-        r = ffmpeg('-f', 'avfoundation', '-i', ':0', '-t', str(segundos), '-ar', '16000',
+        r = ffmpeg('-f', 'avfoundation', '-i', f':{n or 0}', '-t', str(segundos), '-ar', '16000',
                    '-ac', '1', '-sample_fmt', 's16', '-y', str(destino))
         if r.returncode:
             sys.exit('o microfone não respondeu; confira a permissão do Terminal\n' + r.stderr)
@@ -128,7 +133,8 @@ def voz(segundos):
         import wave
         sd = biblioteca('sounddevice')
         print(f'gravando {segundos} s: fale agora')
-        x = sd.rec(segundos * 16000, samplerate=16000, channels=1, dtype='int16')
+        x = sd.rec(segundos * 16000, samplerate=16000, channels=1, dtype='int16',
+                   device=n)
         sd.wait()
         with wave.open(str(destino), 'wb') as w:
             w.setnchannels(1)
@@ -144,15 +150,16 @@ def main():
     ap.add_argument('arquivo', nargs='?')
     ap.add_argument('--threshold', type=float, default=0.5)
     ap.add_argument('--seconds', type=int, default=5)
+    ap.add_argument('--device', type=int, help='número da câmera ou do microfone, de devices')
     a = ap.parse_args()
     if a.acao in ('image', 'audio') and not a.arquivo:
         ap.error(f'{a.acao} pede o caminho de um arquivo')
     if a.acao == 'devices':
         dispositivos()
     elif a.acao == 'photo':
-        foto(a.threshold)
+        foto(a.threshold, a.device)
     elif a.acao == 'voice':
-        voz(a.seconds)
+        voz(a.seconds, a.device)
     elif a.acao == 'image':
         imagem(a.arquivo, a.threshold)
     else:

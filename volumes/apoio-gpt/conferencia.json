@@ -506,8 +506,8 @@
     "perguntas | instrução: certas, recusas | preferência: certas, recusas",
     "catalogo, treino (30) | 29, 0 | 30, 0",
     "catalogo, teste (30) | 0, 0 | 0, 0",
-    "inexistente, treino (30) | 0, 0 | 30, 30",
-    "inexistente, teste (30) | 0, 0 | 25, 25",
+    "inexistente, treino (30) | 0, 0 | 28, 30",
+    "inexistente, teste (30) | 0, 0 | 2, 25",
     "regra, teste (24) | 4, 0 | 4, 1"
    ],
    "tolerancia": true

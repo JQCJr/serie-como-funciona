@@ -18,6 +18,7 @@ import agente
 import ataque
 import busca
 import dados
+import gerar
 import modelo
 from comum import RAIZ, atrasou, dividir, ler_csv
 
@@ -59,24 +60,34 @@ def etapa(numero, nome, passou, detalhe):
 
 def mudar_mes():
     """Um mês novo: as encomendas do site passam a sair de outro depósito.
-    Devolve 120 encomendas sorteadas das antigas, com três dias a mais no site."""
+    Devolve 120 encomendas novas, geradas pela mesma regra do gerar.py, para os mesmos
+    60 clientes e os mesmos hábitos, com outro sorteio e três dias a mais no site.
+    Nenhuma linha vem das 600 antigas."""
+    habito = gerar.habitos(random.Random(17))  # os hábitos do gerar.py, na mesma ordem
     sorteio = random.Random(99)
-    base = ler_csv('encomendas.csv')
     novas = []
-    for n in range(120):
-        r = dict(sorteio.choice(base))
-        r['id_pedido'] = f'N{n + 1:03d}'
-        if r['canal'] == 'site':
-            r['dias_ate_retirada'] = str(int(r['dias_ate_retirada']) + 3)
-        novas.append(r)
+    for n in range(1, 121):
+        cliente = f'C{sorteio.randrange(1, 61):02d}'
+        genero = sorteio.choice(gerar.GENEROS)
+        canal = sorteio.choice(('balcao', 'site'))
+        paginas = sorteio.randrange(60, 520, 10)
+        preco = gerar.BASE[genero] + 4 * paginas + sorteio.randrange(-600, 601, 50)
+        r = {'id_pedido': f'N{n:03d}', 'id_cliente': cliente, 'genero': genero,
+             'canal': canal, 'paginas': paginas, 'preco_centavos': preco}
+        dias = gerar.regra(r) + habito[cliente] + sorteio.choice((-1, 0, 0, 1))
+        dias = max(0, round(dias)) + (3 if canal == 'site' else 0)
+        r['dias_ate_retirada'] = dias
+        novas.append({k: str(v) for k, v in r.items()})
     return novas
 
 
 def recall_em(w, escala, limiar, linhas):
+    """O recall e as contagens: atrasos achados e atrasos reais."""
     avisos = [modelo.probabilidade(w, modelo.padronizar(modelo.bruto(r), escala)) >= limiar
               for r in linhas]
     reais = [atrasou(r) for r in linhas]
-    return sum(a and r for a, r in zip(avisos, reais)) / sum(reais)
+    vp = sum(a and r for a, r in zip(avisos, reais))
+    return f'{vp / sum(reais):.3f} ({vp} de {sum(reais)})'
 
 
 def retreinar(m):
@@ -87,9 +98,9 @@ def retreinar(m):
     escala = modelo.aprender_escala(treino)
     X, y = modelo.preparar(treino, escala)
     w = modelo.ajustar(X, y)
-    print('modelo | recall nas 60 últimas do mês novo')
-    print(f'antigo | {recall_em(m["w"], m["escala"], m["limiar"], novas[60:]):.3f}')
-    print(f'retreinado | {recall_em(w, escala, m["limiar"], novas[60:]):.3f}')
+    print('modelo | recall nas 60 últimas do mês novo, atrasos achados')
+    print(f'antigo | {recall_em(m["w"], m["escala"], m["limiar"], novas[60:])}')
+    print(f'retreinado | {recall_em(w, escala, m["limiar"], novas[60:])}')
     print('weight do site | antigo', f'{m["w"][3]:+.3f}', '| retreinado', f'{w[3]:+.3f}')
 
 

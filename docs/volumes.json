@@ -5,7 +5,7 @@
   "arquivo": "comece-aqui.html",
   "pdf": "comece-aqui.pdf",
   "bloco": "Guia",
-  "paginas": 42,
+  "paginas": 43,
   "mb": 0.6,
   "lab": "apoio-comece-aqui",
   "zip": "apoio-comece-aqui.zip",
@@ -402,7 +402,7 @@
   "pdf": "32-percepcao.pdf",
   "bloco": "F",
   "paginas": 55,
-  "mb": 4.1,
+  "mb": 4.2,
   "lab": "apoio-percepcao",
   "zip": "apoio-percepcao.zip",
   "href": "pdf/32-percepcao.pdf"
@@ -474,7 +474,7 @@
   "pdf": "38-integrador.pdf",
   "bloco": "F",
   "paginas": 52,
-  "mb": 0.7,
+  "mb": 0.8,
   "lab": "apoio-integrador",
   "zip": "apoio-integrador.zip",
   "href": "pdf/38-integrador.pdf"

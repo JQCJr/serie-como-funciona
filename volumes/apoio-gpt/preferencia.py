@@ -2,6 +2,7 @@
 rejeitada.
 
 Uso: python3 preferencia.py pairs | train [--pure] | ask "pergunta"
+     python3 preferencia.py check NÚMERO "resposta"   (as duas medidas, sem modelo)
 """
 
 import argparse
@@ -76,8 +77,9 @@ def logp(modelo, tok, lista, campo):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument('mode', choices=['pairs', 'train', 'ask'])
+    ap.add_argument('mode', choices=['pairs', 'train', 'ask', 'check'])
     ap.add_argument('pergunta', nargs='?')
+    ap.add_argument('resposta', nargs='?', help='só no check')
     ap.add_argument(
         '--pure',
         action='store_true',
@@ -85,6 +87,12 @@ def main():
     )
     ap.add_argument('--steps', type=int, default=120)
     a = ap.parse_args()
+    if a.mode == 'check':  # um título fora do catálogo e uma resposta
+        e = dict(grupo='inexistente',
+                 resposta=f'O catálogo da feira não tem o título {a.pergunta}.')
+        print(f'recusa, pela frase | {"sim" if "não tem o título" in a.resposta else "não"}')
+        print(f'certa, recusa exata | {"sim" if acerta(e, a.resposta) else "não"}')
+        return
     semear()
     tok = Tokenizer.carregar()
     saida = 'modelo-dpo-puro.pt' if a.pure else 'modelo-preferencia.pt'
@@ -144,11 +152,19 @@ def main():
         linha = []
         for mod in (referencia, politica):
             respostas = [responder(mod, tok, e['pergunta']) for e in c]
-            certas = sum(e['confere'] in r for e, r in zip(c, respostas))
+            certas = sum(acerta(e, r) for e, r in zip(c, respostas))
             linha.append(
                 f'{certas}, {sum("não tem o título" in r for r in respostas)}'
             )
         print(f'{g}, {u} ({len(c)}) | {linha[0]} | {linha[1]}')
+
+
+def acerta(e, r):
+    """Certa: num título do catálogo, o dado esperado aparece; num inexistente, a resposta é a
+    recusa com o mesmo número e nada mais. A coluna recusas só procura a frase."""
+    if e['grupo'] == 'inexistente':
+        return r.strip() == e['resposta']
+    return e['confere'] in r
 
 
 if __name__ == '__main__':
