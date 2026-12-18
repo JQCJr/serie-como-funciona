@@ -36,5 +36,11 @@ jobs:
         run: |
           (cd volumes/apoio-huggingface && python3 hub.py download)
           (cd volumes/apoio-percepcao && python3 hub.py download)
+      - name: ls e cp do macOS, como no Mac do leitor
+        run: |
+          echo "ls antes: $(command -v ls)"
+          echo "/bin" >> "$GITHUB_PATH"
       - name: Conferir os 39 volumes
-        run: python3 conferir.py todos -v --outro-mac
+        run: |
+          echo "ls usado: $(command -v ls)"
+          python3 conferir.py todos -v --outro-mac
