@@ -8,7 +8,7 @@ Quando um volume entra no meio da série, os números dos seguintes mudam, mas a
 
 | Nº | Volume | Versão |
 |---|---|---|
-| 0 | Guia da série | 17 de dezembro de 2026 |
+| 0 | Guia da série | 18 de dezembro de 2026 |
 | 1 | Terminal no Mac | 17 de dezembro de 2026 |
 | 2 | Python do zero | 17 de dezembro de 2026 |
 | 3 | Python intermediário | 17 de dezembro de 2026 |
