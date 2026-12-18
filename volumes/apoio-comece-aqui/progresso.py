@@ -7,7 +7,8 @@ Uso: python3 progresso.py blocos                       (os sete blocos e seus vo
      python3 progresso.py lido 12 [--horas 5]           (marca o volume 12 como lido)
      python3 progresso.py resumo                        (o registro inteiro)
 O registro fica em progresso.json, nesta pasta. O primeiro teste de um bloco conta como
-entrada; o último, como saída. A diferença é o que o bloco ensinou.
+entrada, com a forma 1 das questões; os seguintes, como saída, com a forma 2, que cobre as
+mesmas páginas com outras questões. A diferença é o que o bloco ensinou.
 """
 
 import argparse
@@ -120,6 +121,93 @@ QUESTOES = {
     ],
 }
 
+QUESTOES2 = {
+    'A': [
+        ('No Terminal, o que faz mkdir notas ?', ['Cria uma pasta chamada notas', 'Abre a pasta notas', 'Apaga a pasta notas', 'Lista a pasta notas'], 'a', '1', 'Navegue e organize'),
+        ('Depois de cd Documentos, onde o comando ls procura?', ['Na pasta Documentos', 'Na pasta pessoal', 'Na raiz do disco', 'Em todas as pastas'], 'a', '1', 'Onde o comando vai agir?'),
+        ('Em Python, depois de x = [5, 7] e x.append(9), quanto vale x?', ['[5, 7]', '[5, 7, 9]', '[9, 5, 7]', '[5, 7, [9]]'], 'b', '2', 'Guarde uma sequência em uma lista'),
+        ("Em Python, quanto vale ' Feira '.strip().lower()?", ["'feira'", "' feira '", "'FEIRA'", "'Feira'"], 'a', '2', 'Limpe e combine textos'),
+        ("O que acontece em int('doze')?", ['Devolve 12', 'Um erro ValueError', 'Devolve 0', 'Devolve None'], 'b', '2', 'Encontre a causa de um erro'),
+        ('Com o ambiente ~/serie-venv ativo, para onde vai um pip install?', ['Para o ambiente serie-venv', 'Para o Python do sistema', 'Para a pasta atual', 'Para o iCloud'], 'a', '3', 'Crie um ambiente virtual'),
+        ('A busca binária só funciona se a lista estiver:', ['Ordenada', 'Sem repetidos', 'Com menos de mil itens', 'Na ordem em que os itens entraram'], 'a', '4', 'Busca binária'),
+        ('Procurar um item numa lista desordenada de n itens custa, no pior caso, da ordem de:', ['log n', 'n', 'n log n', '1'], 'b', '4', 'Busca e ordenação'),
+        ('Qual comando prepara um arquivo para entrar no próximo commit?', ['git push', 'git add', 'git log', 'git clone'], 'b', '5', 'O que há dentro de um commit'),
+        ('O que git revert faz com um commit?', ['Apaga o commit da história', 'Cria um commit novo que desfaz o anterior', 'Muda a mensagem do commit', 'Envia o commit ao GitHub'], 'b', '5', 'Anule um commit sem apagar a história'),
+    ],
+    'B': [
+        ('Quantos bits tem um byte?', ['4', '8', '16', '10'], 'b', '6', 'Como uma letra vira número?'),
+        ('Em binário, quanto é 10 + 01?', ['11', '100', '01', '12'], 'a', '6', 'Como portas somam'),
+        ('A saída de uma porta NÃO-E com as duas entradas em 1 é:', ['1', '0', 'Depende do relógio', 'Indefinida'], 'b', '6', 'Uma porta que basta'),
+        ('O que faz um circuito que lembra, como um trinco?', ['Mantém o último valor até receber outro', 'Soma dois bits', 'Inverte o bit', 'Conta o tempo'], 'a', '6', 'Como portas lembram'),
+        ('Em complemento de dois, com 8 bits, quanto vale 11111110?', ['254', '−2', '−1', '−127'], 'b', '8', 'O que é uma instrução?'),
+        ('Num pipeline cheio, no melhor caso, quantas instruções terminam a cada ciclo?', ['Tantas quantas as etapas', 'Uma', 'Meia', 'Nenhuma'], 'b', '8', 'Uma linha de montagem para instruções'),
+        ('O que a GPU tem a mais que a CPU?', ['Núcleos mais rápidos, um a um', 'Muito mais núcleos, mais simples', 'Mais cache por núcleo', 'Um relógio mais rápido'], 'b', '8', 'Por que redes neurais cabem tão bem na GPU'),
+        ('O que é um acerto de cache?', ['O dado pedido já está na cache', 'A cache foi apagada', 'O programa acertou o resultado', 'A memória encheu'], 'a', '8', 'O produto de matrizes e a ordem dos loops'),
+        ('Por que a memória unificada ajuda a rodar modelos grandes no Mac?', ['A GPU usa a mesma memória da CPU, sem copiar o modelo', 'O modelo fica no SSD', 'A memória fica mais rápida que a cache', 'O macOS comprime o modelo'], 'a', '9', 'A memória unificada do seu Mac'),
+        ('Uma variável que guarda o endereço de outro dado guarda:', ['O próprio dado', 'Onde o dado está', 'O tamanho do dado', 'O tipo do dado'], 'b', '9', 'O endereço localiza, o valor descreve'),
+    ],
+    'C': [
+        ('Num link <a href="precos.html">, onde o navegador procura precos.html?', ['Na mesma pasta da página atual', 'Na raiz do disco', 'Num buscador', 'Na pasta Downloads'], 'a', '11', 'Como um link encontra outro arquivo?'),
+        ('Numa resposta HTTP, o código 500 quer dizer:', ['Tudo certo', 'O recurso mudou de lugar', 'Erro no servidor', 'Falta autorização'], 'c', '12', 'Os códigos de status'),
+        ('Qual método do HTTP só lê, sem mudar nada no servidor?', ['POST', 'DELETE', 'GET', 'PUT'], 'c', '12', 'Os métodos'),
+        ('Em JSON, como se escreve um valor que falta?', ['None', 'null', 'vazio', 'undefined'], 'b', '12', 'Erros de JSON'),
+        ('O que o número da porta, como :443, indica?', ['Qual programa do servidor recebe a conexão', 'O país do servidor', 'A velocidade da rede', 'O usuário'], 'a', '12', 'Nome, endereço e porta'),
+        ('Qual consulta soma a coluna valor da tabela compras?', ['SELECT SUM(valor) FROM compras', 'SELECT COUNT(valor) FROM compras', 'SELECT valor FROM compras', 'SUM compras'], 'a', '13', 'Contar e somar'),
+        ('Um JOIN entre compras e clientes, pela coluna cliente_id, devolve:', ['Só os clientes', 'Cada compra com os dados do seu cliente', 'Só as compras sem cliente', 'As duas tabelas, uma depois da outra'], 'b', '13', 'JOIN: juntar duas tabelas'),
+        ('O que o sal faz no resumo de uma senha?', ['Faz senhas iguais terem resumos diferentes em usuários diferentes', 'Permite ler a senha depois', 'Encurta a senha', 'Guarda a senha em dois lugares'], 'a', '14', 'Nunca guarde a senha'),
+        ('Para assinar uma mensagem, a pessoa usa:', ['A própria chave privada', 'A chave pública de quem recebe', 'A própria chave pública', 'Uma senha combinada'], 'a', '14', 'Duas chaves'),
+        ('Por que montar uma consulta SQL colando o texto do usuário é perigoso?', ['O texto pode virar parte do comando', 'A consulta fica lenta', 'Gasta memória', 'O banco não aceita acentos'], 'a', '14', 'O conserto: comando e valor separados'),
+    ],
+    'D': [
+        ('Qual é a derivada de x ao cubo em x = 2?', ['6', '8', '12', '3'], 'c', '15', 'Somar derivadas e derivar potências'),
+        ('Qual é a derivada de (3x) ao quadrado?', ['6x', '18x', '9x', '3x'], 'b', '15', 'A regra da cadeia em três escalas'),
+        ('Com f(x) = x ao quadrado, por que a descida de gradiente para em x = 0?', ['A derivada é zero ali', 'A taxa acaba', 'x não pode ser negativo', 'O computador arredonda'], 'a', '15', 'Um passo de descida na layer'),
+        ('Qual é a média de 1, 2 e 100?', ['2', '34,3', '33', '51'], 'b', '16', 'Média e mediana contam histórias diferentes'),
+        ('Somar 10 a todos os valores muda o desvio padrão?', ['Não', 'Soma 10', 'Multiplica por 10', 'Zera'], 'a', '16', 'Do desvio padrão ao erro padrão'),
+        ('Um dado honesto: qual a probabilidade de sair um número par?', ['1/6', '1/3', '1/2', '2/3'], 'c', '16', 'Construir probabilidades com contagens'),
+        ('Num teste por permutação, o que se embaralha?', ['Os rótulos dos grupos', 'As medidas de cada pessoa entre si', 'A ordem das perguntas', 'Os nomes das variáveis'], 'a', '16', 'Um teste por permutação'),
+        ('Se o produto escalar de dois vetores dá zero, eles são:', ['Iguais', 'Perpendiculares', 'Paralelos', 'Vazios'], 'b', '17', 'Produto escalar é uma previsão'),
+        ('Uma matriz 4 × 2 vezes um vetor de 2 números dá:', ['Um vetor de 4 números', 'Um vetor de 2 números', 'Uma matriz 2 × 4', 'Não se multiplicam'], 'a', '17', 'O produto e a regra das formas'),
+        ('Quantos números tem uma matriz 3 × 4?', ['7', '12', '34', '3'], 'b', '17', 'Ler a forma de uma matriz'),
+    ],
+    'E': [
+        ('Por que não padronizar com a média de todos os dados, antes de dividir?', ['Informação do teste vaza para o treino', 'Fica mais lento', 'A média muda de sinal', 'O modelo não aceita'], 'a', '18', 'Ajuste transformações só no treino'),
+        ('Para prever se um cliente vai cancelar, qual atributo vaza a resposta?', ['A data em que o cliente cancelou', 'A idade do cliente', 'As compras do ano anterior', 'A cidade'], 'a', '18', 'Meça um vazamento de propósito'),
+        ('O que costuma reduzir o overfitting?', ['Mais dados de treino', 'Mais épocas, sem parar', 'Mais parâmetros', 'Medir só no treino'], 'a', '19', 'Decorar não é aprender'),
+        ('Por que sortear dias para a validação engana, numa série temporal?', ['O modelo vê o futuro durante o treino', 'Os dias ficam fora de ordem no gráfico', 'Sobra pouco dado', 'O sorteio é lento'], 'a', '19', 'A validação que anda no tempo'),
+        ('Um recomendador com recall@10 de 0,40 acertou:', ['Em 40% dos clientes, o item escolhido estava entre os 10', '40 itens', '10% dos itens', '4 de cada 10 sugestões'], 'a', '21', 'Recall, NDCG e cobertura'),
+        ('Para que serve a função de ativação numa rede?', ['Deixar a rede representar curvas, e não só retas', 'Acelerar o treino', 'Normalizar os dados', 'Escolher a taxa'], 'a', '22', 'Escolher uma função de ativação'),
+        ('No PyTorch, qual é a ordem de um passo de treino, depois de calcular a perda?', ['zero_grad, backward, step', 'step, backward, zero_grad', 'backward, zero_grad, step', 'step, zero_grad, backward'], 'a', '23', 'Gradientes que se somam'),
+        ('Por que uma convolução usa menos weights que uma layer densa na mesma imagem?', ['O mesmo filtro é reaproveitado em todas as posições', 'A imagem é reduzida antes', 'Os weights são inteiros', 'Ela ignora as cores'], 'a', '24', 'Um filtro desliza sobre a imagem'),
+        ('No Q-learning, o que é o epsilon?', ['A chance de escolher uma ação ao acaso, para explorar', 'A taxa de aprendizado', 'O desconto do futuro', 'A recompensa final'], 'a', '25', 'Q-learning: o programa'),
+        ('Para gerar, um modelo de difusão começa de:', ['Ruído puro, que tira passo a passo', 'Uma imagem do treino', 'Um texto', 'Uma imagem em branco'], 'a', '26', 'Sujar um ponto'),
+    ],
+    'F': [
+        ('O que é um token?', ['Um pedaço de texto: palavra, parte de palavra ou sinal', 'Uma frase inteira', 'Uma senha', 'Um parâmetro do modelo'], 'a', '27', 'Qual token vem agora?'),
+        ('Na atenção, a nota entre dois tokens vem de:', ['O produto escalar entre a query de um e a key do outro', 'A distância entre eles no texto', 'O tamanho das palavras', 'Um sorteio'], 'a', '27', 'A atenção, vista de perto'),
+        ('Com temperatura zero, o sorteio de tokens:', ['Escolhe sempre o token mais provável', 'Escolhe ao acaso', 'Para a geração', 'Repete o pedido'], 'a', '27', 'Quais opções entram no sorteio?'),
+        ('Por que o RAG ajuda contra a invenção?', ['O modelo responde com o trecho do documento no contexto', 'O modelo é treinado de novo', 'O modelo fica maior', 'O RAG apaga as respostas erradas'], 'a', '29', 'Recuperar e depois gerar'),
+        ('Um modelo de 3 bilhões de parâmetros, em 16 bits, ocupa cerca de quanto, só nos weights?', ['1,5 GB', '6 GB', '3 GB', '12 GB'], 'b', '31', 'A conta da memória'),
+        ('Por que o LoRA cabe num Mac quando o ajuste completo não cabe?', ['Treina poucos parâmetros e guarda gradientes só deles', 'Usa a nuvem', 'Apaga parte do modelo', 'Treina sem dados'], 'a', '30', 'LoRA à mão'),
+        ('Num agente, quem executa a ferramenta?', ['O programa em volta do modelo', 'O próprio modelo, dentro dos weights', 'O usuário, sempre', 'O servidor do fabricante'], 'a', '34', 'O que é um agente de IA?'),
+        ('Qual defesa contra injeção de instruções não depende do modelo obedecer?', ['Limitar o que as ferramentas podem fazer e pedir confirmação nas ações', 'Pedir ao modelo que ignore ordens de documentos', 'Usar um modelo maior', 'Esconder o prompt'], 'a', '35', 'Injeção de instruções'),
+        ('O KV cache cresce com:', ['O número de tokens do contexto', 'O número de usuários cadastrados', 'O tamanho do disco', 'A temperatura'], 'a', '36', 'O KV cache'),
+        ('No laboratório de GRPO do volume, quem dá a recompensa?', ['Um programa que confere a resposta', 'Uma pessoa que dá nota', 'Outro modelo de linguagem', 'O tamanho da resposta'], 'a', '28', 'O passo do GRPO'),
+    ],
+    'G': [
+        ('Um qubit tem amplitude 0,6 para 0 e 0,8 para 1. Qual a chance de medir 1?', ['0,8', '0,64', '0,36', '0,6'], 'b', '39', 'De amplitudes a probabilidades'),
+        ('Uma Hadamard aplicada a |0⟩ dá:', ['|1⟩', 'Amplitudes iguais para 0 e 1', 'Só 0', 'Um estado com fase sorteada'], 'b', '39', 'A porta Hadamard'),
+        ('A partir de |0⟩, as portas H, Z e H, nessa ordem, dão:', ['|0⟩', '|1⟩', 'Metade 0, metade 1', 'Um estado indefinido'], 'b', '39', 'Varra a fase e veja a interferência'),
+        ('Num par de Bell, os dois qubits medidos na mesma base dão:', ['Resultados iguais', 'Resultados sempre opostos', 'Resultados independentes', 'Sempre 0'], 'a', '39', 'Bell ou correlação clássica?'),
+        ('Quantas amplitudes descrevem 10 qubits?', ['10', '20', '100', '1.024'], 'd', '39', 'Quatro endereços para dois qubits'),
+        ('Com mais medidas, a estimativa da chance de medir 0:', ['Fica mais precisa, devagar, com a raiz do número de medidas', 'Fica exata com duas medidas', 'Não muda', 'Piora'], 'a', '39', 'O que 64 medidas conseguem dizer?'),
+        ('Para N = 1.000.000 itens, o Grover precisa de cerca de quantas consultas?', ['1.000.000', '1.000', '20', '500.000'], 'b', '39', 'O que o ganho de Grover compara?'),
+        ('O que o algoritmo de Shor procura para fatorar um número?', ['O período de uma função', 'A raiz quadrada do número', 'O maior primo conhecido', 'A soma dos dígitos'], 'a', '39', 'Shor e a busca por um período'),
+        ('Quando um qubit lógico erra menos que os físicos que o formam?', ['Quando os físicos erram abaixo de um limiar', 'Sempre', 'Nunca', 'Só com um qubit físico'], 'a', '39', 'Um qubit físico e um qubit lógico'),
+        ('O teletransporte quântico manda informação mais rápido que a luz?', ['Sim', 'Não: sem os dois bits clássicos, o outro lado não tem nada útil', 'Só a curta distância', 'Só com dois qubits'], 'b', '39', 'Teletransporte: o que a tabela mostra'),
+    ],
+}
+
 TAREFAS = {
     'A': ('contar.py ARQUIVO', 'Imprime as três palavras mais frequentes do arquivo, uma por linha: palavra e contagem, separadas por um espaço. Palavra é uma sequência de letras, acentuadas ou não, em minúsculas. No empate, a ordem de sorted.'),
     'B': ('bits.py N [N ...]', 'Para cada inteiro de −128 a 127, imprime o número e os seus 8 bits em complemento de dois: -1 11111111.'),
@@ -129,73 +217,6 @@ TAREFAS = {
     'F': ('pares.py ARQUIVO', 'Conta os pares de caracteres vizinhos dentro de cada palavra (palavras separadas por espaços). Imprime os três pares mais frequentes e a contagem; no empate, a ordem de sorted. É o primeiro passo do BPE.'),
     'G': ('qubit.py PORTAS', 'Começa em |0⟩ e aplica as portas da sequência, da esquerda para a direita: H, X ou Z. Imprime a probabilidade de medir 0 e a de medir 1, com três casas: 0.500 0.500.'),
 }
-
-
-# ---------- as respostas de referência das tarefas ----------
-
-def ref_A(args, pasta):
-    texto = (pasta / args[0]).read_text(encoding='utf-8').lower()
-    conta = {}
-    for p in re.findall(r'[^\W\d_]+', texto):
-        conta[p] = conta.get(p, 0) + 1
-    top = sorted(conta.items(), key=lambda c: (-c[1], c[0]))[:3]
-    return [f'{p} {n}' for p, n in top]
-
-
-def ref_B(args, pasta):
-    return [f'{n} {int(n) & 0xFF:08b}' for n in args]
-
-
-def ref_C(args, pasta):
-    total = {}
-    linhas = (pasta / args[0]).read_text(encoding='utf-8').strip().split('\n')[1:]
-    for l in linhas:
-        c, v = l.split(',')
-        total[c] = total.get(c, 0.0) + float(v)
-    return [f'{c} {total[c]:.2f}' for c in sorted(total)]
-
-
-def ref_D(args, pasta):
-    taxa, passos, x = float(args[0]), int(args[1]), 0.0
-    for _ in range(passos):
-        x -= taxa * 2 * (x - 3)
-    return [f'{x:.4f} {(x - 3) ** 2 + 1:.4f}']
-
-
-def ler_pontos(arq):
-    linhas = arq.read_text(encoding='utf-8').strip().split('\n')[1:]
-    return [(float(a), float(b), c) for a, b, c in (l.split(',') for l in linhas)]
-
-
-def ref_E(args, pasta):
-    treino, teste = ler_pontos(pasta / args[0]), ler_pontos(pasta / args[1])
-    certos = 0
-    for x, y, c in teste:
-        perto = sorted(treino, key=lambda p: (p[0] - x) ** 2 + (p[1] - y) ** 2)[:3]
-        votos = [p[2] for p in perto]
-        certos += max(sorted(set(votos)), key=votos.count) == c
-    return [f'{certos / len(teste):.3f}']
-
-
-def ref_F(args, pasta):
-    conta = {}
-    for p in (pasta / args[0]).read_text(encoding='utf-8').split():
-        for a, b in zip(p, p[1:]):
-            conta[a + b] = conta.get(a + b, 0) + 1
-    top = sorted(conta.items(), key=lambda c: (-c[1], c[0]))[:3]
-    return [f'{p} {n}' for p, n in top]
-
-
-def ref_G(args, pasta):
-    a0, a1, r = 1.0, 0.0, 2 ** -0.5
-    for porta in args[0]:
-        if porta == 'H':
-            a0, a1 = r * (a0 + a1), r * (a0 - a1)
-        elif porta == 'X':
-            a0, a1 = a1, a0
-        elif porta == 'Z':
-            a1 = -a1
-    return [f'{a0 * a0:.3f} {a1 * a1:.3f}']
 
 
 PALAVRAS = ('feira livro livros livraria leitor leitora autor capa página poema conto '
@@ -240,6 +261,16 @@ def casos(bloco, pasta):
     return saida
 
 
+ESPERADO = {  # a saída certa de cada caso, sem o programa que a produz
+    'A': [["livros 12", "feira 11", "leitor 11"], ["feira 15", "livros 12", "leitor 9"], ["leitor 11", "livros 10", "autor 8"]],
+    'B': [["0 00000000", "1 00000001", "-1 11111111", "127 01111111", "-128 10000000"], ["5 00000101", "-5 11111011", "64 01000000"], ["14 00001110", "14 00001110", "-45 11010011", "-79 10110001", "-7 11111001", "19 00010011"]],
+    'C': [["ana 294.05", "bia 178.39", "caio 93.00"], ["ana 132.83", "bia 111.27", "caio 122.82", "davi 185.64"], ["ana 169.45", "bia 103.00", "caio 132.08", "eva 150.07"]],
+    'D': [["3.0000 1.0000"], ["2.9997 1.0000"], ["2.6021 1.1583"]],
+    'E': [["0.875"], ["0.938"], ["0.938"]],
+    'F': [["to 10", "or 9", "ei 8"], ["li 20", "to 20", "or 17"], ["to 26", "li 20", "ra 20"]],
+    'G': [["0.500 0.500"], ["0.000 1.000"], ["0.500 0.500"]],
+}
+
 # ---------- o registro ----------
 
 def ler():
@@ -260,21 +291,37 @@ def blocos(_):
         print(f'{b} | {nome} | {vols} | {TAREFAS[b][0].split()[0]}')
 
 
-def embaralhadas(b):
+# Na forma 2, a letra certa de cada questão: cada letra 2 ou 3 vezes por bloco, nunca repetida em
+# questões seguidas.
+ALVO2 = {'A': 'bdacbcadab', 'B': 'cabdadcbca', 'C': 'dbcabdacbd', 'D': 'acbdcabdbc',
+         'E': 'bdcadbacdb', 'F': 'cadbcdbacb', 'G': 'dbacadcbad'}
+
+
+def embaralhadas(b, forma=1):
     """As questões do bloco com as opções numa ordem fixa, sorteada uma vez: a letra certa
-    não fica sempre no mesmo lugar."""
+    não fica sempre no mesmo lugar. A forma 2 cobre as mesmas páginas com outras questões."""
     saida = []
-    for n, (q, opcoes, certa, vol, pagina) in enumerate(QUESTOES[b]):
+    banco = QUESTOES[b] if forma == 1 else QUESTOES2[b]
+    for n, (q, opcoes, certa, vol, pagina) in enumerate(banco):
         ordem = list(range(4))
-        random.Random(f'{b}{n}').shuffle(ordem)
+        random.Random(f'{b}{n}' if forma == 1 else f'{b}{n}-2').shuffle(ordem)
+        if forma == 2:
+            p, alvo = ordem.index('abcd'.index(certa)), 'abcd'.index(ALVO2[b][n])
+            ordem[p], ordem[alvo] = ordem[alvo], ordem[p]
         nova = 'abcd'[ordem.index('abcd'.index(certa))]
         saida.append((q, [opcoes[i] for i in ordem], nova, vol, pagina))
     return saida
 
 
+def acertos(x):
+    return x if isinstance(x, int) else x['acertos']
+
+
 def teste(op):
     b = op.bloco
-    qs = embaralhadas(b)
+    hist0 = ler()['testes'].get(b, [])
+    forma = op.forma or (1 if not hist0 else 2)
+    qs = embaralhadas(b, forma)
     if op.respostas:
         dadas = list(op.respostas.lower())
         if len(dadas) != len(qs):
@@ -292,12 +339,12 @@ def teste(op):
     certas = [d == q[2] for d, q in zip(dadas, qs)]
     r = ler()
     hist = r['testes'].setdefault(b, [])
-    hist.append(sum(certas))
+    hist.append({'forma': forma, 'acertos': sum(certas)})
     gravar(r)
     fase = 'entrada' if len(hist) == 1 else 'saída'
-    print(f'bloco {b}, {BLOCOS[b][0]} | {sum(certas)} de {len(qs)} | conta como {fase}')
+    print(f'bloco {b}, {BLOCOS[b][0]} | forma {forma} | {sum(certas)} de {len(qs)} | conta como {fase}')
     if fase == 'saída':
-        print(f'entrada {hist[0]} de {len(qs)} | ganho {hist[-1] - hist[0]:+d}')
+        print(f'entrada {acertos(hist[0])} de {len(qs)} | ganho {sum(certas) - acertos(hist[0]):+d}')
     for n, (ok, q) in enumerate(zip(certas, qs), 1):
         if not ok:
             print(f'  questão {n}: rever o volume {q[3]}, página "{q[4]}"')
@@ -307,13 +354,12 @@ def tarefa(op):
     b, prog = op.bloco, Path(op.programa).resolve()
     if not prog.exists():
         sys.exit(f'Não achei {op.programa}.')
-    ref = globals()['ref_' + b]
     print(f'tarefa {b}: {TAREFAS[b][0]}')
     passou = True
     with tempfile.TemporaryDirectory() as d:
         pasta = Path(d)
         for n, args in enumerate(casos(b, pasta), 1):
-            esperado = ref(args, pasta)
+            esperado = ESPERADO[b][n - 1]
             try:
                 p = subprocess.run([sys.executable, str(prog), *args], cwd=pasta, capture_output=True,
                                    text=True, timeout=20)
@@ -345,7 +391,7 @@ def resumo(_):
     r = ler()
     print('bloco | entrada | saída | ganho | tarefa')
     for b in BLOCOS:
-        h = r['testes'].get(b, [])
+        h = [acertos(x) for x in r['testes'].get(b, [])]
         ent = f'{h[0]} de 10' if h else '-'
         sai = f'{h[-1]} de 10' if len(h) > 1 else '-'
         ganho = f'{h[-1] - h[0]:+d}' if len(h) > 1 else '-'
@@ -364,6 +410,8 @@ def main():
     t = sub.add_parser('teste')
     t.add_argument('bloco', choices=list(BLOCOS))
     t.add_argument('--respostas')
+    t.add_argument('--forma', type=int, choices=[1, 2],
+                   help='sem esta opção: a forma 1 na primeira vez, a 2 depois')
     k = sub.add_parser('tarefa')
     k.add_argument('bloco', choices=list(BLOCOS))
     k.add_argument('programa')

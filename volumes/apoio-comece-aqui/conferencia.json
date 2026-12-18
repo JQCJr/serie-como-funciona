@@ -60,7 +60,7 @@
    "has": false,
    "code": 0,
    "esperado": [
-    "bloco A, Ferramentas | 7 de 10 | conta como entrada",
+    "bloco A, Ferramentas | forma 1 | 7 de 10 | conta como entrada",
     "  questão 3: rever o volume 2, página \"Guarde uma sequência em uma lista\"",
     "  questão 7: rever o volume 4, página \"Busca binária\"",
     "  questão 10: rever o volume 5, página \"Anule um commit sem apagar a história\""
@@ -68,7 +68,7 @@
   },
   {
    "pagina": "m02",
-   "cmd": "python3 progresso.py teste A --respostas acdadbcbdc",
+   "cmd": "python3 progresso.py teste A --respostas bdacbcadab",
    "novo": false,
    "cwd": null,
    "stdin": null,
@@ -80,7 +80,7 @@
    "has": false,
    "code": 0,
    "esperado": [
-    "bloco A, Ferramentas | 10 de 10 | conta como saída",
+    "bloco A, Ferramentas | forma 2 | 10 de 10 | conta como saída",
     "entrada 7 de 10 | ganho +3"
    ]
   },
