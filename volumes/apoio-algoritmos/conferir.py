@@ -42,6 +42,7 @@ arvores.py trie "Chuva, v"
 arvores.py index chuva farol
 arvores.py edit "Chuva, vneto e farol"
 grafos.py bfs
+grafos.py dfs
 grafos.py dijkstra
 dinamica.py ways
 dinamica.py shelf

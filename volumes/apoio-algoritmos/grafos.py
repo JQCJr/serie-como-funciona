@@ -3,6 +3,7 @@ distância.
 
 Uso:
   python3 grafos.py bfs
+  python3 grafos.py dfs
   python3 grafos.py dijkstra
 """
 
@@ -67,6 +68,25 @@ def largura(g, inicio, fim):
     return caminho(anterior, fim), visitados
 
 
+def profundidade(g, inicio, fim):
+    """Busca em profundidade: segue um caminho até não haver saída e só então volta."""
+    anterior, pilha, visitados = {inicio: None}, [inicio], 0
+    vistos = set()
+    while pilha:
+        p = pilha.pop()
+        if p in vistos:
+            continue
+        vistos.add(p)
+        visitados += 1
+        if p == fim:
+            break
+        for v, _ in reversed(g[p]):
+            if v not in vistos:
+                anterior[v] = p
+                pilha.append(v)
+    return caminho(anterior, fim), visitados
+
+
 def dijkstra(g, inicio, fim):
     """Sempre expande o ponto mais perto da entrada ainda não fechado."""
     dist, anterior = {inicio: 0}, {inicio: None}
@@ -88,12 +108,14 @@ def dijkstra(g, inicio, fim):
 def main():
     cmd = sys.argv[1] if len(sys.argv) > 1 else ''
     g = mapa()
-    if cmd not in ('bfs', 'dijkstra'):
+    if cmd not in ('bfs', 'dfs', 'dijkstra'):
         print(__doc__.strip())
         return
     if cmd == 'bfs':
         print('pontos |', len(g), '| trechos |', sum(map(len, g.values())) // 2)
         c, vis = largura(g, 'A1', 'A5')
+    elif cmd == 'dfs':
+        c, vis = profundidade(g, 'A1', 'A5')
     else:
         c, vis = dijkstra(g, 'A1', 'A5')
     print(' > '.join(c))

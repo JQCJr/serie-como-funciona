@@ -45,11 +45,11 @@ Comandos, um por vez. O número à direita é a página do volume.
    python3 arvores.py index chuva farol                 38
    python3 arvores.py edit "Chuva, vneto e farol"       39
    python3 grafos.py bfs                                41
-   python3 grafos.py dijkstra                           42
-   python3 dinamica.py ways                             44
-   python3 dinamica.py shelf                            46
-   python3 escala.py attention                          48
-   python3 escala.py knn                                49
-   python3 conferir.py                                  52
+   python3 grafos.py dijkstra                           43
+   python3 dinamica.py ways                             45
+   python3 dinamica.py shelf                            47
+   python3 escala.py attention                          49
+   python3 escala.py knn                                50
+   python3 conferir.py                                  53
 
 Para conferir tudo de uma vez: python3 conferir.py

@@ -678,7 +678,7 @@ export GIT_AUTHOR_DATE="2026-06-01T09:48:00-03:00" GIT_COMMITTER_DATE="2026-06-0
 git merge sala
 } > "$base/obtido" 2>&1
 __st=$?
-confere 'p. 36 · Terminal · tente juntar' 1 <<'FIM_DO_QUADRO'
+confere 'p. 37 · Terminal · tente juntar' 1 <<'FIM_DO_QUADRO'
 Auto-merging agenda.txt
 CONFLICT (content): Merge conflict in agenda.txt
 Automatic merge failed; fix conflicts and then commit the result.
@@ -690,7 +690,7 @@ export GIT_AUTHOR_DATE="2026-06-01T09:49:00-03:00" GIT_COMMITTER_DATE="2026-06-0
 git status -s
 } > "$base/obtido" 2>&1
 __st=$?
-confere 'p. 36 · Terminal · o que o Git diz da situação' 0 <<'FIM_DO_QUADRO'
+confere 'p. 37 · Terminal · o que o Git diz da situação' 0 <<'FIM_DO_QUADRO'
 UU agenda.txt
 FIM_DO_QUADRO
 
@@ -700,7 +700,7 @@ export GIT_AUTHOR_DATE="2026-06-01T09:50:00-03:00" GIT_COMMITTER_DATE="2026-06-0
 head -n 6 agenda.txt
 } > "$base/obtido" 2>&1
 __st=$?
-confere 'p. 37 · Terminal · veja o começo do arquivo' 0 <<'FIM_DO_QUADRO'
+confere 'p. 38 · Terminal · veja o começo do arquivo' 0 <<'FIM_DO_QUADRO'
 10h Norte Poesia
 <<<<<<< HEAD
 11h Sul Troca
@@ -719,7 +719,7 @@ mv nova.txt agenda.txt
 head -n 3 agenda.txt
 } > "$base/obtido" 2>&1
 __st=$?
-confere 'p. 37 · Terminal · a mesma edição, em um comando' 0 <<'FIM_DO_QUADRO'
+confere 'p. 38 · Terminal · a mesma edição, em um comando' 0 <<'FIM_DO_QUADRO'
 10h Norte Poesia
 11h Norte Troca
 14h Norte Autores
@@ -733,7 +733,7 @@ git commit --no-edit
 git log --oneline --graph -3
 } > "$base/obtido" 2>&1
 __st=$?
-confere 'p. 38 · Terminal · diga ao Git que está resolvido e conclua o merge' 0 <<'FIM_DO_QUADRO'
+confere 'p. 39 · Terminal · diga ao Git que está resolvido e conclua o merge' 0 <<'FIM_DO_QUADRO'
 [main 8541f39] Merge branch 'sala'
 *   8541f39 Merge branch 'sala'
 |\
@@ -748,7 +748,7 @@ export GIT_AUTHOR_DATE="2026-06-01T09:53:00-03:00" GIT_COMMITTER_DATE="2026-06-0
 git branch -d horarios sala
 } > "$base/obtido" 2>&1
 __st=$?
-confere 'p. 39 · Terminal · apague os branches já juntados' 0 <<'FIM_DO_QUADRO'
+confere 'p. 40 · Terminal · apague os branches já juntados' 0 <<'FIM_DO_QUADRO'
 Deleted branch horarios (was 2313876).
 Deleted branch sala (was 0adea78).
 FIM_DO_QUADRO
@@ -761,7 +761,7 @@ git tag
 git log --oneline -1
 } > "$base/obtido" 2>&1
 __st=$?
-confere 'p. 39 · Terminal · marque a versão 1.0' 0 <<'FIM_DO_QUADRO'
+confere 'p. 40 · Terminal · marque a versão 1.0' 0 <<'FIM_DO_QUADRO'
 v1.0
 8541f39 Merge branch 'sala'
 FIM_DO_QUADRO
@@ -772,7 +772,7 @@ export GIT_AUTHOR_DATE="2026-06-01T09:55:00-03:00" GIT_COMMITTER_DATE="2026-06-0
 git show -s v1.0
 } > "$base/obtido" 2>&1
 __st=$?
-confere 'p. 39 · Terminal · o registro da tag e o commit marcado' 0 <<'FIM_DO_QUADRO'
+confere 'p. 40 · Terminal · o registro da tag e o commit marcado' 0 <<'FIM_DO_QUADRO'
 tag v1.0
 Tagger: Ana Souza <ana@feira.example>
 Date:   Mon Jun 1 09:54:00 2026 -0300
@@ -796,7 +796,7 @@ export GIT_AUTHOR_DATE="2026-06-01T09:56:00-03:00" GIT_COMMITTER_DATE="2026-06-0
 git show v1.0:agenda.txt
 } > "$base/obtido" 2>&1
 __st=$?
-confere 'p. 40 · Terminal · a agenda como foi para a gráfica, a qualquer momento' 0 <<'FIM_DO_QUADRO'
+confere 'p. 41 · Terminal · a agenda como foi para a gráfica, a qualquer momento' 0 <<'FIM_DO_QUADRO'
 10h Norte Poesia
 11h Norte Troca
 14h Norte Autores
@@ -816,7 +816,7 @@ git status -s
 git stash list
 } > "$base/obtido" 2>&1
 __st=$?
-confere 'p. 41 · Terminal · uma mudança pela metade, guardada' 0 <<'FIM_DO_QUADRO'
+confere 'p. 42 · Terminal · uma mudança pela metade, guardada' 0 <<'FIM_DO_QUADRO'
  M agenda.txt
 Saved working directory and index state WIP on main: 8541f39 Merge branch 'sala'
 stash@{0}: WIP on main: 8541f39 Merge branch 'sala'
@@ -830,7 +830,7 @@ git status -s
 tail -n 1 agenda.txt
 } > "$base/obtido" 2>&1
 __st=$?
-confere 'p. 41 · Terminal · de volta ao trabalho' 0 <<'FIM_DO_QUADRO'
+confere 'p. 42 · Terminal · de volta ao trabalho' 0 <<'FIM_DO_QUADRO'
  M agenda.txt
 18h Sul Encerramento
 FIM_DO_QUADRO
@@ -842,7 +842,7 @@ git restore agenda.txt
 git status -s
 } > "$base/obtido" 2>&1
 __st=$?
-confere 'p. 42 · Terminal · o encerramento era só um teste' 0 <<'FIM_DO_QUADRO'
+confere 'p. 43 · Terminal · o encerramento era só um teste' 0 <<'FIM_DO_QUADRO'
 FIM_DO_QUADRO
 
 export GIT_AUTHOR_DATE="2026-06-01T09:57:00-03:00" GIT_COMMITTER_DATE="2026-06-01T09:57:00-03:00"
@@ -851,7 +851,7 @@ export GIT_AUTHOR_DATE="2026-06-01T09:57:00-03:00" GIT_COMMITTER_DATE="2026-06-0
 git init --bare ~/servidor/feira.git
 } > "$base/obtido" 2>&1
 __st=$?
-confere 'p. 44 · Terminal · crie o repositório do servidor' 0 <<'FIM_DO_QUADRO'
+confere 'p. 45 · Terminal · crie o repositório do servidor' 0 <<'FIM_DO_QUADRO'
 Initialized empty Git repository in /Users/ana/servidor/feira.git/
 FIM_DO_QUADRO
 
@@ -861,7 +861,7 @@ export GIT_AUTHOR_DATE="2026-06-01T09:58:00-03:00" GIT_COMMITTER_DATE="2026-06-0
 ls ~/servidor/feira.git/refs
 } > "$base/obtido" 2>&1
 __st=$?
-confere 'p. 44 · Terminal · onde ficam os nomes de branches e tags' 0 <<'FIM_DO_QUADRO'
+confere 'p. 45 · Terminal · onde ficam os nomes de branches e tags' 0 <<'FIM_DO_QUADRO'
 heads
 tags
 FIM_DO_QUADRO
@@ -874,7 +874,7 @@ git remote add origin ~/servidor/feira.git
 git remote -v
 } > "$base/obtido" 2>&1
 __st=$?
-confere 'p. 45 · Terminal · no repositório de Ana, registre o remoto' 0 <<'FIM_DO_QUADRO'
+confere 'p. 46 · Terminal · no repositório de Ana, registre o remoto' 0 <<'FIM_DO_QUADRO'
 origin	/Users/ana/servidor/feira.git (fetch)
 origin	/Users/ana/servidor/feira.git (push)
 FIM_DO_QUADRO
@@ -886,7 +886,7 @@ git push -u origin main
 git push origin v1.0
 } > "$base/obtido" 2>&1
 __st=$?
-confere 'p. 46 · Terminal · envie main e a tag' 0 <<'FIM_DO_QUADRO'
+confere 'p. 47 · Terminal · envie main e a tag' 0 <<'FIM_DO_QUADRO'
 To /Users/ana/servidor/feira.git
  * [new branch]      main -> main
 branch 'main' set up to track 'origin/main'.
@@ -901,7 +901,7 @@ git status -sb
 git branch -vv
 } > "$base/obtido" 2>&1
 __st=$?
-confere 'p. 46 · Terminal · a situação, com a ligação' 0 <<'FIM_DO_QUADRO'
+confere 'p. 47 · Terminal · a situação, com a ligação' 0 <<'FIM_DO_QUADRO'
 ## main...origin/main
 * main 8541f39 [origin/main] Merge branch 'sala'
 FIM_DO_QUADRO
@@ -915,7 +915,7 @@ cd feira-bia
 git log --oneline -3
 } > "$base/obtido" 2>&1
 __st=$?
-confere 'p. 47 · Terminal · em outra pasta, faça o papel de Bia' 0 <<'FIM_DO_QUADRO'
+confere 'p. 48 · Terminal · em outra pasta, faça o papel de Bia' 0 <<'FIM_DO_QUADRO'
 Cloning into 'feira-bia'...
 done.
 8541f39 Merge branch 'sala'
@@ -931,7 +931,7 @@ git config user.email "bia@feira.example"
 ls
 } > "$base/obtido" 2>&1
 __st=$?
-confere 'p. 47 · Terminal · neste repositório, os commits serão assinados por Bia' 0 <<'FIM_DO_QUADRO'
+confere 'p. 48 · Terminal · neste repositório, os commits serão assinados por Bia' 0 <<'FIM_DO_QUADRO'
 agenda.txt
 boletim.py
 contagem.py
@@ -945,7 +945,7 @@ git commit -am "Acrescenta a oficina das 18h"
 git status -sb
 } > "$base/obtido" 2>&1
 __st=$?
-confere 'p. 48 · Terminal · como Bia: grave e envie' 0 <<'FIM_DO_QUADRO'
+confere 'p. 49 · Terminal · como Bia: grave e envie' 0 <<'FIM_DO_QUADRO'
 [main 8edea04] Acrescenta a oficina das 18h
  1 file changed, 1 insertion(+)
 ## main...origin/main [ahead 1]
@@ -958,7 +958,7 @@ git push
 git status -sb
 } > "$base/obtido" 2>&1
 __st=$?
-confere 'p. 48 · Terminal · envie e pergunte de novo' 0 <<'FIM_DO_QUADRO'
+confere 'p. 49 · Terminal · envie e pergunte de novo' 0 <<'FIM_DO_QUADRO'
 To /Users/ana/servidor/feira.git
    8541f39..8edea04  main -> main
 ## main...origin/main
@@ -973,7 +973,7 @@ git status -sb
 git log --oneline main..origin/main
 } > "$base/obtido" 2>&1
 __st=$?
-confere 'p. 49 · Terminal · como Ana: busque e veja a situação' 0 <<'FIM_DO_QUADRO'
+confere 'p. 50 · Terminal · como Ana: busque e veja a situação' 0 <<'FIM_DO_QUADRO'
 From /Users/ana/servidor/feira
    8541f39..8edea04  main       -> origin/main
 ## main...origin/main [behind 1]
@@ -987,7 +987,7 @@ git merge origin/main
 tail -n 1 agenda.txt
 } > "$base/obtido" 2>&1
 __st=$?
-confere 'p. 49 · Terminal · junte o que chegou' 0 <<'FIM_DO_QUADRO'
+confere 'p. 50 · Terminal · junte o que chegou' 0 <<'FIM_DO_QUADRO'
 Updating 8541f39..8edea04
 Fast-forward
  agenda.txt | 1 +
@@ -1014,7 +1014,7 @@ git commit -am "Acrescenta o encerramento das 19h"
 git push
 } > "$base/obtido" 2>&1
 __st=$?
-confere 'p. 50 · Terminal · como Ana, sem saber disso: uma atividade nova, e a tentativa de enviar' 1 <<'FIM_DO_QUADRO'
+confere 'p. 51 · Terminal · como Ana, sem saber disso: uma atividade nova, e a tentativa de enviar' 1 <<'FIM_DO_QUADRO'
 [main 9e677f1] Acrescenta o encerramento das 19h
  1 file changed, 1 insertion(+)
 To /Users/ana/servidor/feira.git
@@ -1036,7 +1036,7 @@ git push
 git log --oneline --graph -4
 } > "$base/obtido" 2>&1
 __st=$?
-confere 'p. 51 · Terminal · busque, junte e envie' 0 <<'FIM_DO_QUADRO'
+confere 'p. 52 · Terminal · busque, junte e envie' 0 <<'FIM_DO_QUADRO'
 From /Users/ana/servidor/feira
    8edea04..e8cbc81  main       -> origin/main
 Merge made by the 'ort' strategy.
@@ -1064,7 +1064,7 @@ mv novo.py boletim.py
 python3 boletim.py Sul
 } > "$base/obtido" 2>&1
 __st=$?
-confere 'p. 67 · Terminal · receba, abra o branch e altere' 0 <<'FIM_DO_QUADRO'
+confere 'p. 68 · Terminal · receba, abra o branch e altere' 0 <<'FIM_DO_QUADRO'
 Already up to date.
 Switched to a new branch 'pavilhao'
 Sul 15h Capas
@@ -1084,7 +1084,7 @@ git branch -d pavilhao
 git status -sb
 } > "$base/obtido" 2>&1
 __st=$?
-confere 'p. 67 · Terminal · confira, grave, junte, envie e limpe' 0 <<'FIM_DO_QUADRO'
+confere 'p. 68 · Terminal · confira, grave, junte, envie e limpe' 0 <<'FIM_DO_QUADRO'
  boletim.py | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 [pavilhao 6f1730f] Mostra o pavilhão em cada linha do boletim
@@ -1107,7 +1107,7 @@ export GIT_AUTHOR_DATE="2026-06-01T10:13:00-03:00" GIT_COMMITTER_DATE="2026-06-0
 git log --oneline --grep "log"
 } > "$base/obtido" 2>&1
 __st=$?
-confere 'p. 69 · Terminal · ache o commit pela mensagem' 0 <<'FIM_DO_QUADRO'
+confere 'p. 70 · Terminal · ache o commit pela mensagem' 0 <<'FIM_DO_QUADRO'
 e8cbc81 Ignora arquivos de log
 FIM_DO_QUADRO
 
@@ -1119,7 +1119,7 @@ git revert --no-edit e8cbc81
 cat .gitignore
 } > "$base/obtido" 2>&1
 __st=$?
-confere 'p. 69 · Terminal · confira o que ele muda e anule só esse, pelo identificador da sua tela' 0 <<'FIM_DO_QUADRO'
+confere 'p. 70 · Terminal · confira o que ele muda e anule só esse, pelo identificador da sua tela' 0 <<'FIM_DO_QUADRO'
 e8cbc81 Ignora arquivos de log
  .gitignore | 1 +
  1 file changed, 1 insertion(+)
@@ -1138,7 +1138,7 @@ git push
 git log --oneline -3
 } > "$base/obtido" 2>&1
 __st=$?
-confere 'p. 69 · Terminal · envie e leia o fim da história' 0 <<'FIM_DO_QUADRO'
+confere 'p. 70 · Terminal · envie e leia o fim da história' 0 <<'FIM_DO_QUADRO'
 To /Users/ana/servidor/feira.git
    6f1730f..0c850f2  main -> main
 0c850f2 Revert "Ignora arquivos de log"
