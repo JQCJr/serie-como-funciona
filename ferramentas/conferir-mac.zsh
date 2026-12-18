@@ -5,7 +5,7 @@
 #
 # Uso:  zsh ferramentas/conferir-mac.zsh [PASTA_VOLUMES] [--modelos] [--camera] [--llamacpp]
 #   PASTA_VOLUMES  a pasta com os laboratórios; sem ela, a pasta volumes deste repositório.
-#   (sem opção)    os programas leves e as conferências: uns 20 minutos.
+#   (sem opção)    os programas leves e as conferências: uns 25 minutos.
 #   --modelos      o Ollama e o MLX com o Qwen2.5 7B: baixa cerca de 5 GB no Ollama e
 #                  15 GB do Hugging Face, para converter no MLX. Pede o aplicativo de
 #                  ollama.com instalado e aberto.
@@ -101,6 +101,11 @@ passo "geração · difusão, CPU e mps";  em apoio-geracao 'python3 extras/difu
 passo "agentes · MCP";                 em apoio-agentes 'python3 cliente_mcp.py | tail -6'
 passo "produção · batch contínuo";     em apoio-producao 'python3 continuo.py'
 passo "GPT · a cadeia inteira, com o GRPO"; em apoio-gpt 'time python3 conferir.py | tail -2'
+passo "GPT · GRPO com somas, cinco sementes"; em apoio-gpt 'time python3 extras/grpo_contas.py sementes'
+passo "Hugging Face · QLoRA, 16 e 4 bits";  em apoio-huggingface 'python3 extras/qlora.py | head -9'
+passo "agentes · o modelo da Apple com ferramentas"
+python3 -m pip install -q apple_fm_sdk 2>/dev/null   # pede o Xcode completo; sem ele, o passo é pulado
+em apoio-agentes 'if python3 -c "import apple_fm_sdk" 2>/dev/null; then python3 extras/com_apple_tools.py; else echo "pulado: apple_fm_sdk não instalado (pede o Xcode completo)"; fi'
 
 if (( CAMERA )); then
   passo "percepção · câmera e microfone, pelo pip"
@@ -149,6 +154,8 @@ FIM
   PID=$!
   servidor http://127.0.0.1:8080/v1/models && em apoio-modelos-locais 'python3 cliente.py ask "A feira abre no domingo?" --base http://127.0.0.1:8080/v1 --model default_model; python3 cliente.py load --base http://127.0.0.1:8080/v1 --model default_model'
   kill $PID; wait $PID 2>/dev/null
+  passo "produção · os 16 pedidos no mlx_lm.server, um por vez e em lote"
+  em apoio-producao 'python3 extras/lote_mlx.py'
 fi
 
 if (( LLAMACPP )); then

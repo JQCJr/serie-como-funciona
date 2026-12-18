@@ -30,7 +30,7 @@ def dados(dispositivo='cpu', tipo=torch.float64):
 
 def medir(rede, X, y):
     with torch.no_grad():
-        z = rede(X)
+        z, y = rede(X).cpu(), y.cpu()   # a GPU do Mac não tem float64: a medida é na CPU
         acerto = (z.argmax(1) == y).double().mean().item()
         perda = torch.nn.functional.cross_entropy(z.double(), y).item()
     return acerto, perda

@@ -51,11 +51,11 @@ Comandos, um por vez. O número à direita é a página do volume.
                                                         47
    python3 grpo.py probe                                49
    python3 grpo.py train                                51
-   python3 escala.py flops                              53
-   python3 escala.py chinchilla                         54
-   python3 escala.py memory                             55
-   python3 escala.py parallel                           57
-   python3 escala.py split                              58
-   python3 conferir.py                                  61
+   python3 escala.py flops                              55
+   python3 escala.py chinchilla                         56
+   python3 escala.py memory                             57
+   python3 escala.py parallel                           59
+   python3 escala.py split                              60
+   python3 conferir.py                                  63
 
 Para conferir tudo de uma vez: python3 conferir.py
