@@ -72,6 +72,24 @@
   },
   {
    "pagina": "c01",
+   "cmd": "python3 busca.py linear L75870",
+   "novo": false,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "L75870 | Livro, carta e farol | Otávio Moura | Ficção | 1986 | 23.90 | 1212 vendas",
+    "posição na ordem de chegada | 3 | 3 comparações"
+   ]
+  },
+  {
+   "pagina": "c01",
    "cmd": "python3 busca.py linear L71630",
    "novo": false,
    "cwd": null,

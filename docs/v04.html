@@ -111,7 +111,7 @@ section.cover .bot .a{font-size:11.5pt;color:#3d4d46;margin-top:6pt}
 section.cover .bot .ed{position:absolute;right:46pt;top:30pt;font-size:7pt;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--g);text-align:right;line-height:1.6}
 section.part{background:var(--g);color:#fff}
 section.part main{top:150pt}
-section.part .pn{font-size:7.5pt;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#bcd6c6}
+section.part .pn{font-size:9pt;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#d8e9de}
 section.part h1{color:#fff;font-size:38pt;margin:10pt 0 14pt}
 section.part p.lead{color:#dcebe2;font-size:13.5pt;width:420pt}
 section.part .lst{margin-top:34pt;border-top:.6pt solid #4f8270}
@@ -344,7 +344,9 @@ sorted de 20.000 títulos | 4985.68</pre></div>
         if t['codigo'] == codigo:
             return i, comparacoes
     return None, comparacoes</pre></div>
-<div class="term saida"><div class="lab">Saídas de python3 busca.py linear, para dois códigos</div><pre style="font-size:8.7pt">L71630 | Jardim, barco e praça | Rui Teixeira | Ficção | 2026 | 105.90 | 230 vendas
+<div class="term saida"><div class="lab">Saída de python3 busca.py linear L75870</div><pre style="font-size:8.7pt">L75870 | Livro, carta e farol | Otávio Moura | Ficção | 1986 | 23.90 | 1212 vendas
+posição na ordem de chegada | 3 | 3 comparações</pre></div>
+<div class="term saida"><div class="lab">Saída de python3 busca.py linear L71630</div><pre style="font-size:8.7pt">L71630 | Jardim, barco e praça | Rui Teixeira | Ficção | 2026 | 105.90 | 230 vendas
 posição na ordem de chegada | 14001 | 14001 comparações</pre></div>
 <p>O código L75870 chegou em terceiro e sai em 3 comparações. O L71630 chegou em 14.001º e custa 14.001. O custo depende de onde o código está, e no pior caso, um código que não existe, a busca lê a lista inteira: O(n).</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">15 / 101</span></footer></section><section class="page" id="c02"><header aria-hidden="true" class="rh"><span>Algoritmos e estruturas de dados</span><b>Busca e ordenação</b></header><main><h1>Busca binária</h1>
 <p class="lead">Com os códigos em ordem, cada comparação com o código do meio descarta metade do que resta.</p>

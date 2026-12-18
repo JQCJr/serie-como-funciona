@@ -111,7 +111,7 @@ section.cover .bot .a{font-size:11.5pt;color:#3d4d46;margin-top:6pt}
 section.cover .bot .ed{position:absolute;right:46pt;top:30pt;font-size:7pt;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--g);text-align:right;line-height:1.6}
 section.part{background:var(--g);color:#fff}
 section.part main{top:150pt}
-section.part .pn{font-size:7.5pt;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#bcd6c6}
+section.part .pn{font-size:9pt;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#d8e9de}
 section.part h1{color:#fff;font-size:38pt;margin:10pt 0 14pt}
 section.part p.lead{color:#dcebe2;font-size:13.5pt;width:420pt}
 section.part .lst{margin-top:34pt;border-top:.6pt solid #4f8270}
@@ -881,7 +881,7 @@ atrasos que essa regra encontra | 0 de 4</pre></div>
 <p class="lead">O painel e as partições, refeitos com pandas. O programa preparar.py usa dicionários e loops, e cada decisão fica à vista; nos volumes seguintes, a mesma preparação será feita com pandas. Esta parte refaz o caminho inteiro, passo a passo, e confere o resultado com as tabelas de referência.</p>
 <div class="lst"><a href="#pa1"><div>Instalar e ler as três fontes<small></small></div><span>66</span></a><a href="#pa2"><div>Retirar cópias e conferir as chaves<small></small></div><span>67</span></a><a href="#pa3"><div>Somar por dia e por livro<small></small></div><span>68</span></a><a href="#pa4"><div>A grade e a junção à esquerda<small></small></div><span>69</span></a><a href="#pa5"><div>A semana anterior, sem olhar o dia previsto<small></small></div><span>70</span></a><a href="#pa6"><div>As partições e a conferência<small></small></div><span>71</span></a><a href="#pa7"><div>preparar.py e pandas, decisão por decisão<small></small></div><span>72</span></a></div>
 <div class="niv"><span class="lv l2">nível 2</span> · Pede o pandas instalado. Cada passo é um argumento do mesmo programa, extras/painel_pandas.py.</div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">65 / 113</span></footer></section><section class="page" id="pa1"><header aria-hidden="true" class="rh"><span>Dados para machine learning</span><b>O painel em pandas</b></header><main><h1>Instalar e ler as três fontes</h1>
-<p class="lead">O pandas guarda uma tabela em um DataFrame: colunas com nome e tipo, e linhas numeradas. Instale-o no ambiente do volume 1, com python3 -m pip install pandas==3.1.2.</p>
+<p class="lead">O pandas guarda uma tabela em um DataFrame: colunas com nome e tipo, e linhas numeradas. Instale-o no ambiente do volume 1, com python3 -m pip install pandas==3.1.2, a versão da conferência no Mac; a montagem usou a 3.0.5, com as mesmas saídas.</p>
 <div class="code"><div class="lab">extras/painel_pandas.py · linhas 19 a 25 de 143 · passo 1</div><pre style="font-size:9.9pt">def ler():
     """Passo 1: as três fontes, todas as colunas como texto."""
     pasta = RAIZ / 'dados'

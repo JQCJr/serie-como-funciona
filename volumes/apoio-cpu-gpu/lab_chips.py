@@ -5,7 +5,7 @@ Só usa a biblioteca padrão. Os experimentos 1 a 6 são simulações que contam
 eventos (instruções, erros de previsão, faltas de cache, passos de faixa).
 As contagens são exatas e iguais em qualquer computador.
 
-    python3 lab_chips.py            imprime os seis experimentos e grava lab_chips.json
+    python3 lab_chips.py            imprime os sete experimentos e grava lab_chips.json
     python3 lab_chips.py --measure  acrescenta uma medição de tempo no seu computador
 """
 import json, random, sys, time

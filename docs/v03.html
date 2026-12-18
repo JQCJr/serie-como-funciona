@@ -111,7 +111,7 @@ section.cover .bot .a{font-size:11.5pt;color:#3d4d46;margin-top:6pt}
 section.cover .bot .ed{position:absolute;right:46pt;top:30pt;font-size:7pt;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--g);text-align:right;line-height:1.6}
 section.part{background:var(--g);color:#fff}
 section.part main{top:150pt}
-section.part .pn{font-size:7.5pt;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#bcd6c6}
+section.part .pn{font-size:9pt;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#d8e9de}
 section.part h1{color:#fff;font-size:38pt;margin:10pt 0 14pt}
 section.part p.lead{color:#dcebe2;font-size:13.5pt;width:420pt}
 section.part .lst{margin-top:34pt;border-top:.6pt solid #4f8270}
@@ -487,7 +487,7 @@ print(original[0]["centavos"])</pre></div>
 True
 600</pre></div>
 <div class="fig"><div class="ft">Duas listas alcançam o mesmo registro</div><table class="t"><colgroup><col style="width:24%"><col style="width:38%"><col style="width:38%"></colgroup><tr><th>Caminho</th><th>Objeto alcançado</th><th>Depois da alteração</th></tr><tr><td>original[0]</td><td>o dicionário da compra</td><td>centavos vale 600</td></tr><tr><td>copia[0]</td><td>o mesmo dicionário</td><td>centavos vale 600</td></tr></table><div class="cap">As duas listas são objetos diferentes. A posição zero de ambas guarda uma referência ao mesmo dicionário.</div></div>
-<p>is compara a identidade dos objetos. As listas têm identidades diferentes. A posição zero de ambas guarda uma referência ao mesmo dicionário. Modificar esse dicionário é visível pelos dois caminhos.</p>
+<p>is compara a identidade dos objetos: as listas têm identidades diferentes, e o quadro acima mostra o que elas compartilham. Modificar esse dicionário é visível pelos dois caminhos.</p>
 <div class="ex"><div class="bt"><span>Agora programe</span><span class="lk">Conferir solução · p. <a class="pr" href="#b014">23</a></span></div><p>Construa uma nova lista de registros, reduza Café em 50 centavos e compare os dois extratos. Use registros com campos de texto e inteiros. Não permita preço negativo.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">22 / 108</span></footer></section><section class="page" id="b014"><header aria-hidden="true" class="rh"><span>Python intermediário</span><b>Coleções e dados</b></header><main><div class="kk">AULA 05 / SOLUÇÃO COMENTADA</div>
 <h1 class=long>Altere uma compra em uma nova versão</h1>
 <p class="lead">Crie um dicionário por compra. Como os valores destes campos são strings e inteiros, substituir o valor de centavos no novo registro já separa os dois resultados.</p>
