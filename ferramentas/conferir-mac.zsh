@@ -107,7 +107,7 @@ passo "agentes · MCP";                 em apoio-agentes 'python3 cliente_mcp.py
 passo "produção · batch contínuo";     em apoio-producao 'python3 continuo.py'
 passo "GPT · a cadeia inteira, com o GRPO"; em apoio-gpt 'time python3 conferir.py | tail -2'
 passo "GPT · GRPO com somas, cinco sementes"; em apoio-gpt 'time python3 extras/grpo_contas.py sementes'
-passo "Hugging Face · QLoRA, 16 e 4 bits";  em apoio-huggingface 'python3 extras/qlora.py | head -9'
+passo "Hugging Face · QLoRA, 16 e 4 bits";  em apoio-huggingface 'python3 extras/qlora.py >/dev/null; head -11 qlora-medidas.txt'
 passo "agentes · o modelo da Apple com ferramentas"
 python3 -m pip install -q apple_fm_sdk 2>/dev/null   # pede o Xcode completo; sem ele, o passo é pulado
 em apoio-agentes 'if python3 -c "import apple_fm_sdk" 2>/dev/null; then python3 extras/com_apple_tools.py; else echo "pulado: apple_fm_sdk não instalado (pede o Xcode completo)"; fi'
