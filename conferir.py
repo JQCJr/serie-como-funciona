@@ -229,7 +229,11 @@ def por_script(pasta, dados, verboso):
     saida = r.stdout + r.stderr
     m = re.search(r"Quadros iguais: (\d+)\. Diferentes: (\d+)\.", saida)
     linhas = [l for l in saida.splitlines() if l.strip()]
-    if verboso or not m:
+    if not m:
+        print("\n".join(linhas)[-3000:])
+    elif verboso and int(m.group(2)):  # tudo, sem cortar: as diferenças podem estar no começo
+        print("\n".join(linhas))
+    elif verboso:
         print("\n".join(linhas)[-3000:])
     elif int(m.group(2)):  # só o que diferiu, com o diff de cada quadro; os iguais ficam de fora
         print("\n".join(l for l in linhas if not l.startswith("igual ")))
