@@ -1,4 +1,4 @@
-"""Avaliação local. Sete casos de negócio e cinco testes fixos do executor."""
+"""Avaliação local. Sete casos de negócio e seis testes fixos do executor."""
 
 import argparse
 from copy import deepcopy
