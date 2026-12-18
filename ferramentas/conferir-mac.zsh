@@ -5,7 +5,7 @@
 #
 # Uso:  zsh ferramentas/conferir-mac.zsh [PASTA_VOLUMES] [--modelos] [--camera] [--llamacpp]
 #   PASTA_VOLUMES  a pasta com os laboratórios; sem ela, a pasta volumes deste repositório.
-#   (sem opção)    os programas leves e as conferências: uns 10 minutos.
+#   (sem opção)    os programas leves e as conferências: uns 20 minutos.
 #   --modelos      o Ollama e o MLX com o Qwen2.5 7B: baixa cerca de 5 GB no Ollama e
 #                  15 GB do Hugging Face, para converter no MLX. Pede o aplicativo de
 #                  ollama.com instalado e aberto.
@@ -60,7 +60,7 @@ servidor() {  # servidor URL: espera até 2 minutos pela resposta
 }
 parar_ollama() { for m in $(ollama ps 2>/dev/null | awk 'NR>1 {print $1}'); do ollama stop $m; done; }
 
-python3 -m pip install -q --upgrade numpy pandas scikit-learn matplotlib torch transformers \
+python3 -m pip install -q --upgrade numpy pandas scikit-learn statsmodels matplotlib torch transformers \
   sentence-transformers diffusers peft mlx "mlx-lm[train]" qiskit
 
 if [[ -f ${BASE:h}/conferir.py ]]; then
@@ -89,6 +89,18 @@ em apoio-huggingface 'python3 quantizar.py; python3 extras/para_mlx.py; mlx_lm.l
 passo "modelos locais · memória e servidor"; em apoio-modelos-locais 'python3 memoria.py macs; python3 cliente.py demo; python3 cliente.py context'
 passo "percepção · conferir";          em apoio-percepcao 'python3 conferir.py | tail -1; python3 meu_mac.py audio fala/leitura1.wav'
 passo "quântica · Qiskit";             em apoio-quantica 'python3 extras/bell_qiskit.py'
+
+# Os pares do brinquedo à ferramenta e os programas novos de dezembro de 2026. Na CPU, o
+# conferir.py todos já comparou as saídas com as da montagem; aqui vão a GPU do Mac (mps)
+# e o tempo de cada um, que as páginas não mostram.
+passo "séries · statsmodels";          em apoio-series 'python3 extras/com_statsmodels.py same; python3 extras/com_statsmodels.py fit'
+passo "recomendação · BPR, CPU e mps"; em apoio-recomendacao 'python3 gerar.py >/dev/null; for d in cpu mps; do time python3 extras/bpr_torch.py batch --device $d | tail -3; done'
+passo "rede neural · dígitos, CPU e mps"; em apoio-rede-neural 'python3 extras/digitos_torch.py same | tail -3; for d in cpu mps; do python3 extras/digitos_torch.py batch --device $d | tail -3; done'
+passo "reforço · a tabela como rede";  em apoio-reforco 'python3 extras/q_torch.py same | tail -2; time python3 extras/q_torch.py dqn | tail -3'
+passo "geração · difusão, CPU e mps";  em apoio-geracao 'python3 extras/difusao_torch.py same | tail -3; for d in cpu mps; do python3 extras/difusao_torch.py batch --device $d | tail -2; done'
+passo "agentes · MCP";                 em apoio-agentes 'python3 cliente_mcp.py | tail -6'
+passo "produção · batch contínuo";     em apoio-producao 'python3 continuo.py'
+passo "GPT · a cadeia inteira, com o GRPO"; em apoio-gpt 'time python3 conferir.py | tail -2'
 
 if (( CAMERA )); then
   passo "percepção · câmera e microfone, pelo pip"
