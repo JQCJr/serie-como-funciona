@@ -28,9 +28,9 @@ def june():
         ('holt-winters', lambda h: M.holt_winters(h, 0.05, 0.01, 0.05)),
         (
             'regressão sem a feira',
-            lambda h: M.regressao(h, com_feira=False, janela=365),
+            lambda h: M.regressao(h, com_feira=False),
         ),
-        ('regressão com a feira', lambda h: M.regressao(h, janela=365)),
+        ('regressão com a feira', M.regressao),
     ]:
         p = f(hist)
         print(f'{nome:28s} | {sum(p):8.0f} | {sum(p) - sum(reais):+6.0f}')
@@ -38,7 +38,7 @@ def june():
 
 def stock():
     dias = V.serie()
-    f = lambda h: M.regressao(h, janela=365)
+    f = M.regressao  # a regressão com tudo, escolhida na validação
     r, p, _ = M.avaliar(f, dias, validar.INI, V.TESTE)
     razoes = sorted(
         math.log(sum(r[k : k + 7]) / sum(p[k : k + 7])) for k in range(0, len(r), 7)

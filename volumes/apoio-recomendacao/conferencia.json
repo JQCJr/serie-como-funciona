@@ -104,7 +104,9 @@
     "modelo | recall@10 | NDCG@10 | cobertura do catálogo",
     "sorteio, média de 20, validação | 0.091 | 0.040 | 120 de 120",
     "mais vendidos, validação | 0.280 | 0.146 | 32 de 120",
-    "mais vendidos, teste | 0.246 | 0.122 | 32 de 120"
+    "mais vendidos, teste | 0.246 | 0.122 | 32 de 120",
+    "mais vendidos, teste, sem a da validação | 0.250 | 0.125 | 32 de 120",
+    "cobertura nos 20 sorteios | de 120 a 120"
    ]
   },
   {

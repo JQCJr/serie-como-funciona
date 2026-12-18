@@ -444,7 +444,9 @@
     "modelo                   |   T1   |   T2   |   T3   |   T4   | as 52",
     "média de 4 semanas       |   30.0 |   44.6 |   21.3 |   46.5 |  35.6",
     "holt-winters             |   25.8 |   35.8 |   19.5 |   42.4 |  30.9",
-    "regressão, 365 dias      |   26.3 |   46.1 |   21.2 |   21.0 |  28.7"
+    "regressão, tudo          |   16.8 |   29.0 |   14.4 |   21.2 |  20.3",
+    "regressão, 365 dias      |   26.3 |   46.1 |   21.2 |   21.0 |  28.7",
+    "regressão, 180 dias      |   24.9 |   35.6 |   21.9 |   34.7 |  29.3"
    ]
   },
   {
@@ -461,17 +463,17 @@
    "has": false,
    "code": 0,
    "esperado": [
-    "nas 52 semanas antes do teste, o real ficou 15% ou mais abaixo do previsto em 10% dos dias,",
-    "e 29% ou mais acima em outros 10%",
-    "intervalo de 80% no teste: 76 de 84 dias dentro, 90%",
+    "nas 52 semanas antes do teste, o real ficou 16% ou mais abaixo do previsto em 10% dos dias,",
+    "e 20% ou mais acima em outros 10%",
+    "intervalo de 80% no teste: 66 de 84 dias dentro, 79%",
     "data        real  previsto  intervalo",
-    "07/09/2026   123      90.9     77 a 118",
-    "08/09/2026   195     174.3    149 a 225",
-    "09/09/2026   198     183.7    157 a 237",
-    "10/09/2026   187     192.1    164 a 248",
-    "11/09/2026   244     229.7    196 a 297",
-    "12/09/2026   296     269.1    229 a 348",
-    "13/09/2026   174     155.8    133 a 201"
+    "07/09/2026   123      80.1     67 a  96",
+    "08/09/2026   195     156.6    131 a 188",
+    "09/09/2026   198     167.2    140 a 201",
+    "10/09/2026   187     174.6    146 a 210",
+    "11/09/2026   244     204.8    172 a 246",
+    "12/09/2026   296     240.4    202 a 289",
+    "13/09/2026   174     140.4    118 a 169"
    ]
   },
   {
@@ -492,8 +494,8 @@
     "modelo                       | previsto | erro na semana",
     "média de 4 semanas           |     1102 |  -1526",
     "holt-winters                 |     1075 |  -1554",
-    "regressão sem a feira        |     1110 |  -1519",
-    "regressão com a feira        |     2431 |   -198"
+    "regressão sem a feira        |     1349 |  -1280",
+    "regressão com a feira        |     2643 |    +14"
    ]
   },
   {
@@ -511,9 +513,9 @@
    "code": 0,
    "esperado": [
     "semana de 23/11/2026, com a Black Friday",
-    "previsão da regressão: 2184 livros",
-    "em 52 semanas de validação, o real passou da previsão em mais de 23% em 10% das semanas",
-    "estoque para atender 90% das semanas: 2183.6 x 1.2289 = 2683 livros",
+    "previsão da regressão: 2022 livros",
+    "em 52 semanas de validação, o real passou da previsão em mais de 18% em 10% das semanas",
+    "estoque para atender 90% das semanas: 2022.0 x 1.1830 = 2392 livros",
     "vendas reais da semana: 2162"
    ]
   },

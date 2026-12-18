@@ -24,12 +24,12 @@ Quando um volume entra no meio da série, os números dos seguintes mudam, mas a
 | 13 | Bancos de dados e SQL | 17 de dezembro de 2026 |
 | 14 | Como funciona a cibersegurança? | 17 de dezembro de 2026 |
 | 15 | Cálculo para machine learning | 18 de dezembro de 2026 |
-| 16 | Estatística para machine learning | 17 de dezembro de 2026 |
+| 16 | Estatística para machine learning | 18 de dezembro de 2026 |
 | 17 | Matrizes e vetores para machine learning | 17 de dezembro de 2026 |
 | 18 | Dados para machine learning | 17 de dezembro de 2026 |
 | 19 | Machine learning clássico | 17 de dezembro de 2026 |
-| 20 | Séries temporais e previsão | 17 de dezembro de 2026 |
-| 21 | Como funciona um sistema de recomendação? | 17 de dezembro de 2026 |
+| 20 | Séries temporais e previsão | 18 de dezembro de 2026 |
+| 21 | Como funciona um sistema de recomendação? | 18 de dezembro de 2026 |
 | 22 | Como funciona uma rede neural? | 17 de dezembro de 2026 |
 | 23 | Do laboratório ao framework: PyTorch e MPS | 17 de dezembro de 2026 |
 | 24 | Redes para imagem e sequência | 17 de dezembro de 2026 |
@@ -45,7 +45,7 @@ Quando um volume entra no meio da série, os números dos seguintes mudam, mas a
 | 34 | Agentes de IA na prática | 17 de dezembro de 2026 |
 | 35 | Segurança de sistemas de IA | 17 de dezembro de 2026 |
 | 36 | Modelos em produção | 17 de dezembro de 2026 |
-| 37 | Governança de sistemas de IA em operação | 17 de dezembro de 2026 |
+| 37 | Governança de sistemas de IA em operação | 18 de dezembro de 2026 |
 | 38 | Projeto integrador: a feira de ponta a ponta | 18 de dezembro de 2026 |
 | 39 | Como funciona um computador quântico? | 17 de dezembro de 2026 |
 

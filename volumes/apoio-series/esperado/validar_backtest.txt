@@ -2,4 +2,6 @@
 modelo                   |   T1   |   T2   |   T3   |   T4   | as 52
 média de 4 semanas       |   30.0 |   44.6 |   21.3 |   46.5 |  35.6
 holt-winters             |   25.8 |   35.8 |   19.5 |   42.4 |  30.9
+regressão, tudo          |   16.8 |   29.0 |   14.4 |   21.2 |  20.3
 regressão, 365 dias      |   26.3 |   46.1 |   21.2 |   21.0 |  28.7
+regressão, 180 dias      |   24.9 |   35.6 |   21.9 |   34.7 |  29.3

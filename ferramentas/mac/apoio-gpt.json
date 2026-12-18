@@ -83,8 +83,8 @@
    "perguntas | instrução: certas, recusas | preferência: certas, recusas",
    "catalogo, treino (30) | 28, 0 | 30, 0",
    "catalogo, teste (30) | 0, 0 | 1, 0",
-   "inexistente, treino (30) | 0, 0 | 30, 30",
-   "inexistente, teste (30) | 0, 0 | 27, 27",
+   "inexistente, treino (30) | 0, 0 | 24, 30",
+   "inexistente, teste (30) | 0, 0 | 0, 27",
    "regra, teste (24) | 3, 0 | 0, 0"
   ],
   "h04 | python3 preferencia.py train --pure": [

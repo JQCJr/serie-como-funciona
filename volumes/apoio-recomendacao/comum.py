@@ -54,14 +54,16 @@ def vistos(treino):
     return v
 
 
-def medir(recomendar, alvo, treino, k=K):
+def medir(recomendar, alvo, treino, k=K, excluir=None):
     """Recall@k: em quantos clientes o título comprado depois está na lista. NDCG@k:
     o mesmo, com mais crédito quando ele está no alto da lista. Cobertura: quantos
-    títulos diferentes aparecem nas listas."""
+    títulos diferentes aparecem nas listas. O histórico fica congelado no fim do
+    treino; excluir, se dado, tira também uma compra posterior de cada cliente."""
     acertos, ndcg, cobertos = 0, 0.0, set()
     ja = vistos(treino)
     for cli, titulo in alvo.items():
-        lista = recomendar(cli, ja.get(cli, set()), k)
+        comprados = ja.get(cli, set()) | ({excluir[cli]} if excluir else set())
+        lista = recomendar(cli, comprados, k)
         cobertos.update(lista)
         if titulo in lista:
             acertos += 1

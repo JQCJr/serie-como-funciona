@@ -19,7 +19,9 @@ def modelos_comparados():
     return [
         ('média de 4 semanas', M.media4),
         ('holt-winters', lambda h: M.holt_winters(h, 0.05, 0.01, 0.05)),
+        ('regressão, tudo', M.regressao),
         ('regressão, 365 dias', lambda h: M.regressao(h, janela=365)),
+        ('regressão, 180 dias', lambda h: M.regressao(h, janela=180)),
     ]
 
 
@@ -50,7 +52,7 @@ def quantil(v, q):
 
 def interval():
     dias = V.serie()
-    f = lambda h: M.regressao(h, janela=365)
+    f = M.regressao  # o modelo que a validação escolheu: a regressão com tudo
     r, p, _ = M.avaliar(f, dias, INI, V.TESTE)
     razoes = [math.log((x + 1) / (y + 1)) for x, y in zip(r, p)]
     lo, hi = quantil(razoes, 0.10), quantil(razoes, 0.90)

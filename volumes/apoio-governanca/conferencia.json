@@ -374,9 +374,10 @@
    "has": false,
    "code": 0,
    "esperado": [
-    "canal | sinais | indevidos, só na simulação | contestações | revogadas | revogadas e indevidas",
-    "balcão | 95 | 22 | 14 | 8 | 8",
-    "site | 24 | 10 | 5 | 3 | 2"
+    "indevido: pagou sinal e não atrasaria; só a simulação sabe",
+    "canal | sinais | indevidos | contestações | revogadas | revogadas indevidas | negadas indevidas",
+    "balcão | 95 | 22 | 14 | 8 | 8 | 1",
+    "site | 24 | 10 | 5 | 3 | 2 | 1"
    ]
   },
   {

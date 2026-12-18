@@ -1,11 +1,11 @@
-nas 52 semanas antes do teste, o real ficou 15% ou mais abaixo do previsto em 10% dos dias,
-e 29% ou mais acima em outros 10%
-intervalo de 80% no teste: 76 de 84 dias dentro, 90%
+nas 52 semanas antes do teste, o real ficou 16% ou mais abaixo do previsto em 10% dos dias,
+e 20% ou mais acima em outros 10%
+intervalo de 80% no teste: 66 de 84 dias dentro, 79%
 data        real  previsto  intervalo
-07/09/2026   123      90.9     77 a 118
-08/09/2026   195     174.3    149 a 225
-09/09/2026   198     183.7    157 a 237
-10/09/2026   187     192.1    164 a 248
-11/09/2026   244     229.7    196 a 297
-12/09/2026   296     269.1    229 a 348
-13/09/2026   174     155.8    133 a 201
+07/09/2026   123      80.1     67 a  96
+08/09/2026   195     156.6    131 a 188
+09/09/2026   198     167.2    140 a 201
+10/09/2026   187     174.6    146 a 210
+11/09/2026   244     204.8    172 a 246
+12/09/2026   296     240.4    202 a 289
+13/09/2026   174     140.4    118 a 169

@@ -48,7 +48,7 @@ def grupo(e):
 
 def contestacoes(chave=canal):
     """Por canal, ou pela chave dada: contestações, revogadas, revogadas e
-    indevidas."""
+    indevidas, e indevidas que o revisor negou."""
     linhas = {}
     for e in todas():
         if not e['sinal']:
@@ -59,23 +59,25 @@ def contestacoes(chave=canal):
             continue
         acerta = r.random() < ACERTO_REVISOR
         revoga = (not e['atrasaria']) if acerta else e['atrasaria']
-        g = linhas.setdefault(chave(e), [0, 0, 0])
+        g = linhas.setdefault(chave(e), [0, 0, 0, 0])
         g[0] += 1
         g[1] += revoga
         g[2] += revoga and not e['atrasaria']
+        g[3] += not revoga and not e['atrasaria']
     return linhas
 
 
 def modo_appeal():
     linhas = contestacoes()
     t = todas()
-    print('canal | sinais | indevidos, só na simulação | contestações | '
-          'revogadas | revogadas e indevidas')
+    print('indevido: pagou sinal e não atrasaria; só a simulação sabe')
+    print('canal | sinais | indevidos | contestações | revogadas | '
+          'revogadas indevidas | negadas indevidas')
     for nome in ('balcão', 'site'):
         g = [e for e in t if e['sinal'] and canal(e) == nome]
         indevidos = sum(not e['atrasaria'] for e in g)
-        c, rv, certo = linhas.get(nome, [0, 0, 0])
-        print(f'{nome} | {len(g)} | {indevidos} | {c} | {rv} | {certo}')
+        c, rv, certo, negadas = linhas.get(nome, [0, 0, 0, 0])
+        print(f'{nome} | {len(g)} | {indevidos} | {c} | {rv} | {certo} | {negadas}')
 
 
 def modo_groups():
@@ -92,7 +94,7 @@ def modo_groups():
         indevidos = sum(not e['atrasaria'] for e in s)
         parte = f'{indevidos / len(s):.0%}' if s else '-'
         pontuais = sum(not e['atrasaria'] for e in g)
-        c = linhas.get(nome, [0, 0, 0])[0]
+        c = linhas.get(nome, [0, 0, 0, 0])[0]
         print(f'{nome} | {len(g)} | {len(s)} | {indevidos} | {parte} | '
               f'{indevidos / pontuais:.1%} | {c}')
 

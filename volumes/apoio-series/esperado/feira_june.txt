@@ -2,5 +2,5 @@ semana de 08/06/2026, segunda a domingo; vendeu 2629 livros
 modelo                       | previsto | erro na semana
 média de 4 semanas           |     1102 |  -1526
 holt-winters                 |     1075 |  -1554
-regressão sem a feira        |     1110 |  -1519
-regressão com a feira        |     2431 |   -198
+regressão sem a feira        |     1349 |  -1280
+regressão com a feira        |     2643 |    +14

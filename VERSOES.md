@@ -19,12 +19,12 @@ Os laboratórios foram executados na montagem dos PDFs, no Linux, com Python 3.1
 | 13 | Bancos de dados e SQL | 17 de dezembro de 2026 | 3.15 no Mac | 51 |
 | 14 | Como funciona a cibersegurança? | 17 de dezembro de 2026 | 3.15 no Mac | 45 |
 | 15 | Cálculo para machine learning | 18 de dezembro de 2026 | 3.8 ou superior; 3.15 no Mac | 14, e o extra com PyTorch |
-| 16 | Estatística para machine learning | 17 de dezembro de 2026 | 3.8 ou superior; 3.15 no Mac | 16 |
+| 16 | Estatística para machine learning | 18 de dezembro de 2026 | 3.8 ou superior; 3.15 no Mac | 16 |
 | 17 | Matrizes e vetores para machine learning | 17 de dezembro de 2026 | 3.15 no Mac | 15, e os 6 programas com NumPy |
 | 18 | Dados para machine learning | 17 de dezembro de 2026 | 3.8 a 3.12 e 3.15 | 53 de 54; o graficos.py, não repetido |
 | 19 | Machine learning clássico | 17 de dezembro de 2026 | 3.8 a 3.12 e 3.15 | 54 de 60; 1 diferente, por um empate; 5 não repetidos |
-| 20 | Séries temporais e previsão | 17 de dezembro de 2026 | 3.13 na montagem; 3.15 no Mac | 29 |
-| 21 | Como funciona um sistema de recomendação? | 17 de dezembro de 2026 | 3.13 na montagem; 3.15 no Mac | 21 |
+| 20 | Séries temporais e previsão | 18 de dezembro de 2026 | 3.13 na montagem; 3.15 no Mac | 29 |
+| 21 | Como funciona um sistema de recomendação? | 18 de dezembro de 2026 | 3.13 na montagem; 3.15 no Mac | 21 |
 | 22 | Como funciona uma rede neural? | 17 de dezembro de 2026 | 3.8 a 3.12 e 3.15 | 8 |
 | 23 | Do laboratório ao framework: PyTorch e MPS | 17 de dezembro de 2026 | 3.13 na montagem; 3.15 no Mac | 23 de 24; 1 na tolerância |
 | 24 | Redes para imagem e sequência | 17 de dezembro de 2026 | 3.8 a 3.12 e 3.15 | 30 |
@@ -40,7 +40,7 @@ Os laboratórios foram executados na montagem dos PDFs, no Linux, com Python 3.1
 | 34 | Agentes de IA na prática | 17 de dezembro de 2026 | 3.8 a 3.12 e 3.15 | 27 de 30; os 3 novos, não repetidos |
 | 35 | Segurança de sistemas de IA | 17 de dezembro de 2026 | 3.8 a 3.12 e 3.15 | 33 |
 | 36 | Modelos em produção | 17 de dezembro de 2026 | 3.13 na montagem; 3.15 no Mac | 11 de 11 e o continuo.py; VII a X não repetidas |
-| 37 | Governança de sistemas de IA em operação | 17 de dezembro de 2026 | 3.8 a 3.12 e 3.15 | 22 |
+| 37 | Governança de sistemas de IA em operação | 18 de dezembro de 2026 | 3.8 a 3.12 e 3.15 | 22 |
 | 38 | Projeto integrador: a feira de ponta a ponta | 18 de dezembro de 2026 | 3.8 a 3.12 e 3.15 | 24 de 26; o --local, com o 7B; a etapa 6, não comparada |
 | 39 | Como funciona um computador quântico? | 17 de dezembro de 2026 | 3.8 a 3.12 e 3.15 | 29, e o extra com o Qiskit |
 
