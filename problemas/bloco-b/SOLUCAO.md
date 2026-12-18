@@ -1,6 +1,6 @@
 # Bloco B · Servir um modelo de 7 bilhões de parâmetros
 
-Solução comentada do problema aberto do volume 10. Os números saem de `python3 servir.py`, que usa só a biblioteca padrão. A saída está em `saida.txt`.
+Solução comentada do problema aberto do volume 9, Como funciona a memória de um computador. Os números saem de `python3 servir.py`, que usa só a biblioteca padrão. A saída está em `saida.txt`.
 
 ## As contas que o problema pede
 

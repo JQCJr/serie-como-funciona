@@ -1,0 +1,27 @@
+# Versões com que a série foi conferida no Mac: MacBook Pro com M5 Max, macOS 27.2.1,
+# Python 3.15.2, em 17 de dezembro de 2026. O conferir-mac.zsh instala estas versões;
+# com --atualizar, instala as mais novas e mostra o que mudou.
+# Com outras versões, os laboratórios em Python puro dão as mesmas saídas; os que usam
+# torch, MLX ou transformers podem mudar as últimas casas e, no volume 28, os textos gerados.
+numpy==2.5.5
+scipy==1.18.1
+pandas==3.1.2
+pyarrow==26.0.1
+scikit-learn==1.10.0
+statsmodels==0.15.0
+matplotlib==3.11.2
+pillow==13.0.0
+opencv-python==5.1.0.95
+torch==2.16.0
+transformers==5.27.1
+tokenizers==0.23.3
+safetensors==0.8.0
+huggingface_hub==2.7.0
+accelerate==1.16.0
+datasets==5.2.0
+sentence-transformers==6.3.0
+diffusers==0.43.0
+peft==0.22.0
+mlx==0.32.5
+mlx-lm[train]==0.32.2
+qiskit==2.6.3

@@ -17,8 +17,8 @@ Quando um volume entra no meio da série, os números dos seguintes mudam, mas a
 | 6 | Como funciona um computador? | 17 de dezembro de 2026 |
 | 7 | Eletrônica básica para IA | 17 de dezembro de 2026 |
 | 8 | Como funcionam a CPU e a GPU? | 17 de dezembro de 2026 |
-| 9 | Como funciona a memória de um computador? | 17 de dezembro de 2026 |
-| 10 | Do silício ao rack | 17 de dezembro de 2026 |
+| 9 | Como funciona a memória de um computador? | 18 de dezembro de 2026 |
+| 10 | Do silício ao rack | 18 de dezembro de 2026 |
 | 11 | HTML do zero | 17 de dezembro de 2026 |
 | 12 | Redes, HTTP e APIs | 17 de dezembro de 2026 |
 | 13 | Bancos de dados e SQL | 17 de dezembro de 2026 |

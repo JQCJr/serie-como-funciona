@@ -7,7 +7,7 @@ Abra a solução depois de ter a sua. Os enunciados aceitam mais de uma resposta
 | Bloco | Volume | Problema | Para começar | Solução | Precisa de |
 |---|---|---|---|---|---|
 | A · Ferramentas | 5 | Uma agenda que aceita erros | `entrada/` | `SOLUCAO.md`, `solucao/` | Python, zsh, Git |
-| B · Máquina | 10 | Servir um modelo de 7 bilhões de parâmetros | o enunciado | `SOLUCAO.md`, `servir.py` | Python |
+| B · Máquina | 9 | Servir um modelo de 7 bilhões de parâmetros | o enunciado | `SOLUCAO.md`, `servir.py` | Python |
 | C · Rede, dados e segurança | 14 | O serviço da feira | `servico.py` | `SOLUCAO.md`, `servico_corrigido.py`, `atacar.py` | Python |
 | D · Matemática | 17 | A mesma reta por três caminhos | `entrada/pontos.csv` | `SOLUCAO.md`, `reta.py` | Python |
 | E · Aprendizado de máquina | 23 | Uma rede contra a árvore | `volumes/apoio-ml` | `SOLUCAO.md`, `mlp.py` | Python e PyTorch |

@@ -3,9 +3,13 @@
 # a GPU (mps e MLX), os modelos prontos, os modelos de linguagem locais, a câmera e o
 # microfone. Nenhum passo pede o Homebrew.
 #
-# Uso:  zsh ferramentas/conferir-mac.zsh [PASTA_VOLUMES] [--modelos] [--camera] [--llamacpp]
+# Uso:  zsh ferramentas/conferir-mac.zsh [PASTA_VOLUMES] [--modelos] [--camera] [--llamacpp] [--atualizar]
 #   PASTA_VOLUMES  a pasta com os laboratórios; sem ela, a pasta volumes deste repositório.
-#   (sem opção)    os programas leves e as conferências: uns 25 minutos.
+#   (sem opção)    os programas leves e as conferências, com as versões de
+#                  requisitos-mac.txt: uns 7 minutos na pasta dos laboratórios, uns 25
+#                  dentro do repositório.
+#   --atualizar    instala as versões mais novas dos pacotes, em vez das fixas, e lista
+#                  no fim o que mudou em relação a requisitos-mac.txt.
 #   --modelos      o Ollama e o MLX com o Qwen2.5 7B: baixa cerca de 5 GB no Ollama e
 #                  15 GB do Hugging Face, para converter no MLX. Pede o aplicativo de
 #                  ollama.com instalado e aberto.
@@ -22,12 +26,13 @@
 
 AQUI=${0:A:h}
 BASE=${AQUI:h}/volumes
-MODELOS=0; CAMERA=0; LLAMACPP=0
+MODELOS=0; CAMERA=0; LLAMACPP=0; ATUALIZAR=0
 for a in "$@"; do
   case $a in
     --modelos) MODELOS=1 ;;
     --camera) CAMERA=1 ;;
     --llamacpp) LLAMACPP=1 ;;
+    --atualizar) ATUALIZAR=1 ;;
     -*) echo "opção desconhecida: $a"; exit 1 ;;
     *) BASE=${a:A} ;;
   esac
@@ -65,8 +70,17 @@ servidor() {  # servidor URL: espera até 2 minutos pela resposta
 }
 parar_ollama() { for m in $(ollama ps 2>/dev/null | awk 'NR>1 {print $1}'); do ollama stop $m; done; }
 
-python3 -m pip install -q --upgrade numpy pandas scikit-learn statsmodels matplotlib torch transformers \
-  sentence-transformers diffusers peft mlx "mlx-lm[train]" qiskit
+REQ=$AQUI/requisitos-mac.txt
+VERSOES=${BASE:h}/conferir-mac-versoes.txt   # o pip freeze desta execução
+if (( ATUALIZAR )) || [[ ! -f $REQ ]]; then
+  python3 -m pip install -q --upgrade numpy scipy pandas pyarrow scikit-learn statsmodels matplotlib pillow \
+    opencv-python torch transformers tokenizers safetensors huggingface_hub accelerate datasets \
+    sentence-transformers diffusers peft mlx "mlx-lm[train]" qiskit
+else
+  python3 -m pip install -q -r $REQ || echo "FALHOU: pip install -r $REQ"
+fi
+python3 -m pip freeze > $VERSOES
+echo "== $(grep -iE '^(torch|mlx|transformers|numpy)==' $VERSOES | tr '\n' ' ')"
 
 if [[ -f ${BASE:h}/conferir.py ]]; then
   passo "todos os volumes · conferir.py todos"
@@ -104,6 +118,7 @@ passo "rede neural · dígitos, CPU e mps"; em apoio-rede-neural 'python3 extras
 passo "reforço · a tabela como rede";  em apoio-reforco 'python3 extras/q_torch.py same | tail -2; time python3 extras/q_torch.py dqn | tail -3'
 passo "geração · difusão, CPU e mps";  em apoio-geracao 'python3 extras/difusao_torch.py same | tail -3; for d in cpu mps; do python3 extras/difusao_torch.py batch --device $d | tail -2; done'
 passo "agentes · MCP";                 em apoio-agentes 'python3 cliente_mcp.py | tail -6'
+passo "governança · conferir";          em apoio-governanca 'python3 conferir.py | tail -1'
 passo "produção · batch contínuo";     em apoio-producao 'python3 continuo.py'
 passo "GPT · a cadeia inteira, com o GRPO"; em apoio-gpt 'time python3 conferir.py | tail -2'
 passo "GPT · GRPO com somas, cinco sementes"; em apoio-gpt 'time python3 extras/grpo_contas.py sementes'
@@ -216,4 +231,9 @@ if (( LLAMACPP )); then
   fi
 fi
 anotar; PASSO=""
-echo; echo "== fim. O resultado está em $LOG; os tempos de cada passo, em $TEMPOS."
+if (( ATUALIZAR )) && [[ -f $REQ ]]; then
+  echo; echo "== versões diferentes das de requisitos-mac.txt (fixa -> instalada):"
+  awk -F'==' 'NR==FNR { if ($0 !~ /^#/ && NF == 2) { n = tolower($1); sub(/\[.*/, "", n); gsub("_", "-", n); fixa[n] = $2 }; next }
+              { n = tolower($1); gsub("_", "-", n); if ((n in fixa) && fixa[n] != $2) print "   " n ": " fixa[n] " -> " $2 }' $REQ $VERSOES
+fi
+echo; echo "== fim. O resultado está em $LOG; os tempos de cada passo, em $TEMPOS; as versões, em $VERSOES."
