@@ -61,13 +61,15 @@ def binary(codigo):
 
 
 def missing():
-    """Mil códigos que existem e mil que não existem: a média das duas buscas."""
+    """Códigos que existem e mil que não existem: a média das duas buscas."""
     livros = catalogo.gerar()
     codigos = sorted(t['codigo'] for t in livros)
     todos = set(codigos)
     presentes = codigos[::20]
-    ausentes = [f'L{k}' for k in range(10001, 99999, 89) if f'L{k}' not in todos]
+    # candidatos espaçados de 37 em 37 até juntar mil que o catálogo não tem
+    ausentes = [f'L{k}' for k in range(10001, 99999, 37) if f'L{k}' not in todos]
     ausentes = ausentes[:1000]
+    print(f'consultas | {len(presentes)} presentes | {len(ausentes)} ausentes')
     print('busca | código presente | código ausente')
     for nome, f, base in (('linear', busca_linear, livros),
                           ('binária', busca_binaria, codigos)):

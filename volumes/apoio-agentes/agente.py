@@ -46,7 +46,7 @@ def executar(tarefa, livro, catalogo, decidir, limite=6, observar=feira.observar
             fatos.update(observacao)
             feitas.add(acao)
             evento['resultado'] = observacao
-            recusas = 0
+            recusas = 0       # só uma observação válida zera; uma falha não
         except ErroMotor as erro:
             estado, mensagem = 'erro_motor', str(erro)
             evento['erro'] = mensagem
@@ -67,7 +67,7 @@ def executar(tarefa, livro, catalogo, decidir, limite=6, observar=feira.observar
         if recusas == 2:
             estado, mensagem = (
                 'sem_progresso',
-                'Duas propostas consecutivas foram recusadas.',
+                'Duas propostas recusadas sem observação válida entre elas.',
             )
             break
     return {

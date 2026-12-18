@@ -2,7 +2,7 @@
 
 Uso: python3 disjuntor.py weeks     (a conferência de cada semana e o estado)
      python3 disjuntor.py backtest  (quatro versões do critério nas 12 semanas)
-     python3 disjuntor.py cost      (o que suspender custa, nas semanas 10 a 12)
+     python3 disjuntor.py cost      (o que suspender custa, da semana seguinte à suspensão)
      python3 disjuntor.py blind     (uma mudança que a conferência não vê)
 A conferência usa as encomendas sem sinal: nelas, o sinal não mudou nada, e o
 atraso observado pode ser comparado com a média das probabilidades do modelo. Se
@@ -97,8 +97,13 @@ def contar(semanas, estrategia):
 
 
 def modo_cost():
-    semanas = range(10, SEMANAS + 1)
-    print('semanas 10 a 12 | 300 encomendas | o site já mudou de depósito')
+    # o atraso da semana só se conhece no fim dela: suspensa na semana n, a regra
+    # simples vale da n + 1 em diante
+    suspensa = next(n for n, _, _, est in disjuntor() if est == 'suspensa')
+    semanas = range(suspensa + 1, SEMANAS + 1)
+    n = sum(len(semana(k)) for k in semanas)
+    print(f'semanas {semanas[0]} a {semanas[-1]} | {n} encomendas | suspensa no fim da '
+          f'semana {suspensa}')
     print('estratégia | sinais | alarmes falsos | atrasos')
     for nome, estrategia in (('regra ligada', 'ligada'),
                              ('regra suspensa', 'suspensa'),

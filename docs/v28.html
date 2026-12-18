@@ -975,7 +975,7 @@ teste (24) | 4, 4 | 3, 4</pre></div>
 <h2>Por que o teste não subiu</h2>
 <p>O modelo tem 189 mil weights e aprendeu as regras como frases. O ajuste reforçou as respostas certas para as perguntas que ele viu. Em modelos grandes, o mesmo ajuste em problemas de matemática melhora outros problemas de matemática, porque o modelo já tem o que generalizar [28]. Um trabalho de 2026 descreve o GRPO como um amplificador de acertos: ele multiplica o que o modelo às vezes acerta, e não cria o que o modelo nunca acerta [29].</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref28">[28]</a> <a href="#ref29">[29]</a></span><span class="pg" aria-hidden="true">51 / 77</span></footer></section><section class="page" id="h10"><header aria-hidden="true" class="rh"><span>Um modelo de linguagem do zero</span><b>O ajuste por recompensa</b></header><main><h1 class=long>Uma recompensa que confere contas</h1>
 <p class="lead">O mesmo GRPO numa tarefa em que há o que generalizar: somas de 00+00 a 49+49. Um GPT da mesma classe, com dois blocos, aprende com 300 exemplos em 100 passos; depois, só com a recompensa. As 500 somas do teste não aparecem em nenhuma das duas fases.</p>
-<div class="code"><div class="lab">extras/grpo_contas.py · linhas 44 a 46 de 167 · a recompensa: a soma, conferida</div><pre style="font-size:9.9pt">def recompensa(resposta, a, b):
+<div class="code"><div class="lab">extras/grpo_contas.py · linhas 44 a 46 de 195 · a recompensa: a soma, conferida</div><pre style="font-size:9.9pt">def recompensa(resposta, a, b):
     """1 se os dois dígitos são a soma; 0 se não. Um programa confere."""
     return 1.0 if resposta == f'{a + b:02d}' else 0.0</pre></div>
 <div class="term"><div class="lab">Saída de python3 extras/grpo_contas.py uma</div><pre style="font-size:8.0pt">somas de 00+00 a 49+49 | 100 passos com 300 exemplos | 150 passos de GRPO, 16 perguntas x 8 respostas
@@ -987,10 +987,17 @@ passo | recompensa média | grupos com acertos e erros
 100 | 0.52 | 14 de 16
 125 | 0.59 | 16 de 16
 150 | 0.61 | 15 de 16
+sem sorteio, por tipo | somas | antes | depois
+inversa entre os exemplos | 62 | 59.7% | 77.4%
+inversa só entre as perguntas | 312 | 53.5% | 82.7%
+inversa inédita, ou a + a | 126 | 49.2% | 79.4%
+com vai-um | 224 | 46.9% | 79.5%
+sem vai-um | 276 | 58.3% | 82.6%
 teste, 500 somas | sem sorteio | alguma de 8 sorteadas
 antes do GRPO | 53.2% | 85.2%
 depois        | 81.2% | 95.4%</pre></div>
-<p>A recompensa média sobe nos passos, e o acerto sem sorteio nas 500 somas novas também. Os grupos com acertos e erros são os que ensinam, como na página <a class="pr" href="#h08">50</a>: quando as oito respostas acertam, ou erram, a vantagem é zero.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref28">[28]</a> <a href="#ref29">[29]</a></span><span class="pg" aria-hidden="true">52 / 77</span></footer></section><section class="page" id="h11"><header aria-hidden="true" class="rh"><span>Um modelo de linguagem do zero</span><b>O ajuste por recompensa</b></header><main><h1>Cinco sementes e um controle</h1>
+<p>A recompensa média sobe nos passos, e o acerto sem sorteio nas 500 somas novas também. Os grupos com acertos e erros são os que ensinam, como na página <a class="pr" href="#h08">50</a>: quando as oito respostas acertam, ou erram, a vantagem é zero.</p>
+<div class="box"><div class="bt"><span>Uma soma invertida é nova?</span></div><p>Em 374 das 500 somas, a inversa, b + a, estava entre os exemplos ou as perguntas. A tabela por tipo, que o comando imprime antes do resumo, separa os casos: nas 126 sem inversa vista, o acerto vai de 49,2% para 79,4%, ganho do mesmo tamanho dos outros. Com vai-um, de 46,9% para 79,5%.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref28">[28]</a> <a href="#ref29">[29]</a></span><span class="pg" aria-hidden="true">52 / 77</span></footer></section><section class="page" id="h11"><header aria-hidden="true" class="rh"><span>Um modelo de linguagem do zero</span><b>O ajuste por recompensa</b></header><main><h1>Cinco sementes e um controle</h1>
 <p class="lead">A mesma conta em cinco sementes: cada uma sorteia outros exemplos, outras somas de teste e outros weights iniciais. O controle repete o GRPO com as mesmas notas, embaralhadas entre as respostas: o mesmo treino, sem o sinal de acerto.</p>
 <div class="term"><div class="lab">Saída de python3 extras/grpo_contas.py sementes</div><pre style="font-size:8.0pt">somas de 00+00 a 49+49 | 100 passos com 300 exemplos | 150 passos de GRPO, 16 perguntas x 8 respostas
 semente | sem sorteio: antes, depois, controle | alguma de 8: antes, depois

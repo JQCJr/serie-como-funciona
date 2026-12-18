@@ -280,10 +280,10 @@ table.serie tr.eu td{background:var(--gd);color:#fff;font-weight:700}table.serie
 <p>A pasta continua com um arquivo de cada: agenda.txt, sem sufixos. As versões anteriores ficam em uma pasta oculta, .git, e voltam quando você pede.</p>
 <h2>O que o Git não é</h2>
 <table class="t"><colgroup><col style="width:30%"><col style="width:70%"></colgroup><tr><th>Confusão comum</th><th>Esclarecimento</th></tr><tr><td>Git é o GitHub</td><td>O Git é o programa, e roda sozinho na sua máquina. O GitHub é um serviço que hospeda repositórios. A parte V mostra a diferença.</td></tr><tr><td>Git é backup</td><td>Um repositório só na sua máquina se perde com ela. O Git registra história. A cópia em outro lugar é assunto da parte V.</td></tr><tr><td>Git salva sozinho</td><td>Nada é gravado sem um comando seu. É você quem decide o que forma uma versão.</td></tr></table></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref1">[1]</a></span><span class="pg" aria-hidden="true">07 / 84</span></footer></section><section class="page" id="g02"><header aria-hidden="true" class="rh"><span>Git</span><b>O repositório</b></header><main><h1>Apresente-se ao Git</h1>
-<p class="lead">O Git assina cada commit com um nome e um endereço. Antes do primeiro, ele precisa saber os seus. É uma configuração que se faz uma vez por computador.</p>
+<p class="lead">O Git assina cada commit com um nome e um endereço. Antes do primeiro, ele precisa saber os seus, uma vez por computador.</p>
 <div class="term"><div class="lab">Terminal · confira se o Git está instalado</div><pre style="font-size:9.9pt">git --version</pre></div>
 <div class="term"><div class="lab">Resposta de um Mac em dezembro de 2026</div><pre style="font-size:9.9pt">git version 2.54.0 (Apple Git-157)</pre></div>
-<p>Se em vez disso aparecer uma janela oferecendo as ferramentas de linha de comando para desenvolvedores, aceite: o Git do macOS vem nelas. O volume 1 trata dessa instalação.</p>
+<p>Se em vez disso aparecer uma janela oferecendo as ferramentas de linha de comando para desenvolvedores, aceite: o Git do macOS vem nelas. O volume 1 trata dessa instalação. Consulte antes com git config --global --list: se já há nome e e-mail seus, pule as duas primeiras linhas.</p>
 <div class="term"><div class="lab">Terminal · diga quem você é e como o primeiro branch deve se chamar</div><pre style="font-size:9.9pt">git config --global user.name "Ana Souza"
 git config --global user.email "ana@feira.example"
 git config --global init.defaultBranch main
@@ -291,7 +291,7 @@ git config --global --list</pre></div>
 <div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">user.name=Ana Souza
 user.email=ana@feira.example
 init.defaultbranch=main</pre></div>
-<p>Use o seu nome e o seu endereço; se o Git já estava configurado, confira antes com git config --global --list. A opção --global grava no arquivo .gitconfig da sua pasta pessoal, e vale para todos os repositórios deste computador; sem ela, só para o atual, como Bia faz na página <a class="pr" href="#g27">47</a>. A terceira linha escolhe main como nome do branch inicial, o mesmo que os serviços de hospedagem usam.</p>
+<p>Use o seu nome e o seu endereço. --global grava no arquivo .gitconfig da sua pasta pessoal, e vale para todos os repositórios deste computador; sem ela, só para o atual, como Bia faz na página <a class="pr" href="#g27">47</a>. A terceira escolhe main para o branch inicial.</p>
 <h2>O que cada configuração afeta</h2>
 <table class="t"><colgroup><col style="width:30%"><col style="width:70%"></colgroup><tr><th>Chave</th><th>Onde aparece</th></tr><tr><td>user.name e user.email</td><td>Na assinatura de cada commit. Quem receber o repositório verá esses dois dados.</td></tr><tr><td>init.defaultBranch</td><td>No nome do primeiro branch de cada repositório criado daqui em diante.</td></tr></table>
 <div class="box"><div class="bt"><span>O endereço fica na história</span></div><p>O nome e o endereço gravados em um commit não podem ser trocados depois sem reescrever a história. Em um repositório público, eles ficam visíveis para qualquer pessoa. Escolha o endereço que você aceita mostrar.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">08 / 84</span></footer></section><section class="page" id="g03"><header aria-hidden="true" class="rh"><span>Git</span><b>O repositório</b></header><main><h1 class=long>Transforme uma pasta em repositório</h1>
@@ -929,7 +929,7 @@ To /Users/ana/servidor/feira.git
 * | 9e677f1 Acrescenta o encerramento das 19h
 |/
 * 8edea04 Acrescenta a oficina das 18h</pre></div>
-<p>git pull faria a busca e o merge de uma vez. Quando os dois lados têm commits próprios, ele precisa saber como combiná-los, e sem essa escolha responde “Need to specify how to reconcile divergent branches”. Grave a escolha uma vez, com git config --global pull.rebase false. Daí em diante, git pull junta como o merge desta página.</p>
+<p>git pull faria a busca e o merge de uma vez. Quando os dois lados têm commits próprios, ele precisa saber como combiná-los, e sem essa escolha responde “Need to specify how to reconcile divergent branches”. Grave a escolha neste repositório, com git config pull.rebase false, sem --global, para não mudar os seus outros projetos. Daí em diante, git pull junta aqui como o merge desta página.</p>
 <h2>fetch, merge e pull</h2>
 <table class="t"><colgroup><col style="width:26%"><col style="width:74%"></colgroup><tr><th>Comando</th><th>O que faz</th></tr><tr><td>git fetch</td><td>Busca os commits do remoto e atualiza origin/main.</td></tr><tr><td>git merge origin/main</td><td>Junta ao seu branch o que foi buscado.</td></tr><tr><td>git pull</td><td>Os dois, em sequência.</td></tr></table>
 <div class="box"><div class="bt"><span>Nunca force</span></div><p>git push --force sobrescreve o remoto com a sua história e descarta o commit de quem enviou antes. A recusa do push é uma proteção. A resposta a ela é receber e juntar.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref1">[1]</a></span><span class="pg" aria-hidden="true">51 / 84</span></footer></section><section class="page" id="g30"><header aria-hidden="true" class="rh"><span>Git</span><b>Remotos</b></header><main><h1>Do servidor de pasta ao GitHub</h1>
@@ -1142,15 +1142,19 @@ Deleted branch pavilhao (was 6f1730f).
 <p class="lead">Achar, anular, conferir, enviar.</p>
 <div class="term"><div class="lab">Terminal · ache o commit pela mensagem</div><pre style="font-size:9.9pt">git log --oneline --grep "log"</pre></div>
 <div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">e8cbc81 Ignora arquivos de log</pre></div>
-<div class="term"><div class="lab">Terminal · anule, usando o identificador que apareceu</div><pre style="font-size:9.9pt">git revert --no-edit $(git log --format=%h --grep "log")
+<div class="term"><div class="lab">Terminal · confira o que ele muda e anule só esse, pelo identificador da sua tela</div><pre style="font-size:9.9pt">git show --stat --oneline e8cbc81
+git revert --no-edit e8cbc81
 cat .gitignore</pre></div>
-<div class="term"><div class="lab">Saída conferida · três linhas, como antes</div><pre style="font-size:9.9pt">[main 0c850f2] Revert "Ignora arquivos de log"
+<div class="term"><div class="lab">Saída conferida · o commit escolhido e, no fim, o .gitignore de três linhas, como antes</div><pre style="font-size:9.9pt">e8cbc81 Ignora arquivos de log
+ .gitignore | 1 +
+ 1 file changed, 1 insertion(+)
+[main 0c850f2] Revert "Ignora arquivos de log"
  Date: Mon Jun 1 10:14:00 2026 -0300
  1 file changed, 1 deletion(-)
 relatorios/
 notas.txt
 __pycache__/</pre></div>
-<p>A forma $( ) entrega ao revert o identificador achado pelo log, como no volume 1. Digitar os sete caracteres dá no mesmo, e na sua máquina eles serão outros.</p>
+<p>Troque e8cbc81 pelo identificador da sua tela, que será outro. Uma busca por "log" pode achar mais de um commit, como um "Revisa log de testes": git show --stat mostra o que cada um alterou, e o revert recebe um identificador só, o do commit que se quer anular.</p>
 <div class="term"><div class="lab">Terminal · envie e leia o fim da história</div><pre style="font-size:9.9pt">git push
 git log --oneline -3</pre></div>
 <div class="term"><div class="lab">Saída conferida</div><pre style="font-size:9.9pt">To /Users/ana/servidor/feira.git

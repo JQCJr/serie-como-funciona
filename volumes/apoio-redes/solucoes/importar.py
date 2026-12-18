@@ -13,11 +13,15 @@ def main(caminho):
         raise Falha("Defina a variável FEIRA_CHAVE com a chave de escrita.")
     _, atuais = pedir("GET", "/atividades")
     existentes = {(a["hora"], a["pavilhao"], a["titulo"]) for a in atuais}
-    criadas = puladas = 0
+    criadas = puladas = recusadas = 0
     with open(caminho, encoding="utf-8") as arquivo:
-        for linha in arquivo:
+        for numero, linha in enumerate(arquivo, 1):
+            if not linha.strip():
+                continue
             partes = linha.split(maxsplit=2)
             if len(partes) != 3:
+                print(f"linha {numero} recusada, sem hora, pavilhão e título: {linha.strip()}")
+                recusadas += 1
                 continue
             hora, pavilhao, titulo = partes[0], partes[1], partes[2].strip()
             if (hora, pavilhao, titulo) in existentes:
@@ -31,7 +35,7 @@ def main(caminho):
             )
             existentes.add((hora, pavilhao, titulo))
             criadas += 1
-    print(f"criadas {criadas}, já existiam {puladas}")
+    print(f"criadas {criadas}, já existiam {puladas}, recusadas {recusadas}")
 
 
 if __name__ == "__main__":

@@ -19,11 +19,13 @@ A loss é a metade da média dos quadrados dos erros. O gradiente é (1/n) Xᵀ(
 | 0,13 | Chega em 909 passos |
 | 0,14 | Diverge: passa de 2/λmax = 0,1319 |
 
+Sem o fator 1/2, a loss é a média dos quadrados, o gradiente dobra, (2/n) Xᵀ(Xw − y), e o limite cai à metade: 1/λmax = 0,0660. Por isso o enunciado fixa a convenção.
+
 A descida é lenta porque os dois autovalores estão longe um do outro: a razão passa de 100. O passo seguro é limitado pelo maior, e o progresso na direção do menor é pequeno. Centrar x na média (3,4917) torna as duas direções independentes; com taxa 0,5, a mesma inclinação sai em 32 passos. É o argumento do volume 17 sobre o número de condição, visto em uma conta do volume 15.
 
 ## 3. Pela estatística
 
-Duas mil reamostragens com reposição, semente 7, dão o intervalo de 95% para a inclinação: de 0,6996 a 0,8436. Com doze pontos, a inclinação é positiva com folga, mas o segundo algarismo ainda é incerto.
+Duas mil reamostragens das doze encomendas, com reposição, semente 7, refazendo a reta em cada uma, dão o intervalo de 95% para a inclinação pelos percentis 2,5 e 97,5 das duas mil inclinações: de 0,6996 a 0,8436. Com doze pontos, a inclinação é positiva com folga, mas o segundo algarismo ainda é incerto.
 
 ## O que levar
 

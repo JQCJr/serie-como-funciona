@@ -3,15 +3,17 @@ que você leu. Só a biblioteca padrão; nada sai do seu Mac.
 
 Uso: python3 progresso.py blocos                       (os sete blocos e seus volumes)
      python3 progresso.py teste A [--respostas abcd...] (dez questões do bloco A)
+     python3 progresso.py tarefa A                      (o enunciado da tarefa A)
      python3 progresso.py tarefa A contar.py            (confere o seu programa)
      python3 progresso.py lido 12 [--horas 5]           (marca o volume 12 como lido)
      python3 progresso.py resumo                        (o registro inteiro)
 O registro fica em progresso.json, nesta pasta. O primeiro teste de um bloco conta como
 entrada, com a forma 1 das questões; os seguintes, como saída, com a forma 2, que cobre as
-mesmas páginas com outras questões. A diferença é o que o bloco ensinou.
+mesmas páginas com outras questões. A diferença descreve a mudança; não a prova sozinha.
 """
 
 import argparse
+import hashlib
 import json
 import random
 import re
@@ -350,8 +352,19 @@ def teste(op):
             print(f'  questão {n}: rever o volume {q[3]}, página "{q[4]}"')
 
 
+def tarefas_de(r, b):
+    """As tentativas da tarefa; um registro antigo guardava só passou ou não."""
+    t = r['tarefas'].get(b, [])
+    return [{'passou': t}] if isinstance(t, bool) else t
+
+
 def tarefa(op):
-    b, prog = op.bloco, Path(op.programa).resolve()
+    b = op.bloco
+    if op.programa is None:
+        print(f'tarefa {b}: {TAREFAS[b][0]}')
+        print(TAREFAS[b][1])
+        return
+    prog = Path(op.programa).resolve()
     if not prog.exists():
         sys.exit(f'Não achei {op.programa}.')
     print(f'tarefa {b}: {TAREFAS[b][0]}')
@@ -364,6 +377,8 @@ def tarefa(op):
                 p = subprocess.run([sys.executable, str(prog), *args], cwd=pasta, capture_output=True,
                                    text=True, timeout=20)
                 obtido = [l.strip() for l in p.stdout.strip().split('\n') if l.strip()]
+                if p.returncode != 0:
+                    obtido.append(f'(código de saída {p.returncode})')
             except subprocess.TimeoutExpired:
                 obtido = ['(passou de 20 segundos)']
             if obtido == esperado:
@@ -375,7 +390,10 @@ def tarefa(op):
                 print(f'    obtido:   {" / ".join(obtido) or "(nada)"}')
                 break
     r = ler()
-    r['tarefas'][b] = passou or r['tarefas'].get(b, False)
+    tentativas = tarefas_de(r, b)
+    versao = hashlib.sha256(prog.read_bytes()).hexdigest()[:8]   # que versão do programa
+    tentativas.append({'passou': passou, 'versao': versao})
+    r['tarefas'][b] = tentativas
     gravar(r)
     print('resultado:', 'passou' if passou else 'não passou; corrija e rode de novo')
 
@@ -389,13 +407,15 @@ def lido(op):
 
 def resumo(_):
     r = ler()
-    print('bloco | entrada | saída | ganho | tarefa')
+    print('bloco | entrada | saída | ganho | tarefa: primeira, última, tentativas')
     for b in BLOCOS:
         h = [acertos(x) for x in r['testes'].get(b, [])]
         ent = f'{h[0]} de 10' if h else '-'
         sai = f'{h[-1]} de 10' if len(h) > 1 else '-'
         ganho = f'{h[-1] - h[0]:+d}' if len(h) > 1 else '-'
-        tar = {True: 'passou', False: 'não passou'}.get(r['tarefas'].get(b), '-')
+        ts = tarefas_de(r, b)
+        nome = lambda t: 'passou' if t['passou'] else 'não passou'
+        tar = f'{nome(ts[0])}, {nome(ts[-1])}, {len(ts)}' if ts else '-'
         print(f'{b} | {ent} | {sai} | {ganho} | {tar}')
     v = r['volumes']
     horas = sum(x for x in v.values() if x)
@@ -414,7 +434,7 @@ def main():
                    help='sem esta opção: a forma 1 na primeira vez, a 2 depois')
     k = sub.add_parser('tarefa')
     k.add_argument('bloco', choices=list(BLOCOS))
-    k.add_argument('programa')
+    k.add_argument('programa', nargs='?', help='sem ele, mostra o enunciado')
     li = sub.add_parser('lido')
     li.add_argument('volume', type=int)
     li.add_argument('--horas', type=float, default=0)

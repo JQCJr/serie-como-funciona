@@ -441,7 +441,7 @@ a | revisões | concorda com o modelo | alarmes falsos | atrasos sem sinal
 <div class="box"><div class="bt"><span>Gerenciar</span></div><p>O referencial do NIST chama de gerenciar a função de priorizar riscos e agir sobre eles, incluindo desativar um sistema que se afasta do uso pretendido [1].</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref1">[1]</a></span><span class="pg" aria-hidden="true">27 / 89</span></footer></section><section class="page" id="s02"><header aria-hidden="true" class="rh"><span>Governança de sistemas de IA em operação</span><b>Critérios de suspensão</b></header><main><h1>O disjuntor</h1>
 <p class="lead">Um disjuntor elétrico desliga sozinho e só volta à mão. A regra faz o mesmo: suspende pelo critério e espera uma pessoa para religar.</p>
 <div class="fig"><div class="lab">O disjuntor</div><svg viewBox="0 0 480 132" style="width:100%;max-width:480pt;height:auto;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Figura: O disjuntor. Rótulos: ligada; a regra decide; 1 alerta; alerta; a regra ainda decide; 2 seguidos; suspensa; ninguém paga sinal; semana sem alerta; só a dona do sistema religa, com a causa entendida; Os três estados da regra."><rect x="16.0" y="34.0" width="96.0" height="34.0" rx="3" fill="#d6e5d3" stroke="none" stroke-width="0.8" /><text x="64.0" y="49.5" class="b" text-anchor="middle" >ligada</text><text x="64.0" y="60.0" class="s" text-anchor="middle" style="font-size:7pt;font-weight:400">a regra decide</text><line x1="112.0" y1="51.0" x2="167.0" y2="51.0" stroke="#1f5644" stroke-width="1.2" /><polygon points="172.0,51.0 167.0,53.5 167.0,48.5" fill="#1f5644"/><text x="142.0" y="44.0" class="s" text-anchor="middle" >1 alerta</text><rect x="174.0" y="34.0" width="96.0" height="34.0" rx="3" fill="#f8e6d8" stroke="none" stroke-width="0.8" /><text x="222.0" y="49.5" class="b" text-anchor="middle" >alerta</text><text x="222.0" y="60.0" class="s" text-anchor="middle" style="font-size:7pt;font-weight:400">a regra ainda decide</text><line x1="270.0" y1="51.0" x2="325.0" y2="51.0" stroke="#1f5644" stroke-width="1.2" /><polygon points="330.0,51.0 325.0,53.5 325.0,48.5" fill="#1f5644"/><text x="300.0" y="44.0" class="s" text-anchor="middle" >2 seguidos</text><rect x="332.0" y="34.0" width="132.0" height="34.0" rx="3" fill="#f3d3c8" stroke="none" stroke-width="0.8" /><text x="398.0" y="49.5" class="b" text-anchor="middle" >suspensa</text><text x="398.0" y="60.0" class="s" text-anchor="middle" style="font-size:7pt;font-weight:400">ninguém paga sinal</text><path d="M222,68 C222,96 64,96 64,68" fill="none" stroke="#1f5644" stroke-width="1.2"/><text x="143.0" y="104.0" class="s" text-anchor="middle" >semana sem alerta</text><path d="M398,68 C398,124 64,124 64,70" fill="none" stroke="#a9432a" stroke-width="1.2" stroke-dasharray="4 2"/><text x="230.0" y="124.0" class="s" text-anchor="middle" >só a dona do sistema religa, com a causa entendida</text><text x="6.0" y="14.0" class="b" text-anchor="start" >Os três estados da regra</text></svg><div class="cap">Suspender é automático; religar, não. Enquanto suspensa, a feira usa a regra simples: ninguém paga sinal.</div></div>
-<div class="code"><div class="lab">disjuntor.py · linhas 42 a 57 de 173 · os estados, semana a semana</div><pre style="font-size:8.7pt">def disjuntor(janela=2, seguidos=2, grupos='todas', z=1.96):
+<div class="code"><div class="lab">disjuntor.py · linhas 42 a 57 de 178 · os estados, semana a semana</div><pre style="font-size:8.7pt">def disjuntor(janela=2, seguidos=2, grupos='todas', z=1.96):
     """Por semana: a conferência do primeiro grupo, se algum grupo deu alerta, e o
     estado da regra: ligada, alerta ou suspensa. Suspensa, só a dona religa."""
     estado, alertas, linhas = 'ligada', 0, []
@@ -487,14 +487,14 @@ oito grupos | 95% | 1 | 2 | 0 | semana 10</pre></div>
 <p class="lead">Suspender não é o fim do trabalho. É o começo de um incidente: alguém registra o que aconteceu, procura a causa e decide quando, e se, a regra volta.</p>
 <table class="t"><colgroup><col style="width:26%"><col style="width:74%"></colgroup><tr><th>Passo</th><th>O que se faz</th></tr><tr><td>Voltar à regra simples</td><td>A feira para de cobrar sinal. A regra simples tem de estar pronta antes, como a versão anterior do volume 36.</td></tr><tr><td>Registrar o incidente</td><td>Quando começou, quantas encomendas foram decididas no período ruim, quem foi afetado. O modelo de registro está na página <a class="pr" href="#inc1">34</a>.</td></tr><tr><td>Achar a causa</td><td>Na feira, a mudança de depósito do site. O modelo não sabia dela.</td></tr><tr><td>Religar</td><td>Com o modelo retreinado, ou com um limiar por canal, e com a ficha atualizada. A decisão vai para o registro.</td></tr></table>
 <div class="box"><div class="bt"><span>O que diz o regulamento europeu</span></div><p>Quem usa um sistema de alto risco deve monitorá-lo e, havendo motivo para crer que ele apresenta risco, informar o fornecedor e suspender o uso [6]. Incidentes graves são relatados às autoridades, em geral em até 15 dias; em casos mais graves, em até 10 ou 2 dias [8].</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref6">[6]</a> <a href="#ref8">[8]</a></span><span class="pg" aria-hidden="true">31 / 89</span></footer></section><section class="page" id="s06"><header aria-hidden="true" class="rh"><span>Governança de sistemas de IA em operação</span><b>Critérios de suspensão</b></header><main><h1>O custo de suspender</h1>
-<p class="lead">Suspender devolve a feira à regra simples, e a regra simples também tem custo: ninguém paga sinal, e quem atrasaria volta a atrasar. O programa conta as três semanas em que a regra ficou suspensa.</p>
-<div class="term"><div class="lab">Saída de python3 disjuntor.py cost</div><pre style="font-size:9.9pt">semanas 10 a 12 | 300 encomendas | o site já mudou de depósito
+<p class="lead">Suspender devolve a feira à regra simples, e a regra simples também tem custo: ninguém paga sinal, e quem atrasaria volta a atrasar. O atraso de uma semana só se conhece quando ela acaba: a suspensão decidida no fim da semana 10 vale da 11 em diante. O programa conta essas duas semanas.</p>
+<div class="term"><div class="lab">Saída de python3 disjuntor.py cost</div><pre style="font-size:9.9pt">semanas 11 a 12 | 200 encomendas | suspensa no fim da semana 10
 estratégia | sinais | alarmes falsos | atrasos
-regra ligada | 34 | 6 | 107
-regra suspensa | 0 | 0 | 116
-suspensa só no site | 28 | 5 | 109</pre></div>
+regra ligada | 22 | 4 | 68
+regra suspensa | 0 | 0 | 74
+suspensa só no site | 17 | 3 | 70</pre></div>
 <h2>Como ler</h2>
-<p>Com a regra ligada, as semanas 10 a 12 teriam 107 atrasos; suspensa, 116. Suspender custou 9 atrasos em três semanas. A mudança era só no site, e o site quase não pagava sinal: suspender só o site deixa o balcão com a regra e custa 2 atrasos.</p>
+<p>Com a regra ligada, as semanas 11 e 12 teriam 68 atrasos; suspensa, 74. Suspender custou 6 atrasos em duas semanas. A mudança era só no site, e o site quase não pagava sinal: suspender só o site deixa o balcão com a regra e custa 2 atrasos.</p>
 <h2>Por que suspender, então</h2>
 <p>Depois da mudança, a ficha deixou de descrever a regra: o modelo subestima o atraso do site, e ninguém sabe ainda em quanto. Na feira, o erro custa pouco; num crédito, a mesma situação decide sobre pessoas com uma conta que não vale mais. O critério manda parar quando a regra não faz o que a ficha diz, e não só quando ela piora o resultado.</p>
 <div class="box"><div class="bt"><span>A menor suspensão</span></div><p>Um disjuntor que só desliga tudo cobra o preço inteiro por um problema parcial. Prever na ficha a suspensão parcial, por canal ou por grupo, deixa a dona escolher a menor que resolve.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">32 / 89</span></footer></section><section class="page" id="s07"><header aria-hidden="true" class="rh"><span>Governança de sistemas de IA em operação</span><b>Critérios de suspensão</b></header><main><h1>O que o disjuntor não vê</h1>
@@ -518,10 +518,10 @@ critério | olha para | alertas antes da 8 | suspende
 severidade | média: regra suspensa; dano reversível a clientes
 semana  8  | o site muda de depósito; soube-se depois
 semana  9  | alerta do disjuntor; a dona é avisada
-semana 10  | suspensa; a feira volta à regra simples
-período    | semanas 8 a 9, decididas pela regra depois da mudança
-site       | 88 encomendas | 3 sinais | 85 sem sinal
-sem sinal  | atrasos 28 | previstos pelo modelo 12.8
+semana 10  | suspensa no fim da semana; regra simples da 11 em diante
+período    | semanas 8 a 10, decididas pela regra depois da mudança
+site       | 143 encomendas | 4 sinais | 139 sem sinal
+sem sinal  | atrasos 54 | previstos pelo modelo 20.9
 causa      | o site passou a sair de outro depósito, que o modelo não conhecia
 ação 1     | retreinar o modelo com as semanas 8 a 12, com o depósito como entrada
 ação 2     | testar o critério por canal, que suspende uma semana antes
@@ -529,9 +529,9 @@ ação 3     | prever na ficha a suspensão só do site
 ação 4     | anotar na ficha a menor mudança que o critério percebe
 religar    | só depois das ações 1 e 3; regra suspensa até a semana 12</pre></div>
 <h2>Como ler</h2>
-<p>Nas semanas 8 e 9, a regra decidiu com um modelo que não valia mais para o site. Ela quase não cobrava sinal de lá, e o modelo previa 12,8 atrasos nas encomendas sem sinal; aconteceram 28. O dano caiu sobre a livraria e sobre quem esperava os exemplares presos, e não sobre quem pagou sinal.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref8">[8]</a></span><span class="pg" aria-hidden="true">34 / 89</span></footer></section><section class="page" id="inc2"><header aria-hidden="true" class="rh"><span>Governança de sistemas de IA em operação</span><b>Critérios de suspensão</b></header><main><h1>Aprender com o incidente</h1>
+<p>Nas semanas 8 a 10, a regra decidiu com um modelo que não valia mais para o site; a 10 conta, porque a suspensão só vale da 11. Ela quase não cobrava sinal de lá, e o modelo previa 20,9 atrasos nas encomendas sem sinal; aconteceram 54. O dano caiu sobre a livraria e sobre quem esperava os exemplares presos, e não sobre quem pagou sinal.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref8">[8]</a></span><span class="pg" aria-hidden="true">34 / 89</span></footer></section><section class="page" id="inc2"><header aria-hidden="true" class="rh"><span>Governança de sistemas de IA em operação</span><b>Critérios de suspensão</b></header><main><h1>Aprender com o incidente</h1>
 <p class="lead">O registro diz o que aconteceu. A análise depois do incidente pergunta por que o sistema permitiu que acontecesse, e o que muda para que não se repita.</p>
-<table class="t"><colgroup><col style="width:30%"><col style="width:70%"></colgroup><tr><th>Pergunta</th><th>Na feira</th></tr><tr><td>Por que o modelo errou</td><td>Ninguém avisou a analista da troca de depósito. O depósito não era uma entrada do modelo.</td></tr><tr><td>Por que demorou duas semanas</td><td>A janela de duas semanas e dois alertas seguidos. Foi a troca escolhida na página <a class="pr" href="#s04">30</a>.</td></tr><tr><td>O que o critério não teria visto</td><td>Uma mudança menor, como +0,8, da página <a class="pr" href="#sen2">45</a>, ou uma nas encomendas de risco, da página <a class="pr" href="#s07">33</a>.</td></tr><tr><td>O que muda</td><td>As quatro ações do registro, cada uma com dono e prazo, e a ficha refeita antes de religar.</td></tr></table>
+<table class="t"><colgroup><col style="width:30%"><col style="width:70%"></colgroup><tr><th>Pergunta</th><th>Na feira</th></tr><tr><td>Por que o modelo errou</td><td>Ninguém avisou a analista da troca de depósito. O depósito não era uma entrada do modelo.</td></tr><tr><td>Por que a regra decidiu três semanas depois da mudança</td><td>A janela de duas semanas, dois alertas seguidos e o atraso que só se conhece no fim da semana. Foi a troca escolhida na página <a class="pr" href="#s04">30</a>.</td></tr><tr><td>O que o critério não teria visto</td><td>Uma mudança menor, como +0,8, da página <a class="pr" href="#sen2">45</a>, ou uma nas encomendas de risco, da página <a class="pr" href="#s07">33</a>.</td></tr><tr><td>O que muda</td><td>As quatro ações do registro, cada uma com dono e prazo, e a ficha refeita antes de religar.</td></tr></table>
 <h2>Sem procurar culpados</h2>
 <p>Uma análise sem culpados procura falhas do sistema, e não de uma pessoa. A troca de depósito foi uma decisão legítima da logística; faltou o caminho pelo qual ela chegaria a quem cuida do modelo. Equipes de operação de sistemas grandes escrevem análises assim, sem culpados, porque quem teme punição esconde o que viu [25].</p>
 <div class="box"><div class="bt"><span>O que fica no registro</span></div><p>O incidente, a análise e a decisão de religar entram no registro da dona, com data. Esse histórico vai para o relatório de cada mês, da página <a class="pr" href="#e04">40</a>.</p></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref25">[25]</a></span><span class="pg" aria-hidden="true">35 / 89</span></footer></section><section class="page part" id="pE"><main><div class="pn">Parte V</div>
@@ -721,7 +721,7 @@ comandos: 22 | iguais 22 | diferentes 0</pre></div>
 <h2>11 · RACI</h2>
 <p>A dona aprova, porque a escala decide quem é chamado. A analista executa. O encarregado é consultado, porque a escala diz quando se relata para fora. Balcão e revisor são informados.</p>
 <h2>12 · Incidente</h2>
-<p>O alerta vem na semana 10, e a suspensão na 11. O período ruim passa a três semanas, 8 a 10, com 143 encomendas do site e 43 atrasos sem sinal, contra 20,9 previstos. Uma mudança menor custa um incidente mais longo.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">58 / 89</span></footer></section><section class="page" id="pab"><header aria-hidden="true" class="rh"><span>Governança de sistemas de IA em operação</span><b>Problema aberto</b></header><main><h1>Problema aberto: o ponto cego</h1>
+<p>O alerta vem na semana 10, e a suspensão no fim da 11, valendo da 12. O período ruim passa a quatro semanas, 8 a 11, com 198 encomendas do site e 56 atrasos sem sinal, contra 27,2 previstos. Uma mudança menor custa um incidente mais longo.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">58 / 89</span></footer></section><section class="page" id="pab"><header aria-hidden="true" class="rh"><span>Governança de sistemas de IA em operação</span><b>Problema aberto</b></header><main><h1>Problema aberto: o ponto cego</h1>
 <p class="lead">Sem gabarito no volume. Pede as partes IV a VI e o volume 16.</p>
 <h2>A situação</h2>
 <p>A página <a class="pr" href="#s07">33</a> mostrou uma mudança nas encomendas de risco que nenhum critério do volume pega a tempo. Quase todas as encomendas de risco pagam sinal, e o controle entre elas é de uma em dez. A variável CONTROLE_RISCO, em comum.py, permite sortear uma parte maior do controle só entre as de risco, sem mudar as outras.</p>
@@ -1189,11 +1189,11 @@ def main():
 if __name__ == '__main__':
     main()</pre></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">70 / 89</span></footer></section><section class="page" id="ldis1"><header aria-hidden="true" class="rh"><span>Governança de sistemas de IA em operação</span><b>Por dentro do laboratório</b></header><main><h1 class=long>disjuntor.py: os grupos e a conferência</h1>
 <p class="lead">A conferência compara o atraso sem sinal com a média das probabilidades do modelo.</p>
-<div class="code"><div class="lab">disjuntor.py · linhas 1 a 39 de 173</div><pre style="font-size:8.6pt">"""Critérios de suspensão escritos antes de ligar, e um disjuntor que os aplica.
+<div class="code"><div class="lab">disjuntor.py · linhas 1 a 39 de 178</div><pre style="font-size:8.0pt">"""Critérios de suspensão escritos antes de ligar, e um disjuntor que os aplica.
 
 Uso: python3 disjuntor.py weeks     (a conferência de cada semana e o estado)
      python3 disjuntor.py backtest  (quatro versões do critério nas 12 semanas)
-     python3 disjuntor.py cost      (o que suspender custa, nas semanas 10 a 12)
+     python3 disjuntor.py cost      (o que suspender custa, da semana seguinte à suspensão)
      python3 disjuntor.py blind     (uma mudança que a conferência não vê)
 A conferência usa as encomendas sem sinal: nelas, o sinal não mudou nada, e o
 atraso observado pode ser comparado com a média das probabilidades do modelo. Se
@@ -1229,7 +1229,7 @@ def conferencia(semanas, grupo=lambda e: True, z=1.96):
     lo, hi = wilson(k, len(sem), z)
     return len(sem), k / len(sem), previsto, lo, hi, not lo &lt;= previsto &lt;= hi</pre></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">71 / 89</span></footer></section><section class="page" id="ldis2"><header aria-hidden="true" class="rh"><span>Governança de sistemas de IA em operação</span><b>Por dentro do laboratório</b></header><main><h1 class=long>disjuntor.py: os estados e o passado</h1>
 <p class="lead">O disjuntor conta os alertas seguidos; o backtest roda quatro critérios nas 12 semanas.</p>
-<div class="code"><div class="lab">disjuntor.py · linhas 42 a 79 de 173</div><pre style="font-size:8.6pt">def disjuntor(janela=2, seguidos=2, grupos='todas', z=1.96):
+<div class="code"><div class="lab">disjuntor.py · linhas 42 a 79 de 178</div><pre style="font-size:8.6pt">def disjuntor(janela=2, seguidos=2, grupos='todas', z=1.96):
     """Por semana: a conferência do primeiro grupo, se algum grupo deu alerta, e o
     estado da regra: ligada, alerta ou suspensa. Suspensa, só a dona religa."""
     estado, alertas, linhas = 'ligada', 0, []
@@ -1267,8 +1267,8 @@ def modo_backtest():
         conf = {1.64: '90%', 1.96: '95%'}[z]
         print(f'{grupos} | {conf} | {janela} | {seguidos} | {antes} | '
               f'{"semana " + str(quando) if quando else "nunca"}')</pre></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">72 / 89</span></footer></section><section class="page" id="ldis3"><header aria-hidden="true" class="rh"><span>Governança de sistemas de IA em operação</span><b>Por dentro do laboratório</b></header><main><h1 class=long>disjuntor.py: o custo e o critério 2</h1>
-<p class="lead">O cost refaz as semanas 10 a 12 com três estratégias; o critério 2 olha quem pagou sinal.</p>
-<div class="code"><div class="lab">disjuntor.py · linhas 82 a 117 de 173</div><pre style="font-size:9.2pt">def contar(semanas, estrategia):
+<p class="lead">O cost refaz as semanas depois da suspensão com três estratégias; o critério 2 olha quem pagou sinal.</p>
+<div class="code"><div class="lab">disjuntor.py · linhas 82 a 122 de 178</div><pre style="font-size:8.0pt">def contar(semanas, estrategia):
     """Sinais, alarmes falsos e atrasos, com a regra ligada, suspensa ou
     suspensa só no site."""
     sinais = alarmes = atrasos = 0
@@ -1286,8 +1286,13 @@ def modo_backtest():
 
 
 def modo_cost():
-    semanas = range(10, SEMANAS + 1)
-    print('semanas 10 a 12 | 300 encomendas | o site já mudou de depósito')
+    # o atraso da semana só se conhece no fim dela: suspensa na semana n, a regra
+    # simples vale da n + 1 em diante
+    suspensa = next(n for n, _, _, est in disjuntor() if est == 'suspensa')
+    semanas = range(suspensa + 1, SEMANAS + 1)
+    n = sum(len(semana(k)) for k in semanas)
+    print(f'semanas {semanas[0]} a {semanas[-1]} | {n} encomendas | suspensa no fim da '
+          f'semana {suspensa}')
     print('estratégia | sinais | alarmes falsos | atrasos')
     for nome, estrategia in (('regra ligada', 'ligada'),
                              ('regra suspensa', 'suspensa'),
@@ -1305,7 +1310,7 @@ def com_sinal(semanas, razao, z=1.96):
     lo, hi = wilson(k, len(g), z)
     return not lo &lt;= previsto &lt;= hi</pre></div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">73 / 89</span></footer></section><section class="page" id="ldis4"><header aria-hidden="true" class="rh"><span>Governança de sistemas de IA em operação</span><b>Por dentro do laboratório</b></header><main><h1>disjuntor.py: o ponto cego</h1>
 <p class="lead">O modo blind muda o alvo da mudança e compara os critérios.</p>
-<div class="code"><div class="lab">disjuntor.py · linhas 120 a 173 de 173</div><pre style="font-size:8.0pt">def criterio2(referencia, janela=2, seguidos=2):
+<div class="code"><div class="lab">disjuntor.py · linhas 125 a 178 de 178</div><pre style="font-size:8.0pt">def criterio2(referencia, janela=2, seguidos=2):
     """Por semana: alerta do critério 2 e estado da regra."""
     ref = [e for n in referencia for e in semana(n) if e['sinal']]
     razao = sum(e['atrasou'] for e in ref) / sum(e['pontuacao'] for e in ref)
@@ -1589,7 +1594,7 @@ def main():
     linhas = disjuntor()
     alerta = next(n for n, _, _, est in linhas if est == 'alerta')
     suspensa = next(n for n, _, _, est in linhas if est == 'suspensa')
-    ruins = range(VIRADA, suspensa)
+    ruins = range(VIRADA, suspensa + 1)   # a suspensão vale da semana seguinte
     site = [e for n in ruins for e in semana(n) if e['site']]
     sem = [e for e in site if not e['sinal']]
     sinais = len(site) - len(sem)
@@ -1599,8 +1604,9 @@ def main():
     print(f'severidade | {SEVERIDADE[1][0]}: {SEVERIDADE[1][1]}')
     print(f'semana {VIRADA:2d}  | o site muda de depósito; soube-se depois')
     print(f'semana {alerta:2d}  | alerta do disjuntor; a dona é avisada')
-    print(f'semana {suspensa:2d}  | suspensa; a feira volta à regra simples')
-    print(f'período    | semanas {VIRADA} a {suspensa - 1}, decididas pela regra '
+    print(f'semana {suspensa:2d}  | suspensa no fim da semana; '
+          f'regra simples da {suspensa + 1} em diante')
+    print(f'período    | semanas {VIRADA} a {suspensa}, decididas pela regra '
           'depois da mudança')
     print(f'site       | {len(site)} encomendas | {sinais} sinais | '
           f'{len(sem)} sem sinal')
@@ -1609,8 +1615,7 @@ def main():
     print(f'causa      | {CAUSA}')
     for k, acao in enumerate(ACOES, 1):
         print(f'ação {k}     | {acao}')
-    print(f'religar    | só depois das ações 1 e 3; '
-          f'regra suspensa até a semana {SEMANAS}')
+    print(f'religar    | só depois das ações 1 e 3; regra suspensa até a semana {SEMANAS}')
 
 
 if __name__ == '__main__':
@@ -1620,7 +1625,7 @@ if __name__ == '__main__':
 <div class="lst"><a href="#mapa"><div>O mapa do laboratório<small></small></div><span>82</span></a><a href="#gloss"><div>Glossário<small></small></div><span>83–85</span></a><a href="#refs"><div>Fontes<small></small></div><span>86–89</span></a></div>
 <div class="niv">Os quadros de código deste volume reproduzem os arquivos do anexo linha por linha.</div></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">81 / 89</span></footer></section><section class="page" id="mapa"><header aria-hidden="true" class="rh"><span>Governança de sistemas de IA em operação</span><b>Consulta · laboratório</b></header><main><h1>O mapa do laboratório</h1>
 <p class="lead">Nove programas, o conferir.py, a pasta esperado e um arquivo de instruções. Só a biblioteca padrão; nada usa a internet.</p>
-<table class="t"><colgroup><col style="width:22%"><col style="width:9%"><col style="width:69%"></colgroup><tr><th>Arquivo</th><th>Linhas</th><th>O que faz</th></tr><tr><td>comum.py</td><td>105</td><td>As 12 semanas de encomendas, as hipóteses, o modelo, a regra do sinal e o intervalo de Wilson.</td></tr><tr><td>ficha.py</td><td>49</td><td>Parte I. A ficha do sistema e a referência antes de ligar.</td></tr><tr><td>impacto.py</td><td>45</td><td>Parte I. A avaliação de impacto: quem paga o erro, por canal e gênero.</td></tr><tr><td>registro.py</td><td>175</td><td>Parte II. Grava, confere, adultera, ancora e reconstitui o registro encadeado.</td></tr><tr><td>revisao.py</td><td>76</td><td>Parte III. A faixa de revisão e o revisor que aceita sem olhar.</td></tr><tr><td>disjuntor.py</td><td>173</td><td>Parte IV. Os critérios de suspensão, o passado, o custo de suspender e o ponto cego.</td></tr><tr><td>incidente.py</td><td>54</td><td>Parte IV. O registro do incidente da mudança do site.</td></tr><tr><td>efeitos.py</td><td>110</td><td>Parte V. O efeito do sinal pelo controle, as contestações e os grupos.</td></tr><tr><td>sensibilidade.py</td><td>92</td><td>Parte VI. Troca cada hipótese e mostra o que muda.</td></tr><tr><td>conferir.py</td><td>79</td><td>Roda os 22 comandos e compara com a pasta esperado.</td></tr></table>
+<table class="t"><colgroup><col style="width:22%"><col style="width:9%"><col style="width:69%"></colgroup><tr><th>Arquivo</th><th>Linhas</th><th>O que faz</th></tr><tr><td>comum.py</td><td>105</td><td>As 12 semanas de encomendas, as hipóteses, o modelo, a regra do sinal e o intervalo de Wilson.</td></tr><tr><td>ficha.py</td><td>49</td><td>Parte I. A ficha do sistema e a referência antes de ligar.</td></tr><tr><td>impacto.py</td><td>45</td><td>Parte I. A avaliação de impacto: quem paga o erro, por canal e gênero.</td></tr><tr><td>registro.py</td><td>175</td><td>Parte II. Grava, confere, adultera, ancora e reconstitui o registro encadeado.</td></tr><tr><td>revisao.py</td><td>76</td><td>Parte III. A faixa de revisão e o revisor que aceita sem olhar.</td></tr><tr><td>disjuntor.py</td><td>178</td><td>Parte IV. Os critérios de suspensão, o passado, o custo de suspender e o ponto cego.</td></tr><tr><td>incidente.py</td><td>54</td><td>Parte IV. O registro do incidente da mudança do site.</td></tr><tr><td>efeitos.py</td><td>110</td><td>Parte V. O efeito do sinal pelo controle, as contestações e os grupos.</td></tr><tr><td>sensibilidade.py</td><td>92</td><td>Parte VI. Troca cada hipótese e mostra o que muda.</td></tr><tr><td>conferir.py</td><td>79</td><td>Roda os 22 comandos e compara com a pasta esperado.</td></tr></table>
 <h2>A ordem</h2>
 <p>ficha.py primeiro. registro.py write antes de verify, tamper, trace e anchor, que leem o registro.jsonl gravado; anchor antes de rewrite, que lê o ancoras.txt. Os outros programas não dependem de arquivos gravados e rodam em qualquer ordem. Cada comando leva menos de um segundo.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span></span><span class="pg" aria-hidden="true">82 / 89</span></footer></section><section class="page" id="gloss"><header aria-hidden="true" class="rh"><span>Governança de sistemas de IA em operação</span><b>Consulta · glossário</b></header><main><h1>Glossário</h1>
 <p class="lead">De análise de sensibilidade a disjuntor. O número à direita leva à página em que o termo aparece em uso.</p>

@@ -10,6 +10,9 @@ Uso, na pasta do repositório:
     python3 conferir.py lista       os volumes e o modo de conferência de cada um
     python3 conferir.py 28 --gravar-mac   num Mac: guarda em ferramentas/mac/ as saídas que
                                     diferem das da montagem, como referência do Mac
+    python3 conferir.py todos --outro-mac   num Mac com outro chip, como o do GitHub: um comando
+                                    que diferiu da montagem também no Mac da referência, e
+                                    agora difere dos dois, conta como dependente da máquina
 
 Cada pasta de volume traz um conferencia.json. Há três modos:
 - comandos: o programa copia a pasta do volume para uma pasta temporária,
@@ -35,6 +38,7 @@ ECO = RAIZ / "ferramentas" / "echo_run.py"
 MAC = RAIZ / "ferramentas" / "mac"   # saídas de referência num Mac, uma por pasta de volume
 NO_MAC = sys.platform == "darwin"
 GRAVAR_MAC = "--gravar-mac" in sys.argv
+OUTRO_MAC = "--outro-mac" in sys.argv   # outro chip: o treino longo não se repete número a número
 
 
 def chave(c):
@@ -170,6 +174,10 @@ def por_comandos(pasta, dados, verboso):
             if r is not None and len(r) == len(got) and all(e == g or _perto(e, g) for e, g in zip(r, got)):
                 iguais_mac += 1
                 if verboso: print(f"igual ao Mac  {c['cmd']}")
+                continue
+            if r is not None and OUTRO_MAC:
+                maquina += 1
+                print(f"depende do chip  {c['cmd']}  (difere da montagem e do Mac da referência, como o Mac já diferia)")
                 continue
         if ok and perto:
             tolerancia += 1

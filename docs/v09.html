@@ -649,7 +649,7 @@ section.part .lst.xdense+.niv{margin-top:16pt}
 <!--b-->
 <div class="fig"><div class="lab">Cache KV para uma sequência</div><svg viewBox="0 0 480 108" style="width:100%;max-width:480pt;height:auto;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Figura: Cache KV para uma sequência. Rótulos: Tokens; Memória da cache; 1.024; 128 MiB; 2.048; 256 MiB; 4.096; 512 MiB; 8.192; 1.024 MiB."><text x="20.0" y="10.0" class="s" text-anchor="start" >Tokens</text><text x="110.0" y="10.0" class="s" text-anchor="start" >Memória da cache</text><text x="20.0" y="30.0" class="b" text-anchor="start" >1.024</text><rect x="110.0" y="18.0" width="37.5" height="14.0" rx="2" fill="#1f5644" stroke="none" stroke-width="0.8" /><text x="153.5" y="29.0" class="b" text-anchor="start" >128 MiB</text><text x="20.0" y="52.0" class="b" text-anchor="start" >2.048</text><rect x="110.0" y="40.0" width="75.0" height="14.0" rx="2" fill="#1f5644" stroke="none" stroke-width="0.8" /><text x="191.0" y="51.0" class="b" text-anchor="start" >256 MiB</text><text x="20.0" y="74.0" class="b" text-anchor="start" >4.096</text><rect x="110.0" y="62.0" width="150.0" height="14.0" rx="2" fill="#1f5644" stroke="none" stroke-width="0.8" /><text x="266.0" y="73.0" class="b" text-anchor="start" >512 MiB</text><text x="20.0" y="96.0" class="b" text-anchor="start" >8.192</text><rect x="110.0" y="84.0" width="300.0" height="14.0" rx="2" fill="#1f5644" stroke="none" stroke-width="0.8" /><text x="416.0" y="95.0" class="b" text-anchor="start" >1.024 MiB</text></svg><div class="cap">Hipóteses do texto. Dobrar o número de tokens dobra os bytes de KV neste modelo de atenção.</div></div>
 <!--b-->
-<p>Exemplo de inferência com uma sequência, 32 layers (camadas), 8 heads (cabeças) KV por layer, 128 valores por head e 2 bytes por valor. Head KV é cada conjunto de chaves e valores guardado por layer. Modelos com atenção de consultas agrupadas têm menos heads KV que heads de consulta: aqui, 8 para 32. Cada token acrescenta 2 × 32 × 8 × 128 × 2 = 131.072 bytes, ou 128 KiB. O primeiro fator 2 conta chaves e valores. Com 4.096 tokens, a cache ocupa 512 MiB, por conversa: é a conta que o 10 usa ao dimensionar um servidor.</p>
+<p>Exemplo de inferência com uma sequência, 32 layers (camadas), 8 heads (cabeças) KV por layer, 128 valores por head e 2 bytes por valor. Head KV é cada conjunto de chaves e valores guardado por layer. Modelos com atenção de consultas agrupadas têm menos heads KV que heads de consulta: aqui, 8 para 32. Cada token acrescenta 2 × 32 × 8 × 128 × 2 = 131.072 bytes, ou 128 KiB. O primeiro fator 2 conta chaves e valores. Com 4.096 tokens, a cache ocupa 512 MiB, por conversa: o problema da página <a class="pr" href="#pab">78</a> usa essa conta para ver quantas conversas cabem em cada máquina.</p>
 <!--b-->
 <p>Sete bilhões de parâmetros a dois bytes exigem 14 GB decimais só para os weights, cerca de 13,04 GiB. Some os 0,5 GiB da cache ao orçamento e reserve espaço para ativações e o executor. Em quantization (quantização) de quatro bits, 3,5 GB seria o piso ideal só dos weights. Escalas, alinhamento e metadados elevam o total.</p>
 <!--b-->
@@ -688,11 +688,11 @@ section.part .lst.xdense+.niv{margin-top:16pt}
 <!--b-->
 <div class="calc"><div class="lab">Comando · o mesmo teto, se os weights viessem do SSD a 6 GB/s</div><div class="f">python3 lab_memoria.py ceiling --bandwidth 6</div><p>Banda sustentada: 6.0 GB/s. Cada token lê todos os weights uma vez. 16 bits por weight: 14.0 GB, teto de 0.4 tokens/s 4 bits por weight: 3.5 GB, teto de 1.7 tokens/s</p></div>
 <!--b-->
-<p>Os 6 GB/s são uma suposição de leitura sequencial de um SSD rápido. O teto cai cem vezes. Na prática, só a parte que não coube vem do disco, mas basta uma fração para a geração ficar lenta.</p>
+<p>Os 6 GB/s são um caso extremo, simulado: todos os weights lidos do SSD, em leitura sequencial rápida. O teto cai cem vezes. Na prática, só a parte que não coube vem do disco, mas basta uma fração para a geração ficar lenta.</p>
 <!--b-->
 <h2>Como perceber no Mac</h2>
 <!--b-->
-<p>No Monitor de Atividade, aba Memória, a Pressão de Memória fica verde enquanto tudo cabe, e amarela ou vermelha quando o sistema comprime e troca. O Swap Usado, embaixo, cresce quando o SSD entra no caminho.</p>
+<p>No Monitor de Atividade, aba Memória, a Pressão de Memória fica verde enquanto tudo cabe, e amarela ou vermelha quando o sistema comprime e troca. O Swap Usado, embaixo, cresce quando o SSD entra no caminho. Nenhum dos dois diz que páginas são do modelo, nem se a lentidão vem delas. Para atribuir a lentidão ao disco, anote pressão, variação do swap, leitura do disco, na aba Disco, e tokens por segundo, com um contexto curto e um longo. Se as quatro não andarem juntas, o diagnóstico fica em aberto.</p>
 <!--b-->
 <div class="calc"><div class="lab">Comando · quanto o sistema já trocou com o disco</div><div class="f">sysctl vm.swapusage</div><p>vm.swapusage: total = 2048.00M  used = 1024.00M  free = 1024.00M  (encrypted) Exemplo de resposta: os números dependem do seu Mac e do que está aberto.</p></div>
 <!--b-->
@@ -1181,7 +1181,7 @@ section.part .lst.xdense+.niv{margin-top:16pt}
 <!--b-->
 <p>3. Estime o teto de tokens por segundo de cada máquina, com uma conversa e com todas as que cabem, e a energia por mil tokens nos dois casos.</p>
 <!--b-->
-<p>4. Cinquenta atendentes, cada um com uma conversa de 4.096 tokens, usam o sistema ao mesmo tempo. Qual máquina atende, e com quantos tokens por segundo por pessoa?</p>
+<p>4. Cinquenta atendentes, cada um com uma conversa de 4.096 tokens, usam o sistema ao mesmo tempo. Qual máquina atende? Para ela, em 16 bits, dê dois tetos por pessoa: lendo só os weights a cada passo, e lendo também o cache KV das cinquenta conversas.</p>
 <!--b-->
 <h2>O que conta</h2>
 <!--b-->

@@ -130,11 +130,39 @@ def rodar(semente, mostrar=False, embaralhar=False):
     referencia.eval()
     g = torch.Generator().manual_seed(7)
     antes = acerto(politica, teste, g)
+    tipos_antes = por_tipo(politica, exemplos, perguntas, teste) if mostrar else None
     if mostrar:
         print('passo | recompensa média | grupos com acertos e erros')
     grpo(politica, referencia, perguntas, g, mostrar, embaralhar)
     depois = acerto(politica, teste, g)
+    if mostrar:
+        tipos = por_tipo(politica, exemplos, perguntas, teste)
+        print('sem sorteio, por tipo | somas | antes | depois')
+        for nome, (n, a0) in tipos_antes.items():
+            print(f'{nome} | {n} | {a0:.1%} | {tipos[nome][1]:.1%}')
     return antes, depois
+
+
+def por_tipo(modelo, exemplos, perguntas, teste):
+    """O acerto sem sorteio separado pelo que o treino viu, a soma invertida b + a,
+    e pelo vai-um das unidades."""
+    ex, qs = set(exemplos), set(perguntas)
+    tipos = {'inversa entre os exemplos': [], 'inversa só entre as perguntas': [],
+             'inversa inédita, ou a + a': [], 'com vai-um': [], 'sem vai-um': []}
+    for a, b in teste:
+        inv = (b, a)
+        if a != b and inv in ex:
+            tipos['inversa entre os exemplos'].append((a, b))
+        elif a != b and inv in qs:
+            tipos['inversa só entre as perguntas'].append((a, b))
+        else:
+            tipos['inversa inédita, ou a + a'].append((a, b))
+        tipos['com vai-um' if a % 10 + b % 10 >= 10 else 'sem vai-um'].append((a, b))
+    saida = {}
+    for nome, pares in tipos.items():
+        r = responder(modelo, pares)
+        saida[nome] = (len(pares), sum(recompensa(x, a, b) for x, (a, b) in zip(r, pares)) / len(pares))
+    return saida
 
 
 def main():

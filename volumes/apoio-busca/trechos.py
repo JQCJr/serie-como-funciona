@@ -25,8 +25,8 @@ def unidades(acervo, modo):
     for nome, ts in docs.items():
         if modo == "documento":
             grupos = [ts]
-        else:                       # janela de duas seções, avançando uma por vez
-            grupos = [ts[i:i + 2] for i in range(len(ts) - 1)]
+        else:                       # janela de duas seções, avançando uma por vez;
+            grupos = [ts[i:i + 2] for i in range(max(1, len(ts) - 1))]  # seção sozinha fica
         for g in grupos:
             saida.append({"id": "+".join(t["id"] for t in g) if len(g) < 3 else nome,
                           "documento": nome, "situacao": g[0]["situacao"],
@@ -41,6 +41,8 @@ def modo_comparar():
     print("unidade | quantas | palavras por unidade | acerto no 1º | acerto nos 3 | palavras em 3")
     for modo in ("frase", "seção", "duas seções", "documento"):
         us = unidades(acervo, modo)
+        cobertas = {p for u in us for p in u["partes"]}
+        assert cobertas == {t["id"] for t in acervo}, f"{modo}: o corte perdeu seções"
         partes = {u["id"]: u["partes"] for u in us}
         tamanho = {u["id"]: len(u["texto"].split()) for u in us}
         busca = Hibrida(us)

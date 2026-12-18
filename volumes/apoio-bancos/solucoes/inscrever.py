@@ -25,7 +25,9 @@ def inscrever(con, email, titulo):
             ).fetchone()[0]
             if atividade[1] is not None and feitas > atividade[1]:
                 raise ValueError("atividade lotada")
-    except sqlite3.IntegrityError:
+    except sqlite3.IntegrityError as erro:
+        if "FOREIGN KEY" in str(erro):  # a pessoa ou a atividade sumiu no meio
+            return "pessoa ou atividade não existe mais"
         return "já estava inscrita"
     except ValueError as erro:
         return str(erro)

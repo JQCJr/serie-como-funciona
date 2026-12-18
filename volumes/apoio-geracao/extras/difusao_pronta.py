@@ -17,6 +17,14 @@ PASSOS = 50                  # os mesmos 50 passos do laboratório do volume
 MOSTRAR = (0, 10, 25, 40, 50)  # depois de quantos passos guardar a imagem
 
 
+
+def esperar(dispositivo):
+    """Espera a GPU terminar o que já recebeu, para o relógio medir o trabalho, e não só o envio."""
+    if dispositivo == 'mps':
+        torch.mps.synchronize()
+    elif dispositivo == 'cuda':
+        torch.cuda.synchronize()
+
 def para_imagem(x):
     """De um tensor (3, 32, 32) entre -1 e 1 para uma imagem RGB."""
     x = ((x.clamp(-1, 1) + 1) * 127.5).round().to(torch.uint8)
@@ -37,6 +45,7 @@ def main():
     gerador = torch.Generator().manual_seed(7)
     x = torch.randn((opt.images, 3, 32, 32), generator=gerador).to(opt.device)
     quadros = {0: x.clone()}
+    esperar(opt.device)  # a GPU trabalha em paralelo: o relógio só vale depois de esperar por ela
     t0 = time.perf_counter()
     with torch.no_grad():
         for k, t in enumerate(agenda.timesteps, 1):
@@ -44,6 +53,7 @@ def main():
             x = agenda.step(ruido, t, x).prev_sample  # e tira uma parte dele
             if k in MOSTRAR:
                 quadros[k] = x.clone()
+    esperar(opt.device)
     segundos = time.perf_counter() - t0
     print(f'{PASSOS} passos | {opt.images} imagens | {segundos:.1f} s')
     grade = Image.new('RGB', (34 * len(MOSTRAR), 34 * opt.images), 'white')

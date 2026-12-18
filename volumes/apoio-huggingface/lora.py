@@ -1,6 +1,6 @@
 """LoRA: ajustar um modelo mudando poucas matrizes pequenas, em vez de todos os weights.
 
-Uso: python3 lora.py count | zero | train [--rank R] [--device cpu|mps] | ranks | merge | peft | teach [--device cpu|mps]
+Uso: python3 lora.py count | zero | train [--rank R] [--device cpu|mps] | ranks | choose | merge | peft | teach [--device cpu|mps]
 """
 import argparse
 import math
@@ -106,9 +106,10 @@ def zero():
     print(f'logits antes e depois de pôr o LoRA: maior diferença {(antes - depois).abs().max().item():.1e}')
 
 
-def treinar(dispositivo=torch.device('cpu'), r=8, epocas=8, lr=2e-3, mostrar=True):
+def treinar(dispositivo=torch.device('cpu'), r=8, epocas=8, lr=2e-3, mostrar=True, dados=None):
     from transformers import AutoTokenizer
-    dados, temas = ler()
+    lidos, temas = ler()
+    dados = dados or lidos
     tok = AutoTokenizer.from_pretrained(comum.pasta(comum.VETOR))
     torch.manual_seed(7)
     m = aplicar(Classificador(temas), r).to(dispositivo)
@@ -163,6 +164,36 @@ def postos():
         print(f'{r} | {treinaveis(m)} | {acerto:.1%}')
 
 
+def separar_validacao(dados, temas, por_tema=2):
+    """Tira do treino as duas primeiras mensagens de cada tema: a validação."""
+    validacao, resto = [], []
+    for texto, tema in dados['treino']:
+        ja = sum(c == tema for _, c in validacao)
+        (validacao if ja < por_tema else resto).append((texto, tema))
+    return {'treino': resto, 'teste': validacao}
+
+
+def escolher_na_validacao():
+    """Escolhe posto e epochs na validação; treina nas 54 e abre o teste uma vez."""
+    dados, temas = ler()
+    val = separar_validacao(dados, temas)
+    print(f"treino {len(val['treino'])} | validação {len(val['teste'])} | "
+          f"teste {len(dados['teste'])}, fechado")
+    print('posto r | epochs | acerto na validação')
+    notas = []
+    for r in (0, 2, 8):
+        for epocas in (2, 4, 8):
+            _, _, acerto, _ = treinar(r=r, epocas=epocas, mostrar=False, dados=val)
+            notas.append((acerto, -r, -epocas))
+            print(f'{r} | {epocas} | {acerto:.1%}')
+    acerto, r, epocas = max(notas)  # no empate, o menor posto e menos epochs
+    r, epocas = -r, -epocas
+    _, _, final, _ = treinar(r=r, epocas=epocas, mostrar=False)
+    n = len(dados['teste'])
+    print(f'escolhido: r = {r}, {epocas} epochs | treinado nas 54 | '
+          f'acerto no teste, aberto uma vez: {round(final * n)} de {n}')
+
+
 def funde():
     dados, temas = ler()
     m, tok, _, _ = treinar(mostrar=False)
@@ -207,14 +238,14 @@ def com_peft():
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__.split('\n')[0], allow_abbrev=False)
-    cli.add_argument('modo', choices=('count', 'zero', 'train', 'ranks', 'merge', 'peft'))
+    cli.add_argument('modo', choices=('count', 'zero', 'train', 'ranks', 'choose', 'merge', 'peft'))
     cli.add_argument('--rank', dest='r', type=int, default=8)
     cli.add_argument('--device', dest='dispositivo', choices=('cpu', 'mps'), default='cpu')
     opt = cli.parse_args()
     if opt.modo == 'train':
         treinar(comum.escolher(opt.dispositivo), opt.r)
     else:
-        {'count': conta, 'zero': zero, 'ranks': postos, 'merge': funde, 'peft': com_peft}[opt.modo]()
+        {'count': conta, 'zero': zero, 'ranks': postos, 'choose': escolher_na_validacao, 'merge': funde, 'peft': com_peft}[opt.modo]()
 
 
 if __name__ == '__main__':

@@ -844,17 +844,19 @@
    "code": 0,
    "esperado": [
     "P: Até quando posso buscar o que encomendei?",
-    "   trechos: REG-4 0.30, REG-3 0.30, AV-1 0.28",
+    "   confiança 0.96, limiar 0.80: passa",
+    "   trechos pelo MiniLM: REG-4 0.30, REG-3 0.30, AV-1 0.28",
     "R: Para saber quanto tempo você tem de tempo para buscar o livro que encomendou, seria",
     "   necessário acessar o site da Feira de Livros ou verificar se há informações específicas",
     "   disponíveis sobre o prazo de retorno das reservas. No entanto, baseando-se nos trechos",
     "   fornecidos, não há informações claramente relacionadas diretamente com o prazo de",
     "   retorno. Port",
     "P: Tem abatimento para aluno?",
-    "   trechos: REG-8 0.43, REG-10 0.34, CAT-010 0.29",
+    "   confiança 1.00, limiar 0.80: passa",
+    "   trechos pelo MiniLM: REG-8 0.43, REG-10 0.34, CAT-010 0.29",
     "R: Não tem abatimento para alunos.",
     "P: Qual é a cotação do dólar hoje?",
-    "   confiança abaixo de 0.80: o programa recusa sem chamar o modelo"
+    "   recusa: confiança 0.00, abaixo do limiar 0.80; o modelo não é chamado"
    ],
    "varia": true,
    "requer": [

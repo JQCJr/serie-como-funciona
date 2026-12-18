@@ -1,4 +1,4 @@
-"""Carga sobre o serviço: latência por percentil e vazão, com e sem batches.
+"""Carga sobre o serviço: latência por percentil e média, e vazão, com e sem batches.
 
 Uso: python3 carga.py [--clients K] [--requests N] [--batch]
      python3 carga.py compare
@@ -70,19 +70,20 @@ def medir(clientes, pedidos, em_lotes):
     lote = 1.0
     if estado['lotes'] > 3:
         lote = (estado['pedidos_em_lotes'] - 3) / (estado['lotes'] - 3)
-    return {'n': len(tempos), 'p50': percentil(tempos, 50), 'p95': percentil(tempos, 95),
+    return {'n': len(tempos), 'p50': percentil(tempos, 50), 'media': sum(tempos) / len(tempos),
+            'p95': percentil(tempos, 95),
             'p99': percentil(tempos, 99),
             'vazao': len(tempos) / seg, 'lote': lote}
 
 
 def linha(nome, r):
-    return (f"{nome} | {r['n']} | {r['p50']:.1f} | {r['p95']:.1f} | {r['p99']:.1f}"
+    return (f"{nome} | {r['n']} | {r['p50']:.1f} | {r['media']:.1f} | {r['p95']:.1f} | {r['p99']:.1f}"
             f" | {r['vazao']:.0f} | {r['lote']:.1f}")
 
 
 def compara(pedidos=240):
     print(f'{pedidos} pedidos por linha | tempos em ms | vazão em pedidos por segundo')
-    print('clientes, forma | pedidos | p50 | p95 | p99 | vazão | batch médio')
+    print('clientes, forma | pedidos | p50 | média | p95 | p99 | vazão | batch médio')
     for clientes in (1, 4, 16):
         for em_lotes in (False, True):
             r = medir(clientes, pedidos, em_lotes)
@@ -100,7 +101,7 @@ def main():
         compara(opt.pedidos)
         return
     r = medir(opt.clientes, opt.pedidos, opt.lotes)
-    print('clientes, forma | pedidos | p50 | p95 | p99 | vazão | batch médio')
+    print('clientes, forma | pedidos | p50 | média | p95 | p99 | vazão | batch médio')
     print(linha(f"{opt.clientes}, {'em batches' if opt.lotes else 'um por vez'}", r))
 
 

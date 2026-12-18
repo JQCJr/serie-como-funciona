@@ -1,4 +1,4 @@
-def em_centavos(texto):
+def reais_para_centavos(texto):
     reais, separador, fracao = texto.strip().partition(",")
     if not reais.isdecimal():
         raise ValueError("Informe os reais em algarismos.")
@@ -9,6 +9,6 @@ def em_centavos(texto):
 
 for texto in ["6", "6,5", "6,05", "6,"]:
     try:
-        print(em_centavos(texto))
+        print(reais_para_centavos(texto))
     except ValueError as erro:
         print(erro)

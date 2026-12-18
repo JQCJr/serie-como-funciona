@@ -64,6 +64,7 @@ def evaluate():
     k = [i for i, v in nomes(modelo).items() if v == LIVRO][0]
     print('foto          | livro marcado | livro previsto | interseção | IoU')
     soma_i = soma_u = 0
+    ious = []
     for a in comum.anotacoes():
         img, _ = comum.foto(a['arquivo'][:-4])
         prev = segmentar(proc, modelo, img) == k
@@ -82,8 +83,10 @@ def evaluate():
         i, u = int((prev & marc).sum()), int((prev | marc).sum())
         soma_i += i
         soma_u += u
+        ious.append(i / u)
         print(f'{a["arquivo"][:-4]:13s} | {int(marc.sum()):13d} | {int(prev.sum()):14d} | {i:10d} | {i / u:.2f}')
-    print(f'todas         | {"":13s} | {"":14s} | {"":10s} | {soma_i / soma_u:.2f}')
+    print(f'todas, pixels | {"":13s} | {"":14s} | {"":10s} | {soma_i / soma_u:.2f}')
+    print(f'média das 6   | {"":13s} | {"":14s} | {"":10s} | {sum(ious) / len(ious):.2f}')
 
 
 def draw(nome):

@@ -32,6 +32,9 @@ def limpar(catalogo, vendas):
     assert catalogo['id_livro'].is_unique, 'um livro com duas descrições'
     assert vendas['id_evento'].is_unique, 'há duas versões do mesmo evento'
     vendas = vendas.assign(quantidade=vendas['quantidade'].astype(int))
+    # as duas recusas de preparar.py: sem elas, astype aceita -2 e o merge esquece o livro
+    assert (vendas['quantidade'] > 0).all(), 'quantidade deve ser inteira e positiva'
+    assert vendas['id_livro'].isin(catalogo['id_livro']).all(), 'livro desconhecido'
     return catalogo, vendas
 
 

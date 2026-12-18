@@ -18,7 +18,7 @@ COMANDOS = [
     'tokens.py split', 'tokens.py count', 'tokens.py chat',
     'gerar.py next', 'gerar.py greedy', 'gerar.py sample', 'gerar.py answer', 'gerar.py speed', 'quantizar.py',
     'embed.py pool', 'embed.py measure', 'ajuste.py data', 'ajuste.py centroid', 'ajuste.py probe', 'ajuste.py finetune',
-    'lora.py count', 'lora.py zero', 'lora.py train', 'lora.py ranks', 'lora.py merge', 'lora.py peft', 'ensinar.py',
+    'lora.py count', 'lora.py zero', 'lora.py train', 'lora.py ranks', 'lora.py choose', 'lora.py merge', 'lora.py peft', 'ensinar.py',
 ]
 GPU = ['gerar.py speed --device mps', 'gerar.py speed --device mps --dtype float16',
        'gerar.py speed --device mps --dtype bfloat16', 'gerar.py speed --device cpu --dtype bfloat16',

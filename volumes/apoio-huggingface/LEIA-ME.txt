@@ -60,21 +60,21 @@ LoRA
    python3 lora.py zero                             40
    python3 lora.py train                            41
    python3 lora.py ranks                            42
-   python3 lora.py merge                            43
-   python3 lora.py peft                             44
-   python3 ensinar.py                               45
+   python3 lora.py merge                            44
+   python3 lora.py peft                             45
+   python3 ensinar.py                               46
    python3 ensinar.py --device mps
 
 No MLX, só em Mac com chip da Apple (pasta extras)
    python3 -m pip install "mlx-lm[train]"
-   python3 extras/para_mlx.py                       47
+   python3 extras/para_mlx.py                       48
    mlx_lm.lora -c extras/lora_mlx.yaml --model "$(python3 extras/com_mlx.py pasta)" --train \
       --data dados_mlx --mask-prompt --num-layers 24 --batch-size 1 \
-      --iters 96 --learning-rate 3e-4               47
+      --iters 96 --learning-rate 3e-4               48
    python3 extras/com_mlx.py responder --adapter adapters
 O modelo maior, em 4 bits, está na página 28.
 
 Conferência
-   python3 conferir.py                              52
+   python3 conferir.py                              53
 Compara as saídas com a pasta esperado, com tolerância. Num Mac com chip
 da Apple, roda também os comandos da GPU. Tempos nunca são comparados.

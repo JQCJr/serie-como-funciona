@@ -667,6 +667,12 @@
     "100 | 0.52 | 14 de 16",
     "125 | 0.59 | 16 de 16",
     "150 | 0.61 | 15 de 16",
+    "sem sorteio, por tipo | somas | antes | depois",
+    "inversa entre os exemplos | 62 | 59.7% | 77.4%",
+    "inversa só entre as perguntas | 312 | 53.5% | 82.7%",
+    "inversa inédita, ou a + a | 126 | 49.2% | 79.4%",
+    "com vai-um | 224 | 46.9% | 79.5%",
+    "sem vai-um | 276 | 58.3% | 82.6%",
     "teste, 500 somas | sem sorteio | alguma de 8 sorteadas",
     "antes do GRPO | 53.2% | 85.2%",
     "depois        | 81.2% | 95.4%"

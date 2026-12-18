@@ -1246,9 +1246,9 @@ section.part .lst.xdense+.niv{margin-top:16pt}
 <p>Em média, o limite reduz o custo. A fila atende primeiro a faixa alta e corta alarmes da faixa média. Pela página <a class="pr" href="#gerador">75</a>, cada alarme da faixa média custa 0,85 em expectativa e evita 0,75.</p></main><footer class="rf"><span><a class="sm" href="#sumario">Sumário</a>&nbsp; · &nbsp;<a class="sm" href="#familia">A série</a></span><span>Leituras&nbsp; <a href="#ref9">[9]</a> <a href="#ref10">[10]</a> <a href="#ref11">[11]</a></span><span class="pg" aria-hidden="true">76 / 100</span></footer></section><section class="page" id="pg77"><header aria-hidden="true" class="rh"><span>Estatística para machine learning</span><b>Laboratórios e projeto</b></header><main><!--b-->
 <h2>O que isso muda na decisão</h2>
 <!--b-->
-<p>O resultado da semente 29 era verdadeiro para aquela janela: sete dos 26 alarmes cortados tinham defeito. A conclusão “falta capacidade” não se sustenta. Com esses custos, a regra é que alerta demais.</p>
+<p>Na semente 29, sete dos 26 alarmes cortados tinham defeito. A conclusão “falta capacidade” não se sustenta: com esses custos, a regra alerta demais. Isso mede o preço do limite para uma regra escolhida sem ele; para escolher já com as oito vagas, repita a seleção na validação com o limite.</p>
 <!--b-->
-<div class="box"><div class="bt">Uma janela, uma história</div><p>O projeto original terminava com duas conclusões: a regra escolhida economiza, e o limite de vagas custa. As duas valem para a semente 29. Em expectativa, as duas se invertem: frente a alertar só a faixa alta, a regra “média e alta” custa mais, e o limite economiza. Só a repetição mostra isso.</p></div>
+<div class="box"><div class="bt">Uma janela, uma história</div><p>Na semente 29, a regra escolhida economiza e o limite custa. Em expectativa, as duas se invertem: frente a só a faixa alta, “média e alta” custa mais, e o limite economiza. Só a repetição mostra isso.</p></div>
 <!--b-->
 <div class="calc"><div class="lab">Para reproduzir</div><div class="f">python3 lab_estatistica.py stability</div></div>
 <!--b-->

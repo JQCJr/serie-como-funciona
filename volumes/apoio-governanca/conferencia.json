@@ -275,11 +275,11 @@
    "has": false,
    "code": 0,
    "esperado": [
-    "semanas 10 a 12 | 300 encomendas | o site já mudou de depósito",
+    "semanas 11 a 12 | 200 encomendas | suspensa no fim da semana 10",
     "estratégia | sinais | alarmes falsos | atrasos",
-    "regra ligada | 34 | 6 | 107",
-    "regra suspensa | 0 | 0 | 116",
-    "suspensa só no site | 28 | 5 | 109"
+    "regra ligada | 22 | 4 | 68",
+    "regra suspensa | 0 | 0 | 74",
+    "suspensa só no site | 17 | 3 | 70"
    ]
   },
   {
@@ -324,10 +324,10 @@
     "severidade | média: regra suspensa; dano reversível a clientes",
     "semana  8  | o site muda de depósito; soube-se depois",
     "semana  9  | alerta do disjuntor; a dona é avisada",
-    "semana 10  | suspensa; a feira volta à regra simples",
-    "período    | semanas 8 a 9, decididas pela regra depois da mudança",
-    "site       | 88 encomendas | 3 sinais | 85 sem sinal",
-    "sem sinal  | atrasos 28 | previstos pelo modelo 12.8",
+    "semana 10  | suspensa no fim da semana; regra simples da 11 em diante",
+    "período    | semanas 8 a 10, decididas pela regra depois da mudança",
+    "site       | 143 encomendas | 4 sinais | 139 sem sinal",
+    "sem sinal  | atrasos 54 | previstos pelo modelo 20.9",
     "causa      | o site passou a sair de outro depósito, que o modelo não conhecia",
     "ação 1     | retreinar o modelo com as semanas 8 a 12, com o depósito como entrada",
     "ação 2     | testar o critério por canal, que suspende uma semana antes",

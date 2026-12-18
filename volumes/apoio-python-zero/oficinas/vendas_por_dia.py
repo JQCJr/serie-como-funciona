@@ -18,5 +18,5 @@ if __name__ == "__main__":
             melhor = dia
     print("Dias com venda:", len(por_dia))
     print("Unidades:", total)
-    print("Média por dia:", round(total / len(por_dia), 1))
+    print("Média por dia com registro:", round(total / len(por_dia), 1))
     print("Melhor dia:", melhor, "com", por_dia[melhor])

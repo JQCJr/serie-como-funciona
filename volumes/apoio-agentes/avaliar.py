@@ -71,10 +71,23 @@ def verificar_executor():
     def fixa(acao, livro='001'):
         return lambda *_: {'acao': acao, 'argumentos': {'livro': livro}}
 
+    def em_ordem(*propostas):
+        fila = iter(propostas)
+        return lambda *_: dict(zip(('acao', 'argumentos'), (lambda a, l: (a, {'livro': l}))(*next(fila))))
+
     # nome, seletor, limite, ferramenta, estado esperado, fatos esperados
     cenarios = [
         ('conclusão precoce', fixa('concluir'), 6, None, 'sem_progresso', {}),
         ('ID trocado', fixa('consultar_estoque', '002'), 6, None, 'sem_progresso', {}),
+        (
+            'recusa, falha e recusa',
+            em_ordem(('consultar_estoque', '002'), ('consultar_estoque', '001'),
+                     ('consultar_estoque', '002')),
+            6,
+            instavel('consultar_estoque', 1),
+            'sem_progresso',
+            {},
+        ),
         (
             'consulta repetida',
             fixa('consultar_estoque'),

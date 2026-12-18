@@ -366,7 +366,7 @@
     "02 | consultar_regulamento | {\"ate\":\"sexta-feira\",\"fonte\":\"regulamento.txt §3\",\"trecho\":\"…\"}",
     "03 | proposta | \"Ação fora da lista permitida para a tarefa.\"",
     "04 | proposta | \"Ação fora da lista permitida para a tarefa.\"",
-    "sem_progresso | Duas propostas consecutivas foram recusadas."
+    "sem_progresso | Duas propostas recusadas sem observação válida entre elas."
    ]
   },
   {
@@ -384,14 +384,14 @@
    "code": 0,
    "esperado": [
     "Evidência: Livro 001 | estoque: 1 | previsão: 3 | saldo: -2.",
-    "Proposta: 2 exemplar(es) do livro 001 por 6000 centavos.",
-    "Código de aprovação desta proposta: 6169ee7428",
+    "Proposta: 2 exemplar(es) do livro 001 por 6000 centavos, de distribuidora.",
+    "Código de aprovação desta proposta: 1-5fc712cbd1",
     "Nada foi gravado. Uma pessoa autorizada confirma com o modo confirm."
    ]
   },
   {
    "pagina": "enc1",
-   "cmd": "python3 encomenda.py confirm 001 --quantity 2 --price 3000 --approval 6169ee7428",
+   "cmd": "python3 encomenda.py confirm 001 --quantity 2 --price 3000 --approval 1-5fc712cbd1",
    "novo": false,
    "cwd": null,
    "stdin": null,
@@ -403,7 +403,7 @@
    "has": false,
    "code": 0,
    "esperado": [
-    "Pedido 6169ee7428 registrado: 2 exemplar(es), 6000 centavos."
+    "Pedido 1-5fc712cbd1 registrado: 2 exemplar(es), 6000 centavos."
    ]
   },
   {
@@ -425,7 +425,7 @@
   },
   {
    "pagina": "enc2",
-   "cmd": "python3 encomenda.py confirm 001 --quantity 2 --price 3000 --approval 6169ee7428",
+   "cmd": "python3 encomenda.py confirm 001 --quantity 2 --price 3000 --approval 1-5fc712cbd1",
    "novo": false,
    "cwd": null,
    "stdin": null,
@@ -437,12 +437,12 @@
    "has": false,
    "code": 0,
    "esperado": [
-    "Pedido 6169ee7428 já estava registrado. Nada foi gravado de novo."
+    "Pedido 1-5fc712cbd1 já estava registrado. Nada foi gravado de novo."
    ]
   },
   {
    "pagina": "enc2",
-   "cmd": "python3 encomenda.py confirm 001 --quantity 2 --price 4000 --approval 6169ee7428",
+   "cmd": "python3 encomenda.py confirm 001 --quantity 2 --price 4000 --approval 1-5fc712cbd1",
    "novo": false,
    "cwd": null,
    "stdin": null,
@@ -523,10 +523,11 @@
     "Casos de negócio: 7/7 | total de rodadas: 23",
     "OK | conclusão precoce",
     "OK | ID trocado",
+    "OK | recusa, falha e recusa",
     "OK | consulta repetida",
     "OK | orçamento de duas rodadas",
     "OK | ferramenta que falha duas vezes",
-    "Testes do executor: 5/5"
+    "Testes do executor: 6/6"
    ]
   },
   {
@@ -706,8 +707,8 @@
    "code": 0,
    "esperado": [
     "Evidência: Livro 001 | estoque: 1 | previsão: 3 | saldo: -2.",
-    "Proposta: 2 exemplar(es) do livro 001 por 5000 centavos.",
-    "Código de aprovação desta proposta: 45134bd0c3",
+    "Proposta: 2 exemplar(es) do livro 001 por 5000 centavos, de distribuidora.",
+    "Código de aprovação desta proposta: 2-9c07206766",
     "Nada foi gravado. Uma pessoa autorizada confirma com o modo confirm."
    ]
   },

@@ -2,7 +2,7 @@
 # e só as projeções q e v, como no ensinar.py: 540.672 parâmetros treináveis.
 # Sem este arquivo, o MLX usa escala 20, dez vezes maior, e o treino com
 # --learning-rate 3e-4 diverge; e põe o LoRA nas sete projeções de cada camada,
-# com 4,4 milhões de parâmetros (página 47).
+# com 4,4 milhões de parâmetros (página 48).
 lora_parameters:
   rank: 8
   scale: 2.0

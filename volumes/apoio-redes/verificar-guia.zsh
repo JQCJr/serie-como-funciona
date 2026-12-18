@@ -738,8 +738,8 @@ python3 cliente.py listar --pavilhao Norte
 } > "$base/obtido" 2>&1
 __st=$?
 confere 'p. 68 · Terminal · rode duas vezes e liste o pavilhão Norte' 0 <<'FIM_DO_QUADRO'
-criadas 3, já existiam 1
-criadas 0, já existiam 4
+criadas 3, já existiam 1, recusadas 0
+criadas 0, já existiam 4, recusadas 0
  1  10h  Norte  Poesia
  3  14h  Norte  Autores
  6  16h  Norte  Contos

@@ -1,4 +1,4 @@
-def em_centavos(texto):
+def validar_centavos(texto):
     try:
         valor = int(texto)
     except ValueError:
@@ -9,6 +9,6 @@ def em_centavos(texto):
 
 for resposta in ["650", " 7 ", "seis"]:
     try:
-        print(em_centavos(resposta))
+        print(validar_centavos(resposta))
     except ValueError as erro:
         print("Recusado:", erro)

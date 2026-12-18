@@ -24,7 +24,7 @@ Solução comentada do problema aberto do volume 9, Como funciona a memória de 
 | 16 bits | não cabem | 2.448 tokens/s, 49 por usuário |
 | 4 bits | não cabem | 3.296 tokens/s, 66 por usuário |
 
-A máquina A não comporta cinquenta conversas de 4.096 tokens nem em 4 bits. A máquina B comporta, com folga de velocidade: uma pessoa lê umas poucas palavras por segundo.
+A máquina A não comporta cinquenta conversas de 4.096 tokens nem em 4 bits. A máquina B comporta. Os dois tetos de B em 16 bits mostram o peso do cache: lendo só os 14 GB dos weights a cada passo, 2.000 ÷ 14 = 142,9 tokens/s por pessoa; somando a leitura dos 25 GiB de cache das cinquenta conversas, cerca de 26,8 GB, o teto cai para 2.000 ÷ 40,8 = 49. Mesmo assim sobra folga de velocidade: uma pessoa lê umas poucas palavras por segundo.
 
 ## O que a conta não diz
 

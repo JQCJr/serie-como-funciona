@@ -7,7 +7,7 @@ Os textos, as figuras e os PDFs da **Série Como funciona**, os 39 volumes e o V
 
 A licença permite copiar, redistribuir, traduzir e adaptar o material, para qualquer fim, inclusive comercial, desde que a autoria seja atribuída, com um link para a licença e a indicação do que foi mudado. Uma forma de atribuir:
 
-> Juarez de Queiroz Campos Junior, *Série Como funciona*, volume 19, *Machine learning clássico*, versão de 17 de dezembro de 2026. github.com/JQCJr/serie-como-funciona. CC BY 4.0.
+> Juarez de Queiroz Campos Junior, *Série Como funciona*, volume 19, *Machine learning clássico*, versão de 18 de dezembro de 2026. github.com/JQCJr/serie-como-funciona. CC BY 4.0.
 
 O número e a data da versão estão no alto da capa de cada volume. Para citar a série inteira, sem um volume, use a data em que ela foi consultada.
 

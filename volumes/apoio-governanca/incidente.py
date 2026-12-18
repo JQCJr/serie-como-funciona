@@ -26,7 +26,7 @@ def main():
     linhas = disjuntor()
     alerta = next(n for n, _, _, est in linhas if est == 'alerta')
     suspensa = next(n for n, _, _, est in linhas if est == 'suspensa')
-    ruins = range(VIRADA, suspensa)
+    ruins = range(VIRADA, suspensa + 1)   # a suspensão vale da semana seguinte
     site = [e for n in ruins for e in semana(n) if e['site']]
     sem = [e for e in site if not e['sinal']]
     sinais = len(site) - len(sem)
@@ -36,8 +36,9 @@ def main():
     print(f'severidade | {SEVERIDADE[1][0]}: {SEVERIDADE[1][1]}')
     print(f'semana {VIRADA:2d}  | o site muda de depósito; soube-se depois')
     print(f'semana {alerta:2d}  | alerta do disjuntor; a dona é avisada')
-    print(f'semana {suspensa:2d}  | suspensa; a feira volta à regra simples')
-    print(f'período    | semanas {VIRADA} a {suspensa - 1}, decididas pela regra '
+    print(f'semana {suspensa:2d}  | suspensa no fim da semana; '
+          f'regra simples da {suspensa + 1} em diante')
+    print(f'período    | semanas {VIRADA} a {suspensa}, decididas pela regra '
           'depois da mudança')
     print(f'site       | {len(site)} encomendas | {sinais} sinais | '
           f'{len(sem)} sem sinal')
@@ -46,8 +47,7 @@ def main():
     print(f'causa      | {CAUSA}')
     for k, acao in enumerate(ACOES, 1):
         print(f'ação {k}     | {acao}')
-    print(f'religar    | só depois das ações 1 e 3; '
-          f'regra suspensa até a semana {SEMANAS}')
+    print(f'religar    | só depois das ações 1 e 3; regra suspensa até a semana {SEMANAS}')
 
 
 if __name__ == '__main__':

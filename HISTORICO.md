@@ -9,45 +9,45 @@ Quando um volume entra no meio da série, os números dos seguintes mudam, mas a
 | Nº | Volume | Versão |
 |---|---|---|
 | 0 | Guia da série | 18 de dezembro de 2026 |
-| 1 | Terminal no Mac | 17 de dezembro de 2026 |
-| 2 | Python do zero | 17 de dezembro de 2026 |
+| 1 | Terminal no Mac | 18 de dezembro de 2026 |
+| 2 | Python do zero | 18 de dezembro de 2026 |
 | 3 | Python intermediário | 18 de dezembro de 2026 |
-| 4 | Algoritmos e estruturas de dados | 17 de dezembro de 2026 |
+| 4 | Algoritmos e estruturas de dados | 18 de dezembro de 2026 |
 | 5 | Git | 18 de dezembro de 2026 |
-| 6 | Como funciona um computador? | 17 de dezembro de 2026 |
-| 7 | Eletrônica básica para IA | 17 de dezembro de 2026 |
+| 6 | Como funciona um computador? | 18 de dezembro de 2026 |
+| 7 | Eletrônica básica para IA | 18 de dezembro de 2026 |
 | 8 | Como funcionam a CPU e a GPU? | 18 de dezembro de 2026 |
 | 9 | Como funciona a memória de um computador? | 18 de dezembro de 2026 |
 | 10 | Do silício ao rack | 18 de dezembro de 2026 |
-| 11 | HTML do zero | 17 de dezembro de 2026 |
-| 12 | Redes, HTTP e APIs | 17 de dezembro de 2026 |
-| 13 | Bancos de dados e SQL | 17 de dezembro de 2026 |
-| 14 | Como funciona a cibersegurança? | 17 de dezembro de 2026 |
+| 11 | HTML do zero | 18 de dezembro de 2026 |
+| 12 | Redes, HTTP e APIs | 18 de dezembro de 2026 |
+| 13 | Bancos de dados e SQL | 18 de dezembro de 2026 |
+| 14 | Como funciona a cibersegurança? | 18 de dezembro de 2026 |
 | 15 | Cálculo para machine learning | 18 de dezembro de 2026 |
 | 16 | Estatística para machine learning | 18 de dezembro de 2026 |
-| 17 | Matrizes e vetores para machine learning | 17 de dezembro de 2026 |
-| 18 | Dados para machine learning | 17 de dezembro de 2026 |
-| 19 | Machine learning clássico | 17 de dezembro de 2026 |
+| 17 | Matrizes e vetores para machine learning | 18 de dezembro de 2026 |
+| 18 | Dados para machine learning | 18 de dezembro de 2026 |
+| 19 | Machine learning clássico | 18 de dezembro de 2026 |
 | 20 | Séries temporais e previsão | 18 de dezembro de 2026 |
 | 21 | Como funciona um sistema de recomendação? | 18 de dezembro de 2026 |
-| 22 | Como funciona uma rede neural? | 17 de dezembro de 2026 |
+| 22 | Como funciona uma rede neural? | 18 de dezembro de 2026 |
 | 23 | Do laboratório ao framework: PyTorch e MPS | 18 de dezembro de 2026 |
-| 24 | Redes para imagem e sequência | 17 de dezembro de 2026 |
-| 25 | Como funciona o reinforcement learning? | 17 de dezembro de 2026 |
-| 26 | Como funciona a geração de imagens? | 17 de dezembro de 2026 |
-| 27 | Como funciona um LLM? | 17 de dezembro de 2026 |
+| 24 | Redes para imagem e sequência | 18 de dezembro de 2026 |
+| 25 | Como funciona o reinforcement learning? | 18 de dezembro de 2026 |
+| 26 | Como funciona a geração de imagens? | 18 de dezembro de 2026 |
+| 27 | Como funciona um LLM? | 18 de dezembro de 2026 |
 | 28 | Um modelo de linguagem do zero | 18 de dezembro de 2026 |
-| 29 | Embeddings e recuperação | 17 de dezembro de 2026 |
+| 29 | Embeddings e recuperação | 18 de dezembro de 2026 |
 | 30 | Do laboratório ao framework: Hugging Face | 18 de dezembro de 2026 |
 | 31 | Modelos de linguagem no seu Mac | 18 de dezembro de 2026 |
 | 32 | Percepção aplicada: imagem e som | 18 de dezembro de 2026 |
 | 33 | Aplicações com modelos de linguagem | 18 de dezembro de 2026 |
-| 34 | Agentes de IA na prática | 17 de dezembro de 2026 |
-| 35 | Segurança de sistemas de IA | 17 de dezembro de 2026 |
-| 36 | Modelos em produção | 17 de dezembro de 2026 |
+| 34 | Agentes de IA na prática | 18 de dezembro de 2026 |
+| 35 | Segurança de sistemas de IA | 18 de dezembro de 2026 |
+| 36 | Modelos em produção | 18 de dezembro de 2026 |
 | 37 | Governança de sistemas de IA em operação | 18 de dezembro de 2026 |
 | 38 | Projeto integrador: a feira de ponta a ponta | 18 de dezembro de 2026 |
-| 39 | Como funciona um computador quântico? | 17 de dezembro de 2026 |
+| 39 | Como funciona um computador quântico? | 18 de dezembro de 2026 |
 
 ## O que mudou
 

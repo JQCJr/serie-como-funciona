@@ -1114,11 +1114,15 @@ FIM_DO_QUADRO
 export GIT_AUTHOR_DATE="2026-06-01T10:14:00-03:00" GIT_COMMITTER_DATE="2026-06-01T10:14:00-03:00"
 (exit $__st)
 {
-git revert --no-edit $(git log --format=%h --grep "log")
+git show --stat --oneline e8cbc81
+git revert --no-edit e8cbc81
 cat .gitignore
 } > "$base/obtido" 2>&1
 __st=$?
-confere 'p. 69 · Terminal · anule, usando o identificador que apareceu' 0 <<'FIM_DO_QUADRO'
+confere 'p. 69 · Terminal · confira o que ele muda e anule só esse, pelo identificador da sua tela' 0 <<'FIM_DO_QUADRO'
+e8cbc81 Ignora arquivos de log
+ .gitignore | 1 +
+ 1 file changed, 1 insertion(+)
 [main 0c850f2] Revert "Ignora arquivos de log"
  Date: Mon Jun 1 10:14:00 2026 -0300
  1 file changed, 1 deletion(-)

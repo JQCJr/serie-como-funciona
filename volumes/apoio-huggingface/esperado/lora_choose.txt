@@ -1,0 +1,12 @@
+treino 42 | validação 12 | teste 30, fechado
+posto r | epochs | acerto na validação
+0 | 2 | 75.0%
+0 | 4 | 75.0%
+0 | 8 | 83.3%
+2 | 2 | 75.0%
+2 | 4 | 83.3%
+2 | 8 | 91.7%
+8 | 2 | 75.0%
+8 | 4 | 83.3%
+8 | 8 | 91.7%
+escolhido: r = 2, 8 epochs | treinado nas 54 | acerto no teste, aberto uma vez: 29 de 30

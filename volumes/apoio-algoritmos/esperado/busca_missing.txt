@@ -1,3 +1,4 @@
+consultas | 1000 presentes | 1000 ausentes
 busca | código presente | código ausente
 linear | 10069.0 | 20000.0
 binária | 13.4 | 14.4

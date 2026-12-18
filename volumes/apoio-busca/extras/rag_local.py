@@ -80,10 +80,12 @@ def main():
                                                   dtype=tipo).to(DISPOSITIVO).eval()
     for pergunta in perguntas or PERGUNTAS:
         print("P:", pergunta)
-        if guarda.confianca(pergunta) < guarda.limiar:
-            print("   confiança abaixo de 0.80:",
-                  "o programa recusa sem chamar o modelo")
+        c = guarda.confianca(pergunta)       # a nota da recusa, não a do MiniLM
+        if c < guarda.limiar:
+            print(f"   recusa: confiança {c:.2f}, abaixo do limiar {guarda.limiar:.2f};",
+                  "o modelo não é chamado")
             continue
+        print(f"   confiança {c:.2f}, limiar {guarda.limiar:.2f}: passa")
         q = emb.encode([pergunta], normalize_embeddings=True)[0]
         notas = matriz @ q
         melhores = sorted(range(len(acervo)), key=lambda i: -notas[i])[:3]
@@ -102,7 +104,7 @@ def main():
                 saida = lm.generate(ids.to(DISPOSITIVO), max_new_tokens=80,
                                     do_sample=False)
             resposta = tok.decode(saida[0, ids.shape[1]:], skip_special_tokens=True)
-        print("   trechos:", ", ".join(f"{acervo[i]['id']} {notas[i]:.2f}"
+        print("   trechos pelo MiniLM:", ", ".join(f"{acervo[i]['id']} {notas[i]:.2f}"
                                        for i in melhores))
         print(quebrar("R: " + resposta.strip(), recuo="   "))
         if base:

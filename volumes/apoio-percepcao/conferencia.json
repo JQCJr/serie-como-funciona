@@ -283,7 +283,8 @@
     "sala-de-aula  |          7852 |           4253 |       4212 | 0.53",
     "escritorio    |          7956 |           4004 |       3330 | 0.39",
     "gato-livros   |          9015 |           3235 |        970 | 0.09",
-    "todas         |               |                |            | 0.48"
+    "todas, pixels |               |                |            | 0.48",
+    "média das 6   |               |                |            | 0.43"
    ],
    "tolerancia": true
   },

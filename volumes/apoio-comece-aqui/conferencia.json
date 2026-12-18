@@ -136,8 +136,8 @@
    "has": false,
    "code": 0,
    "esperado": [
-    "bloco | entrada | saída | ganho | tarefa",
-    "A | 7 de 10 | 10 de 10 | +3 | não passou",
+    "bloco | entrada | saída | ganho | tarefa: primeira, última, tentativas",
+    "A | 7 de 10 | 10 de 10 | +3 | não passou, não passou, 1",
     "B | - | - | - | -",
     "C | - | - | - | -",
     "D | - | - | - | -",

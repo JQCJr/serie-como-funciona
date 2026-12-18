@@ -42,7 +42,9 @@ def criar(con, hora, pavilhao, titulo):
                 "INSERT INTO atividades (hora, pavilhao_id, titulo) VALUES (?, ?, ?)",
                 (hora, achado["id"], titulo),
             )
-    except sqlite3.IntegrityError:
+    except sqlite3.IntegrityError as erro:
+        if "UNIQUE" not in str(erro):  # outra regra do banco, não a repetição
+            raise Recusa(f"O banco recusou a atividade: {erro}.") from None
         frase = f"Já existe {titulo} às {hora} no pavilhão {pavilhao}."
         raise Recusa(frase) from None
     return cursor.lastrowid

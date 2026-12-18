@@ -28,7 +28,7 @@ NUM = re.compile(r'[-+]?\d+(?:\.\d+)?(?:e[-+]?\d+)?%?')
 
 def rodar(cmd):
     r = subprocess.run([sys.executable, *cmd.split()], cwd=AQUI, capture_output=True, text=True)
-    return (r.stdout + r.stderr).rstrip('\n').split('\n')
+    return (r.stdout + r.stderr).rstrip('\n').split('\n'), r.returncode
 
 
 def numero(t):
@@ -69,9 +69,9 @@ def main():
     for cmd in COMANDOS:
         nome = cmd.replace('.py', '').replace(' --', ' ').replace(' ', '_')
         esperado = (AQUI / 'esperado' / f'{nome}.txt').read_text(encoding='utf-8').rstrip('\n').split('\n')
-        saida = rodar(cmd)
+        saida, codigo = rodar(cmd)
         estados = [compara_linha(a, b) for a, b in zip(esperado, saida)]
-        if len(esperado) != len(saida):
+        if len(esperado) != len(saida) or codigo != 0:  # um erro no fim também conta
             estados.append('diferente')
         pior = 'diferente' if 'diferente' in estados else 'tolerância' if 'tolerância' in estados else 'igual'
         contagem[pior] += 1
@@ -86,9 +86,15 @@ def main():
     if not torch.backends.mps.is_available():
         print('MPS indisponível: os comandos da GPU ficaram de fora.')
         return
-    for cmd in GPU:
+    falhas = 0
+    for cmd in GPU:  # sem comparação: os números da GPU mudam de um Mac para outro
+        saida, codigo = rodar(cmd)
         print(f'\n$ python3 {cmd}')
-        print('\n'.join(rodar(cmd)))
+        print('\n'.join(saida))
+        if codigo != 0:
+            falhas += 1
+            print(f'FALHOU, código {codigo}')
+    print(f'\nGPU: {len(GPU)} comandos | executados sem erro {len(GPU) - falhas} | falharam {falhas}')
 
 
 if __name__ == '__main__':

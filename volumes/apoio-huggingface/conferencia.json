@@ -637,6 +637,35 @@
    "tolerancia": true
   },
   {
+   "pagina": "h04v",
+   "cmd": "python3 lora.py choose",
+   "novo": false,
+   "cwd": null,
+   "stdin": null,
+   "err": false,
+   "outonly": false,
+   "tail": null,
+   "head": null,
+   "lines": null,
+   "has": false,
+   "code": 0,
+   "esperado": [
+    "treino 42 | validação 12 | teste 30, fechado",
+    "posto r | epochs | acerto na validação",
+    "0 | 2 | 75.0%",
+    "0 | 4 | 75.0%",
+    "0 | 8 | 83.3%",
+    "2 | 2 | 75.0%",
+    "2 | 4 | 83.3%",
+    "2 | 8 | 91.7%",
+    "8 | 2 | 75.0%",
+    "8 | 4 | 83.3%",
+    "8 | 8 | 91.7%",
+    "escolhido: r = 2, 8 epochs | treinado nas 54 | acerto no teste, aberto uma vez: 29 de 30"
+   ],
+   "tolerancia": true
+  },
+  {
    "pagina": "h05",
    "cmd": "python3 lora.py merge",
    "novo": false,
@@ -786,10 +815,11 @@
     "igual      python3 lora.py zero",
     "igual      python3 lora.py train",
     "igual      python3 lora.py ranks",
+    "igual      python3 lora.py choose",
     "igual      python3 lora.py merge",
     "igual      python3 lora.py peft",
     "igual      python3 ensinar.py",
-    "comandos: 27 | iguais 27 | iguais dentro da tolerância 0 | diferentes 0",
+    "comandos: 28 | iguais 28 | iguais dentro da tolerância 0 | diferentes 0",
     "MPS indisponível: os comandos da GPU ficaram de fora."
    ],
    "maquina": true,
