@@ -13,7 +13,7 @@ Quando um volume entra no meio da série, os números dos seguintes mudam, mas a
 | 2 | Python do zero | 17 de dezembro de 2026 |
 | 3 | Python intermediário | 18 de dezembro de 2026 |
 | 4 | Algoritmos e estruturas de dados | 17 de dezembro de 2026 |
-| 5 | Git | 17 de dezembro de 2026 |
+| 5 | Git | 18 de dezembro de 2026 |
 | 6 | Como funciona um computador? | 17 de dezembro de 2026 |
 | 7 | Eletrônica básica para IA | 17 de dezembro de 2026 |
 | 8 | Como funcionam a CPU e a GPU? | 18 de dezembro de 2026 |
@@ -31,14 +31,14 @@ Quando um volume entra no meio da série, os números dos seguintes mudam, mas a
 | 20 | Séries temporais e previsão | 18 de dezembro de 2026 |
 | 21 | Como funciona um sistema de recomendação? | 18 de dezembro de 2026 |
 | 22 | Como funciona uma rede neural? | 17 de dezembro de 2026 |
-| 23 | Do laboratório ao framework: PyTorch e MPS | 17 de dezembro de 2026 |
+| 23 | Do laboratório ao framework: PyTorch e MPS | 18 de dezembro de 2026 |
 | 24 | Redes para imagem e sequência | 17 de dezembro de 2026 |
 | 25 | Como funciona o reinforcement learning? | 17 de dezembro de 2026 |
 | 26 | Como funciona a geração de imagens? | 17 de dezembro de 2026 |
 | 27 | Como funciona um LLM? | 17 de dezembro de 2026 |
 | 28 | Um modelo de linguagem do zero | 18 de dezembro de 2026 |
 | 29 | Embeddings e recuperação | 17 de dezembro de 2026 |
-| 30 | Do laboratório ao framework: Hugging Face | 17 de dezembro de 2026 |
+| 30 | Do laboratório ao framework: Hugging Face | 18 de dezembro de 2026 |
 | 31 | Modelos de linguagem no seu Mac | 18 de dezembro de 2026 |
 | 32 | Percepção aplicada: imagem e som | 18 de dezembro de 2026 |
 | 33 | Aplicações com modelos de linguagem | 18 de dezembro de 2026 |

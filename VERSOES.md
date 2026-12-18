@@ -8,7 +8,7 @@ Os laboratórios foram executados na montagem dos PDFs, no Linux, com Python 3.1
 | 2 | Python do zero | 17 de dezembro de 2026 | 3.15 no Mac | 81 |
 | 3 | Python intermediário | 18 de dezembro de 2026 | 3.10 ou superior; 3.15 no Mac | 78 |
 | 4 | Algoritmos e estruturas de dados | 17 de dezembro de 2026 | 3.13 na montagem; 3.15 no Mac | 31 |
-| 5 | Git | 17 de dezembro de 2026 | 3.15 no Mac | 73 |
+| 5 | Git | 18 de dezembro de 2026 | 3.15 no Mac | 73 |
 | 6 | Como funciona um computador? | 17 de dezembro de 2026 | 3.15 no Mac | laboratório inteiro |
 | 7 | Eletrônica básica para IA | 17 de dezembro de 2026 | 3.15 no Mac | 17 |
 | 8 | Como funcionam a CPU e a GPU? | 18 de dezembro de 2026 | 3.15 no Mac | laboratório inteiro |
@@ -26,14 +26,14 @@ Os laboratórios foram executados na montagem dos PDFs, no Linux, com Python 3.1
 | 20 | Séries temporais e previsão | 18 de dezembro de 2026 | 3.13 na montagem; 3.15 no Mac | 29 |
 | 21 | Como funciona um sistema de recomendação? | 18 de dezembro de 2026 | 3.13 na montagem; 3.15 no Mac | 21 |
 | 22 | Como funciona uma rede neural? | 17 de dezembro de 2026 | 3.8 a 3.12 e 3.15 | 8 |
-| 23 | Do laboratório ao framework: PyTorch e MPS | 17 de dezembro de 2026 | 3.13 na montagem; 3.15 no Mac | 23 de 24; 1 na tolerância |
+| 23 | Do laboratório ao framework: PyTorch e MPS | 18 de dezembro de 2026 | 3.13 na montagem; 3.15 no Mac | 19 de 20; 1 na tolerância; os 8 da GPU rodaram |
 | 24 | Redes para imagem e sequência | 17 de dezembro de 2026 | 3.8 a 3.12 e 3.15 | 30 |
 | 25 | Como funciona o reinforcement learning? | 17 de dezembro de 2026 | 3.8 a 3.12 e 3.15 | 30 |
 | 26 | Como funciona a geração de imagens? | 17 de dezembro de 2026 | 3.8 a 3.12 e 3.15 | 22 de 23; o extra, não repetido |
 | 27 | Como funciona um LLM? | 17 de dezembro de 2026 | 3.8 a 3.12 e 3.15 | 1 de 2; o extra, não repetido |
 | 28 | Um modelo de linguagem do zero | 18 de dezembro de 2026 | 3.13 na montagem; 3.15 no Mac | 15 de 31 com o torch 2.16; 1 na tolerância; 15 diferentes |
 | 29 | Embeddings e recuperação | 17 de dezembro de 2026 | 3.8 a 3.12 e 3.15 | 41 |
-| 30 | Do laboratório ao framework: Hugging Face | 17 de dezembro de 2026 | 3.13 na montagem; 3.15 no Mac | 23 de 26; 2 na tolerância; 1 diferente; LoRA do MLX medido |
+| 30 | Do laboratório ao framework: Hugging Face | 18 de dezembro de 2026 | 3.13 na montagem; 3.15 no Mac | 23 de 26; 2 na tolerância; 1 diferente; LoRA do MLX medido |
 | 31 | Modelos de linguagem no seu Mac | 18 de dezembro de 2026 | 3.13 na montagem; 3.15 no Mac | iguais; Ollama, MLX e llama.cpp medidos |
 | 32 | Percepção aplicada: imagem e som | 18 de dezembro de 2026 | 3.13 na montagem; 3.15 no Mac | 22, e a câmera e o microfone |
 | 33 | Aplicações com modelos de linguagem | 18 de dezembro de 2026 | 3.13 na montagem; 3.15 no Mac | 26 |
