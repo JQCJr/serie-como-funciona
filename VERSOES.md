@@ -12,7 +12,7 @@ Os laboratórios foram executados na montagem dos PDFs, no Linux, com Python 3.1
 | 6 | Como funciona um computador? | 18 de dezembro de 2026 | 3.15 no Mac | laboratório inteiro |
 | 7 | Eletrônica básica para IA | 18 de dezembro de 2026 | 3.15 no Mac | 17 |
 | 8 | Como funcionam a CPU e a GPU? | 18 de dezembro de 2026 | 3.15 no Mac | laboratório inteiro |
-| 9 | Como funciona a memória de um computador? | 18 de dezembro de 2026 | 3.15 no Mac | 23 |
+| 9 | Como funciona a memória de um computador? | 19 de dezembro de 2026 | 3.15 no Mac | 23 |
 | 10 | Do silício ao rack | 18 de dezembro de 2026 | 3.15 no Mac | 21 |
 | 11 | HTML do zero | 18 de dezembro de 2026 | 3.15 no Mac | 68 de 68 arquivos; 99 links |
 | 12 | Redes, HTTP e APIs | 18 de dezembro de 2026 | 3.15 no Mac | 44 |

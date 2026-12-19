@@ -17,7 +17,7 @@ Quando um volume entra no meio da série, os números dos seguintes mudam, mas a
 | 6 | Como funciona um computador? | 18 de dezembro de 2026 |
 | 7 | Eletrônica básica para IA | 18 de dezembro de 2026 |
 | 8 | Como funcionam a CPU e a GPU? | 18 de dezembro de 2026 |
-| 9 | Como funciona a memória de um computador? | 18 de dezembro de 2026 |
+| 9 | Como funciona a memória de um computador? | 19 de dezembro de 2026 |
 | 10 | Do silício ao rack | 18 de dezembro de 2026 |
 | 11 | HTML do zero | 18 de dezembro de 2026 |
 | 12 | Redes, HTTP e APIs | 18 de dezembro de 2026 |
@@ -55,6 +55,7 @@ Quando um volume entra no meio da série, os números dos seguintes mudam, mas a
 
 - Volume 0: sai a página Leitores-piloto, o roteiro de um mês para três a cinco leitores, que não será aplicado. O formulário Relato de leitor continua no repositório para quem quiser mandar o progresso.json.
 - Volume 34, Agentes de IA na prática: parte VIII nova, Um agente que opera a tela. O laboratório ganha o tela.py, com a tela da feira em caracteres, a árvore de acessibilidade, três seletores e as quatro conferências de um clique: a tela observada, onde o clique cai, o alvo da tarefa e a aprovação de uma ação com efeito. A página dos placares de dezembro de 2026 traz o OSWorld-Verified e o OSWorld 2.0. As partes seguintes passam a IX, X e XI.
+- Volume 9: a legenda da figura do arquivo de imagem apontava para a página 47; a página certa, Quando o novo tom da posição 17 está salvo?, é a 53. As legendas de figura passam a usar a remissão automática.
 
 ### 18 de dezembro de 2026
 
