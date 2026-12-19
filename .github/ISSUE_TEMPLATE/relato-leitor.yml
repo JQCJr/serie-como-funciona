@@ -1,5 +1,5 @@
 name: Relato de leitor
-description: Como foi ler um bloco ou uma trilha, com o progresso.json; o roteiro dos leitores-piloto está no Volume 0.
+description: Como foi ler um bloco ou uma trilha, com o progresso.json.
 title: "[Leitor] Trilha T, bloco B: "
 labels: ["leitor"]
 body:

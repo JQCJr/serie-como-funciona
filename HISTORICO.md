@@ -8,7 +8,7 @@ Quando um volume entra no meio da série, os números dos seguintes mudam, mas a
 
 | Nº | Volume | Versão |
 |---|---|---|
-| 0 | Guia da série | 18 de dezembro de 2026 |
+| 0 | Guia da série | 19 de dezembro de 2026 |
 | 1 | Terminal no Mac | 18 de dezembro de 2026 |
 | 2 | Python do zero | 18 de dezembro de 2026 |
 | 3 | Python intermediário | 18 de dezembro de 2026 |
@@ -50,6 +50,21 @@ Quando um volume entra no meio da série, os números dos seguintes mudam, mas a
 | 39 | Como funciona um computador quântico? | 18 de dezembro de 2026 |
 
 ## O que mudou
+
+### 19 de dezembro de 2026
+
+- Volume 0: sai a página Leitores-piloto, o roteiro de um mês para três a cinco leitores, que não será aplicado. O formulário Relato de leitor continua no repositório para quem quiser mandar o progresso.json.
+
+### 18 de dezembro de 2026
+
+- Comece aqui e Volume 0: o Comece aqui vem antes do Volume 0 na pasta e no site; o Volume 0 ganha a página Por onde começar e o grafo dos blocos. As páginas datadas dos volumes têm um selo com link para o caderno Estado da arte.
+- Leitura mínima da trilha IA na prática no Mac: uma tabela no Volume 0 e, na abertura de cada um dos 13 volumes da trilha, as partes que bastam para seguir.
+- Problema aberto do bloco B no volume 9, do caminho principal, em vez do 10, que é aprofundamento.
+- Laboratórios: as versões das bibliotecas ficam fixas na conferência do Mac (requisitos-mac.txt), e o volume 37 foi repetido no Mac, 22 de 22.
+- Volumes 1 a 7: ^ e $ e o Homebrew como opcional (1); formatos de f-string (2); pip freeze, pyproject e pytest (3); busca em profundidade e memória das estruturas (4); merge ou rebase e git bisect (5); PC e chip da Apple (6); páginas próprias para capacitor, indutor, CMOS e NAND (7). Comece aqui: JSON pelo Ollama.
+- Todos os volumes: revisões externas em cinco rodadas, com correções de texto, contagens, remissões, gabaritos e mapas do laboratório; sumários de parte com faixas de páginas contínuas.
+- Volumes 7, 9 e 10: títulos que ficavam sozinhos no pé da página passam à página seguinte; volume 8: as fontes numa página só; capas dos volumes 17 e 39 dentro da margem.
+- Volume 1: a ordem dos nomes no ls depende do idioma do sistema, e o texto passa a dizer isso; os verificadores dos volumes 1, 5, 12 e 13 fixam essa ordem.
 
 ### 17 de dezembro de 2026
 
