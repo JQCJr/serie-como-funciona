@@ -10,6 +10,7 @@ base=$(cd "$(mktemp -d)" && pwd -P)
 export HOME="$base/Users/ana"
 export XDG_CONFIG_HOME="$HOME/.config"
 unset GIT_DIR GIT_WORK_TREE GIT_AUTHOR_NAME GIT_AUTHOR_EMAIL GIT_COMMITTER_NAME GIT_COMMITTER_EMAIL
+unset LC_ALL
 export LC_COLLATE=C GIT_CONFIG_NOSYSTEM=1 GIT_PAGER=cat GIT_TERMINAL_PROMPT=0
 mkdir -p "$HOME/Downloads"
 cp -R "$aqui" "$HOME/Downloads/apoio-git"

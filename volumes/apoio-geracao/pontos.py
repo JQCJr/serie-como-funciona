@@ -4,8 +4,6 @@ Cada ponto faz o papel de uma imagem. Uma imagem de verdade tem milhões de núm
 para que a distribuição inteira caiba em um desenho.
 """
 
-import random
-
 from conta import distancia, normal
 
 CENTROS = [(-2.0, -1.0), (2.0, -1.0), (0.0, 2.0)]

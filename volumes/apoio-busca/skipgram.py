@@ -2,7 +2,6 @@
 
 import math
 import random
-import sys
 from collections import Counter
 
 import embeddings

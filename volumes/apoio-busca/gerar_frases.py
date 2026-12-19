@@ -6,7 +6,6 @@ um modelo real, e que aqui precisa ser fabricado, porque o acervo tem só 46 tre
 """
 
 import random
-from pathlib import Path
 
 from base import RAIZ, SEMENTE
 

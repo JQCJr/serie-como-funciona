@@ -8,7 +8,6 @@ Uma etapa só roda se a anterior passou na conferência.
 
 import argparse
 import contextlib
-import csv
 import hashlib
 import io
 import json

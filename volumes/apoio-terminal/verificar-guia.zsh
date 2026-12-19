@@ -8,6 +8,7 @@ command -v zsh > /dev/null || { zsh() { bash "$@"; }; export -f zsh; }
 aqui=$(cd "$(dirname "$0")" && pwd)
 base=$(cd "$(mktemp -d)" && pwd -P)
 export HOME="$base/Users/ana"
+unset LC_ALL
 export LC_COLLATE=C
 mkdir -p "$HOME/Downloads"
 cp -R "$aqui" "$HOME/Downloads/apoio-terminal"
@@ -197,7 +198,7 @@ touch rascunhos/descarte/a.txt rascunhos/descarte/antigos/b.txt
 find rascunhos/descarte | sort
 } > "$base/obtido" 2>&1
 __st=$?
-confere 'p. 24 · Terminal · treine com uma pasta criada para isso' 0 <<'FIM_DO_QUADRO'
+confere 'p. 24 · Terminal · a tabela é só para ler; treine com uma pasta criada para isso' 0 <<'FIM_DO_QUADRO'
 rascunhos/descarte
 rascunhos/descarte/a.txt
 rascunhos/descarte/antigos
@@ -579,7 +580,7 @@ FIM_DO_QUADRO
 zsh ~/Downloads/apoio-terminal/conferir.zsh
 } > "$base/obtido" 2>&1
 __st=$?
-confere 'p. 75 · Terminal · peça a conferência ao programa do anexo' 0 <<'FIM_DO_QUADRO'
+confere 'p. 75 · Terminal · peça a conferência; a entrega das 14h ainda vai faltar' 0 <<'FIM_DO_QUADRO'
 certo      dados/agenda.txt
 certo      rascunhos/programa.txt
 certo      relatorios/boletim.txt

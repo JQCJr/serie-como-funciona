@@ -8,7 +8,7 @@ import math
 import chsh
 import shor
 import teleporte
-from estados import (H, X, Z, bell, cnot, com_erro, distribuicao, em_x, grover, marcar_endereco,
+from estados import (H, X, Z, cnot, com_erro, distribuicao, em_x, grover, marcar_endereco,
                      porta, probabilidades, produto, segredo, zero)
 
 

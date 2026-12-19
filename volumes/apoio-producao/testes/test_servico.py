@@ -1,5 +1,4 @@
 """Testes do serviço com um modelo falso: validação e contrato da API, sem carregar o MiniLM."""
-import json
 import threading
 import unittest
 

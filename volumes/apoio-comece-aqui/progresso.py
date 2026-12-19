@@ -16,7 +16,6 @@ import argparse
 import hashlib
 import json
 import random
-import re
 import subprocess
 import sys
 import tempfile

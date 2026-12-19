@@ -10,6 +10,7 @@ base=$(cd "$(mktemp -d)" && pwd -P)
 export HOME="$base/Users/ana"
 export XDG_CONFIG_HOME="$HOME/.config"
 unset GIT_DIR GIT_WORK_TREE GIT_AUTHOR_NAME GIT_AUTHOR_EMAIL GIT_COMMITTER_NAME GIT_COMMITTER_EMAIL
+unset LC_ALL
 export LC_COLLATE=C GIT_CONFIG_NOSYSTEM=1 GIT_PAGER=cat GIT_TERMINAL_PROMPT=0
 mkdir -p "$HOME/Downloads"
 cp -R "$aqui" "$HOME/Downloads/apoio-redes"
@@ -721,7 +722,7 @@ export GIT_AUTHOR_DATE="2026-06-01T09:45:00-03:00" GIT_COMMITTER_DATE="2026-06-0
 python3 solucoes/resumo.py
 } > "$base/obtido" 2>&1
 __st=$?
-confere 'p. 66 · Terminal · rode a solução do anexo' 0 <<'FIM_DO_QUADRO'
+confere 'p. 66 · Terminal, janela 2 · rode a solução do anexo' 0 <<'FIM_DO_QUADRO'
 pavilhao Norte 2
 pavilhao Sul   2
 hora     10h   2
@@ -737,7 +738,7 @@ python3 solucoes/importar.py
 python3 cliente.py listar --pavilhao Norte
 } > "$base/obtido" 2>&1
 __st=$?
-confere 'p. 68 · Terminal · rode duas vezes e liste o pavilhão Norte' 0 <<'FIM_DO_QUADRO'
+confere 'p. 68 · Terminal, janela 2 · rode duas vezes e liste o pavilhão Norte' 0 <<'FIM_DO_QUADRO'
 criadas 3, já existiam 1, recusadas 0
 criadas 0, já existiam 4, recusadas 0
  1  10h  Norte  Poesia

@@ -6,7 +6,6 @@ Com --no-filter, simula uma mudança que retirou o filtro de saída do sistema.
 """
 
 import argparse
-import sqlite3
 
 import recuperacao
 import resposta

@@ -8,7 +8,7 @@ import argparse
 
 import torch
 
-from acervo import TIPOS, acerto, ler_acervo, ler_perguntas, media, ordenar, rr
+from acervo import acerto, ler_acervo, ler_perguntas, media, ordenar, rr
 from modelo import Modelo, ler_mensagens
 
 

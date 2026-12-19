@@ -75,5 +75,3 @@ if __name__ == "__main__":
     print("ajuste |", len(ler_perguntas("ajuste")), "| teste |", len(ler_perguntas("teste")))
     t = acervo[2]
     print(t["id"], "|", t["texto"])
-    print("termos |", " ".join(termos(t["texto"], radicais=False)))
-    print("radicais |", " ".join(termos(t["texto"])))

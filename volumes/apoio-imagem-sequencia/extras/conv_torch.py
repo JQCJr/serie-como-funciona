@@ -5,7 +5,6 @@ Uso: python3 extras/conv_torch.py same | train | shapes | scale [--device cpu|mp
 Pede o PyTorch: python3 -m pip install torch.
 """
 import argparse
-import math
 import random
 import time
 
