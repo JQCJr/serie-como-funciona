@@ -37,7 +37,7 @@ Os laboratórios foram executados na montagem dos PDFs, no Linux, com Python 3.1
 | 31 | Modelos de linguagem no seu Mac | 18 de dezembro de 2026 | 3.13 na montagem; 3.15 no Mac | 6 de 6; Ollama, MLX e llama.cpp medidos |
 | 32 | Percepção aplicada: imagem e som | 18 de dezembro de 2026 | 3.13 na montagem; 3.15 no Mac | 22 de 22; e a câmera e o microfone |
 | 33 | Aplicações com modelos de linguagem | 18 de dezembro de 2026 | 3.13 na montagem; 3.15 no Mac | 26 |
-| 34 | Agentes de IA na prática | 18 de dezembro de 2026 | 3.8 a 3.12 e 3.15 | 34 |
+| 34 | Agentes de IA na prática | 19 de dezembro de 2026 | 3.8 a 3.12 e 3.15 | 34 |
 | 35 | Segurança de sistemas de IA | 18 de dezembro de 2026 | 3.8 a 3.12 e 3.15 | 36 |
 | 36 | Modelos em produção | 18 de dezembro de 2026 | 3.13 na montagem; 3.15 no Mac | 22 de 23; o resumo no nome do pacote não se compara |
 | 37 | Governança de sistemas de IA em operação | 18 de dezembro de 2026 | 3.8 a 3.12 e 3.15 | 22 |

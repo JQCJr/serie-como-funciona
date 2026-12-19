@@ -42,7 +42,7 @@ Quando um volume entra no meio da série, os números dos seguintes mudam, mas a
 | 31 | Modelos de linguagem no seu Mac | 18 de dezembro de 2026 |
 | 32 | Percepção aplicada: imagem e som | 18 de dezembro de 2026 |
 | 33 | Aplicações com modelos de linguagem | 18 de dezembro de 2026 |
-| 34 | Agentes de IA na prática | 18 de dezembro de 2026 |
+| 34 | Agentes de IA na prática | 19 de dezembro de 2026 |
 | 35 | Segurança de sistemas de IA | 18 de dezembro de 2026 |
 | 36 | Modelos em produção | 18 de dezembro de 2026 |
 | 37 | Governança de sistemas de IA em operação | 18 de dezembro de 2026 |
@@ -54,6 +54,7 @@ Quando um volume entra no meio da série, os números dos seguintes mudam, mas a
 ### 19 de dezembro de 2026
 
 - Volume 0: sai a página Leitores-piloto, o roteiro de um mês para três a cinco leitores, que não será aplicado. O formulário Relato de leitor continua no repositório para quem quiser mandar o progresso.json.
+- Volume 34, Agentes de IA na prática: parte VIII nova, Um agente que opera a tela. O laboratório ganha o tela.py, com a tela da feira em caracteres, a árvore de acessibilidade, três seletores e as quatro conferências de um clique: a tela observada, onde o clique cai, o alvo da tarefa e a aprovação de uma ação com efeito. A página dos placares de dezembro de 2026 traz o OSWorld-Verified e o OSWorld 2.0. As partes seguintes passam a IX, X e XI.
 
 ### 18 de dezembro de 2026
 

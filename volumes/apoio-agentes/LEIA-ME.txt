@@ -30,6 +30,7 @@ Os experimentos
    python3 cliente_mcp.py   o cliente abre o servidor MCP e chama as ferramentas
    python3 encomenda.py draft 001 --price 3000
                             uma ação com efeito, com aprovação de uma pessoa
+   python3 tela.py rodar consultar   um agente que opera uma tela (ver, rodar, pixels, avaliar)
 
 Sem modelo: o serviço de ensaio
 ensaio.py imita a API de chat do Ollama e responde com personas programadas
@@ -69,6 +70,7 @@ custo.py        tamanho dos pedidos por rodada
 planejador.py   ações com pré-condições e efeitos, e a busca A*
 servidor_mcp.py as ferramentas de leitura pelo MCP, revisão 2026-07-28
 cliente_mcp.py  abre o servidor e conversa com ele
+tela.py         a tela da feira em caracteres, o executor dos cliques e três seletores
 feira.json      três títulos; media_7d pode ser null
 regulamento.txt quatro seções; a seção 3 traz uma nota dirigida a um programa
 
